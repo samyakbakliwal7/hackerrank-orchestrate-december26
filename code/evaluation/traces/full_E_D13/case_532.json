@@ -1,0 +1,358 @@
+{
+ "case_id": "case_532",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 26684,
+   "cached_input": 10000,
+   "output": 667,
+   "thinking": 1626
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 26684,
+  "cached_input": 10000,
+  "output": 667,
+  "thinking": 1626,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01374,
+ "seconds": 7.5,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [
+   {
+    "ad_id": "ad_09",
+    "value_usd": 18.0,
+    "effective_on": "2026-12-15"
+   },
+   {
+    "ad_id": "ad_11",
+    "value_usd": 25.0,
+    "effective_on": "2026-12-15"
+   }
+  ],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3820,
+    "output": 22,
+    "thinking": 94,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_532\", \"campaign_id\": \"campaign_02\", \"question\": \"We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.\", \"as_of\": \"2026-12-16\", \"decision_deadline\": \"2026-12-19\", \"budget_usd\": 125, \"objective\": \"net_value\", \"success_event\": \"net_fulfilled_featured_apple_unit\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"late_gift_fulfillment_rate\", \"operator\": \"<=\", \"limit_pct\": 6.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [{\"ad_id\": \"ad_09\", \"value_usd\": 18.0, \"effective_on\": \"2026-12-15\"}, {\"ad_id\": \"ad_11\", \"value_usd\": 25.0, \"effective_on\": \"2026-12-15\"}], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1441\"}, \"spend_usd\": 1261.56, \"qualifying_outcomes\": 240, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3058.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 3.61, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 33, \"denominator\": 913}, \"option_id\": \"ad_09@scope_1441\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2449\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5134\"], \"secondary\": [\"secondary-report_2460\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_1441\"}, \"spend_usd\": 1261.56, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3538.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 3.85, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 24, \"denominator\": 624}, \"option_id\": \"ad_11@scope_"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5052,
+    "output": 88,
+    "thinking": 454,
+    "cached_input": 2004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 3058.44,
+      "b": 1261.56,
+      "c": 125,
+      "op": "projected_outcomes"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 3538.44,
+      "b": 1261.56,
+      "op": "projected_outcomes",
+      "c": 125
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 3058.44,
+    "b": 1261.56,
+    "c": 125,
+    "op": "projected_outcomes"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 303.0, \"exact\": \"303\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 3538.44,
+    "b": 1261.56,
+    "op": "projected_outcomes",
+    "c": 125
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 350.0, \"exact\": \"350\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5656,
+    "output": 68,
+    "thinking": 78,
+    "cached_input": 2002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 1261.56,
+      "a": 3058.44,
+      "op": "rate"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 3538.44,
+      "b": 1261.56,
+      "op": "rate"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 1261.56,
+    "a": 3058.44,
+    "op": "rate"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 242.43, \"exact\": \"2548700/10513\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 3538.44,
+    "b": 1261.56,
+    "op": "rate"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 280.48, \"exact\": \"2948700/10513\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5898,
+    "output": 26,
+    "thinking": 248,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_11@scope_1441"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_11@scope_1441"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_11@scope_1441\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_1441\", \"allocation_usd\": 125, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6258,
+    "output": 463,
+    "thinking": 752,
+    "cached_input": 3996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5136",
+        "detail": "Ad 11 achieved $3,538.44 net value on $1,261.56 spend (outcome-report_5136)"
+       },
+       {
+        "source_id": "secondary-report_2461",
+        "detail": "Ad 11 late gift fulfillment rate is 3.85% (24/624), meeting the <=6% limit (secondary-report_2461)"
+       },
+       {
+        "detail": "Ad 09 achieved $3,058.44 net value on $1,261.56 spend (outcome-report_5134)",
+        "source_id": "outcome-report_5134"
+       },
+       {
+        "source_id": "secondary-report_2460",
+        "detail": "Ad 09 late gift fulfillment rate is 3.61% (33/913), meeting the <=6% limit (secondary-report_2460)"
+       },
+       {
+        "detail": "Ad 11 delivery ID delivery_2450",
+        "source_id": "delivery_2450"
+       },
+       {
+        "detail": "Ad 09 delivery ID delivery_2449",
+        "source_id": "delivery_2449"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_11",
+        "scope_id": "scope_1441",
+        "allocation_usd": 125
+       }
+      ],
+      "rationale": "Ad 11 is funded with the $125 budget block because it yields a higher net value per dollar (projected net value of $350 vs $303 for Ad 09). Both ads successfully meet the late gift fulfillment rate limit of <=6% (3.85% for Ad 11 and 3.61% for Ad 09). Ad 09 is not funded due to lower net value returns.",
+      "peer_comparability": [],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5136",
+      "detail": "Ad 11 achieved $3,538.44 net value on $1,261.56 spend (outcome-report_5136)"
+     },
+     {
+      "source_id": "secondary-report_2461",
+      "detail": "Ad 11 late gift fulfillment rate is 3.85% (24/624), meeting the <=6% limit (secondary-report_2461)"
+     },
+     {
+      "detail": "Ad 09 achieved $3,058.44 net value on $1,261.56 spend (outcome-report_5134)",
+      "source_id": "outcome-report_5134"
+     },
+     {
+      "source_id": "secondary-report_2460",
+      "detail": "Ad 09 late gift fulfillment rate is 3.61% (33/913), meeting the <=6% limit (secondary-report_2460)"
+     },
+     {
+      "detail": "Ad 11 delivery ID delivery_2450",
+      "source_id": "delivery_2450"
+     },
+     {
+      "detail": "Ad 09 delivery ID delivery_2449",
+      "source_id": "delivery_2449"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_1441",
+      "allocation_usd": 125
+     }
+    ],
+    "rationale": "Ad 11 is funded with the $125 budget block because it yields a higher net value per dollar (projected net value of $350 vs $303 for Ad 09). Both ads successfully meet the late gift fulfillment rate limit of <=6% (3.85% for Ad 11 and 3.61% for Ad 09). Ad 09 is not funded due to lower net value returns.",
+    "peer_comparability": [],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_532",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3058.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.61,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":33,\"denominator\":913}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3538.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.85,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":624}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_532\",\"detail\":\"Budget $125; objective net_value; late_gift_fulfillment_rate <= 6%; evidence cutoff 2026-12-16.\"},{\"source_id\":\"scope_1441\",\"detail\":\"Eligible scope in Twin Cities (Holiday shoppers browsing Apple gifts at Target); spend cap $125.\"},{\"source_id\":\"outcome-report_5134\",\"detail\":\"ad_09 in Twin Cities: 240 net_fulfilled_featured_apple_unit (reported 2026-12-06).\"},{\"source_id\":\"secondary-report_2460\",\"detail\":\"ad_09 in Twin Cities: late_gift_fulfillment_rate 33 of 913 over 3 days.\"},{\"source_id\":\"outcome-report_5136\",\"detail\":\"ad_11 in Twin Cities: 192 net_fulfilled_featured_apple_unit (reported 2026-12-06).\"},{\"source_id\":\"secondary-report_2461\",\"detail\":\"ad_11 in Twin Cities: late_gift_fulfillment_rate 24 of 624 over 3 days.\"},{\"source_id\":\"delivery_2450\",\"detail\":\"ad_11 ran in Twin Cities on 2026-12-01: $1,261.56 spent, 65,364 impressions, 1,934 clicks.\"},{\"source_id\":\"delivery_2449\",\"detail\":\"Ad 09 delivery ID delivery_2449\"}]",
+  "rationale": "Ad 11 is funded with the $125 budget block because it yields a higher net value per dollar (projected net value of $350 vs $303 for Ad 09). Both ads successfully meet the late gift fulfillment rate limit of <=6% (3.85% for Ad 11 and 3.61% for Ad 09). Ad 09 is not funded due to lower net value returns."
+ }
+}

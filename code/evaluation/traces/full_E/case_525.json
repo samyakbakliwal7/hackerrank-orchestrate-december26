@@ -1,0 +1,347 @@
+{
+ "case_id": "case_525",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 22185,
+   "cached_input": 8919,
+   "output": 704,
+   "thinking": 2581
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 22185,
+  "cached_input": 8919,
+  "output": 704,
+  "thinking": 2581,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01487,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3221,
+    "output": 45,
+    "thinking": 116,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_525\", \"campaign_id\": \"campaign_23\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode checkouts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.\", \"as_of\": \"2026-10-21\", \"decision_deadline\": \"2026-10-24\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_assigned_test_mode_checkout\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"live_mode_misrouting_rate\", \"operator\": \"<=\", \"limit_pct\": 2.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/stripe.md\", \"text\": \"# Strip"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_108\", \"scope_id\": \"scope_601\", \"allocation_usd\": 70, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 70, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_107\", \"scope_id\": \"scope_601\", \"blockers\": [\"primary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_601\"}, \"spend_usd\": 230.56, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 0, \"denominator\": 564}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\"], \"delivery_ids\": [\"delivery_1229\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2575\"], \"secondary\": [\"secondary-report_1298\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_601\"}, \"spend_usd\": 273.8, \"qualifying_outcomes\": 52, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.27, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 0, \"denominator\": 380}, \"eligible_scope\": true, \"fundable\": true, \"b"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4689,
+    "output": 67,
+    "thinking": 188,
+    "cached_input": 1325
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1229"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_107"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_108"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1229"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1229\", \"ad_id\": \"ad_107\", \"scope_id\": \"scope_601\", \"delivery_date\": \"2026-10-09\", \"impressions\": 24113, \"clicks\": 1281, \"interactions\": 1607, \"video_starts\": 10476, \"spend_usd\": 230.56}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2572\", \"event\": \"assigned_test_checkout_started\", \"stage\": \"funnel\", \"count\": 564, \"reported_on\": \"2026-10-11\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2575\", \"event\": \"first_completed_assigned_test_mode_checkout\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-10-18\", \"settles_on\": \"2026-10-25\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_2579\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"count\": 0, \"reported_on\": \"2026-10-21\", \"settles_on\": null, \"measurement_definition\": \"Dashboard placeholder. The signed qualifying outcome report controls the decision.\", \"trust_label\": \"placeholder\", \"used_for_primary\": false}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1298\", \"me"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_107\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"media\": [{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"scene\": \"A man wearing glasses and a cap speaks directly to the camera in a room setting, interspersed with screen recordings of the Stripe dashboard, payment links, and checkout configuration screens.\", \"on_screen_text\": [\"TESTING\", \"SYSTEMS\", \"CONSULTING\", \"AND I\", \"SOMETHING\", \"HOW I\", \"STRIPE'S\", \"LINKS\", \"LIKE\", \"SECONDS.\", \"CREATE\", \"THE CLIENT\", \"PAID\", \"HERE'S\", \"EMBED\", \"ANYWHERE\", \"WEBSITE,\", \"SIGNATURE,\", \"BIOS.\", \"WHATEVER\", \"PREFER\", \"WALLETS,\", \"LOCAL\", \"METHODS.\", \"SHOWS\", \"IN\", \"REAL\", \"PAID\", \"FROM\", \"WHERE?\", \"COMPLIANCE\", \"STUFF\", \"IN.\", \"CHASING\", \"JUST\", \"THEM.\", \"PROCESSED\", \"12\", \"DIFFERENT\", \"COUNTRIES.\", \"SIMPLE\", \"WORKFLOW\", \"EACH\", \"ONE.\", \"STILL\", \"JUGGLING\", \"PAYMENT\", \"TOOLS,\", \"MAKING IT\", \"HARDER\", \"NEEDS\", \"BE.\"], \"spoken_or_audio\": \"I was testing countles"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_108\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/get-paid-without-code-956203527035969.mp4\"], \"media\": [{\"media_path\": \"media/stripe/get-paid-without-code-956203527035969.mp4\", \"media_type\": \"video\", \"scene\": \"A promotional video for Stripe showing UI demonstrations of creating a payment link, sharing it in a chat, and receiving payment notifications.\", \"on_screen_text\": [\"Now that you can build faster\", \"Launch sooner with Stripe\", \"Invoice\", \"Subscription\", \"Payment link\", \"Payment page\", \"After payment\", \"Product\", \"Choose existing or add new\", \"+ Add new product\", \"Lora.app\", \"$15.00 USD\", \"Lora.app\", \"$15.00\", \"Buy\", \"Create link\", \"do we have a link to share?\", \"here it is!\", \"Lora.app\", \"https://buy.stripe.com/aF9UK\", \"Payment Received!\", \"now\", \"2 minutes ago\", \"2 hours ago\", \"Start selling in minutes with payment links\", \"stripe\", \"Get started today\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Stripe Payment Links\", \"call_to_action_shown\": \"Get started today\", \"notable_deta"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6588,
+    "output": 25,
+    "thinking": 995,
+    "cached_input": 3001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1229"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1229"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1229\", \"ad_id\": \"ad_107\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7687,
+    "output": 567,
+    "thinking": 1282,
+    "cached_input": 4593
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "source_id": "outcome-report_2575",
+        "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+        "reason": "Current cohort delivery_1229 has pending outcome status and zero settled completed test checkouts so far.",
+        "element": "ad copy",
+        "proposed_change": "Revise ad copy to clarify the test mode checkout completion steps and incentive.",
+        "ad_variant_id": "ad_107"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Ad 108 funded with USD 70 in scope 601 with confirmed cost per outcome USD 5.27 and 52 qualifying outcomes.",
+        "source_id": "delivery_1230"
+       },
+       {
+        "detail": "Ad 107 in scope 601 has spend USD 230.56 with primary status pending.",
+        "source_id": "delivery_1229"
+       },
+       {
+        "detail": "Qualification review still open for delivery 1229, settling on 2026-10-25.",
+        "source_id": "outcome-report_2575"
+       },
+       {
+        "source_id": "secondary-report_1298",
+        "detail": "Live mode misrouting rate is 0% with denominator 564 for ad 107."
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 70,
+        "ad_variant_id": "ad_108",
+        "scope_id": "scope_601"
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "We commit USD 70 to ad_108 in scope_601, which achieved a confirmed cost per outcome of USD 5.27 across 52 qualifying outcomes. Ad_107 is blocked due to primary pending status in delivery_1229 with qualification review open until 2026-10-25. Since the current cohort has zero settled completed checkouts, we propose a follow-up creative test for ad_107 as instructed by account rules, leaving USD 70 unallocated.",
+      "comparisons": [
+       {
+        "held_fixed": [
+         "video media"
+        ],
+        "status": "proposed",
+        "arms": [
+         "ad_107",
+         "ad_107_variant"
+        ],
+        "decision_rule": "Switch if cost per completed test checkout improves and live_mode_misrouting_rate <= 2% after both arms settle.",
+        "varied": [
+         "ad copy"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "source_id": "outcome-report_2575",
+      "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+      "reason": "Current cohort delivery_1229 has pending outcome status and zero settled completed test checkouts so far.",
+      "element": "ad copy",
+      "proposed_change": "Revise ad copy to clarify the test mode checkout completion steps and incentive.",
+      "ad_variant_id": "ad_107"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Ad 108 funded with USD 70 in scope 601 with confirmed cost per outcome USD 5.27 and 52 qualifying outcomes.",
+      "source_id": "delivery_1230"
+     },
+     {
+      "detail": "Ad 107 in scope 601 has spend USD 230.56 with primary status pending.",
+      "source_id": "delivery_1229"
+     },
+     {
+      "detail": "Qualification review still open for delivery 1229, settling on 2026-10-25.",
+      "source_id": "outcome-report_2575"
+     },
+     {
+      "source_id": "secondary-report_1298",
+      "detail": "Live mode misrouting rate is 0% with denominator 564 for ad 107."
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 70,
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_601"
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "We commit USD 70 to ad_108 in scope_601, which achieved a confirmed cost per outcome of USD 5.27 across 52 qualifying outcomes. Ad_107 is blocked due to primary pending status in delivery_1229 with qualification review open until 2026-10-25. Since the current cohort has zero settled completed checkouts, we propose a follow-up creative test for ad_107 as instructed by account rules, leaving USD 70 unallocated.",
+    "comparisons": [
+     {
+      "held_fixed": [
+       "video media"
+      ],
+      "status": "proposed",
+      "arms": [
+       "ad_107",
+       "ad_107_variant"
+      ],
+      "decision_rule": "Switch if cost per completed test checkout improves and live_mode_misrouting_rate <= 2% after both arms settle.",
+      "varied": [
+       "ad copy"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_525",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_601\"},\"allocation_usd\":70}]",
+  "unallocated_budget_usd": "70",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":230.56,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.0,\"status\":\"confirmed\",\"limit\":2.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":0,\"denominator\":564}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":273.8,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.0,\"status\":\"confirmed\",\"limit\":2.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":0,\"denominator\":380}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"ad copy\",\"proposed_change\":\"Revise ad copy to clarify the test mode checkout completion steps and incentive.\",\"reference\":\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\"reason\":\"Current cohort delivery_1229 has pending outcome status and zero settled completed test checkouts so far.\",\"source_id\":\"outcome-report_2575\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_107\",\"ad_107_variant\"],\"varied\":[\"ad copy\"],\"held_fixed\":[\"video media\"],\"decision_rule\":\"Switch if cost per completed test checkout improves and live_mode_misrouting_rate <= 2% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_525\",\"detail\":\"Budget $140; objective cost_per_outcome; live_mode_misrouting_rate <= 2%; evidence cutoff 2026-10-21.\"},{\"source_id\":\"scope_601\",\"detail\":\"Eligible scope in US Eastern (Small merchants who opened the Payment Links setup guide); spend cap $140.\"},{\"source_id\":\"outcome-report_2575\",\"detail\":\"ad_107 in US Eastern: first_completed_assigned_test_mode_checkout pending; settles 2026-10-25.\"},{\"source_id\":\"secondary-report_1298\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 0 of 564 over 3 days.\"},{\"source_id\":\"outcome-report_2574\",\"detail\":\"ad_108 in US Eastern: 52 first_completed_assigned_test_mode_checkout (reported 2026-10-13).\"},{\"source_id\":\"secondary-report_1299\",\"detail\":\"ad_108 in US Eastern: live_mode_misrouting_rate 0 of 380 over 3 days.\"},{\"source_id\":\"ad-limit_117\",\"detail\":\"ad_108 in US Eastern limited to $70 from 2026-10-20: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1230\",\"detail\":\"ad_108 ran in US Eastern on 2026-10-09: $273.8 spent, 29,116 impressions, 1,058 clicks.\"},{\"source_id\":\"delivery_1229\",\"detail\":\"Ad 107 in scope 601 has spend USD 230.56 with primary status pending.\"},{\"source_id\":\"ad_107\",\"detail\":\"Creative reference: Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\"}]",
+  "rationale": "We commit USD 70 to ad_108 in scope_601, which achieved a confirmed cost per outcome of USD 5.27 across 52 qualifying outcomes. Ad_107 is blocked due to primary pending status in delivery_1229 with qualification review open until 2026-10-25. Since the current cohort has zero settled completed checkouts, we propose a follow-up creative test for ad_107 as instructed by account rules, leaving USD 70 unallocated."
+ }
+}

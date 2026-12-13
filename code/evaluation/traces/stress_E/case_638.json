@@ -1,0 +1,336 @@
+{
+ "case_id": "case_638",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 14923,
+   "cached_input": 4006,
+   "output": 943,
+   "thinking": 2950
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 14923,
+  "cached_input": 4006,
+  "output": 943,
+  "thinking": 2950,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01421,
+ "seconds": 8.1,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3275,
+    "output": 45,
+    "thinking": 54,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_638\", \"campaign_id\": \"campaign_16\", \"question\": \"The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\", \"as_of\": \"2026-05-22\", \"decision_deadline\": \"2026-05-24\", \"budget_usd\": 150, \"objective\": \"cost_per_outcome\", \"success_event\": \"verified_eligible_in_store_purchase\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"invalid_campaign_code_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_188\", \"scope_id\": \"scope_1453\", \"allocation_usd\": 150, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_1453\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1453\"}, \"spend_usd\": 115.62, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.23, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"unit\": \"percent\", \"value\": 9.17, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 10, \"denominator\": 109}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2468\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5172\"], \"secondary\": [\"secondary-report_2479\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_188\", \"scope\": {\"scope_id\": \"scope_1453\"}, \"spend_usd\": 115.62, \"qualifying_outcomes\": 27, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.28, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"unit\": \"percent\", \"value\": 8.41, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 9, \"denominator\": 107}, \"eligible_scope\": true, \"fundable\": true, \"blockers\":"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_638\", \"arms\": {\"arm_01\": [\"delivery_2468\"], \"arm_02\": [\"delivery_2469\", \"delivery_2470\"]}, \"reported_on\": \"2026-05-20\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4820,
+    "output": 69,
+    "thinking": 72,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_638"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_188"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_71"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_638"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_638\", \"reported_on\": \"2026-05-20\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2468\"], \"pooled\": false, \"ad_id\": \"ad_71\", \"scope_ids\": [\"scope_1453\"], \"assignment_method\": \"Arm A drew its control group at random from “shoppers near participating parlours. Preferred language: Marathi”. Amul ran this ad in Nashik on 2026-05-11.\", \"changed_element\": \"This is the Amul control in Nashik. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”. Arm B contains the change. Primary ad copy language from English to Marathi.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Amul control ran on Facebook feed in Nashik on 2026-05-11.\", \"spend_usd\": 115.62, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.23, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 9.17, \"status\": \"confirmed\", \"numerator\": 10, \"denominator\": 109, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"o"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_188\", \"brand\": \"Amul\", \"ad_source\": \"campaign\", \"ad_copy\": \"पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/amul/nashik-scooping-parlour-1931441694681199.jpg\"], \"media\": [{\"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for an Amul ice-cream parlour showing the storefront and interior seating area with orange chairs, tables, and blue walls with promotional graphics.\", \"on_screen_text\": [\"Amul\", \"Real Milk. Real Ice Cream.\", \"अमूल\", \"Ice-cream Parlour\", \"The Taste of India\", \"Real Milk. Real Ice-cream\", \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\", \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Amul Ice-cream Parlour\", \"call_to_action_shown\": null, \"notable_details\": [\"Amul logo\", \"Store address: PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\", \"Vegetarian symbol on top right corner\", \"Bilingual text in English and Hindi\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_71\", \"brand\": \"Amul\", \"ad_source\": \"campaign\", \"ad_copy\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/amul/nashik-scooping-parlour-1931441694681199.jpg\"], \"media\": [{\"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for an Amul ice-cream parlour showing the storefront and interior seating area with orange chairs, tables, and blue walls with promotional graphics.\", \"on_screen_text\": [\"Amul\", \"Real Milk. Real Ice Cream.\", \"अमूल\", \"Ice-cream Parlour\", \"The Taste of India\", \"Real Milk. Real Ice-cream\", \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\", \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Amul Ice-cream Parlour\", \"call_to_action_shown\": null, \"notable_details\": [\"Amul logo\", \"Store address: PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\", \"Vegetarian symbol on top right corner\", \"Bilingual text in English and Hindi\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6828,
+    "output": 829,
+    "thinking": 2824,
+    "cached_input": 4006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "scope_1453",
+        "detail": "ad_188 allocated USD 150.0 on scope_1453"
+       },
+       {
+        "detail": "Arm 2 (ad_188) achieved 27 qualifying outcomes at USD 4.28 per outcome and 8.41% invalid campaign code rate",
+        "source_id": "outcome-report_5174"
+       },
+       {
+        "detail": "Arm 1 (ad_71) showed spend USD 115.62, 16 outcomes, cost per outcome USD 7.23",
+        "source_id": "outcome-report_5172"
+       },
+       {
+        "detail": "Media asset shows store address PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+        "source_id": "ad_188"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 150,
+        "scope_id": "scope_1453",
+        "ad_variant_id": "ad_188"
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "decision_rule": null,
+        "varied": [
+         "primary ad copy language from English to Marathi"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": [
+         "audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "destination",
+         "CTA label",
+         "total arm spend"
+        ],
+        "finding": "Arm 1 (ad_71) achieved 16 qualifying outcomes at USD 7.23 per outcome with a 9.17% invalid campaign code rate (spend USD 115.62). Arm 2 (ad_188) achieved 27 qualifying outcomes at USD 4.28 per outcome with an 8.41% invalid campaign code rate (spend USD 115.62). Both met the invalid campaign code rate limit of <= 10%. The historical test isolated changing the primary ad copy language from English to Marathi.",
+        "status": "analyzed",
+        "comparison_id": "ab-test_638"
+       }
+      ],
+      "rationale": "USD 150 is allocated to ad_188 on scope_1453 (cost per outcome USD 4.28, 27 qualifying outcomes, invalid campaign code rate 8.41%). The historical test isolated changing the primary ad copy language from English to Marathi. Because the media asset displays the incorrect store address in Sambhajinagar, the rollout requires the approved top 76% placement crop.",
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_188",
+        "reference": "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+        "proposed_change": "Display only the top 76% of the image to exclude the incorrect store address (Sambhajinagar), keeping copy and CTA unchanged.",
+        "reason": "The creative asset displays store address PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136, which does not match Panchvati, Nashik. A rollout ad requires the approved top 76% placement crop.",
+        "source_id": "ad_188",
+        "element": "Placement crop"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "scope_1453",
+      "detail": "ad_188 allocated USD 150.0 on scope_1453"
+     },
+     {
+      "detail": "Arm 2 (ad_188) achieved 27 qualifying outcomes at USD 4.28 per outcome and 8.41% invalid campaign code rate",
+      "source_id": "outcome-report_5174"
+     },
+     {
+      "detail": "Arm 1 (ad_71) showed spend USD 115.62, 16 outcomes, cost per outcome USD 7.23",
+      "source_id": "outcome-report_5172"
+     },
+     {
+      "detail": "Media asset shows store address PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+      "source_id": "ad_188"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 150,
+      "scope_id": "scope_1453",
+      "ad_variant_id": "ad_188"
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "decision_rule": null,
+      "varied": [
+       "primary ad copy language from English to Marathi"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "destination",
+       "CTA label",
+       "total arm spend"
+      ],
+      "finding": "Arm 1 (ad_71) achieved 16 qualifying outcomes at USD 7.23 per outcome with a 9.17% invalid campaign code rate (spend USD 115.62). Arm 2 (ad_188) achieved 27 qualifying outcomes at USD 4.28 per outcome with an 8.41% invalid campaign code rate (spend USD 115.62). Both met the invalid campaign code rate limit of <= 10%. The historical test isolated changing the primary ad copy language from English to Marathi.",
+      "status": "analyzed",
+      "comparison_id": "ab-test_638"
+     }
+    ],
+    "rationale": "USD 150 is allocated to ad_188 on scope_1453 (cost per outcome USD 4.28, 27 qualifying outcomes, invalid campaign code rate 8.41%). The historical test isolated changing the primary ad copy language from English to Marathi. Because the media asset displays the incorrect store address in Sambhajinagar, the rollout requires the approved top 76% placement crop.",
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_188",
+      "reference": "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136",
+      "proposed_change": "Display only the top 76% of the image to exclude the incorrect store address (Sambhajinagar), keeping copy and CTA unchanged.",
+      "reason": "The creative asset displays store address PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136, which does not match Panchvati, Nashik. A rollout ad requires the approved top 76% placement crop.",
+      "source_id": "ad_188",
+      "element": "Placement crop"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_638",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":9.17,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":10,\"denominator\":109}},{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":8.41,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":107}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_188\",\"element\":\"Placement crop\",\"proposed_change\":\"Display only the top 76% of the image to exclude the incorrect store address (Sambhajinagar), keeping copy and CTA unchanged.\",\"reference\":\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\"reason\":\"The creative asset displays store address PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136, which does not match Panchvati, Nashik. A rollout ad requires the approved top 76% placement crop.\",\"source_id\":\"ad_188\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_638\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary ad copy language from English to Marathi\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm 1 (ad_71) achieved 16 qualifying outcomes at USD 7.23 per outcome with a 9.17% invalid campaign code rate (spend USD 115.62). Arm 2 (ad_188) achieved 27 qualifying outcomes at USD 4.28 per outcome with an 8.41% invalid campaign code rate (spend USD 115.62). Both met the invalid campaign code rate limit of <= 10%. The historical test isolated changing the primary ad copy language from English to Marathi.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_638\",\"detail\":\"Budget $150; objective cost_per_outcome; invalid_campaign_code_rate <= 10%; evidence cutoff 2026-05-22.\"},{\"source_id\":\"scope_1453\",\"detail\":\"Eligible scope in Nashik (shoppers near participating parlours. Preferred language: Marathi); spend cap $150.\"},{\"source_id\":\"outcome-report_5172\",\"detail\":\"ad_71 in Nashik: 16 verified_eligible_in_store_purchase (reported 2026-05-14).\"},{\"source_id\":\"secondary-report_2479\",\"detail\":\"ad_71 in Nashik: invalid_campaign_code_rate 10 of 109 over 3 days.\"},{\"source_id\":\"outcome-report_5174\",\"detail\":\"ad_188 in Nashik: 8 verified_eligible_in_store_purchase (reported 2026-05-14).\"},{\"source_id\":\"outcome-report_5176\",\"detail\":\"ad_188 in Nashik: 19 verified_eligible_in_store_purchase (reported 2026-05-14).\"},{\"source_id\":\"secondary-report_2480\",\"detail\":\"ad_188 in Nashik: invalid_campaign_code_rate 5 of 60 over 3 days.\"},{\"source_id\":\"secondary-report_2481\",\"detail\":\"ad_188 in Nashik: invalid_campaign_code_rate 4 of 47 over 3 days.\"},{\"source_id\":\"delivery_2469\",\"detail\":\"ad_188 ran in Nashik on 2026-05-11: $69.37 spent, 8,874 impressions, 488 clicks.\"},{\"source_id\":\"delivery_2470\",\"detail\":\"ad_188 ran in Nashik on 2026-05-11: $46.25 spent, 5,916 impressions, 407 clicks.\"},{\"source_id\":\"ad_188\",\"detail\":\"Media asset shows store address PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"}]",
+  "rationale": "USD 150 is allocated to ad_188 on scope_1453 (cost per outcome USD 4.28, 27 qualifying outcomes, invalid campaign code rate 8.41%). The historical test isolated changing the primary ad copy language from English to Marathi. Because the media asset displays the incorrect store address in Sambhajinagar, the rollout requires the approved top 76% placement crop."
+ }
+}

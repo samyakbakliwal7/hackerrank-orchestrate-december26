@@ -1,0 +1,579 @@
+{
+ "case_id": "case_01",
+ "setup": "C",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 8,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 29516,
+  "cached_input": 12033,
+  "output": 1802,
+  "thinking": 2653,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01999,
+ "seconds": 15.4,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3082,
+    "output": 35,
+    "thinking": 66,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_29\", \"allocation_usd\": 110, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_110\", \"allocation_usd\": 55, \"rank\": 2, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 15, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_29\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_110\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_29\"}, \"spend_usd\": 90, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 28}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_pending\"], \"delivery_ids\": [\"delivery_04\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_08\"], \"secondary\": [\"secondary-report_04\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_29\"}, \"spend_usd\": 90, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 3.33, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 30}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"d"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_01\", \"arms\": {\"arm_01\": [\"delivery_01\"], \"arm_02\": [\"delivery_02\"]}, \"reported_on\": \"2026-06-03\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4344,
+    "output": 69,
+    "thinking": 425,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_01"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_02"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_12"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_01"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_01\", \"reported_on\": \"2026-06-03\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_01\"], \"pooled\": false, \"ad_id\": \"ad_13\", \"scope_ids\": [\"scope_110\"], \"assignment_method\": \"Arm A drew its control group at random from “new eligible iPhone customers”. Starbucks ran this ad in Boston on 2026-05-26.\", \"changed_element\": \"This is the Starbucks control in Boston. The caption opens with “On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.” The button reads “Install Now”. Arm B contains the change. The attachment changed from video to text only.\", \"held_fixed\": \"Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks control ran on Facebook feed in Boston on 2026-05-26.\", \"spend_usd\": 72, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 12.0, \"status\": \"confirmed\", \"numerator\": 3, \"denominator\": 25, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": false}, \"source_ids\": {\"outcome\": [\"outcome-report_02\"], \"secondary\": [\"secondary-report_01\"]}, \""
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_02"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_02\", \"ad_id\": \"ad_12\", \"media_paths\": [], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_12\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [], \"media\": []}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5780,
+    "output": 44,
+    "thinking": 97,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_03"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_03"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_03\", \"ad_id\": \"ad_13\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_01\", \"start_ms\": 0, \"end_ms\": 3000, \"window\": \"00:00–00:03\", \"playbacks_at_start\": 1180, \"playbacks_at_end\": 690, \"retention_pct\": 58.47, \"cta_clicks\": 14, \"cta_clicks_per_100_playbacks_at_start\": 1.19, \"reported_on\": \"2026-05-28\"}, {\"segment_report_id\": \"video-segment_02\", \"start_ms\": 3000, \"end_ms\": 4000, \"window\": \"00:03–00:04\", \"playbacks_at_start\": 690, \"playbacks_at_end\": 580, \"retention_pct\": 84.06, \"cta_clicks\": 36, \"cta_clicks_per_100_playbacks_at_start\": 5.22, \"reported_on\": \"2026-05-28\"}, {\"segment_report_id\": \"video-segment_471\", \"start_ms\": 4000, \"end_ms\": 7800, \"window\": \"00:04–00:07.8\", \"playbacks_at_start\": 580, \"playbacks_at_end\": 431, \"retention_pct\": 74.31, \"cta_clicks\": 15, \"cta_clicks_per_100_playbacks_at_start\": 2.59, \"reported_on\": \"2026-05-28\"}, {\"segment_report_id\": \"video-segment_472\", \"start_ms\": 7800, \"end_ms\": 10005, \"window\": \"00:07.8–00:10.005\", \"playbacks_at_start\": 431, \"playbacks_at_end\": 375, \"retention_pct\": 87.01, \"cta_clicks\": 8, \"cta_clicks_per_100_playbacks_at_start\": 1.86"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A vertical video ad for Starbucks Rewards showing a smiling woman receiving a green iced drink, then a person using a smartphone to order ahead, and close-ups of coffee being prepared.\", \"on_screen_text\": [\"STARBUCKS' REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"spoken_or_audio\": \"[FUNKY MUSIC]\", \"product_or_offer_shown\": \"Starbucks Rewards app and iced coffee drinks\", \"call_to_action_shown\": \"Order ahead in the app / Download the app and join\", \"notable_details\": [\"Starbucks Rewards logo present\", \"App interface sh"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6941,
+    "output": 777,
+    "thinking": 1604,
+    "cached_input": 4002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Arm 01 video achieved $6 cost per outcome with 12% uninstall rate (failing 10% limit)",
+        "source_id": "secondary-report_01"
+       },
+       {
+        "detail": "Arm 02 text achieved $9 cost per outcome with 4% uninstall rate (passing 10% limit)",
+        "source_id": "secondary-report_02"
+       },
+       {
+        "detail": "Seattle video ad ad_13 funded with $110 at $6 cost per outcome and 3.33% uninstall rate",
+        "source_id": "secondary-report_03"
+       },
+       {
+        "detail": "Seattle text ad ad_12 secondary report is pending",
+        "source_id": "secondary-report_04"
+       },
+       {
+        "source_id": "video-segment_02",
+        "detail": "Video segment 00:03-00:04 had 5.22 CTA clicks per 100 playbacks and 84.06% retention"
+       }
+      ],
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "scope_id": "scope_29",
+        "allocation_usd": 110,
+        "ad_variant_id": "ad_13"
+       },
+       {
+        "allocation_usd": 55,
+        "ad_variant_id": "ad_12",
+        "scope_id": "scope_110"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Test a revised opening shot (focusing on high-retention windows like 00:03–00:04) to improve engagement while keeping secondary uninstall rates within the 10% limit.",
+        "ad_variant_id": "ad_13",
+        "reason": "Segment 00:03–00:04 achieved strong engagement (5.22 CTA clicks per 100 playbacks, 84.06% retention), while video delivery in Boston failed the secondary uninstall limit.",
+        "element": "Opening shot / video attachment",
+        "source_id": "video-segment_02",
+        "reference": "00:03–00:04"
+       }
+      ],
+      "comparisons": [
+       {
+        "held_fixed": [
+         "copy",
+         "CTA label",
+         "offer",
+         "audience",
+         "placement",
+         "delivery dates",
+         "total arm spend"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "decision_rule": null,
+        "comparison_id": "ab-test_01",
+        "status": "analyzed",
+        "varied": [
+         "attachment (video vs text)"
+        ],
+        "finding": "Arm 01 (video) achieved 12 outcomes at $6 cost per outcome ($72 spend) with a 12% uninstall rate (failing the 10% limit). Arm 02 (text) achieved 8 outcomes at $9 cost per outcome ($72 spend) with a 4% uninstall rate (passing the 10% limit). Seattle's text ad secondary report is pending, so it cannot change today's booking."
+       }
+      ],
+      "rationale": "We fund Seattle video ad (ad_13) with $110 (scope_29) at $6 cost per outcome, and Boston text ad (ad_12) with $55 (scope_110) at $9 cost per outcome, leaving $15 unallocated. Seattle text ad is blocked by a pending secondary report. Boston video failed the uninstall limit (12% vs 10%), so text was funded there under the ad limit."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the question asks for a test: add a proposed comparison"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Arm 01 video achieved $6 cost per outcome with 12% uninstall rate (failing 10% limit)",
+      "source_id": "secondary-report_01"
+     },
+     {
+      "detail": "Arm 02 text achieved $9 cost per outcome with 4% uninstall rate (passing 10% limit)",
+      "source_id": "secondary-report_02"
+     },
+     {
+      "detail": "Seattle video ad ad_13 funded with $110 at $6 cost per outcome and 3.33% uninstall rate",
+      "source_id": "secondary-report_03"
+     },
+     {
+      "detail": "Seattle text ad ad_12 secondary report is pending",
+      "source_id": "secondary-report_04"
+     },
+     {
+      "source_id": "video-segment_02",
+      "detail": "Video segment 00:03-00:04 had 5.22 CTA clicks per 100 playbacks and 84.06% retention"
+     }
+    ],
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "scope_id": "scope_29",
+      "allocation_usd": 110,
+      "ad_variant_id": "ad_13"
+     },
+     {
+      "allocation_usd": 55,
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_110"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Test a revised opening shot (focusing on high-retention windows like 00:03–00:04) to improve engagement while keeping secondary uninstall rates within the 10% limit.",
+      "ad_variant_id": "ad_13",
+      "reason": "Segment 00:03–00:04 achieved strong engagement (5.22 CTA clicks per 100 playbacks, 84.06% retention), while video delivery in Boston failed the secondary uninstall limit.",
+      "element": "Opening shot / video attachment",
+      "source_id": "video-segment_02",
+      "reference": "00:03–00:04"
+     }
+    ],
+    "comparisons": [
+     {
+      "held_fixed": [
+       "copy",
+       "CTA label",
+       "offer",
+       "audience",
+       "placement",
+       "delivery dates",
+       "total arm spend"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "decision_rule": null,
+      "comparison_id": "ab-test_01",
+      "status": "analyzed",
+      "varied": [
+       "attachment (video vs text)"
+      ],
+      "finding": "Arm 01 (video) achieved 12 outcomes at $6 cost per outcome ($72 spend) with a 12% uninstall rate (failing the 10% limit). Arm 02 (text) achieved 8 outcomes at $9 cost per outcome ($72 spend) with a 4% uninstall rate (passing the 10% limit). Seattle's text ad secondary report is pending, so it cannot change today's booking."
+     }
+    ],
+    "rationale": "We fund Seattle video ad (ad_13) with $110 (scope_29) at $6 cost per outcome, and Boston text ad (ad_12) with $55 (scope_110) at $9 cost per outcome, leaving $15 unallocated. Seattle text ad is blocked by a pending secondary report. Boston video failed the uninstall limit (12% vs 10%), so text was funded there under the ad limit."
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9369,
+    "output": 877,
+    "thinking": 461,
+    "cached_input": 6033
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We fund Seattle video ad (ad_13) with $110 (scope_29) at $6 cost per outcome, and Boston text ad (ad_12) with $55 (scope_110) at $9 cost per outcome, leaving $15 unallocated. Seattle text ad is blocked by a pending secondary report. Boston video failed the uninstall limit (12% vs 10%), so text was funded there under the ad limit.",
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_13",
+        "proposed_change": "Test a revised opening shot (focusing on high-retention windows like 00:03–00:04) to improve engagement while keeping secondary uninstall rates within the 10% limit.",
+        "reason": "Segment 00:03–00:04 achieved strong engagement (5.22 CTA clicks per 100 playbacks, 84.06% retention), while video delivery in Boston failed the secondary uninstall limit.",
+        "source_id": "video-segment_02",
+        "reference": "00:03–00:04",
+        "element": "Opening shot / video attachment"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "secondary-report_01",
+        "detail": "Arm 01 video achieved $6 cost per outcome with 12% uninstall rate (failing 10% limit)"
+       },
+       {
+        "detail": "Arm 02 text achieved $9 cost per outcome with 4% uninstall rate (passing 10% limit)",
+        "source_id": "secondary-report_02"
+       },
+       {
+        "detail": "Seattle video ad ad_13 funded with $110 at $6 cost per outcome and 3.33% uninstall rate",
+        "source_id": "secondary-report_03"
+       },
+       {
+        "detail": "Seattle text ad ad_12 secondary report is pending",
+        "source_id": "secondary-report_04"
+       },
+       {
+        "detail": "Video segment 00:03-00:04 had 5.22 CTA clicks per 100 playbacks and 84.06% retention",
+        "source_id": "video-segment_02"
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "varied": [
+         "attachment (video vs text)"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm 01 (video) achieved 12 outcomes at $6 cost per outcome ($72 spend) with a 12% uninstall rate (failing the 10% limit). Arm 02 (text) achieved 8 outcomes at $9 cost per outcome ($72 spend) with a 4% uninstall rate (passing the 10% limit). Seattle's text ad secondary report is pending, so it cannot change today's booking.",
+        "held_fixed": [
+         "copy",
+         "CTA label",
+         "offer",
+         "audience",
+         "placement",
+         "delivery dates",
+         "total arm spend"
+        ]
+       },
+       {
+        "varied": [
+         "opening shot timestamp 00:03-00:04"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+         "copy",
+         "CTA",
+         "target audience",
+         "duration"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and seven-day uninstall rate stays within the 10% limit after both arms settle.",
+        "arms": [
+         "Arm A (Original)",
+         "Arm B (Revised Opening)"
+        ],
+        "comparison_id": null
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 110,
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_29"
+       },
+       {
+        "scope_id": "scope_110",
+        "ad_variant_id": "ad_12",
+        "allocation_usd": 55
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We fund Seattle video ad (ad_13) with $110 (scope_29) at $6 cost per outcome, and Boston text ad (ad_12) with $55 (scope_110) at $9 cost per outcome, leaving $15 unallocated. Seattle text ad is blocked by a pending secondary report. Boston video failed the uninstall limit (12% vs 10%), so text was funded there under the ad limit.",
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "proposed_change": "Test a revised opening shot (focusing on high-retention windows like 00:03–00:04) to improve engagement while keeping secondary uninstall rates within the 10% limit.",
+      "reason": "Segment 00:03–00:04 achieved strong engagement (5.22 CTA clicks per 100 playbacks, 84.06% retention), while video delivery in Boston failed the secondary uninstall limit.",
+      "source_id": "video-segment_02",
+      "reference": "00:03–00:04",
+      "element": "Opening shot / video attachment"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_01",
+      "detail": "Arm 01 video achieved $6 cost per outcome with 12% uninstall rate (failing 10% limit)"
+     },
+     {
+      "detail": "Arm 02 text achieved $9 cost per outcome with 4% uninstall rate (passing 10% limit)",
+      "source_id": "secondary-report_02"
+     },
+     {
+      "detail": "Seattle video ad ad_13 funded with $110 at $6 cost per outcome and 3.33% uninstall rate",
+      "source_id": "secondary-report_03"
+     },
+     {
+      "detail": "Seattle text ad ad_12 secondary report is pending",
+      "source_id": "secondary-report_04"
+     },
+     {
+      "detail": "Video segment 00:03-00:04 had 5.22 CTA clicks per 100 playbacks and 84.06% retention",
+      "source_id": "video-segment_02"
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "varied": [
+       "attachment (video vs text)"
+      ],
+      "status": "analyzed",
+      "comparison_id": "ab-test_01",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm 01 (video) achieved 12 outcomes at $6 cost per outcome ($72 spend) with a 12% uninstall rate (failing the 10% limit). Arm 02 (text) achieved 8 outcomes at $9 cost per outcome ($72 spend) with a 4% uninstall rate (passing the 10% limit). Seattle's text ad secondary report is pending, so it cannot change today's booking.",
+      "held_fixed": [
+       "copy",
+       "CTA label",
+       "offer",
+       "audience",
+       "placement",
+       "delivery dates",
+       "total arm spend"
+      ]
+     },
+     {
+      "varied": [
+       "opening shot timestamp 00:03-00:04"
+      ],
+      "status": "proposed",
+      "held_fixed": [
+       "copy",
+       "CTA",
+       "target audience",
+       "duration"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and seven-day uninstall rate stays within the 10% limit after both arms settle.",
+      "arms": [
+       "Arm A (Original)",
+       "Arm B (Revised Opening)"
+      ],
+      "comparison_id": null
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 110,
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_29"
+     },
+     {
+      "scope_id": "scope_110",
+      "ad_variant_id": "ad_12",
+      "allocation_usd": 55
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_01",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"allocation_usd\":110},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"allocation_usd\":55}]",
+  "unallocated_budget_usd": "15",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_29\"},\"spend_usd\":90,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":28}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"spend_usd\":90,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":3.33,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":30}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"spend_usd\":72,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":4.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":25}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_110\"},\"spend_usd\":72,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":12.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":3,\"denominator\":25}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"Opening shot / video attachment\",\"proposed_change\":\"Test a revised opening shot (focusing on high-retention windows like 00:03–00:04) to improve engagement while keeping secondary uninstall rates within the 10% limit.\",\"reference\":\"00:03–00:04\",\"reason\":\"Segment 00:03–00:04 achieved strong engagement (5.22 CTA clicks per 100 playbacks, 84.06% retention), while video delivery in Boston failed the secondary uninstall limit.\",\"source_id\":\"video-segment_02\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_01\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"attachment (video vs text)\"],\"held_fixed\":[\"copy\",\"CTA label\",\"offer\",\"audience\",\"placement\",\"delivery dates\",\"total arm spend\"],\"finding\":\"Arm 01 (video) achieved 12 outcomes at $6 cost per outcome ($72 spend) with a 12% uninstall rate (failing the 10% limit). Arm 02 (text) achieved 8 outcomes at $9 cost per outcome ($72 spend) with a 4% uninstall rate (passing the 10% limit). Seattle's text ad secondary report is pending, so it cannot change today's booking.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm A (Original)\",\"Arm B (Revised Opening)\"],\"varied\":[\"opening shot timestamp 00:03-00:04\"],\"held_fixed\":[\"copy\",\"CTA\",\"target audience\",\"duration\"],\"decision_rule\":\"Switch if cost per outcome improves and seven-day uninstall rate stays within the 10% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_01\",\"detail\":\"Budget $180; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-05.\"},{\"source_id\":\"scope_29\",\"detail\":\"Eligible scope in Seattle (new eligible iPhone customers); spend cap $110.\"},{\"source_id\":\"scope_110\",\"detail\":\"Eligible scope in Boston (new eligible iPhone customers); spend cap $70.\"},{\"source_id\":\"outcome-report_08\",\"detail\":\"ad_12 in Seattle: 9 first_fulfilled_attributed_app_order (reported 2026-06-03).\"},{\"source_id\":\"secondary-report_04\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate pending; settles 2026-06-08.\"},{\"source_id\":\"outcome-report_06\",\"detail\":\"ad_13 in Seattle: 15 first_fulfilled_attributed_app_order (reported 2026-05-30).\"},{\"source_id\":\"secondary-report_03\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 1 of 30 over 7 days.\"},{\"source_id\":\"outcome-report_04\",\"detail\":\"ad_12 in Boston: 8 first_fulfilled_attributed_app_order (reported 2026-05-29).\"},{\"source_id\":\"secondary-report_02\",\"detail\":\"ad_12 in Boston: seven_day_uninstall_rate 1 of 25 over 7 days.\"},{\"source_id\":\"ad-limit_01\",\"detail\":\"ad_12 in Boston limited to $55 from 2026-06-05: Boston operations cleared up to $55 of additional spend for this placement and variant.\"},{\"source_id\":\"outcome-report_02\",\"detail\":\"ad_13 in Boston: 12 first_fulfilled_attributed_app_order (reported 2026-05-29).\"},{\"source_id\":\"secondary-report_01\",\"detail\":\"ad_13 in Boston: seven_day_uninstall_rate 3 of 25 over 7 days.\"},{\"source_id\":\"delivery_03\",\"detail\":\"ad_13 ran in Seattle on 2026-05-27: $90 spent, 7,550 impressions, 193 clicks.\"},{\"source_id\":\"delivery_02\",\"detail\":\"ad_12 ran in Boston on 2026-05-26: $72 spent, 6,400 impressions, 132 clicks.\"},{\"source_id\":\"video-segment_02\",\"detail\":\"Video segment 00:03-00:04 had 5.22 CTA clicks per 100 playbacks and 84.06% retention\"}]",
+  "rationale": "We fund Seattle video ad (ad_13) with $110 (scope_29) at $6 cost per outcome, and Boston text ad (ad_12) with $55 (scope_110) at $9 cost per outcome, leaving $15 unallocated. Seattle text ad is blocked by a pending secondary report. Boston video failed the uninstall limit (12% vs 10%), so text was funded there under the ad limit."
+ }
+}

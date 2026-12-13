@@ -1,0 +1,159 @@
+{
+ "case_id": "case_361",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7198,
+   "cached_input": 0,
+   "output": 219,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7198,
+  "cached_input": 0,
+  "output": 219,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00271,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3187,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_513\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_513\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_513\"}, \"spend_usd\": 708.62, \"qualifying_outcomes\": 187, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.79, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 87, \"denominator\": 870}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1095\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2276\"], \"secondary\": [\"secondary-report_1164\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_513\"}, \"spend_usd\": 708.62, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.37, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 88, \"denominator\": 1100}, \"eligible_scope\": true, \"fundable\": tru"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4011,
+    "output": 196,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_85 achieves cost per outcome of 3.79 USD with a confirmed delivery failure rate of 10% meeting the limit in scope_513",
+        "source_id": "outcome-report_2276"
+       }
+      ],
+      "rationale": "Ad ad_85 is funded for the next $120 in scope_513 because it has a lower cost per outcome (3.79 USD) than ad_86 (5.37 USD) while meeting the 10% delivery failure rate limit. Ad ad_86 is skipped due to no room in budget.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_85",
+        "scope_id": "scope_513",
+        "allocation_usd": 120
+       }
+      ],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_85 achieves cost per outcome of 3.79 USD with a confirmed delivery failure rate of 10% meeting the limit in scope_513",
+      "source_id": "outcome-report_2276"
+     }
+    ],
+    "rationale": "Ad ad_85 is funded for the next $120 in scope_513 because it has a lower cost per outcome (3.79 USD) than ad_86 (5.37 USD) while meeting the 10% delivery failure rate limit. Ad ad_86 is skipped due to no room in budget.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_513",
+      "allocation_usd": 120
+     }
+    ],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_361",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_513\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_513\"},\"spend_usd\":708.62,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":87,\"denominator\":870}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_513\"},\"spend_usd\":708.62,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":88,\"denominator\":1100}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_361\",\"detail\":\"Budget $120; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-21.\"},{\"source_id\":\"scope_513\",\"detail\":\"Eligible scope in Hyderabad (First-time Flipkart customers checking the offer against their postcode); spend cap $120.\"},{\"source_id\":\"outcome-report_2276\",\"detail\":\"ad_85 in Hyderabad: 187 first_paid_delivered_eligible_app_order (reported 2026-10-04).\"},{\"source_id\":\"secondary-report_1164\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 87 of 870 over 3 days.\"},{\"source_id\":\"outcome-report_2278\",\"detail\":\"ad_86 in Hyderabad: 132 first_paid_delivered_eligible_app_order (reported 2026-10-04).\"},{\"source_id\":\"secondary-report_1165\",\"detail\":\"ad_86 in Hyderabad: first_order_delivery_failure_rate 88 of 1100 over 3 days.\"},{\"source_id\":\"delivery_1095\",\"detail\":\"ad_85 ran in Hyderabad on 2026-09-29: $708.62 spent, 141,602 impressions, 3,061 clicks.\"}]",
+  "rationale": "Ad ad_85 is funded for the next $120 in scope_513 because it has a lower cost per outcome (3.79 USD) than ad_86 (5.37 USD) while meeting the 10% delivery failure rate limit. Ad ad_86 is skipped due to no room in budget."
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "case_id": "case_254",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11422,
+   "cached_input": 1992,
+   "output": 294,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11422,
+  "cached_input": 1992,
+  "output": 294,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00416,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 11,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 11 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3204,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_454\", \"allocation_usd\": 80, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 80, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_454\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"11\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_454\"}, \"spend_usd\": 81.74, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 7.27, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 55}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1005\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2070\"], \"secondary\": [\"secondary-report_1074\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_454\"}, \"spend_usd\": 81.74, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.29, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 8.11, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 6, \"denominator\": 74}, \"eligible_s"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3874,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_254\", \"campaign_id\": \"campaign_27\", \"question\": \"Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\", \"as_of\": \"2026-05-05\", \"decision_deadline\": \"2026-05-09\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_order_with_featured_creme_bar\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"featured_bar_substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 11, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 11 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/hersheys.md\", \"text\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4344,
+    "output": 261,
+    "thinking": 0,
+    "cached_input": 1992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "allocations": [
+       {
+        "allocation_usd": 80,
+        "scope_id": "scope_454",
+        "ad_variant_id": "ad_128"
+       }
+      ],
+      "rationale": "We cannot commit the full $160 today because ad_128 is capped at a maximum spend of $80 by ad-limit_97, leaving $80 unallocated. Option ad_127 is blocked because its primary outcome is pending and it has fewer than the required 11 confirmed outcomes. Ad_128 is funded with $80, achieving 13 confirmed outcomes at $6.29 per outcome while meeting the secondary substitution rate limit.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2069",
+        "detail": "ad_128 has confirmed cost_per_outcome of 6.29 USD with 13 qualifying outcomes and 80 USD spend limit"
+       },
+       {
+        "detail": "ad_127 is blocked due to primary_pending and below_min_outcomes",
+        "source_id": "outcome-report_2070"
+       }
+      ],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "allocations": [
+     {
+      "allocation_usd": 80,
+      "scope_id": "scope_454",
+      "ad_variant_id": "ad_128"
+     }
+    ],
+    "rationale": "We cannot commit the full $160 today because ad_128 is capped at a maximum spend of $80 by ad-limit_97, leaving $80 unallocated. Option ad_127 is blocked because its primary outcome is pending and it has fewer than the required 11 confirmed outcomes. Ad_128 is funded with $80, achieving 13 confirmed outcomes at $6.29 per outcome while meeting the secondary substitution rate limit.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2069",
+      "detail": "ad_128 has confirmed cost_per_outcome of 6.29 USD with 13 qualifying outcomes and 80 USD spend limit"
+     },
+     {
+      "detail": "ad_127 is blocked due to primary_pending and below_min_outcomes",
+      "source_id": "outcome-report_2070"
+     }
+    ],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_254",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"allocation_usd\":80}]",
+  "unallocated_budget_usd": "80",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.27,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":55}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":8.11,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":6,\"denominator\":74}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_254\",\"detail\":\"Budget $160; objective cost_per_outcome; featured_bar_substitution_rate <= 10%; evidence cutoff 2026-05-05.\"},{\"source_id\":\"scope_454\",\"detail\":\"Eligible scope in Northeast (Chocolate shoppers who used the Creme Bars store finder); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2070\",\"detail\":\"ad_127 in Northeast: retained_order_with_featured_creme_bar pending; settles 2026-05-10.\"},{\"source_id\":\"secondary-report_1074\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 4 of 55 over 3 days.\"},{\"source_id\":\"outcome-report_2069\",\"detail\":\"ad_128 in Northeast: 13 retained_order_with_featured_creme_bar (reported 2026-04-29).\"},{\"source_id\":\"secondary-report_1075\",\"detail\":\"ad_128 in Northeast: featured_bar_substitution_rate 6 of 74 over 3 days.\"},{\"source_id\":\"ad-limit_97\",\"detail\":\"ad_128 in Northeast limited to $80 from 2026-05-04: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1006\",\"detail\":\"ad_128 ran in Northeast on 2026-04-24: $81.74 spent, 5,237 impressions, 147 clicks.\"}]",
+  "rationale": "We cannot commit the full $160 today because ad_128 is capped at a maximum spend of $80 by ad-limit_97, leaving $80 unallocated. Option ad_127 is blocked because its primary outcome is pending and it has fewer than the required 11 confirmed outcomes. Ad_128 is funded with $80, achieving 13 confirmed outcomes at $6.29 per outcome while meeting the secondary substitution rate limit."
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "case_id": "case_619",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 15655,
+   "cached_input": 1988,
+   "output": 313,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 15655,
+  "cached_input": 1988,
+  "output": 313,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00548,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 10,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 10 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3186,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_647\", \"allocation_usd\": 80, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 80, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_647\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"10\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_647\"}, \"spend_usd\": 106.89, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 7.89, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 9, \"denominator\": 114}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1300\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2737\"], \"secondary\": [\"secondary-report_1369\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_647\"}, \"spend_usd\": 106.89, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.91, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 7.53, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 7, \"denominator\": 93}, \"eligible_scope\": true, \"fundable\": "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3848,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_619\", \"campaign_id\": \"campaign_18\", \"question\": \"Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer.\", \"as_of\": \"2026-07-01\", \"decision_deadline\": \"2026-07-05\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 10, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 10 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/amazon.md\", \"text\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is abou"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4280,
+    "output": 25,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 160,
+      "b": 80,
+      "op": "rate"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 160,
+    "b": 80,
+    "op": "rate"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 200.0, \"exact\": \"200\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4341,
+    "output": 255,
+    "thinking": 0,
+    "cached_input": 1988
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We can commit $80 to ad_82 under scope_647 because it reached 12 qualifying outcomes with a confirmed cost per outcome and a substitution rate of 7.53% (below the 10% limit), capped by ad limit ad-limit_127 at $80. The remaining $80 cannot be committed because ad_81 is blocked with a pending primary status and below the required 10 confirmed outcomes rule.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2736",
+        "detail": "ad_82 has 12 qualifying outcomes and is fundable with 80 USD allocation due to ad limit ad-limit_127"
+       },
+       {
+        "source_id": "outcome-report_2737",
+        "detail": "ad_81 is blocked because primary is pending and below min outcomes (only has delivery delivery_1300)"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "allocation_usd": 80,
+        "ad_variant_id": "ad_82",
+        "scope_id": "scope_647"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We can commit $80 to ad_82 under scope_647 because it reached 12 qualifying outcomes with a confirmed cost per outcome and a substitution rate of 7.53% (below the 10% limit), capped by ad limit ad-limit_127 at $80. The remaining $80 cannot be committed because ad_81 is blocked with a pending primary status and below the required 10 confirmed outcomes rule.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2736",
+      "detail": "ad_82 has 12 qualifying outcomes and is fundable with 80 USD allocation due to ad limit ad-limit_127"
+     },
+     {
+      "source_id": "outcome-report_2737",
+      "detail": "ad_81 is blocked because primary is pending and below min outcomes (only has delivery delivery_1300)"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "allocation_usd": 80,
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_647"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_619",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_647\"},\"allocation_usd\":80}]",
+  "unallocated_budget_usd": "80",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_647\"},\"spend_usd\":106.89,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.89,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":114}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_647\"},\"spend_usd\":106.89,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.91,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.53,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":7,\"denominator\":93}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_619\",\"detail\":\"Budget $160; objective cost_per_outcome; substitution_rate <= 10%; evidence cutoff 2026-07-01.\"},{\"source_id\":\"scope_647\",\"detail\":\"Eligible scope in Atlanta (New grocery customers who opened the delivery postcode checker); spend cap $160.\"},{\"source_id\":\"outcome-report_2737\",\"detail\":\"ad_81 in Atlanta: fulfilled_eligible_first_grocery_order pending; settles 2026-07-06.\"},{\"source_id\":\"secondary-report_1369\",\"detail\":\"ad_81 in Atlanta: substitution_rate 9 of 114 over 3 days.\"},{\"source_id\":\"outcome-report_2736\",\"detail\":\"ad_82 in Atlanta: 12 fulfilled_eligible_first_grocery_order (reported 2026-06-24).\"},{\"source_id\":\"secondary-report_1370\",\"detail\":\"ad_82 in Atlanta: substitution_rate 7 of 93 over 3 days.\"},{\"source_id\":\"ad-limit_127\",\"detail\":\"ad_82 in Atlanta limited to $80 from 2026-06-30: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1301\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-20: $106.89 spent, 10,056 impressions, 232 clicks.\"}]",
+  "rationale": "We can commit $80 to ad_82 under scope_647 because it reached 12 qualifying outcomes with a confirmed cost per outcome and a substitution rate of 7.53% (below the 10% limit), capped by ad limit ad-limit_127 at $80. The remaining $80 cannot be committed because ad_81 is blocked with a pending primary status and below the required 10 confirmed outcomes rule."
+ }
+}

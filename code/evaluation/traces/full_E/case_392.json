@@ -1,0 +1,488 @@
+{
+ "case_id": "case_392",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 26230,
+   "cached_input": 8009,
+   "output": 1254,
+   "thinking": 2401
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 6,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 26230,
+  "cached_input": 8009,
+  "output": 1254,
+  "thinking": 2401,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01701,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3287,
+    "output": 35,
+    "thinking": 155,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_1421\", \"allocation_usd\": 80, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_1422\", \"allocation_usd\": 60, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_1421\"}, \"spend_usd\": 797.3, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.69, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 4.6, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 16, \"denominator\": 348}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2426\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_566\", \"max_spend_usd\": 80.0, \"effective_on\": \"2026-02-17\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5088\"], \"secondary\": [\"secondary-report_2437\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_1422\"}, \"spend_usd\": 797.3, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.14, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 5.68, \"status\": \"confirmed\", \"limit\""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4196,
+    "output": 10,
+    "thinking": 24,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_392\", \"campaign_id\": \"campaign_05\", \"question\": \"The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $125. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\", \"as_of\": \"2026-02-18\", \"decision_deadline\": \"2026-02-21\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"unique_confirmed_intended_guide_download\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"failed_guide_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blo"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4810,
+    "output": 42,
+    "thinking": 353,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_24"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_25"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_24\", \"brand\": \"Postman\", \"ad_source\": \"campaign\", \"ad_copy\": \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\", \"cta\": \"Download\", \"media_paths\": [\"media/postman/api-platform-guide-908447204974668.jpg\"], \"media\": [{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"scene\": \"A digital advertisement for Postman, featuring a guide about API platform engineering against a soft peach gradient background.\", \"on_screen_text\": [\"POSTMAN\", \"A faster way to tame API sprawl.\", \"Platform engineering tips for a growing API footprint.\", \"Read the guide\", \"POSTMAN\", \"API Platform Engineering: From API Sprawl to Governed by Default\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"API Platform Engineering: From API Sprawl to Governed by Default guide\", \"call_to_action_shown\": \"Read the guide\", \"notable_details\": [\"Postman logo in the top left and on the guide cover\", \"Orange call to action button with white text\", \"Illustration of a guide cover with API platform graphics\", \"Gradient background transitioning from white to peach\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_25\", \"brand\": \"Postman\", \"ad_source\": \"campaign\", \"ad_copy\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\", \"cta\": \"Download\", \"media_paths\": [\"media/postman/api-platform-finserv-guide-4126846444292440.jpg\"], \"media\": [{\"media_path\": \"media/postman/api-platform-finserv-guide-4126846444292440.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement featuring a white and orange background, Postman logo, headline text about API sprawl, supporting text, an orange button, and an illustration of an ebook cover titled Platform Engineering for Financial Services.\", \"on_screen_text\": [\"POSTMAN\", \"A faster way to tame API sprawl.\", \"Platform engineering tips for a growing API footprint.\", \"Read the guide\", \"POSTMAN\", \"Platform Engineering for Financial Services:\", \"From API Sprawl to Governed by Default\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default (ebook)\", \"call_to_action_shown\": \"Read the guide\", \"notable_details\": [\"Postman logo in top left and on the ebook cover\", \"Gradient orange and white b"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5906,
+    "output": 586,
+    "thinking": 1467,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "The remaining $140 budget is fully allocated ($80 to ad_24 and $60 to ad_25), leaving $0 for next week. Ad_24 achieves a lower cost per outcome ($5.69 vs $8.14) while both ads meet the 8% failed guide delivery rate limit (4.6% and 5.68%). A test between general and finance-specific creative variants (ad_24 vs ad_25) is proposed to evaluate whether finance examples improve guide recognition.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_24",
+        "scope_id": "scope_1421",
+        "allocation_usd": 80
+       },
+       {
+        "scope_id": "scope_1422",
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_25"
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "ad_24",
+        "detail": "Ad 24 allocated USD 80 with cost_per_outcome USD 5.69 and failed_guide_delivery_rate 4.6%."
+       },
+       {
+        "detail": "Ad 25 allocated USD 60 with cost_per_outcome USD 8.14 and failed_guide_delivery_rate 5.68%.",
+        "source_id": "ad_25"
+       },
+       {
+        "source_id": "ad-limit_566",
+        "detail": "Ad limit max spend USD 80 for ad_24."
+       },
+       {
+        "detail": "Ad limit max spend USD 60 for ad_25.",
+        "source_id": "ad-limit_567"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "Could finance-specific examples make the right guide easier to recognize?",
+        "source_id": "ad_25",
+        "proposed_change": "Use finance-specific examples to make the right guide easier to recognize for financial services teams.",
+        "ad_variant_id": "ad_25",
+        "element": "ad copy and media",
+        "reference": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes."
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "ad copy and media"
+        ],
+        "comparison_id": null,
+        "arms": [
+         "ad_24",
+         "ad_25"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+         "audience",
+         "platform",
+         "language",
+         "CTA"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit after both arms settle."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_24, ad_25): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "rationale": "The remaining $140 budget is fully allocated ($80 to ad_24 and $60 to ad_25), leaving $0 for next week. Ad_24 achieves a lower cost per outcome ($5.69 vs $8.14) while both ads meet the 8% failed guide delivery rate limit (4.6% and 5.68%). A test between general and finance-specific creative variants (ad_24 vs ad_25) is proposed to evaluate whether finance examples improve guide recognition.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_1421",
+      "allocation_usd": 80
+     },
+     {
+      "scope_id": "scope_1422",
+      "allocation_usd": 60,
+      "ad_variant_id": "ad_25"
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "ad_24",
+      "detail": "Ad 24 allocated USD 80 with cost_per_outcome USD 5.69 and failed_guide_delivery_rate 4.6%."
+     },
+     {
+      "detail": "Ad 25 allocated USD 60 with cost_per_outcome USD 8.14 and failed_guide_delivery_rate 5.68%.",
+      "source_id": "ad_25"
+     },
+     {
+      "source_id": "ad-limit_566",
+      "detail": "Ad limit max spend USD 80 for ad_24."
+     },
+     {
+      "detail": "Ad limit max spend USD 60 for ad_25.",
+      "source_id": "ad-limit_567"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "Could finance-specific examples make the right guide easier to recognize?",
+      "source_id": "ad_25",
+      "proposed_change": "Use finance-specific examples to make the right guide easier to recognize for financial services teams.",
+      "ad_variant_id": "ad_25",
+      "element": "ad copy and media",
+      "reference": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes."
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "ad copy and media"
+      ],
+      "comparison_id": null,
+      "arms": [
+       "ad_24",
+       "ad_25"
+      ],
+      "status": "proposed",
+      "held_fixed": [
+       "audience",
+       "platform",
+       "language",
+       "CTA"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit after both arms settle."
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8031,
+    "output": 581,
+    "thinking": 402,
+    "cached_input": 4017
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_1421",
+        "allocation_usd": 80,
+        "ad_variant_id": "ad_24"
+       },
+       {
+        "ad_variant_id": "ad_25",
+        "allocation_usd": 60,
+        "scope_id": "scope_1422"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "ad copy and media",
+        "source_id": "ad_25",
+        "reason": "Could finance-specific examples make the right guide easier to recognize?",
+        "ad_variant_id": null,
+        "reference": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
+        "proposed_change": "Use finance-specific examples to make the right guide easier to recognize for financial services teams."
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "ad copy and media"
+        ],
+        "held_fixed": [
+         "audience",
+         "platform",
+         "language",
+         "CTA",
+         "brand"
+        ],
+        "status": "proposed",
+        "arms": [
+         "ad_24",
+         "ad_24_finance"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit after both arms settle."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Ad 24 allocated USD 80 with cost_per_outcome USD 5.69 and failed_guide_delivery_rate 4.6%.",
+        "source_id": "ad_24"
+       },
+       {
+        "detail": "Ad 25 allocated USD 60 with cost_per_outcome USD 8.14 and failed_guide_delivery_rate 5.68%.",
+        "source_id": "ad_25"
+       },
+       {
+        "detail": "Ad limit max spend USD 80 for ad_24.",
+        "source_id": "ad-limit_566"
+       },
+       {
+        "detail": "Ad limit max spend USD 60 for ad_24.",
+        "source_id": "ad-limit_567"
+       }
+      ],
+      "rationale": "The remaining $140 budget is fully allocated ($80 to ad_24 and $60 to ad_25), leaving $0 for next week. Ad_24 achieves a lower cost per outcome ($5.69 vs $8.14) while both ads meet the 8% failed guide delivery rate limit (4.6% and 5.68%). A test of ad_24 against a finance-focused variant (ad_24_finance) is proposed to evaluate whether finance examples improve guide recognition.",
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_1421",
+      "allocation_usd": 80,
+      "ad_variant_id": "ad_24"
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "allocation_usd": 60,
+      "scope_id": "scope_1422"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "ad copy and media",
+      "source_id": "ad_25",
+      "reason": "Could finance-specific examples make the right guide easier to recognize?",
+      "ad_variant_id": null,
+      "reference": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
+      "proposed_change": "Use finance-specific examples to make the right guide easier to recognize for financial services teams."
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "ad copy and media"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "language",
+       "CTA",
+       "brand"
+      ],
+      "status": "proposed",
+      "arms": [
+       "ad_24",
+       "ad_24_finance"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit after both arms settle."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Ad 24 allocated USD 80 with cost_per_outcome USD 5.69 and failed_guide_delivery_rate 4.6%.",
+      "source_id": "ad_24"
+     },
+     {
+      "detail": "Ad 25 allocated USD 60 with cost_per_outcome USD 8.14 and failed_guide_delivery_rate 5.68%.",
+      "source_id": "ad_25"
+     },
+     {
+      "detail": "Ad limit max spend USD 80 for ad_24.",
+      "source_id": "ad-limit_566"
+     },
+     {
+      "detail": "Ad limit max spend USD 60 for ad_24.",
+      "source_id": "ad-limit_567"
+     }
+    ],
+    "rationale": "The remaining $140 budget is fully allocated ($80 to ad_24 and $60 to ad_25), leaving $0 for next week. Ad_24 achieves a lower cost per outcome ($5.69 vs $8.14) while both ads meet the 8% failed guide delivery rate limit (4.6% and 5.68%). A test of ad_24 against a finance-focused variant (ad_24_finance) is proposed to evaluate whether finance examples improve guide recognition.",
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_392",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1421\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1422\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1421\"},\"spend_usd\":797.3,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.69,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":4.6,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":16,\"denominator\":348}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1422\"},\"spend_usd\":797.3,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.68,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":528}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad copy and media\",\"proposed_change\":\"Use finance-specific examples to make the right guide easier to recognize for financial services teams.\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"reason\":\"Could finance-specific examples make the right guide easier to recognize?\",\"source_id\":\"ad_25\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_24\",\"ad_24_finance\"],\"varied\":[\"ad copy and media\"],\"held_fixed\":[\"audience\",\"platform\",\"language\",\"CTA\",\"brand\"],\"decision_rule\":\"Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_392\",\"detail\":\"Budget $140; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-02-18.\"},{\"source_id\":\"scope_1421\",\"detail\":\"Eligible scope in United States (API owners who visited the governance guide page); spend cap $115.\"},{\"source_id\":\"scope_1422\",\"detail\":\"Eligible scope in Canada (API owners who visited the governance guide page); spend cap $140.\"},{\"source_id\":\"outcome-report_5088\",\"detail\":\"ad_24 in United States: 140 unique_confirmed_intended_guide_download (reported 2025-09-30).\"},{\"source_id\":\"secondary-report_2437\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 16 of 348 over 3 days.\"},{\"source_id\":\"ad-limit_566\",\"detail\":\"ad_24 in United States limited to $80 from 2026-02-17: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5090\",\"detail\":\"ad_25 in Canada: 98 unique_confirmed_intended_guide_download (reported 2025-09-30).\"},{\"source_id\":\"secondary-report_2438\",\"detail\":\"ad_25 in Canada: failed_guide_delivery_rate 30 of 528 over 3 days.\"},{\"source_id\":\"ad-limit_567\",\"detail\":\"ad_25 in Canada limited to $60 from 2026-02-17: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2426\",\"detail\":\"ad_24 ran in United States on 2025-09-27: $797.3 spent, 44,559 impressions, 1,045 clicks.\"},{\"source_id\":\"delivery_2427\",\"detail\":\"ad_25 ran in Canada on 2025-09-27: $797.3 spent, 55,435 impressions, 1,627 clicks.\"},{\"source_id\":\"ad_24\",\"detail\":\"Ad 24 allocated USD 80 with cost_per_outcome USD 5.69 and failed_guide_delivery_rate 4.6%.\"},{\"source_id\":\"ad_25\",\"detail\":\"Ad 25 allocated USD 60 with cost_per_outcome USD 8.14 and failed_guide_delivery_rate 5.68%.\"}]",
+  "rationale": "The remaining $140 budget is fully allocated ($80 to ad_24 and $60 to ad_25), leaving $0 for next week. Ad_24 achieves a lower cost per outcome ($5.69 vs $8.14) while both ads meet the 8% failed guide delivery rate limit (4.6% and 5.68%). A test of ad_24 against a finance-focused variant (ad_24_finance) is proposed to evaluate whether finance examples improve guide recognition."
+ }
+}

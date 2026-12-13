@@ -1,0 +1,487 @@
+{
+ "case_id": "case_68",
+ "setup": "B",
+ "model": "gemini-4-hydrogen",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, peer_benchmark, test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 14,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 29379,
+  "cached_input": 15383,
+  "output": 1499,
+  "thinking": 4276,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.06546,
+ "seconds": 39.9,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3161,
+    "output": 93,
+    "thinking": 342,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1977"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope_id\": \"scope_1092\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_93\", \"scope_id\": \"scope_1092\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"spend_usd\": 885.82, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"unit\": \"percent\", \"value\": 6.25, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 26, \"denominator\": 416}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1974\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4148\"], \"secondary\": [\"secondary-report_2041\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"spend_usd\": 885.82, \"qualifying_outcomes\": 143, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.19, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"unit\": \"percent\", \"value\": 7.35, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 816}, \"eligible_scope\": true, \"fundable"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_68\", \"campaign_id\": \"campaign_20\", \"question\": \"Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.\", \"as_of\": \"2026-09-27\", \"decision_deadline\": \"2026-09-30\", \"budget_usd\": 125, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_eligible_air_monarch_iv_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_air_monarch_iv_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/nike."
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1092\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Air Monarch IV shoppers checking size availability\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_92\", \"ad_93\"]}, {\"scope_id\": \"scope_1093\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Air Monarch IV shoppers checking size availability\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_93\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"retained_eligible_air_monarch_iv_order\", \"secondary_metric\": \"eligible_air_monarch_iv_return_rate\"}, \"peers\": [{\"ad_id\": \"ad_95\", \"brand\": \"New Balance\", \"ad_copy\": \"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\", \"cta\": \"Get Directions\", \"media_paths\": [\"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\"], \"deliveries\": [{\"delivery_id\": \"delivery_738\", \"scope\": {\"scope_id\": \"scope_275\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"adults near participating footwear stores\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\"}, \"delivery_date\": \"2026-09-17\", \"spend_usd\": 355.1, \"impressions\": 28559, \"clicks\": 395, \"reports\": {\"delivery\": {\"delivery_id\": \"delivery_738\", \"ad_id\": \"ad_95\", \"scope_id\": \"scope_275\", \"delivery_date\": \"2026-09-17\", \"impressions\": 28559, \"clicks\": 395, \"interactions\": 545, \"video_starts\": null, \"spend_usd\": 355.1}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1077\", \"event\": \"next_step_started\", \"stage\": \"funnel\", \"count\": 220, \"reported_on\": \"2026-09-20\", \"settles_on\": null, \"measurement_definition\": \"Tracked starts of the next step in the peer"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1977"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1977\", \"ad_id\": \"ad_95\", \"media_paths\": [\"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7136,
+    "output": 124,
+    "thinking": 231,
+    "cached_input": 3162
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_92"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_93"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_95"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1974"
+     }
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_92\", \"brand\": \"Nike\", \"ad_source\": \"campaign\", \"ad_copy\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\"], \"media\": [{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"scene\": \"A single white and navy blue athletic sneaker is shown in a side profile view facing left, resting on a plain white background with a soft drop shadow underneath.\", \"on_screen_text\": [\"AIR\", \"RCH\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"White and navy blue Nike Air athletic sneaker\", \"call_to_action_shown\": null, \"notable_details\": [\"Nike Swoosh logo in white with a navy blue outline on the side of the shoe\", \"\\\"AIR\\\" text printed in white on a navy blue heel accent\", \"Partial \\\"RCH\\\" text visible on the shoe tongue\", \"Faint embossed text on the front midsole\", \"Clean white studio background with no prices, addresses, or promotional overlays\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_93"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_93\", \"brand\": \"Nike\", \"ad_source\": \"campaign\", \"ad_copy\": \"Get the gear not afraid to put in the work. Nike Air Monarch IV\", \"cta\": \"See available sizes\", \"media_paths\": [\"media/nike/air-monarch-work-3422506447952881.jpg\"], \"media\": [{\"media_path\": \"media/nike/air-monarch-work-3422506447952881.jpg\", \"media_type\": \"image\", \"scene\": \"A single all-black athletic sneaker shown in left-facing side profile on a plain white background with a subtle shadow beneath the sole.\", \"on_screen_text\": [\"AIR\", \"RCH\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike athletic sneaker\", \"call_to_action_shown\": null, \"notable_details\": [\"Nike Swoosh logo on the side panel in black\", \"Embossed 'AIR' text on the outer heel of the midsole\", \"Partial white text 'RCH' visible on the tongue\", \"Monochromatic black colorway on a plain white studio background\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_95"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_95\", \"brand\": \"New Balance\", \"ad_source\": \"peer\", \"ad_copy\": \"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\", \"cta\": \"Get Directions\", \"media_paths\": [\"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\"], \"media\": [{\"media_path\": \"media/new-balance/holiday-footwear-in-store-29554070647538336.jpg\", \"media_type\": \"image\", \"scene\": \"A minimalist studio image with a cream-colored background. At the top center is a black New Balance logo above large black text. In the center are three New Balance shopping bags: a small white bag with red tissue paper on the left, a larger red bag with white tissue paper in the middle, and a dark grey bag with white tissue paper on the right. Small disclaimer text appears at the bottom.\", \"on_screen_text\": [\"Up to 40% off\", \"select styles\", \"new balance\", \"new balance\", \"new balance\", \"Offer is valid on newbalance.com and in participating stores from\", \"November 19, 2026 through December 28, 2026. Exclusions apply.\", \"Can't be applied to previous purchases or purchase of gift cards and\", \"cannot be redeemed for cash or used in combination with any other offer.\"], \"spoken_or_au"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1974"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1974\", \"ad_id\": \"ad_92\", \"media_paths\": [\"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 8693,
+    "output": 71,
+    "thinking": 1553,
+    "cached_input": 5087
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 125,
+      "c": 195,
+      "b": 885.82,
+      "op": "projected_outcomes"
+     }
+    },
+    {
+     "name": "estimate_test",
+     "args": {
+      "result_needed_by": "2026-09-30"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 125,
+    "c": 195,
+    "b": 885.82,
+    "op": "projected_outcomes"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 27.0, \"exact\": \"27\"}"
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {
+    "result_needed_by": "2026-09-30"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"no per-arm media price in the request; pass media_per_arm_usd\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 10389,
+    "output": 1211,
+    "thinking": 2150,
+    "cached_input": 7134
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [
+       {
+        "same_goal": false,
+        "reason": "In delivery_1977 (scope_1091), audience matches scope_1092 (Air Monarch IV shoppers checking size availability on California Facebook feed), but goal (verified_in_store_footwear_sale / funnel engagement_interaction vs retained_eligible_air_monarch_iv_order with <= 10% return rate) and measurement window (14-day engagement window, no return-window settlement) are not comparable, so ad_95 cannot set an engagement target.",
+        "same_measurement_window": false,
+        "same_audience": true,
+        "peer_ad_id": "ad_95"
+       }
+      ],
+      "rationale": "Fund ad_92 in scope_1092 with the full $125 budget ($4.54 CPO across 195 retained orders; 6.25% return rate <= 10%; projected 27 orders), leaving $0 unallocated. ad_93 in scope_1092 ($6.19 CPO, 7.35% return rate) is skipped for lack of budget, and ad_93 in scope_1093 ($3.21 CPO) is blocked because scope_1093 is ineligible. New Balance (ad_95, delivery_1977) cannot set an engagement target because its in-store sale/engagement goal and measurement window are not comparable, though its on-screen offer text inspires a creative overlay test for ad_92.",
+      "creative_recommendations": [
+       {
+        "element": "on_screen_text",
+        "reason": "ad_92 currently uses a clean white studio background with no promotional or availability overlays; testing prominent on-screen offer/availability text inspired by ad_95 may improve retained order CPO while keeping return rate <= 10%.",
+        "ad_variant_id": "ad_92",
+        "reference": "ad_95 image on-screen text: 'Up to 40% off' / 'select styles' and 'Valid on newbalance.com and in participating stores'",
+        "proposed_change": "Add a concise on-screen text overlay to ad_92's studio product image highlighting eligible online availability or a specific offer callout, adapted for Nike Air Monarch IV without copying New Balance's discount.",
+        "source_id": "ad_95"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_1977",
+        "detail": "New Balance peer delivery in scope_1091 ($603.54 spend, 972 clicks, 1269 interactions) with no return-rate report."
+       },
+       {
+        "source_id": "outcome-report_4154",
+        "detail": "ad_95 funnel engagement_interaction count 1269 over 2026-09-03 through 2026-09-16 (not a retained order goal)."
+       },
+       {
+        "detail": "ad_95 verified_in_store_footwear_sale count 72 reported 2026-09-19 (in-store purchase, no return window).",
+        "source_id": "outcome-report_4155"
+       },
+       {
+        "detail": "Peer creative features on-screen text 'Up to 40% off' / 'select styles' and 'Valid on newbalance.com and in participating stores'.",
+        "source_id": "ad_95"
+       },
+       {
+        "source_id": "ad_92",
+        "detail": "Current control image has a clean white studio background with no prices, addresses, or promotional overlays."
+       },
+       {
+        "detail": "ad_92 in scope_1092 delivered 195 retained eligible Air Monarch IV orders on $885.82 spend ($4.54 CPO).",
+        "source_id": "outcome-report_4148"
+       },
+       {
+        "detail": "ad_92 in scope_1092 has 6.25% return rate (26/416), meeting the <= 10% limit.",
+        "source_id": "secondary-report_2041"
+       },
+       {
+        "source_id": "outcome-report_4150",
+        "detail": "ad_93 in scope_1092 delivered 143 retained orders on $885.82 spend ($6.19 CPO), skipped due to no_room_budget."
+       },
+       {
+        "detail": "Ineligible scope (New York, Android); ad_93 blocked despite $3.21 CPO (outcome-report_4152).",
+        "source_id": "scope_1093"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1092",
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_92"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "proposed",
+        "arms": [
+         "ad_92_control",
+         "ad_92_overlay_variant"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Switch if cost_per_outcome improves over ad_92 control ($4.54) and eligible_air_monarch_iv_return_rate stays <= 10% after both arms settle.",
+        "finding": null,
+        "varied": [
+         "on_screen_text_overlay"
+        ],
+        "held_fixed": [
+         "audience_scope_1092",
+         "cta_shop_now",
+         "ad_copy",
+         "base_product_image"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [
+     {
+      "same_goal": false,
+      "reason": "In delivery_1977 (scope_1091), audience matches scope_1092 (Air Monarch IV shoppers checking size availability on California Facebook feed), but goal (verified_in_store_footwear_sale / funnel engagement_interaction vs retained_eligible_air_monarch_iv_order with <= 10% return rate) and measurement window (14-day engagement window, no return-window settlement) are not comparable, so ad_95 cannot set an engagement target.",
+      "same_measurement_window": false,
+      "same_audience": true,
+      "peer_ad_id": "ad_95"
+     }
+    ],
+    "rationale": "Fund ad_92 in scope_1092 with the full $125 budget ($4.54 CPO across 195 retained orders; 6.25% return rate <= 10%; projected 27 orders), leaving $0 unallocated. ad_93 in scope_1092 ($6.19 CPO, 7.35% return rate) is skipped for lack of budget, and ad_93 in scope_1093 ($3.21 CPO) is blocked because scope_1093 is ineligible. New Balance (ad_95, delivery_1977) cannot set an engagement target because its in-store sale/engagement goal and measurement window are not comparable, though its on-screen offer text inspires a creative overlay test for ad_92.",
+    "creative_recommendations": [
+     {
+      "element": "on_screen_text",
+      "reason": "ad_92 currently uses a clean white studio background with no promotional or availability overlays; testing prominent on-screen offer/availability text inspired by ad_95 may improve retained order CPO while keeping return rate <= 10%.",
+      "ad_variant_id": "ad_92",
+      "reference": "ad_95 image on-screen text: 'Up to 40% off' / 'select styles' and 'Valid on newbalance.com and in participating stores'",
+      "proposed_change": "Add a concise on-screen text overlay to ad_92's studio product image highlighting eligible online availability or a specific offer callout, adapted for Nike Air Monarch IV without copying New Balance's discount.",
+      "source_id": "ad_95"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1977",
+      "detail": "New Balance peer delivery in scope_1091 ($603.54 spend, 972 clicks, 1269 interactions) with no return-rate report."
+     },
+     {
+      "source_id": "outcome-report_4154",
+      "detail": "ad_95 funnel engagement_interaction count 1269 over 2026-09-03 through 2026-09-16 (not a retained order goal)."
+     },
+     {
+      "detail": "ad_95 verified_in_store_footwear_sale count 72 reported 2026-09-19 (in-store purchase, no return window).",
+      "source_id": "outcome-report_4155"
+     },
+     {
+      "detail": "Peer creative features on-screen text 'Up to 40% off' / 'select styles' and 'Valid on newbalance.com and in participating stores'.",
+      "source_id": "ad_95"
+     },
+     {
+      "source_id": "ad_92",
+      "detail": "Current control image has a clean white studio background with no prices, addresses, or promotional overlays."
+     },
+     {
+      "detail": "ad_92 in scope_1092 delivered 195 retained eligible Air Monarch IV orders on $885.82 spend ($4.54 CPO).",
+      "source_id": "outcome-report_4148"
+     },
+     {
+      "detail": "ad_92 in scope_1092 has 6.25% return rate (26/416), meeting the <= 10% limit.",
+      "source_id": "secondary-report_2041"
+     },
+     {
+      "source_id": "outcome-report_4150",
+      "detail": "ad_93 in scope_1092 delivered 143 retained orders on $885.82 spend ($6.19 CPO), skipped due to no_room_budget."
+     },
+     {
+      "detail": "Ineligible scope (New York, Android); ad_93 blocked despite $3.21 CPO (outcome-report_4152).",
+      "source_id": "scope_1093"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1092",
+      "allocation_usd": 125,
+      "ad_variant_id": "ad_92"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "arms": [
+       "ad_92_control",
+       "ad_92_overlay_variant"
+      ],
+      "comparison_id": null,
+      "decision_rule": "Switch if cost_per_outcome improves over ad_92 control ($4.54) and eligible_air_monarch_iv_return_rate stays <= 10% after both arms settle.",
+      "finding": null,
+      "varied": [
+       "on_screen_text_overlay"
+      ],
+      "held_fixed": [
+       "audience_scope_1092",
+       "cta_shop_now",
+       "ad_copy",
+       "base_product_image"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_68",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":26,\"denominator\":416}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.35,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":816}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"on_screen_text\",\"proposed_change\":\"Add a concise on-screen text overlay to ad_92's studio product image highlighting eligible online availability or a specific offer callout, adapted for Nike Air Monarch IV without copying New Balance's discount.\",\"reference\":\"ad_95 image on-screen text: 'Up to 40% off' / 'select styles' and 'Valid on newbalance.com and in participating stores'\",\"reason\":\"ad_92 currently uses a clean white studio background with no promotional or availability overlays; testing prominent on-screen offer/availability text inspired by ad_95 may improve retained order CPO while keeping return rate <= 10%.\",\"source_id\":\"ad_95\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_92_control\",\"ad_92_overlay_variant\"],\"varied\":[\"on_screen_text_overlay\"],\"held_fixed\":[\"audience_scope_1092\",\"cta_shop_now\",\"ad_copy\",\"base_product_image\"],\"decision_rule\":\"Switch if cost_per_outcome improves over ad_92 control ($4.54) and eligible_air_monarch_iv_return_rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_68\",\"detail\":\"Budget $125; objective cost_per_outcome; eligible_air_monarch_iv_return_rate <= 10%; evidence cutoff 2026-09-27.\"},{\"source_id\":\"scope_1092\",\"detail\":\"Eligible scope in California (Air Monarch IV shoppers checking size availability); spend cap $125.\"},{\"source_id\":\"outcome-report_4148\",\"detail\":\"ad_92 in California: 195 retained_eligible_air_monarch_iv_order (reported 2026-09-24).\"},{\"source_id\":\"secondary-report_2041\",\"detail\":\"ad_92 in California: eligible_air_monarch_iv_return_rate 26 of 416 over 7 days.\"},{\"source_id\":\"outcome-report_4150\",\"detail\":\"ad_93 in California: 143 retained_eligible_air_monarch_iv_order (reported 2026-09-24).\"},{\"source_id\":\"secondary-report_2042\",\"detail\":\"ad_93 in California: eligible_air_monarch_iv_return_rate 60 of 816 over 7 days.\"},{\"source_id\":\"delivery_1974\",\"detail\":\"ad_92 ran in California on 2026-09-16: $885.82 spent, 63,440 impressions, 1,235 clicks.\"},{\"source_id\":\"delivery_1977\",\"detail\":\"New Balance peer delivery in scope_1091 ($603.54 spend, 972 clicks, 1269 interactions) with no return-rate report.\"},{\"source_id\":\"outcome-report_4154\",\"detail\":\"ad_95 funnel engagement_interaction count 1269 over 2026-09-03 through 2026-09-16 (not a retained order goal).\"},{\"source_id\":\"outcome-report_4155\",\"detail\":\"ad_95 verified_in_store_footwear_sale count 72 reported 2026-09-19 (in-store purchase, no return window).\"},{\"source_id\":\"ad_95\",\"detail\":\"Peer creative features on-screen text 'Up to 40% off' / 'select styles' and 'Valid on newbalance.com and in participating stores'.\"},{\"source_id\":\"ad_92\",\"detail\":\"Current control image has a clean white studio background with no prices, addresses, or promotional overlays.\"},{\"source_id\":\"scope_1093\",\"detail\":\"Ineligible scope (New York, Android); ad_93 blocked despite $3.21 CPO (outcome-report_4152).\"}]",
+  "rationale": "Fund ad_92 in scope_1092 with the full $125 budget ($4.54 CPO across 195 retained orders; 6.25% return rate <= 10%; projected 27 orders), leaving $0 unallocated. ad_93 in scope_1092 ($6.19 CPO, 7.35% return rate) is skipped for lack of budget, and ad_93 in scope_1093 ($3.21 CPO) is blocked because scope_1093 is ineligible. New Balance (ad_95, delivery_1977) cannot set an engagement target because its in-store sale/engagement goal and measurement window are not comparable, though its on-screen offer text inspires a creative overlay test for ad_92."
+ }
+}

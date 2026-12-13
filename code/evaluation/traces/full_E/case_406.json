@@ -1,0 +1,417 @@
+{
+ "case_id": "case_406",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 28428,
+   "cached_input": 13974,
+   "output": 822,
+   "thinking": 3148
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 11,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 28428,
+  "cached_input": 13974,
+  "output": 822,
+  "thinking": 3148,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01845,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3217,
+    "output": 35,
+    "thinking": 63,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_534\", \"allocation_usd\": 72, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 73, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_534\", \"blockers\": [\"primary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_534\"}, \"spend_usd\": 352.45, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.41, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 34, \"denominator\": 459}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\"], \"delivery_ids\": [\"delivery_1127\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2350\"], \"secondary\": [\"secondary-report_1196\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_534\"}, \"spend_usd\": 418.5, \"qualifying_outcomes\": 50, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.37, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.48, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 24, \"denominator\": 321}, \"eligible_sc"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4191,
+    "output": 162,
+    "thinking": 229,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1127"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1128"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_534",
+      "ad_id": "ad_113"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_534",
+      "ad_id": "ad_114"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_113"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_114"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1127"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1127\", \"ad_id\": \"ad_113\", \"scope_id\": \"scope_534\", \"delivery_date\": \"2026-01-20\", \"impressions\": 20809, \"clicks\": 719, \"interactions\": 825, \"video_starts\": 6915, \"spend_usd\": 352.45}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2347\", \"event\": \"starter_project_created\", \"stage\": \"funnel\", \"count\": 459, \"reported_on\": \"2026-01-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2350\", \"event\": \"verified_first_published_working_project\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-02-01\", \"settles_on\": \"2026-02-08\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_2354\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"count\": 0, \"reported_on\": \"2026-02-04\", \"settles_on\": null, \"measurement_definition\": \"Dashboard placeholder. The signed qualifying outcome report controls the decision.\", \"trust_label\": \"placeholder\", \"used_for_primary\": false}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1196\", \"metric\": \"post_"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1128"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1128\", \"ad_id\": \"ad_114\", \"scope_id\": \"scope_534\", \"delivery_date\": \"2026-01-20\", \"impressions\": 24891, \"clicks\": 571, \"interactions\": 734, \"video_starts\": 6750, \"spend_usd\": 418.5}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2348\", \"event\": \"starter_project_created\", \"stage\": \"funnel\", \"count\": 321, \"reported_on\": \"2026-01-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2349\", \"event\": \"verified_first_published_working_project\", \"stage\": \"outcome\", \"count\": 50, \"reported_on\": \"2026-01-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1197\", \"metric\": \"post_publish_verification_failure_rate\", \"numerator\": 24, \"denominator\": 321, \"window_days\": 3, \"reported_on\": \"2026-01-27\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_534",
+    "ad_id": "ad_113"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_534",
+    "ad_id": "ad_114"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_108\", \"ad_id\": \"ad_114\", \"scope_id\": \"scope_534\", \"max_spend_usd\": 72.0, \"remaining_capacity\": null, \"effective_on\": \"2026-02-03\", \"reported_on\": \"2026-02-03\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_113\", \"brand\": \"Lovable\", \"ad_source\": \"campaign\", \"ad_copy\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\", \"cta\": null, \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"media\": [{\"media_path\": \"media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"media_type\": \"video\", \"scene\": \"A video demonstrating a software tool that creates shared shift schedules, showing a transition from a group chat interface to a calendar scheduling app for a team named Damson & Rye.\", \"on_screen_text\": [\"Still sorting shifts in the group chat?\", \"Damson & Rye crew 10\", \"Maya\", \"Anyone take my Thu close?\", \"Sam\", \"Running 10 late\", \"Priya\", \"Off Fri-Mon?\", \"Create a shared shift schedule with attendance and leave\", \"Damson & Rye Shifts\", \"Shared with 10\", \"This week\", \"Thu, Nov 12 to Sun, Nov 15\", \"Today\", \"Thu 12 Today\", \"Fri 13\", \"Sat 14\", \"Sun 15\", \"Maya Chen\", \"Shift lead\", \"6a-1p Open\", \"10a-4p Mid\", \"Leo Ramos\", \"Barista\", \"3-10p Close\", \"3-10p Close\", \"6a-1p Open\", \"3-10p Close\", \"Sam Whitfield\", \"Barista\", \"9a-3p Mid\", \"10a-4p Open\", \"7a-2p Open\", \"Priya Nair\", \"Front of house\", \""
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_114\", \"brand\": \"Lovable\", \"ad_source\": \"campaign\", \"ad_copy\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\", \"cta\": null, \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"media\": [{\"media_path\": \"media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"media_type\": \"video\", \"scene\": \"A video demonstrating a software tool that creates shared shift schedules, showing a transition from a group chat interface to a calendar scheduling app for a team named Damson & Rye.\", \"on_screen_text\": [\"Still sorting shifts in the group chat?\", \"Damson & Rye crew 10\", \"Maya\", \"Anyone take my Thu close?\", \"Sam\", \"Running 10 late\", \"Priya\", \"Off Fri-Mon?\", \"Create a shared shift schedule with attendance and leave\", \"Damson & Rye Shifts\", \"Shared with 10\", \"This week\", \"Thu, Nov 12 to Sun, Nov 15\", \"Today\", \"Thu 12 Today\", \"Fri 13\", \"Sat 14\", \"Sun 15\", \"Maya Chen\", \"Shift lead\", \"6a-1p Open\", \"10a-4p Mid\", \"Leo Ramos\", \"Barista\", \"3-10p Close\", \"3-10p Close\", \"6a-1p Open\", \"3-10p Close\", \"Sam Whitfield\", \"Barista\", \"9a-3p Mid\", \"10a-4p Open\", \"7a-2p Open\", \"Priya Nair\", \"Front of house\", \"6a-"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6869,
+    "output": 25,
+    "thinking": 29,
+    "cached_input": 3998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1128"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1128"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1128\", \"ad_id\": \"ad_114\", \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7005,
+    "output": 25,
+    "thinking": 34,
+    "cached_input": 3994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1127"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1127"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1127\", \"ad_id\": \"ad_113\", \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7146,
+    "output": 575,
+    "thinking": 2793,
+    "cached_input": 3991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Ad_114 achieved 50 qualifying outcomes at 8.37 USD cost per outcome.",
+        "source_id": "outcome-report_2349"
+       },
+       {
+        "detail": "Ad_114 post-publish verification failure rate is 7.48% (24/321), meeting the <= 10% limit.",
+        "source_id": "secondary-report_1197"
+       },
+       {
+        "detail": "Ad_113 primary outcome report is pending qualification review until 2026-02-08.",
+        "source_id": "outcome-report_2350"
+       },
+       {
+        "detail": "Ad_114 max spend limit is 72 USD.",
+        "source_id": "ad-limit_108"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "outcome-report_2349",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_114",
+        "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+        "reason": "Ad_114 achieved 50 qualifying outcomes with an 8.37 USD cost per outcome and a 7.48% post-publish verification failure rate, meeting the <= 10% secondary limit.",
+        "proposed_change": "Revise ad copy to emphasize building a working version and checking the starter workflow before publishing."
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_114",
+         "ad_114_variant"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and post_publish_verification_failure_rate stays within its limit after both arms settle.",
+        "comparison_id": null,
+        "status": "proposed",
+        "held_fixed": [
+         "media",
+         "CTA"
+        ],
+        "varied": [
+         "ad_copy"
+        ]
+       }
+      ],
+      "rationale": "We fund ad_114 with 72 USD (its binding ad limit) in scope_534, achieving 50 qualifying outcomes at an efficient cost per outcome of 8.37 USD and a 7.48% verification failure rate, meeting the secondary limit. Ad_113 is not funded because its primary outcome is pending qualification review until 2026-02-08. The remaining 73 USD of the budget is unallocated.",
+      "allocations": [
+       {
+        "scope_id": "scope_534",
+        "allocation_usd": 72,
+        "ad_variant_id": "ad_114"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Ad_114 achieved 50 qualifying outcomes at 8.37 USD cost per outcome.",
+      "source_id": "outcome-report_2349"
+     },
+     {
+      "detail": "Ad_114 post-publish verification failure rate is 7.48% (24/321), meeting the <= 10% limit.",
+      "source_id": "secondary-report_1197"
+     },
+     {
+      "detail": "Ad_113 primary outcome report is pending qualification review until 2026-02-08.",
+      "source_id": "outcome-report_2350"
+     },
+     {
+      "detail": "Ad_114 max spend limit is 72 USD.",
+      "source_id": "ad-limit_108"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "outcome-report_2349",
+      "element": "ad_copy",
+      "ad_variant_id": "ad_114",
+      "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+      "reason": "Ad_114 achieved 50 qualifying outcomes with an 8.37 USD cost per outcome and a 7.48% post-publish verification failure rate, meeting the <= 10% secondary limit.",
+      "proposed_change": "Revise ad copy to emphasize building a working version and checking the starter workflow before publishing."
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_114",
+       "ad_114_variant"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and post_publish_verification_failure_rate stays within its limit after both arms settle.",
+      "comparison_id": null,
+      "status": "proposed",
+      "held_fixed": [
+       "media",
+       "CTA"
+      ],
+      "varied": [
+       "ad_copy"
+      ]
+     }
+    ],
+    "rationale": "We fund ad_114 with 72 USD (its binding ad limit) in scope_534, achieving 50 qualifying outcomes at an efficient cost per outcome of 8.37 USD and a 7.48% verification failure rate, meeting the secondary limit. Ad_113 is not funded because its primary outcome is pending qualification review until 2026-02-08. The remaining 73 USD of the budget is unallocated.",
+    "allocations": [
+     {
+      "scope_id": "scope_534",
+      "allocation_usd": 72,
+      "ad_variant_id": "ad_114"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_406",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": "73",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":352.45,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":34,\"denominator\":459}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":418.5,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.48,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":321}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_114\",\"element\":\"ad_copy\",\"proposed_change\":\"Revise ad copy to emphasize building a working version and checking the starter workflow before publishing.\",\"reference\":\"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\"reason\":\"Ad_114 achieved 50 qualifying outcomes with an 8.37 USD cost per outcome and a 7.48% post-publish verification failure rate, meeting the <= 10% secondary limit.\",\"source_id\":\"outcome-report_2349\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_114\",\"ad_114_variant\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"media\",\"CTA\"],\"decision_rule\":\"Switch if cost_per_outcome improves and post_publish_verification_failure_rate stays within its limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_406\",\"detail\":\"Budget $145; objective cost_per_outcome; post_publish_verification_failure_rate <= 10%; evidence cutoff 2026-02-04.\"},{\"source_id\":\"scope_534\",\"detail\":\"Eligible scope in Northeast (New builders who opened the starter project); spend cap $145.\"},{\"source_id\":\"outcome-report_2350\",\"detail\":\"ad_113 in Northeast: verified_first_published_working_project pending; settles 2026-02-08.\"},{\"source_id\":\"secondary-report_1196\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 34 of 459 over 3 days.\"},{\"source_id\":\"outcome-report_2349\",\"detail\":\"ad_114 in Northeast: 50 verified_first_published_working_project (reported 2026-01-28).\"},{\"source_id\":\"secondary-report_1197\",\"detail\":\"ad_114 in Northeast: post_publish_verification_failure_rate 24 of 321 over 3 days.\"},{\"source_id\":\"ad-limit_108\",\"detail\":\"ad_114 in Northeast limited to $72 from 2026-02-03: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1128\",\"detail\":\"ad_114 ran in Northeast on 2026-01-20: $418.5 spent, 24,891 impressions, 571 clicks.\"},{\"source_id\":\"ad_114\",\"detail\":\"Creative reference: Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\"}]",
+  "rationale": "We fund ad_114 with 72 USD (its binding ad limit) in scope_534, achieving 50 qualifying outcomes at an efficient cost per outcome of 8.37 USD and a 7.48% verification failure rate, meeting the secondary limit. Ad_113 is not funded because its primary outcome is pending qualification review until 2026-02-08. The remaining 73 USD of the budget is unallocated."
+ }
+}

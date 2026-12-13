@@ -1,0 +1,252 @@
+{
+ "case_id": "case_247",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 18397,
+   "cached_input": 3991,
+   "output": 371,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 18397,
+  "cached_input": 3991,
+  "output": 371,
+  "thinking": 0,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00645,
+ "seconds": 3.3,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": true,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Book at most one complete block at its signed amount.",
+   "No partial blocks.",
+   "Round the projected count down to a whole outcome."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3259,
+    "output": 33,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_247\", \"campaign_id\": \"campaign_28\", \"question\": \"LinkedIn can buy one Texas placement block for the next Campaign Manager exercise. Which signed block should it reserve to get more organizations to their first verified sandbox publish? Count each eligible organization once when its first sandbox campaign is verified as published. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-08-27\", \"decision_deadline\": \"2026-08-30\", \"budget_usd\": 120, \"objective\": \"max_confirmed_outcomes\", \"success_event\": \"verified_first_sandbox_campaign_published\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": 1, \"whole_blocks_only\": true, \"projection_rounding\": \"down\", \"secondary_re"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_451\", \"allocation_usd\": 107, \"rank\": 1, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 13, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_451\", \"reason\": \"max_bookings_1_reached\"}], \"blocked\": [], \"rules_applied\": {\"max_allocations\": \"1\", \"whole_blocks_only\": \"True\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_451\"}, \"spend_usd\": 590.1, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 140, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 7.92, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 16, \"denominator\": 202}, \"projection\": {\"block_usd\": 53, \"projected_outcomes\": 12, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"53 / 590.1 x 140 = 12.574, rounded down to 12\"}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1000\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_731\", \"max_spend_usd\": 53.0, \"effective_on\": \"2026-08-26\", \"reason\": \"Signed indivisible booking for the next flight: $53 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2056\"], \"secondary\": [\"secondary-report_1069\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4979,
+    "output": 37,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 590.1,
+      "a": 107,
+      "c": 98,
+      "op": "projected_outcomes"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 590.1,
+    "a": 107,
+    "c": 98,
+    "op": "projected_outcomes"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 17.0, \"exact\": \"17\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5046,
+    "output": 37,
+    "thinking": 0,
+    "cached_input": 1997
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "projected_outcomes",
+      "a": 53,
+      "c": 140,
+      "b": 590.1
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "projected_outcomes",
+    "a": 53,
+    "c": 140,
+    "b": 590.1
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 12.0, \"exact\": \"12\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5113,
+    "output": 264,
+    "thinking": 0,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_733",
+        "detail": "ad_132 projected outcomes 17 (spend 590.1, outcomes 98, block quote 107) meets secondary limit 7.04% <= 10%"
+       },
+       {
+        "source_id": "ad-limit_731",
+        "detail": "ad_131 projected outcomes 12 (spend 590.1, outcomes 140, block quote 53) meets secondary limit 7.92% <= 10%"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_132",
+        "scope_id": "scope_451",
+        "allocation_usd": 107
+       }
+      ],
+      "rationale": "Reserved ad_132 in scope_451 for USD 107 because it projects 17 outcomes, which is higher than ad_131's 12 projected outcomes. Both ads meet the secondary failure rate limit of 10%. ad_131 was skipped due to the maximum booking limit of 1."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_733",
+      "detail": "ad_132 projected outcomes 17 (spend 590.1, outcomes 98, block quote 107) meets secondary limit 7.04% <= 10%"
+     },
+     {
+      "source_id": "ad-limit_731",
+      "detail": "ad_131 projected outcomes 12 (spend 590.1, outcomes 140, block quote 53) meets secondary limit 7.92% <= 10%"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_451",
+      "allocation_usd": 107
+     }
+    ],
+    "rationale": "Reserved ad_132 in scope_451 for USD 107 because it projects 17 outcomes, which is higher than ad_131's 12 projected outcomes. Both ads meet the secondary failure rate limit of 10%. ad_131 was skipped due to the maximum booking limit of 1."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_247",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_451\"},\"allocation_usd\":107}]",
+  "unallocated_budget_usd": "13",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_451\"},\"spend_usd\":590.1,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":140,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":7.92,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":16,\"denominator\":202},\"projection\":{\"block_usd\":53,\"projected_outcomes\":12,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"53 / 590.1 x 140 = 12.574, rounded down to 12\"}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_451\"},\"spend_usd\":590.1,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":98,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":7.04,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":426},\"projection\":{\"block_usd\":107,\"projected_outcomes\":17,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"107 / 590.1 x 98 = 17.770, rounded down to 17\"}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_247\",\"detail\":\"Budget $120; objective max_confirmed_outcomes; first_sandbox_publish_failure_rate <= 10%; evidence cutoff 2026-08-27.\"},{\"source_id\":\"scope_451\",\"detail\":\"Eligible scope in Texas (New advertiser teams who opened the setup checklist); spend cap $120.\"},{\"source_id\":\"outcome-report_2056\",\"detail\":\"ad_131 in Texas: 140 verified_first_sandbox_campaign_published (reported 2026-08-20).\"},{\"source_id\":\"secondary-report_1069\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 16 of 202 over 3 days.\"},{\"source_id\":\"ad-limit_731\",\"detail\":\"ad_131 in Texas limited to $53 from 2026-08-26: Signed indivisible booking for the next flight: $53 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_2058\",\"detail\":\"ad_132 in Texas: 98 verified_first_sandbox_campaign_published (reported 2026-08-20).\"},{\"source_id\":\"secondary-report_1070\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 30 of 426 over 3 days.\"},{\"source_id\":\"ad-limit_733\",\"detail\":\"ad_132 in Texas limited to $107 from 2026-08-26: Signed indivisible booking for the next flight: $107 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"delivery_1001\",\"detail\":\"ad_132 ran in Texas on 2026-08-12: $590.1 spent, 34,984 impressions, 1,146 clicks.\"}]",
+  "rationale": "Reserved ad_132 in scope_451 for USD 107 because it projects 17 outcomes, which is higher than ad_131's 12 projected outcomes. Both ads meet the secondary failure rate limit of 10%. ad_131 was skipped due to the maximum booking limit of 1."
+ }
+}

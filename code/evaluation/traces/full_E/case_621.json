@@ -1,0 +1,208 @@
+{
+ "case_id": "case_621",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11467,
+   "cached_input": 0,
+   "output": 311,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11467,
+  "cached_input": 0,
+  "output": 311,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00422,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 11,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 11 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3205,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_648\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_648\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {\"min_outcomes\": \"11\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_648\"}, \"spend_usd\": 98.05, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 7.08, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 8, \"denominator\": 113}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1302\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2743\"], \"secondary\": [\"secondary-report_1371\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_648\"}, \"spend_usd\": 98.05, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 8.22, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 6, \"denominator\": 73}, \"eligible_scope\": true, \"fundable\": true, \"blo"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3869,
+    "output": 58,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1302"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_85",
+      "scope_id": "scope_648"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1302"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1302\", \"ad_id\": \"ad_85\", \"scope_id\": \"scope_648\", \"delivery_date\": \"2026-11-06\", \"impressions\": 22198, \"clicks\": 685, \"interactions\": 805, \"video_starts\": null, \"spend_usd\": 98.05}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2739\", \"event\": \"first_app_order_started\", \"stage\": \"funnel\", \"count\": 113, \"reported_on\": \"2026-11-07\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2742\", \"event\": \"first_paid_delivered_eligible_app_order\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-11-14\", \"settles_on\": \"2026-11-16\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2743\", \"event\": \"first_paid_delivered_eligible_app_order\", \"stage\": \"outcome\", \"count\": 22, \"reported_on\": \"2026-11-16\", \"settles_on\": null, \"measurement_definition\": \"Final unique qualifying outcomes after reconciliation.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1371\", \"metric\": \"first_order_delivery_"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_85",
+    "scope_id": "scope_648"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4393,
+    "output": 230,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_85",
+        "scope_id": "scope_648",
+        "allocation_usd": 120
+       }
+      ],
+      "comparisons": [],
+      "creative_recommendations": [],
+      "rationale": "We can commit the $120 budget entirely to ad_85 in scope_648 because it is funded by the engine, has confirmed 22 qualifying outcomes (surpassing the required minimum of 11), a cost per outcome of $4.46, and meets the secondary delivery failure rate limit of 7.08% <= 10%. Alternative ad_86 is skipped due to budget limits.",
+      "evidence_refs": [
+       {
+        "detail": "ad_85 confirmed 22 qualifying outcomes (surpassing the minimum of 11), a cost per outcome of $4.46, and a delivery failure rate of 7.08% which meets the 10% limit.",
+        "source_id": "outcome-report_2743"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_648",
+      "allocation_usd": 120
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "rationale": "We can commit the $120 budget entirely to ad_85 in scope_648 because it is funded by the engine, has confirmed 22 qualifying outcomes (surpassing the required minimum of 11), a cost per outcome of $4.46, and meets the secondary delivery failure rate limit of 7.08% <= 10%. Alternative ad_86 is skipped due to budget limits.",
+    "evidence_refs": [
+     {
+      "detail": "ad_85 confirmed 22 qualifying outcomes (surpassing the minimum of 11), a cost per outcome of $4.46, and a delivery failure rate of 7.08% which meets the 10% limit.",
+      "source_id": "outcome-report_2743"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_621",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_648\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_648\"},\"spend_usd\":98.05,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.08,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":8,\"denominator\":113}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_648\"},\"spend_usd\":98.05,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":8.22,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":6,\"denominator\":73}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_621\",\"detail\":\"Budget $120; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-17.\"},{\"source_id\":\"scope_648\",\"detail\":\"Eligible scope in Hyderabad (New app shoppers who saved an eligible clothing item); spend cap $120.\"},{\"source_id\":\"outcome-report_2743\",\"detail\":\"ad_85 in Hyderabad: 22 first_paid_delivered_eligible_app_order (reported 2026-11-16).\"},{\"source_id\":\"secondary-report_1371\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 8 of 113 over 3 days.\"},{\"source_id\":\"outcome-report_2741\",\"detail\":\"ad_86 in Hyderabad: 13 first_paid_delivered_eligible_app_order (reported 2026-11-11).\"},{\"source_id\":\"secondary-report_1372\",\"detail\":\"ad_86 in Hyderabad: first_order_delivery_failure_rate 6 of 73 over 3 days.\"},{\"source_id\":\"ad-limit_128\",\"detail\":\"ad_86 in Hyderabad limited to $60 from 2026-11-16: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1302\",\"detail\":\"ad_85 ran in Hyderabad on 2026-11-06: $98.05 spent, 22,198 impressions, 685 clicks.\"}]",
+  "rationale": "We can commit the $120 budget entirely to ad_85 in scope_648 because it is funded by the engine, has confirmed 22 qualifying outcomes (surpassing the required minimum of 11), a cost per outcome of $4.46, and meets the secondary delivery failure rate limit of 7.08% <= 10%. Alternative ad_86 is skipped due to budget limits."
+ }
+}

@@ -1,0 +1,360 @@
+{
+ "case_id": "case_245",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 30622,
+   "cached_input": 14051,
+   "output": 634,
+   "thinking": 2326
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 30622,
+  "cached_input": 14051,
+  "output": 634,
+  "thinking": 2326,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01659,
+ "seconds": 8.5,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": false,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Use at most one",
+   "rounding down"
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3786,
+    "output": 22,
+    "thinking": 171,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_245\", \"campaign_id\": \"campaign_07\", \"question\": \"DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-05-15\", \"decision_deadline\": \"2026-05-17\", \"budget_usd\": 150, \"objective\": \"net_value\", \"success_event\": \"retained_eligible_stack_case_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": 0.75, \"secondary\": {\"metric\": \"eligible_case_return_rate\", \"opera"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_449\"}, \"spend_usd\": 661.25, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 216.25, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_rate\", \"unit\": \"percent\", \"value\": 7.63, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 36, \"denominator\": 472}, \"projection\": {\"block_usd\": 150, \"projected_outcomes\": 20, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"150 / 661.25 x 90 = 20.416, rounded down to 20\", \"projected_net_value_usd\": 45}, \"option_id\": \"ad_33@scope_449\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_997\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_743\", \"max_spend_usd\": 150.0, \"effective_on\": \"2026-05-14\", \"reason\": \"Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2052\"], \"secondary\": [\"secondary-repo"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5608,
+    "output": 81,
+    "thinking": 946,
+    "cached_input": 2008
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "c": 20,
+      "b": 0.75,
+      "a": 10.5,
+      "op": "net_value",
+      "d": 150
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "net_value",
+      "a": 7.4,
+      "b": 0.75,
+      "c": 24,
+      "d": 150
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "c": 20,
+    "b": 0.75,
+    "a": 10.5,
+    "op": "net_value",
+    "d": 150
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": -352.12, \"exact\": \"-2817/8\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "net_value",
+    "a": 7.4,
+    "b": 0.75,
+    "c": 24,
+    "d": 150
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": -322.05, \"exact\": \"-6441/20\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6708,
+    "output": 81,
+    "thinking": 244,
+    "cached_input": 4019
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "c": 0.75,
+      "a": 20,
+      "b": 10.5,
+      "op": "net_value",
+      "d": 150
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 24,
+      "op": "net_value",
+      "c": 0.75,
+      "b": 7.4,
+      "d": 150
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "c": 0.75,
+    "a": 20,
+    "b": 10.5,
+    "op": "net_value",
+    "d": 150
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": 45.0, \"exact\": \"45\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 24,
+    "op": "net_value",
+    "c": 0.75,
+    "b": 7.4,
+    "d": 150
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": 9.6, \"exact\": \"48/5\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7090,
+    "output": 25,
+    "thinking": 229,
+    "cached_input": 4013
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_33@scope_449"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_33@scope_449"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_33@scope_449\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope_id\": \"scope_449\", \"allocation_usd\": 150, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7430,
+    "output": 425,
+    "thinking": 736,
+    "cached_input": 4011
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Allocated the full $150 Mumbai budget to ad_33 (ad_33@scope_449), as it yields a higher net value of $45.00 compared to $9.60 for ad_34. Both options meet the <= 10% return rate secondary limit (7.63% and 7.25% respectively). Ad_34 was not funded due to lower net value.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_33",
+        "allocation_usd": 150,
+        "scope_id": "scope_449"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_743",
+        "detail": "Signed terms for ad_33 showing $10.50 contribution per qualifying order and $150 max spend"
+       },
+       {
+        "detail": "Historical outcome report for ad_33 showing 90 qualifying orders on $661.25 spend",
+        "source_id": "outcome-report_2052"
+       },
+       {
+        "source_id": "secondary-report_1066",
+        "detail": "Secondary report for ad_33 showing 7.63% eligible case return rate"
+       },
+       {
+        "detail": "Signed terms for ad_34 showing $7.40 contribution per qualifying order and $150 max spend",
+        "source_id": "ad-limit_745"
+       },
+       {
+        "detail": "Historical outcome report for ad_34 showing 110 qualifying orders on $661.25 spend",
+        "source_id": "outcome-report_2051"
+       },
+       {
+        "detail": "Secondary report for ad_34 showing 7.63% eligible case return rate (7.25%)",
+        "source_id": "secondary-report_1067"
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Allocated the full $150 Mumbai budget to ad_33 (ad_33@scope_449), as it yields a higher net value of $45.00 compared to $9.60 for ad_34. Both options meet the <= 10% return rate secondary limit (7.63% and 7.25% respectively). Ad_34 was not funded due to lower net value.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_33",
+      "allocation_usd": 150,
+      "scope_id": "scope_449"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_743",
+      "detail": "Signed terms for ad_33 showing $10.50 contribution per qualifying order and $150 max spend"
+     },
+     {
+      "detail": "Historical outcome report for ad_33 showing 90 qualifying orders on $661.25 spend",
+      "source_id": "outcome-report_2052"
+     },
+     {
+      "source_id": "secondary-report_1066",
+      "detail": "Secondary report for ad_33 showing 7.63% eligible case return rate"
+     },
+     {
+      "detail": "Signed terms for ad_34 showing $7.40 contribution per qualifying order and $150 max spend",
+      "source_id": "ad-limit_745"
+     },
+     {
+      "detail": "Historical outcome report for ad_34 showing 110 qualifying orders on $661.25 spend",
+      "source_id": "outcome-report_2051"
+     },
+     {
+      "detail": "Secondary report for ad_34 showing 7.63% eligible case return rate (7.25%)",
+      "source_id": "secondary-report_1067"
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_245",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":216.25,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"percent\",\"value\":7.63,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":36,\"denominator\":472},\"projection\":{\"block_usd\":150,\"projected_outcomes\":20,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"150 / 661.25 x 90 = 20.416, rounded down to 20\",\"projected_net_value_usd\":45}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":70.25,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"percent\",\"value\":7.25,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":25,\"denominator\":345},\"projection\":{\"block_usd\":150,\"projected_outcomes\":24,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"150 / 661.25 x 110 = 24.953, rounded down to 24\",\"projected_net_value_usd\":9.6}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_245\",\"detail\":\"Budget $150; objective net_value; eligible_case_return_rate <= 10%; evidence cutoff 2026-05-15.\"},{\"source_id\":\"scope_449\",\"detail\":\"Eligible scope in Mumbai (DailyObjects visitors comparing Stack case finishes); spend cap $150.\"},{\"source_id\":\"outcome-report_2052\",\"detail\":\"ad_33 in Mumbai: 90 retained_eligible_stack_case_order (reported 2025-11-17).\"},{\"source_id\":\"secondary-report_1066\",\"detail\":\"ad_33 in Mumbai: eligible_case_return_rate 36 of 472 over 7 days.\"},{\"source_id\":\"ad-limit_743\",\"detail\":\"ad_33 in Mumbai limited to $150 from 2026-05-14: Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_2051\",\"detail\":\"ad_34 in Mumbai: 110 retained_eligible_stack_case_order (reported 2025-11-14).\"},{\"source_id\":\"secondary-report_1067\",\"detail\":\"ad_34 in Mumbai: eligible_case_return_rate 25 of 345 over 7 days.\"},{\"source_id\":\"ad-limit_745\",\"detail\":\"ad_34 in Mumbai limited to $150 from 2026-05-14: Signed account finance terms for this full $150 booking. Contribution is $7.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_997\",\"detail\":\"ad_33 ran in Mumbai on 2025-11-07: $661.25 spent, 92,043 impressions, 2,105 clicks.\"}]",
+  "rationale": "Allocated the full $150 Mumbai budget to ad_33 (ad_33@scope_449), as it yields a higher net value of $45.00 compared to $9.60 for ad_34. Both options meet the <= 10% return rate secondary limit (7.63% and 7.25% respectively). Ad_34 was not funded due to lower net value."
+ }
+}

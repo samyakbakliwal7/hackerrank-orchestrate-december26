@@ -1,0 +1,172 @@
+{
+ "case_id": "case_440",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 8360,
+   "cached_input": 2001,
+   "output": 203,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 8360,
+  "cached_input": 2001,
+  "output": 203,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00302,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": true,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Book at most one complete block at its signed amount.",
+   "No partial blocks.",
+   "Round the projected count down to a whole outcome."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3278,
+    "output": 33,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_440\", \"campaign_id\": \"campaign_06\", \"question\": \"The Dallas–Fort Worth AT&T team has competing activation windows and wants the higher completed-household count for this booking. Use the fixed quotes from the live account note and check the transfer failure rate. Count one eligible household after four lines are active and required number transfers settle within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-03-13\", \"decision_deadline\": \"2026-03-17\", \"budget_usd\": 145, \"objective\": \"max_confirmed_outcomes\", \"success_event\": \"four_distinct_lines_active_and_ports_complete\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": 1, \"whole_block"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_556\", \"allocation_usd\": 138, \"rank\": 1, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 7, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_28\", \"scope_id\": \"scope_556\", \"reason\": \"max_bookings_1_reached\"}], \"blocked\": [], \"rules_applied\": {\"max_allocations\": \"1\", \"whole_blocks_only\": \"True\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_556\"}, \"spend_usd\": 447.08, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 88, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"unit\": \"percent\", \"value\": 7.69, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 36, \"denominator\": 468}, \"projection\": {\"block_usd\": 65, \"projected_outcomes\": 12, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"65 / 447.08 x 88 = 12.794, rounded down to 12\"}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1160\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_710\", \"max_spend_usd\": 65.0, \"effective_on\": \"2026-03-12\", \"reason\": \"Signed indivisible booking for the next flight: $65 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2424\"], \"secondary\": [\"secondary-report_1229\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5082,
+    "output": 170,
+    "thinking": 0,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_556",
+        "ad_variant_id": "ad_29",
+        "allocation_usd": 138
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_1161",
+        "detail": "ad_29 projected outcomes 19 with budget 138"
+       }
+      ],
+      "comparisons": [],
+      "rationale": "Booked ad_29 in scope_556 for USD 138, yielding 19 projected outcomes as proposed by the allocation engine, satisfying all limits and constraints. ad_28 was skipped because max_bookings of 1 was already reached by ad_29 (which had a higher outcome count of 19 vs 12)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_556",
+      "ad_variant_id": "ad_29",
+      "allocation_usd": 138
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1161",
+      "detail": "ad_29 projected outcomes 19 with budget 138"
+     }
+    ],
+    "comparisons": [],
+    "rationale": "Booked ad_29 in scope_556 for USD 138, yielding 19 projected outcomes as proposed by the allocation engine, satisfying all limits and constraints. ad_28 was skipped because max_bookings of 1 was already reached by ad_29 (which had a higher outcome count of 19 vs 12)."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_440",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_556\"},\"allocation_usd\":138}]",
+  "unallocated_budget_usd": "7",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_556\"},\"spend_usd\":447.08,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":36,\"denominator\":468},\"projection\":{\"block_usd\":65,\"projected_outcomes\":12,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"65 / 447.08 x 88 = 12.794, rounded down to 12\"}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_556\"},\"spend_usd\":447.08,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.46,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":268},\"projection\":{\"block_usd\":138,\"projected_outcomes\":19,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"138 / 447.08 x 64 = 19.755, rounded down to 19\"}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_440\",\"detail\":\"Budget $145; objective max_confirmed_outcomes; number_transfer_failure_rate <= 10%; evidence cutoff 2026-03-13.\"},{\"source_id\":\"scope_556\",\"detail\":\"Eligible scope in Dallas–Fort Worth (Shoppers checking whether all four phones can switch together); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2424\",\"detail\":\"ad_28 in Dallas–Fort Worth: 88 four_distinct_lines_active_and_ports_complete (reported 2026-03-10).\"},{\"source_id\":\"secondary-report_1229\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 36 of 468 over 3 days.\"},{\"source_id\":\"ad-limit_710\",\"detail\":\"ad_28 in Dallas–Fort Worth limited to $65 from 2026-03-12: Signed indivisible booking for the next flight: $65 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_2426\",\"detail\":\"ad_29 in Dallas–Fort Worth: 64 four_distinct_lines_active_and_ports_complete (reported 2026-03-10).\"},{\"source_id\":\"secondary-report_1230\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 20 of 268 over 3 days.\"},{\"source_id\":\"ad-limit_712\",\"detail\":\"ad_29 in Dallas–Fort Worth limited to $138 from 2026-03-12: Signed indivisible booking for the next flight: $138 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"delivery_1161\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2026-02-27: $447.08 spent, 32,624 impressions, 1,121 clicks.\"}]",
+  "rationale": "Booked ad_29 in scope_556 for USD 138, yielding 19 projected outcomes as proposed by the allocation engine, satisfying all limits and constraints. ad_28 was skipped because max_bookings of 1 was already reached by ad_29 (which had a higher outcome count of 19 vs 12)."
+ }
+}

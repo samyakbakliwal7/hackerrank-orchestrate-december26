@@ -1,0 +1,198 @@
+{
+ "case_id": "case_323",
+ "setup": "D",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11600,
+  "cached_input": 1995,
+  "output": 362,
+  "thinking": 508,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00566,
+ "seconds": 3.6,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3085,
+    "output": 23,
+    "thinking": 68,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_490\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_490\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_490\"}, \"spend_usd\": 111.83, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.6, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 9.3, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 129}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1061\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2200\"], \"secondary\": [\"secondary-report_1130\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_490\"}, \"spend_usd\": 111.83, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 9.62, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 10, \"denominator\": 104}, \"eligible_scope\": true, \"fundable\": true, \"blocke"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3977,
+    "output": 23,
+    "thinking": 184,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1062"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1062"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1062\", \"ad_id\": \"ad_05\", \"scope_id\": \"scope_490\", \"delivery_date\": \"2026-01-18\", \"impressions\": 7798, \"clicks\": 333, \"interactions\": 360, \"video_starts\": null, \"spend_usd\": 111.83}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2198\", \"event\": \"kit_request_started\", \"stage\": \"funnel\", \"count\": 104, \"reported_on\": \"2026-01-19\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2199\", \"event\": \"confirmed_eligible_kit_request\", \"stage\": \"outcome\", \"count\": 17, \"reported_on\": \"2026-01-26\", \"settles_on\": null, \"measurement_definition\": \"Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1131\", \"metric\": \"kit_eligibility_rejection_rate\", \"numerator\": 10, \"denominator\": 104, \"window_days\": 3, \"reported_on\": \"2026-01-21\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4538,
+    "output": 316,
+    "thinking": 256,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 120,
+        "scope_id": "scope_490",
+        "ad_variant_id": "ad_05",
+        "ad_allocation_usd": 120
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_05 achieved 17 confirmed eligible kit requests on scope_490",
+        "source_id": "outcome-report_2199"
+       },
+       {
+        "detail": "ad_05 had a kit eligibility rejection rate of 9.62% (numerator 10, denominator 104) meeting the <= 12% limit",
+        "source_id": "secondary-report_1131"
+       },
+       {
+        "detail": "ad_05 delivery 1062 spent $111.83 with cost per outcome of $6.58",
+        "source_id": "delivery_1062"
+       }
+      ],
+      "comparisons": [],
+      "creative_recommendations": [],
+      "rationale": "Ad 05 gets the $120 budget on scope_490 because it delivered 17 confirmed eligible wall-anchoring kit requests at an efficient cost per outcome of $6.58, with a secondary kit eligibility rejection rate of 9.62% which meets the <= 12% limit. Ad 01 was skipped due to lack of budget room and higher cost per outcome ($8.60).",
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 120,
+      "scope_id": "scope_490",
+      "ad_variant_id": "ad_05",
+      "ad_allocation_usd": 120
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_05 achieved 17 confirmed eligible kit requests on scope_490",
+      "source_id": "outcome-report_2199"
+     },
+     {
+      "detail": "ad_05 had a kit eligibility rejection rate of 9.62% (numerator 10, denominator 104) meeting the <= 12% limit",
+      "source_id": "secondary-report_1131"
+     },
+     {
+      "detail": "ad_05 delivery 1062 spent $111.83 with cost per outcome of $6.58",
+      "source_id": "delivery_1062"
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "rationale": "Ad 05 gets the $120 budget on scope_490 because it delivered 17 confirmed eligible wall-anchoring kit requests at an efficient cost per outcome of $6.58, with a secondary kit eligibility rejection rate of 9.62% which meets the <= 12% limit. Ad 01 was skipped due to lack of budget room and higher cost per outcome ($8.60).",
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_323",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_490\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_490\"},\"spend_usd\":111.83,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.3,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":129}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_490\"},\"spend_usd\":111.83,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.62,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":10,\"denominator\":104}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_323\",\"detail\":\"Budget $120; objective cost_per_outcome; kit_eligibility_rejection_rate <= 12%; evidence cutoff 2026-01-29.\"},{\"source_id\":\"scope_490\",\"detail\":\"Eligible scope in New York City (eligible dresser owners); spend cap $120.\"},{\"source_id\":\"outcome-report_2200\",\"detail\":\"ad_01 in New York City: 13 confirmed_eligible_kit_request (reported 2026-01-28).\"},{\"source_id\":\"secondary-report_1130\",\"detail\":\"ad_01 in New York City: kit_eligibility_rejection_rate 12 of 129 over 3 days.\"},{\"source_id\":\"outcome-report_2199\",\"detail\":\"ad_05 in New York City: 17 confirmed_eligible_kit_request (reported 2026-01-26).\"},{\"source_id\":\"secondary-report_1131\",\"detail\":\"ad_05 in New York City: kit_eligibility_rejection_rate 10 of 104 over 3 days.\"},{\"source_id\":\"delivery_1062\",\"detail\":\"ad_05 ran in New York City on 2026-01-18: $111.83 spent, 7,798 impressions, 333 clicks.\"}]",
+  "rationale": "Ad 05 gets the $120 budget on scope_490 because it delivered 17 confirmed eligible wall-anchoring kit requests at an efficient cost per outcome of $6.58, with a secondary kit eligibility rejection rate of 9.62% which meets the <= 12% limit. Ad 01 was skipped due to lack of budget room and higher cost per outcome ($8.60)."
+ }
+}

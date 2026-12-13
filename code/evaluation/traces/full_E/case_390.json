@@ -1,0 +1,197 @@
+{
+ "case_id": "case_390",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11303,
+   "cached_input": 1991,
+   "output": 335,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11303,
+  "cached_input": 1991,
+  "output": 335,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00423,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 9,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 9 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3198,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_529\", \"allocation_usd\": 75, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 75, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_529\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"9\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_529\"}, \"spend_usd\": 82.11, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"unit\": \"percent\", \"value\": 7.14, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 42}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1119\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2333\"], \"secondary\": [\"secondary-report_1188\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_529\"}, \"spend_usd\": 82.11, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 50}, "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3871,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1120"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1120"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1120\", \"ad_id\": \"ad_118\", \"scope_id\": \"scope_529\", \"delivery_date\": \"2026-07-03\", \"impressions\": 5299, \"clicks\": 171, \"interactions\": 231, \"video_starts\": 1794, \"spend_usd\": 82.11}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2331\", \"event\": \"soundgear_order_placed\", \"stage\": \"funnel\", \"count\": 50, \"reported_on\": \"2026-07-04\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2332\", \"event\": \"retained_eligible_soundgear_clips_order\", \"stage\": \"outcome\", \"count\": 11, \"reported_on\": \"2026-07-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1189\", \"metric\": \"eligible_soundgear_clips_return_rate\", \"numerator\": 4, \"denominator\": 50, \"window_days\": 7, \"reported_on\": \"2026-07-10\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4234,
+    "output": 289,
+    "thinking": 0,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2332",
+        "detail": "ad_118 has 11 qualifying outcomes, meeting the requirement of at least 9 confirmed outcomes, with a cost per outcome of $7.46 and a return rate of 8.0% (meeting the <= 10% limit)"
+       },
+       {
+        "source_id": "outcome-report_2333",
+        "detail": "ad_117 is blocked due to primary pending and below min outcomes (only 3 outcomes), leaving $75 unallocated out of the $150 budget"
+       }
+      ],
+      "rationale": "We funded ad_118 with $75 because it achieved 11 qualifying outcomes (exceeding the required 9) with a cost per outcome of $7.46 and a confirmed return rate of 8.0%, which is within the 10% secondary limit. Alternative ad_117 was not funded because its primary status is pending and it has fewer than 9 outcomes. $75 remains unallocated due to the ad limit ceiling.",
+      "allocations": [
+       {
+        "allocation_usd": 75,
+        "ad_variant_id": "ad_118",
+        "scope_id": "scope_529"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2332",
+      "detail": "ad_118 has 11 qualifying outcomes, meeting the requirement of at least 9 confirmed outcomes, with a cost per outcome of $7.46 and a return rate of 8.0% (meeting the <= 10% limit)"
+     },
+     {
+      "source_id": "outcome-report_2333",
+      "detail": "ad_117 is blocked due to primary pending and below min outcomes (only 3 outcomes), leaving $75 unallocated out of the $150 budget"
+     }
+    ],
+    "rationale": "We funded ad_118 with $75 because it achieved 11 qualifying outcomes (exceeding the required 9) with a cost per outcome of $7.46 and a confirmed return rate of 8.0%, which is within the 10% secondary limit. Alternative ad_117 was not funded because its primary status is pending and it has fewer than 9 outcomes. $75 remains unallocated due to the ad limit ceiling.",
+    "allocations": [
+     {
+      "allocation_usd": 75,
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_529"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_390",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"allocation_usd\":75}]",
+  "unallocated_budget_usd": "75",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":42}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":50}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_390\",\"detail\":\"Budget $150; objective cost_per_outcome; eligible_soundgear_clips_return_rate <= 10%; evidence cutoff 2026-07-14.\"},{\"source_id\":\"scope_529\",\"detail\":\"Eligible scope in California (JBL shoppers who opened the clips fit guide); spend cap $150.\"},{\"source_id\":\"outcome-report_2333\",\"detail\":\"ad_117 in California: retained_eligible_soundgear_clips_order pending; settles 2026-07-18.\"},{\"source_id\":\"secondary-report_1188\",\"detail\":\"ad_117 in California: eligible_soundgear_clips_return_rate 3 of 42 over 7 days.\"},{\"source_id\":\"outcome-report_2332\",\"detail\":\"ad_118 in California: 11 retained_eligible_soundgear_clips_order (reported 2026-07-10).\"},{\"source_id\":\"secondary-report_1189\",\"detail\":\"ad_118 in California: eligible_soundgear_clips_return_rate 4 of 50 over 7 days.\"},{\"source_id\":\"ad-limit_107\",\"detail\":\"ad_118 in California limited to $75 from 2026-07-13: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1120\",\"detail\":\"ad_118 ran in California on 2026-07-03: $82.11 spent, 5,299 impressions, 171 clicks.\"}]",
+  "rationale": "We funded ad_118 with $75 because it achieved 11 qualifying outcomes (exceeding the required 9) with a cost per outcome of $7.46 and a confirmed return rate of 8.0%, which is within the 10% secondary limit. Alternative ad_117 was not funded because its primary status is pending and it has fewer than 9 outcomes. $75 remains unallocated due to the ad limit ceiling."
+ }
+}

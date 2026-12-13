@@ -1,0 +1,304 @@
+{
+ "case_id": "case_570",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20835,
+   "cached_input": 5997,
+   "output": 490,
+   "thinking": 1113
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 20835,
+  "cached_input": 5997,
+  "output": 490,
+  "thinking": 1113,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01026,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "placement_fit",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3191,
+    "output": 43,
+    "thinking": 164,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_1335\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_1335\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1335\"}, \"spend_usd\": 732.08, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.04, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 6.52, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 21, \"denominator\": 322}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2313\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_632\", \"max_spend_usd\": 130.0, \"effective_on\": \"2026-06-03\", \"reason\": \"Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4859\"], \"secondary\": [\"secondary-report_2330\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_1335\"}, \"spend_usd\": 732.08, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.04, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sev"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_570\", \"campaign_id\": \"campaign_03\", \"question\": \"Can we fill Seattle’s pickup placement without commissioning a new asset? Confirm which current version meets the signed placement note, even if the other version has more creative evidence. Suggest one wording change if we test this placement later. Count one first fulfilled paid app order per attributed new install.\", \"as_of\": \"2026-06-04\", \"decision_deadline\": \"2026-06-06\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_fulfilled_attributed_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"placement_fit\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/starbucks.md\", \"text\": \"# Starbucks · From ad click to first app order\\n\\n- **Campaign ID** `campaign_03`\\n\\n## What the campai"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1335\", \"eligible\": true, \"max_spend_usd\": 130.0, \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"iPhone users looking for coffee they can order ahead\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_12\", \"ad_13\"]}, {\"scope_id\": \"scope_1336\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Boston\", \"audience\": \"iPhone users looking for coffee they can order ahead\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_146\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5114,
+    "output": 42,
+    "thinking": 56,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_12"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_12\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [], \"media\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A vertical video advertisement showcasing Starbucks Rewards. A smiling woman receives a green iced beverage, followed by shots of a person holding a smartphone and car keys to order ahead in the app, a close-up of coffee with milk swirling, and app interface screens showing pickup times.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks Rewards app ordering and iced beverage\", \"call_to_action_shown\": \"Order ahead in the app / "
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5723,
+    "output": 72,
+    "thinking": 423,
+    "cached_input": 1997
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_12",
+      "scope_id": "scope_1335"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1335",
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_12",
+    "scope_id": "scope_1335"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_631\", \"ad_id\": \"ad_12\", \"scope_id\": \"scope_1335\", \"max_spend_usd\": 130.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-31\", \"reported_on\": \"2026-05-31\", \"in_force\": false, \"reason\": \"The preliminary quote assumed a motion placement that would show the app selector.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": false, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_632\", \"ad_id\": \"ad_12\", \"scope_id\": \"scope_1335\", \"max_spend_usd\": 130.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-03\", \"reported_on\": \"2026-06-03\", \"in_force\": true, \"reason\": \"Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1335",
+    "ad_id": "ad_13"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_634\", \"ad_id\": \"ad_13\", \"scope_id\": \"scope_1335\", \"max_spend_usd\": 130.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-31\", \"reported_on\": \"2026-05-31\", \"in_force\": false, \"reason\": \"The preliminary quote assumed a motion placement that would show the app selector.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": false, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_635\", \"ad_id\": \"ad_13\", \"scope_id\": \"scope_1335\", \"max_spend_usd\": 130.0, \"remaining_capacity\": null, \"effective_on\": \"2026-06-03\", \"reported_on\": \"2026-06-03\", \"in_force\": true, \"reason\": \"Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6807,
+    "output": 333,
+    "thinking": 470,
+    "cached_input": 4000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Change copy to emphasize immediate convenience: 'Need a quick coffee break? Order ahead in the Starbucks app and choose your pickup time.'",
+        "reason": "Improves engagement and clarity for the caption-only placement without adding prohibited media.",
+        "ad_variant_id": "ad_12",
+        "source_id": "ad_12",
+        "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+        "element": "ad_copy"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_12",
+        "allocation_usd": 130,
+        "scope_id": "scope_1335"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_632",
+        "detail": "Inventory confirmed a caption-only placement for ad_12 with no attached image or video."
+       },
+       {
+        "detail": "ad_12 is allocated USD 130 on scope_1335 meeting the placement note.",
+        "source_id": "delivery_2313"
+       }
+      ],
+      "rationale": "We can fill Seattle's pickup placement without commissioning a new asset by funding ad_12 with USD 130. Ad_12 meets the signed placement note (ad-limit_632) requiring a caption-only format with no attached image or video, whereas ad_13 incorrectly included video media."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Change copy to emphasize immediate convenience: 'Need a quick coffee break? Order ahead in the Starbucks app and choose your pickup time.'",
+      "reason": "Improves engagement and clarity for the caption-only placement without adding prohibited media.",
+      "ad_variant_id": "ad_12",
+      "source_id": "ad_12",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "element": "ad_copy"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_12",
+      "allocation_usd": 130,
+      "scope_id": "scope_1335"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_632",
+      "detail": "Inventory confirmed a caption-only placement for ad_12 with no attached image or video."
+     },
+     {
+      "detail": "ad_12 is allocated USD 130 on scope_1335 meeting the placement note.",
+      "source_id": "delivery_2313"
+     }
+    ],
+    "rationale": "We can fill Seattle's pickup placement without commissioning a new asset by funding ad_12 with USD 130. Ad_12 meets the signed placement note (ad-limit_632) requiring a caption-only format with no attached image or video, whereas ad_13 incorrectly included video media."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_570",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1335\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1335\"},\"spend_usd\":732.08,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.04,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":21,\"denominator\":322}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1335\"},\"spend_usd\":732.08,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.04,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.84,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":306}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_12\",\"element\":\"ad_copy\",\"proposed_change\":\"Change copy to emphasize immediate convenience: 'Need a quick coffee break? Order ahead in the Starbucks app and choose your pickup time.'\",\"reference\":\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\"reason\":\"Improves engagement and clarity for the caption-only placement without adding prohibited media.\",\"source_id\":\"ad_12\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_570\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-04.\"},{\"source_id\":\"scope_1335\",\"detail\":\"Eligible scope in Seattle (iPhone users looking for coffee they can order ahead); spend cap $130.\"},{\"source_id\":\"outcome-report_4859\",\"detail\":\"ad_12 in Seattle: 104 first_fulfilled_attributed_app_order (reported 2026-04-23).\"},{\"source_id\":\"secondary-report_2330\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 21 of 322 over 7 days.\"},{\"source_id\":\"ad-limit_632\",\"detail\":\"ad_12 in Seattle limited to $130 from 2026-06-03: Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\"},{\"source_id\":\"outcome-report_4857\",\"detail\":\"ad_13 in Seattle: 104 first_fulfilled_attributed_app_order (reported 2026-04-23).\"},{\"source_id\":\"secondary-report_2329\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 24 of 306 over 7 days.\"},{\"source_id\":\"ad-limit_635\",\"detail\":\"ad_13 in Seattle limited to $130 from 2026-06-03: Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\"},{\"source_id\":\"delivery_2313\",\"detail\":\"ad_12 ran in Seattle on 2026-04-19: $732.08 spent, 56,746 impressions, 1,266 clicks.\"},{\"source_id\":\"ad_12\",\"detail\":\"Creative reference: On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"}]",
+  "rationale": "We can fill Seattle's pickup placement without commissioning a new asset by funding ad_12 with USD 130. Ad_12 meets the signed placement note (ad-limit_632) requiring a caption-only format with no attached image or video, whereas ad_13 incorrectly included video media."
+ }
+}

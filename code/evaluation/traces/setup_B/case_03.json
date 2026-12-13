@@ -1,0 +1,236 @@
+{
+ "case_id": "case_03",
+ "setup": "B",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "easy",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19599,
+  "cached_input": 8942,
+  "output": 566,
+  "thinking": 854,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02731,
+ "seconds": 14.2,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3136,
+    "output": 28,
+    "thinking": 26,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_06\", \"scope_id\": \"scope_76\", \"allocation_usd\": 73, \"rank\": 1, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 112, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_07\", \"scope_id\": \"scope_76\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_08\", \"scope_id\": \"scope_76\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_76\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_76\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_06\", \"scope_id\": \"scope_115\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_07\", \"scope_id\": \"scope_115\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_08\", \"scope_id\": \"scope_115\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_115\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_115\", \"blockers\": [\"scope_cap_zero\", \"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_06\", \"scope\": {\"scope_id\": \"scope_50\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 20, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 4.76, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 21}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\"], \"delivery_ids\": [\"delivery_33\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_66\"], \"secondary\": [\"secondary-report_37\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_07\", \"scope\": {\"scope_id\": \"scope_50\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 17, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 18}, \"eligible_scope\": false, \"fundable\": false,"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7854,
+    "output": 40,
+    "thinking": 161,
+    "cached_input": 3137
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "max_count_within_limit",
+      "a": 23
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_50\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"eligible holiday gift shoppers\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_06\", \"ad_07\", \"ad_08\", \"ad_09\", \"ad_11\"]}, {\"scope_id\": \"scope_76\", \"eligible\": true, \"max_spend_usd\": 73.0, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"eligible holiday gift shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_06\", \"ad_07\", \"ad_08\", \"ad_09\", \"ad_11\"]}, {\"scope_id\": \"scope_111\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"eligible holiday gift shoppers\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_06\", \"ad_07\", \"ad_08\", \"ad_09\", \"ad_11\"]}, {\"scope_id\": \"scope_115\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"eligible holiday gift shop"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "max_count_within_limit",
+    "a": 23
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"max_count_within_limit\", \"value\": 1.0, \"exact\": \"1\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 8609,
+    "output": 498,
+    "thinking": 667,
+    "cached_input": 5805
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "scope_76",
+        "detail": "Chicago Facebook Feed scope, eligible, max_spend_usd 73"
+       },
+       {
+        "source_id": "scope_115",
+        "detail": "Twin Cities Facebook Feed scope, eligible, max_spend_usd 0"
+       },
+       {
+        "detail": "ad_06 in scope_76 (delivery_36): 15 qualifying outcomes",
+        "source_id": "outcome-report_72"
+       },
+       {
+        "source_id": "secondary-report_40",
+        "detail": "ad_06 in scope_76 (delivery_36): 1 late order out of 24 (4.17% <= 6%)"
+       },
+       {
+        "source_id": "outcome-report_70",
+        "detail": "ad_08 in scope_76 (delivery_35): 19 qualifying outcomes"
+       },
+       {
+        "detail": "ad_08 in scope_76 (delivery_35): 4 late orders out of 23 (17.39% > 6%); max tolerable is 1",
+        "source_id": "secondary-report_39"
+       },
+       {
+        "source_id": "secondary-report_41",
+        "detail": "ad_11 in scope_76 (delivery_37): secondary report pending (denominator 14)"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_76",
+        "allocation_usd": 73,
+        "ad_variant_id": "ad_06"
+       }
+      ],
+      "rationale": "Fund ad_06 in Chicago (scope_76) for $73 (scope cap), the only eligible option meeting the 6% late-fulfillment limit (15 outcomes; 1/24 = 4.17% late). Other Chicago creatives failed the 6% limit (ad_08: 19 outcomes, 4/23 = 17.39%, max 1 late order tolerable; ad_07: 16.67%; ad_09: 10%) or are pending (ad_11). Twin Cities (scope_115) has a $0 spend cap, leaving $112 unallocated."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "scope_76",
+      "detail": "Chicago Facebook Feed scope, eligible, max_spend_usd 73"
+     },
+     {
+      "source_id": "scope_115",
+      "detail": "Twin Cities Facebook Feed scope, eligible, max_spend_usd 0"
+     },
+     {
+      "detail": "ad_06 in scope_76 (delivery_36): 15 qualifying outcomes",
+      "source_id": "outcome-report_72"
+     },
+     {
+      "source_id": "secondary-report_40",
+      "detail": "ad_06 in scope_76 (delivery_36): 1 late order out of 24 (4.17% <= 6%)"
+     },
+     {
+      "source_id": "outcome-report_70",
+      "detail": "ad_08 in scope_76 (delivery_35): 19 qualifying outcomes"
+     },
+     {
+      "detail": "ad_08 in scope_76 (delivery_35): 4 late orders out of 23 (17.39% > 6%); max tolerable is 1",
+      "source_id": "secondary-report_39"
+     },
+     {
+      "source_id": "secondary-report_41",
+      "detail": "ad_11 in scope_76 (delivery_37): secondary report pending (denominator 14)"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_76",
+      "allocation_usd": 73,
+      "ad_variant_id": "ad_06"
+     }
+    ],
+    "rationale": "Fund ad_06 in Chicago (scope_76) for $73 (scope cap), the only eligible option meeting the 6% late-fulfillment limit (15 outcomes; 1/24 = 4.17% late). Other Chicago creatives failed the 6% limit (ad_08: 19 outcomes, 4/23 = 17.39%, max 1 late order tolerable; ad_07: 16.67%; ad_09: 10%) or are pending (ad_11). Twin Cities (scope_115) has a $0 spend cap, leaving $112 unallocated."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_03",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_06\",\"scope\":{\"scope_id\":\"scope_76\"},\"allocation_usd\":73}]",
+  "unallocated_budget_usd": "112",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_06\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":4.17,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":24}},{\"ad_variant_id\":\"ad_07\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64,\"qualifying_outcomes\":5,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":16.67,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":6}},{\"ad_variant_id\":\"ad_08\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":17.39,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":4,\"denominator\":23}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":10}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_76\"},\"spend_usd\":64,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":14}},{\"ad_variant_id\":\"ad_06\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":15}},{\"ad_variant_id\":\"ad_07\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":14.29,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":7}},{\"ad_variant_id\":\"ad_08\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":19.05,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":4,\"denominator\":21}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":11.11,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":9}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_115\"},\"spend_usd\":64,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":12}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_03\",\"detail\":\"Budget $185; objective max_confirmed_outcomes; late_gift_fulfillment_rate <= 6%; evidence cutoff 2026-12-11.\"},{\"source_id\":\"scope_76\",\"detail\":\"Eligible scope in Chicago (eligible holiday gift shoppers); spend cap $73.\"},{\"source_id\":\"scope_115\",\"detail\":\"Eligible scope in Twin Cities (eligible holiday gift shoppers); spend cap $0.\"},{\"source_id\":\"outcome-report_72\",\"detail\":\"ad_06 in Chicago: 15 net_fulfilled_featured_apple_unit (reported 2026-12-04).\"},{\"source_id\":\"secondary-report_40\",\"detail\":\"ad_06 in Chicago: late_gift_fulfillment_rate 1 of 24 over 3 days.\"},{\"source_id\":\"outcome-report_78\",\"detail\":\"ad_07 in Chicago: 5 net_fulfilled_featured_apple_unit (reported 2026-12-03).\"},{\"source_id\":\"secondary-report_44\",\"detail\":\"ad_07 in Chicago: late_gift_fulfillment_rate 1 of 6 over 3 days.\"},{\"source_id\":\"outcome-report_70\",\"detail\":\"ad_08 in Chicago: 19 net_fulfilled_featured_apple_unit (reported 2026-12-05).\"},{\"source_id\":\"secondary-report_39\",\"detail\":\"ad_08 in Chicago: late_gift_fulfillment_rate 4 of 23 over 3 days.\"},{\"source_id\":\"outcome-report_76\",\"detail\":\"ad_09 in Chicago: 9 net_fulfilled_featured_apple_unit (reported 2026-12-04).\"},{\"source_id\":\"secondary-report_43\",\"detail\":\"ad_09 in Chicago: late_gift_fulfillment_rate 1 of 10 over 3 days.\"},{\"source_id\":\"outcome-report_74\",\"detail\":\"ad_11 in Chicago: 13 net_fulfilled_featured_apple_unit (reported 2026-12-05).\"},{\"source_id\":\"secondary-report_41\",\"detail\":\"ad_11 in Chicago: late_gift_fulfillment_rate pending; settles 2026-12-12.\"},{\"source_id\":\"outcome-report_52\",\"detail\":\"ad_06 in Twin Cities: 14 net_fulfilled_featured_apple_unit (reported 2026-12-03).\"},{\"source_id\":\"secondary-report_29\",\"detail\":\"ad_06 in Twin Cities: late_gift_fulfillment_rate 1 of 15 over 3 days.\"},{\"source_id\":\"outcome-report_58\",\"detail\":\"ad_07 in Twin Cities: 6 net_fulfilled_featured_apple_unit (reported 2026-12-03).\"},{\"source_id\":\"secondary-report_33\",\"detail\":\"ad_07 in Twin Cities: late_gift_fulfillment_rate 1 of 7 over 3 days.\"},{\"source_id\":\"outcome-report_50\",\"detail\":\"ad_08 in Twin Cities: 17 net_fulfilled_featured_apple_unit (reported 2026-12-03).\"},{\"source_id\":\"secondary-report_28\",\"detail\":\"ad_08 in Twin Cities: late_gift_fulfillment_rate 4 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_56\",\"detail\":\"ad_09 in Twin Cities: 8 net_fulfilled_featured_apple_unit (reported 2026-12-03).\"},{\"source_id\":\"secondary-report_32\",\"detail\":\"ad_09 in Twin Cities: late_gift_fulfillment_rate 1 of 9 over 3 days.\"},{\"source_id\":\"outcome-report_54\",\"detail\":\"ad_11 in Twin Cities: 11 net_fulfilled_featured_apple_unit (reported 2026-12-04).\"},{\"source_id\":\"secondary-report_30\",\"detail\":\"ad_11 in Twin Cities: late_gift_fulfillment_rate pending; settles 2026-12-12.\"},{\"source_id\":\"delivery_36\",\"detail\":\"ad_06 ran in Chicago on 2026-11-29: $64 spent, 7,263 impressions, 71 clicks.\"}]",
+  "rationale": "Fund ad_06 in Chicago (scope_76) for $73 (scope cap), the only eligible option meeting the 6% late-fulfillment limit (15 outcomes; 1/24 = 4.17% late). Other Chicago creatives failed the 6% limit (ad_08: 19 outcomes, 4/23 = 17.39%, max 1 late order tolerable; ad_07: 16.67%; ad_09: 10%) or are pending (ad_11). Twin Cities (scope_115) has a $0 spend cap, leaving $112 unallocated."
+ }
+}

@@ -1,0 +1,563 @@
+{
+ "case_id": "case_302",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 38193,
+   "cached_input": 20103,
+   "output": 1795,
+   "thinking": 1853
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 10,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 38193,
+  "cached_input": 20103,
+  "output": 1795,
+  "thinking": 1853,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02058,
+ "seconds": 10.3,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3685,
+    "output": 44,
+    "thinking": 85,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_302\", \"campaign_id\": \"campaign_25\", \"question\": \"Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.\", \"as_of\": \"2026-07-17\", \"decision_deadline\": \"2026-07-20\", \"budget_usd\": 150, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_eligible_soundgear_clips_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_soundgear_clips_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/jbl.md\", \"text\": \"# JBL · Sell Soundgear Clips for everyday plans\\n\\n- **Campaign ID** `campaign_25`\\n\\n## What the campaign is about\\n\\nSell JBL Soundgear Clips to adults shopping for"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_302\", \"arms\": {\"arm_01\": [\"delivery_678\"], \"arm_02\": [\"delivery_679\"]}, \"reported_on\": \"2026-07-15\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_229\"}, \"spend_usd\": 896.07, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.67, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"unit\": \"percent\", \"value\": 9.32, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 55, \"denominator\": 590}, \"option_id\": \"ad_117@scope_229\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_678\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1412\"], \"secondary\": [\"secondary-report_773\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_181\", \"scope\": {\"scope_id\": \"scope_229\"}, \"spend_usd\": 896.07, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.1, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 721}, \""
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_229\", \"eligible\": true, \"max_spend_usd\": 150.0, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Shoppers comparing open-ear clips for daily use\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_117\", \"ad_181\"]}, {\"scope_id\": \"scope_230\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Florida\", \"audience\": \"Shoppers comparing open-ear clips for daily use\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_118\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5260,
+    "output": 114,
+    "thinking": 59,
+    "cached_input": 2000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_302"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_678"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_679"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_117"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_181"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_302"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_302\", \"reported_on\": \"2026-07-15\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_678\"], \"pooled\": false, \"ad_id\": \"ad_117\", \"scope_ids\": [\"scope_229\"], \"assignment_method\": \"Arm A drew its control group at random from “Shoppers comparing open-ear clips for daily use”. JBL ran this ad in California on 2026-07-03.\", \"changed_element\": \"This is the JBL control in California. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL control ran on Instagram feed in California on 2026-07-03.\", \"spend_usd\": 896.07, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.67, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 9.32, \"status\": \"confirmed\", \"numerator\": 55, \"denominator\": 590, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"sourc"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_678"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_678\", \"ad_id\": \"ad_117\", \"scope_id\": \"scope_229\", \"delivery_date\": \"2026-07-03\", \"impressions\": 45805, \"clicks\": 2058, \"interactions\": 2685, \"video_starts\": 4788, \"spend_usd\": 896.07}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1411\", \"event\": \"soundgear_order_placed\", \"stage\": \"funnel\", \"count\": 642, \"reported_on\": \"2026-07-07\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1412\", \"event\": \"retained_eligible_soundgear_clips_order\", \"stage\": \"outcome\", \"count\": 84, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_773\", \"metric\": \"eligible_soundgear_clips_return_rate\", \"numerator\": 55, \"denominator\": 590, \"window_days\": 7, \"reported_on\": \"2026-07-16\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_679"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_679\", \"ad_id\": \"ad_181\", \"scope_id\": \"scope_229\", \"delivery_date\": \"2026-07-03\", \"impressions\": 45805, \"clicks\": 2503, \"interactions\": 2889, \"video_starts\": 5089, \"spend_usd\": 896.07}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1413\", \"event\": \"soundgear_order_placed\", \"stage\": \"funnel\", \"count\": 744, \"reported_on\": \"2026-07-07\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1414\", \"event\": \"retained_eligible_soundgear_clips_order\", \"stage\": \"outcome\", \"count\": 147, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_774\", \"metric\": \"eligible_soundgear_clips_return_rate\", \"numerator\": null, \"denominator\": 721, \"window_days\": 7, \"reported_on\": \"2026-07-16\", \"settles_on\": \"2026-07-21\", \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_117"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_117\", \"brand\": \"JBL\", \"ad_source\": \"campaign\", \"ad_copy\": \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\", \"cta\": \"Shop now\", \"media_paths\": [\"media/jbl/soundgear-sisters-getaway-1148597707925628.mp4\"], \"media\": [{\"media_path\": \"media/jbl/soundgear-sisters-getaway-1148597707925628.mp4\", \"media_type\": \"video\", \"scene\": \"A video featuring two sisters traveling together, doing a 5K run in Salt Lake City, attending a music festival, and using JBL Soundgear Clips.\", \"on_screen_text\": [\"Being a long distance sister is not for the weak\", \"actually be illegal\", \"ask her to do\", \"things with me\", \"know I'm bringing\", \"Soundgear Clips because\", \"road trip with the sister\", \"let's go to Salt Lake City\", \"and do a 5K\", \"music festival after\", \"And she was like\", \"okay\", \"She also cooked\", \"with this hairstyle\", \"stuff like this more?\", \"I feel like I'm\", \"so basic with my hair\", \"But JBL actually\", \"had an activation\", \"which was so\", \"We literally just\", \"played and quite literally\", \"danced the night away\", \"And then the next day\", \"I was terrified\", \"because my sister is\", \"really good\", \"and I'm definitely\", \"a beginner\", \"but"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_181"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_181\", \"brand\": \"JBL\", \"ad_source\": \"campaign\", \"ad_copy\": \"See how the clip sits around your ear before choosing a pair.\\nCurious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\", \"cta\": \"Shop now\", \"media_paths\": [\"media/jbl/soundgear-sisters-getaway-1148597707925628.mp4\"], \"media\": [{\"media_path\": \"media/jbl/soundgear-sisters-getaway-1148597707925628.mp4\", \"media_type\": \"video\", \"scene\": \"A video featuring two sisters traveling together, doing a 5K run in Salt Lake City, attending a music festival, and using JBL Soundgear Clips.\", \"on_screen_text\": [\"Being a long distance sister is not for the weak\", \"actually be illegal\", \"ask her to do\", \"things with me\", \"know I'm bringing\", \"Soundgear Clips because\", \"road trip with the sister\", \"let's go to Salt Lake City\", \"and do a 5K\", \"music festival after\", \"And she was like\", \"okay\", \"She also cooked\", \"with this hairstyle\", \"stuff like this more?\", \"I feel like I'm\", \"so basic with my hair\", \"But JBL actually\", \"had an activation\", \"which was so\", \"We literally just\", \"played and quite literally\", \"danced the night away\", \"And then the next day\", \"I was terrified\", \"because my sist"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8713,
+    "output": 26,
+    "thinking": 522,
+    "cached_input": 4018
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_117@scope_229"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_117@scope_229"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_117@scope_229\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_229\", \"allocation_usd\": 150, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9347,
+    "output": 803,
+    "thinking": 973,
+    "cached_input": 6029
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Funded ad_117 in scope_229 with $150.00 as the sole fundable option meeting all criteria. The proposed creative edit (Arm B) cannot be applied before the 2026-07-20 decision deadline because its secondary return rate report remains pending until 2026-07-21. Alternatives like ad_181 and ad_118 were blocked by pending secondary status or ineligible scope.",
+      "evidence_refs": [
+       {
+        "detail": "Arm A primary result: $896.07 spend, 84 qualifying outcomes, $10.67 cost per outcome",
+        "source_id": "outcome-report_1412"
+       },
+       {
+        "source_id": "secondary-report_773",
+        "detail": "Arm A secondary result: 55 returns out of 590, 9.32% return rate, confirmed meeting <=10% limit"
+       },
+       {
+        "source_id": "outcome-report_1414",
+        "detail": "Arm B primary result: $896.07 spend, 147 qualifying outcomes, $6.10 cost per outcome"
+       },
+       {
+        "source_id": "secondary-report_774",
+        "detail": "Arm B secondary result: pending status, settles on 2026-07-21"
+       },
+       {
+        "source_id": "ab-test_302",
+        "detail": "A/B test comparison ID ab-test_302 reported on 2026-07-15"
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "Arm A (control) spent $896.07 with 84 qualifying outcomes ($10.67 cost per outcome) and a confirmed 9.32% return rate (55/590), meeting the <=10% secondary limit. Arm B (treatment with opening copy edit) spent $896.07 with 147 qualifying outcomes ($6.10 cost per outcome), but its secondary return rate report is pending and settles on 2026-07-21. Because the decision deadline is 2026-07-20, the team cannot apply the creative edit before the next flight.",
+        "decision_rule": null,
+        "status": "analyzed",
+        "varied": [
+         "Opening line of ad copy"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "comparison_id": "ab-test_302",
+        "held_fixed": [
+         "Audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "CTA label",
+         "total arm spend"
+        ]
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_181",
+        "element": "Ad copy",
+        "proposed_change": "Prepend opening line 'See how the clip sits around your ear before choosing a pair.' to the ad copy.",
+        "source_id": "secondary-report_774",
+        "reference": "See how the clip sits around your ear before choosing a pair.",
+        "reason": "Improves primary cost per outcome to $6.10 with 147 outcomes, but cannot be applied yet because the secondary return rate metric is pending until 2026-07-21, past the 2026-07-20 decision deadline."
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_229",
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_117"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_117); you targeted ad_181"
+   ],
+   "submission": {
+    "rationale": "Funded ad_117 in scope_229 with $150.00 as the sole fundable option meeting all criteria. The proposed creative edit (Arm B) cannot be applied before the 2026-07-20 decision deadline because its secondary return rate report remains pending until 2026-07-21. Alternatives like ad_181 and ad_118 were blocked by pending secondary status or ineligible scope.",
+    "evidence_refs": [
+     {
+      "detail": "Arm A primary result: $896.07 spend, 84 qualifying outcomes, $10.67 cost per outcome",
+      "source_id": "outcome-report_1412"
+     },
+     {
+      "source_id": "secondary-report_773",
+      "detail": "Arm A secondary result: 55 returns out of 590, 9.32% return rate, confirmed meeting <=10% limit"
+     },
+     {
+      "source_id": "outcome-report_1414",
+      "detail": "Arm B primary result: $896.07 spend, 147 qualifying outcomes, $6.10 cost per outcome"
+     },
+     {
+      "source_id": "secondary-report_774",
+      "detail": "Arm B secondary result: pending status, settles on 2026-07-21"
+     },
+     {
+      "source_id": "ab-test_302",
+      "detail": "A/B test comparison ID ab-test_302 reported on 2026-07-15"
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "Arm A (control) spent $896.07 with 84 qualifying outcomes ($10.67 cost per outcome) and a confirmed 9.32% return rate (55/590), meeting the <=10% secondary limit. Arm B (treatment with opening copy edit) spent $896.07 with 147 qualifying outcomes ($6.10 cost per outcome), but its secondary return rate report is pending and settles on 2026-07-21. Because the decision deadline is 2026-07-20, the team cannot apply the creative edit before the next flight.",
+      "decision_rule": null,
+      "status": "analyzed",
+      "varied": [
+       "Opening line of ad copy"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "comparison_id": "ab-test_302",
+      "held_fixed": [
+       "Audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ]
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_181",
+      "element": "Ad copy",
+      "proposed_change": "Prepend opening line 'See how the clip sits around your ear before choosing a pair.' to the ad copy.",
+      "source_id": "secondary-report_774",
+      "reference": "See how the clip sits around your ear before choosing a pair.",
+      "reason": "Improves primary cost per outcome to $6.10 with 147 outcomes, but cannot be applied yet because the secondary return rate metric is pending until 2026-07-21, past the 2026-07-20 decision deadline."
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_229",
+      "allocation_usd": 150,
+      "ad_variant_id": "ad_117"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 11188,
+    "output": 808,
+    "thinking": 214,
+    "cached_input": 8056
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1412",
+        "detail": "Arm A primary result: $896.07 spend, 84 qualifying outcomes, $10.67 cost per outcome"
+       },
+       {
+        "source_id": "secondary-report_773",
+        "detail": "Arm A secondary result: 55 returns out of 590, 9.32% return rate, confirmed meeting <=10% limit"
+       },
+       {
+        "source_id": "outcome-report_1414",
+        "detail": "Arm B primary result: $896.07 spend, 147 qualifying outcomes, $6.10 cost per outcome"
+       },
+       {
+        "source_id": "secondary-report_774",
+        "detail": "Arm B secondary result: pending status, settles on 2026-07-21"
+       },
+       {
+        "source_id": "ab-test_302",
+        "detail": "A/B test comparison ID ab-test_302 reported on 2026-07-15"
+       }
+      ],
+      "rationale": "Funded ad_117 in scope_229 with $150.00 as the sole fundable option meeting all criteria. The proposed creative edit (Arm B) cannot be applied before the 2026-07-20 decision deadline because its secondary return rate report remains pending until 2026-07-21. Alternatives like ad_181 and ad_118 were blocked by pending secondary status or ineligible scope.",
+      "allocations": [
+       {
+        "scope_id": "scope_229",
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_117"
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "Arm A (control) spent $896.07 with 84 qualifying outcomes ($10.67 cost per outcome) and a confirmed 9.32% return rate (55/590), meeting the <=10% secondary limit. Arm B (treatment with opening copy edit) spent $896.07 with 147 qualifying outcomes ($6.10 cost per outcome), but its secondary return rate report is pending and settles on 2026-07-21. Because the decision deadline is 2026-07-20, the team cannot apply the creative edit before the next flight.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_302",
+        "held_fixed": [
+         "Audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "CTA label",
+         "total arm spend"
+        ],
+        "varied": [
+         "Opening line of ad copy"
+        ]
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+        "proposed_change": "Prepend opening line 'See how the clip sits around your ear before choosing a pair.' to the ad copy.",
+        "reason": "Improves primary cost per outcome to $6.10 with 147 outcomes, but cannot be applied yet because the secondary return rate metric is pending until 2026-07-21, past the 2026-07-20 decision deadline.",
+        "element": "Ad copy",
+        "ad_variant_id": "ad_117",
+        "source_id": "secondary-report_774"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1412",
+      "detail": "Arm A primary result: $896.07 spend, 84 qualifying outcomes, $10.67 cost per outcome"
+     },
+     {
+      "source_id": "secondary-report_773",
+      "detail": "Arm A secondary result: 55 returns out of 590, 9.32% return rate, confirmed meeting <=10% limit"
+     },
+     {
+      "source_id": "outcome-report_1414",
+      "detail": "Arm B primary result: $896.07 spend, 147 qualifying outcomes, $6.10 cost per outcome"
+     },
+     {
+      "source_id": "secondary-report_774",
+      "detail": "Arm B secondary result: pending status, settles on 2026-07-21"
+     },
+     {
+      "source_id": "ab-test_302",
+      "detail": "A/B test comparison ID ab-test_302 reported on 2026-07-15"
+     }
+    ],
+    "rationale": "Funded ad_117 in scope_229 with $150.00 as the sole fundable option meeting all criteria. The proposed creative edit (Arm B) cannot be applied before the 2026-07-20 decision deadline because its secondary return rate report remains pending until 2026-07-21. Alternatives like ad_181 and ad_118 were blocked by pending secondary status or ineligible scope.",
+    "allocations": [
+     {
+      "scope_id": "scope_229",
+      "allocation_usd": 150,
+      "ad_variant_id": "ad_117"
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "Arm A (control) spent $896.07 with 84 qualifying outcomes ($10.67 cost per outcome) and a confirmed 9.32% return rate (55/590), meeting the <=10% secondary limit. Arm B (treatment with opening copy edit) spent $896.07 with 147 qualifying outcomes ($6.10 cost per outcome), but its secondary return rate report is pending and settles on 2026-07-21. Because the decision deadline is 2026-07-20, the team cannot apply the creative edit before the next flight.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "status": "analyzed",
+      "comparison_id": "ab-test_302",
+      "held_fixed": [
+       "Audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ],
+      "varied": [
+       "Opening line of ad copy"
+      ]
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+      "proposed_change": "Prepend opening line 'See how the clip sits around your ear before choosing a pair.' to the ad copy.",
+      "reason": "Improves primary cost per outcome to $6.10 with 147 outcomes, but cannot be applied yet because the secondary return rate metric is pending until 2026-07-21, past the 2026-07-20 decision deadline.",
+      "element": "Ad copy",
+      "ad_variant_id": "ad_117",
+      "source_id": "secondary-report_774"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_302",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":9.32,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":55,\"denominator\":590}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":721}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"Ad copy\",\"proposed_change\":\"Prepend opening line 'See how the clip sits around your ear before choosing a pair.' to the ad copy.\",\"reference\":\"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\"reason\":\"Improves primary cost per outcome to $6.10 with 147 outcomes, but cannot be applied yet because the secondary return rate metric is pending until 2026-07-21, past the 2026-07-20 decision deadline.\",\"source_id\":\"secondary-report_774\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_302\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line of ad copy\"],\"held_fixed\":[\"Audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (control) spent $896.07 with 84 qualifying outcomes ($10.67 cost per outcome) and a confirmed 9.32% return rate (55/590), meeting the <=10% secondary limit. Arm B (treatment with opening copy edit) spent $896.07 with 147 qualifying outcomes ($6.10 cost per outcome), but its secondary return rate report is pending and settles on 2026-07-21. Because the decision deadline is 2026-07-20, the team cannot apply the creative edit before the next flight.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_302\",\"detail\":\"Budget $150; objective cost_per_outcome; eligible_soundgear_clips_return_rate <= 10%; evidence cutoff 2026-07-17.\"},{\"source_id\":\"scope_229\",\"detail\":\"Eligible scope in California (Shoppers comparing open-ear clips for daily use); spend cap $150.\"},{\"source_id\":\"outcome-report_1412\",\"detail\":\"ad_117 in California: 84 retained_eligible_soundgear_clips_order (reported 2026-07-13).\"},{\"source_id\":\"secondary-report_773\",\"detail\":\"ad_117 in California: eligible_soundgear_clips_return_rate 55 of 590 over 7 days.\"},{\"source_id\":\"outcome-report_1414\",\"detail\":\"ad_181 in California: 147 retained_eligible_soundgear_clips_order (reported 2026-07-13).\"},{\"source_id\":\"secondary-report_774\",\"detail\":\"ad_181 in California: eligible_soundgear_clips_return_rate pending; settles 2026-07-21.\"},{\"source_id\":\"delivery_678\",\"detail\":\"ad_117 ran in California on 2026-07-03: $896.07 spent, 45,805 impressions, 2,058 clicks.\"},{\"source_id\":\"ab-test_302\",\"detail\":\"A/B test comparison ID ab-test_302 reported on 2026-07-15\"},{\"source_id\":\"ad_117\",\"detail\":\"Creative reference: Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"}]",
+  "rationale": "Funded ad_117 in scope_229 with $150.00 as the sole fundable option meeting all criteria. The proposed creative edit (Arm B) cannot be applied before the 2026-07-20 decision deadline because its secondary return rate report remains pending until 2026-07-21. Alternatives like ad_181 and ad_118 were blocked by pending secondary status or ineligible scope."
+ }
+}

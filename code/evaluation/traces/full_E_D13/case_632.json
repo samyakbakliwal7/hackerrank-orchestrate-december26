@@ -1,0 +1,507 @@
+{
+ "case_id": "case_632",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 40041,
+   "cached_input": 21745,
+   "output": 1528,
+   "thinking": 2336
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 8,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 40041,
+  "cached_input": 21745,
+  "output": 1528,
+  "thinking": 2336,
+  "calls": 6,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02167,
+ "seconds": 10.6,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3686,
+    "output": 34,
+    "thinking": 117,
+    "cached_input": 1675
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_632\", \"campaign_id\": \"campaign_17\", \"question\": \"The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\", \"as_of\": \"2026-04-25\", \"decision_deadline\": \"2026-04-29\", \"budget_usd\": 155, \"objective\": \"cost_per_outcome\", \"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"dealer_no_show_rate\", \"operator\": \"<=\", \"limit_pct\": 18.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/renault.md\", \"text\": \"# Renault · Get small fleets to a Kangoo test drive\\n\\n- **Campaign ID** `campaign_17`\\n\\n## What the campaign is about\\n\\nGet owner-operators and small fleet buyers in Greater London an"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_194\"}, \"spend_usd\": 461.32, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.61, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 16.67, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 63, \"denominator\": 378}, \"option_id\": \"ad_75@scope_194\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_625\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1306\"], \"secondary\": [\"secondary-report_718\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_168\", \"scope\": {\"scope_id\": \"scope_194\"}, \"spend_usd\": 461.32, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 17.14, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 72, \"denominator\": 420}, \"option_id\": \"ad_168@scope_194\", \"e"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_632\", \"arms\": {\"arm_01\": [\"delivery_625\"], \"arm_02\": [\"delivery_626\"]}, \"reported_on\": \"2025-08-10\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5063,
+    "output": 65,
+    "thinking": 343,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_168@scope_194",
+       "ad_75@scope_194"
+      ]
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_632"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_168@scope_194",
+     "ad_75@scope_194"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_168@scope_194\", \"ad_75@scope_194\"], \"not_funded\": [{\"option_id\": \"ad_75@scope_194\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_168\", \"scope_id\": \"scope_194\", \"allocation_usd\": 155, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_632"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_632\", \"reported_on\": \"2025-08-10\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_625\"], \"pooled\": false, \"ad_id\": \"ad_75\", \"scope_ids\": [\"scope_194\"], \"assignment_method\": \"Arm A drew its control group at random from “Small fleet buyers planning a van replacement”. Renault ran this ad in Greater London on 2025-08-01.\", \"changed_element\": \"This is the Renault control in Greater London. The caption opens with “Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Renault control ran on Instagram feed in Greater London on 2025-08-01.\", \"spend_usd\": 461.32, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.61, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 16.67, \"status\": \"confirmed\", \"numerator\": 63, \"denominator\": 378, \"operator\": \"<=\", \"limit\": 18.0, \"meets_limit\""
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6551,
+    "output": 43,
+    "thinking": 154,
+    "cached_input": 4012
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_168"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_168"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_168\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\nCould the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/renault/discover-kangoo-28046608111677272.jpg\"], \"media\": [{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo Van is presented against a gradient grey studio background, angled slightly toward the viewer.\", \"on_screen_text\": [\"RENAULT\", \"KANGOO VAN\", \"KANGOO VAN\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo Van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault diamond logo on the front grille\", \"Renault outline logo in the lower right corner\", \"Studio lighting setting\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_75\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/renault/discover-kangoo-28046608111677272.jpg\"], \"media\": [{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo Van is presented against a gradient grey studio background, angled slightly toward the viewer.\", \"on_screen_text\": [\"RENAULT\", \"KANGOO VAN\", \"KANGOO VAN\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo Van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault diamond logo on the front grille\", \"Renault outline logo in the lower right corner\", \"Studio lighting setting\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7284,
+    "output": 10,
+    "thinking": 25,
+    "cached_input": 4011
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_194\", \"eligible\": true, \"max_spend_usd\": 155.0, \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Small fleet buyers planning a van replacement\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_75\", \"ad_168\"]}, {\"scope_id\": \"scope_195\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"Small fleet buyers planning a van replacement\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_76\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7543,
+    "output": 688,
+    "thinking": 1614,
+    "cached_input": 4008
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_168",
+        "proposed_change": "Include the opening instruction line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+        "source_id": "ad_168",
+        "element": "ad copy",
+        "reason": "Significantly reduced cost per outcome from $9.61 to $4.44 while meeting the dealer no-show limit.",
+        "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive."
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_194",
+        "ad_variant_id": "ad_168",
+        "allocation_usd": 155
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ab-test_632",
+        "detail": "Completed A/B test comparing ad_75 and ad_168"
+       },
+       {
+        "detail": "Arm A achieved 48 qualifying outcomes at $9.61 cost per outcome on $461.32 spend",
+        "source_id": "outcome-report_1306"
+       },
+       {
+        "source_id": "secondary-report_718",
+        "detail": "Arm A dealer no-show rate was 16.67% (63/378)"
+       },
+       {
+        "detail": "Arm B achieved 104 qualifying outcomes at $4.44 cost per outcome on $461.32 spend",
+        "source_id": "outcome-report_1308"
+       },
+       {
+        "detail": "Arm B dealer no-show rate was 17.14% (72/420)",
+        "source_id": "secondary-report_719"
+       }
+      ],
+      "comparisons": [
+       {
+        "comparison_id": "ab-test_632",
+        "varied": "Added opening copy line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "status": "analyzed",
+        "finding": "Arm B (ad_168) achieved 104 qualifying outcomes at $4.44 cost per outcome and a 17.14% dealer no-show rate ($461.32 spend). Arm A (ad_75) achieved 48 qualifying outcomes at $9.61 cost per outcome and a 16.67% dealer no-show rate ($461.32 spend). Both arms met the secondary limit of <= 18%.",
+        "arms": [
+         "delivery_625",
+         "delivery_626"
+        ]
+       }
+      ],
+      "rationale": "Funded ad_168 on scope_194 with the $155.00 budget because it achieved the lowest cost per outcome ($4.44) and met the dealer no-show rate limit (17.14% <= 18%). Arm A was not funded as budget was exhausted on the higher-performing variant."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "arms ['delivery_625', 'delivery_626'] are not arm IDs of ab-test_632"
+   ],
+   "submission": {
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_168",
+      "proposed_change": "Include the opening instruction line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+      "source_id": "ad_168",
+      "element": "ad copy",
+      "reason": "Significantly reduced cost per outcome from $9.61 to $4.44 while meeting the dealer no-show limit.",
+      "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive."
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_194",
+      "ad_variant_id": "ad_168",
+      "allocation_usd": 155
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_632",
+      "detail": "Completed A/B test comparing ad_75 and ad_168"
+     },
+     {
+      "detail": "Arm A achieved 48 qualifying outcomes at $9.61 cost per outcome on $461.32 spend",
+      "source_id": "outcome-report_1306"
+     },
+     {
+      "source_id": "secondary-report_718",
+      "detail": "Arm A dealer no-show rate was 16.67% (63/378)"
+     },
+     {
+      "detail": "Arm B achieved 104 qualifying outcomes at $4.44 cost per outcome on $461.32 spend",
+      "source_id": "outcome-report_1308"
+     },
+     {
+      "detail": "Arm B dealer no-show rate was 17.14% (72/420)",
+      "source_id": "secondary-report_719"
+     }
+    ],
+    "comparisons": [
+     {
+      "comparison_id": "ab-test_632",
+      "varied": "Added opening copy line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+      "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+      "status": "analyzed",
+      "finding": "Arm B (ad_168) achieved 104 qualifying outcomes at $4.44 cost per outcome and a 17.14% dealer no-show rate ($461.32 spend). Arm A (ad_75) achieved 48 qualifying outcomes at $9.61 cost per outcome and a 16.67% dealer no-show rate ($461.32 spend). Both arms met the secondary limit of <= 18%.",
+      "arms": [
+       "delivery_625",
+       "delivery_626"
+      ]
+     }
+    ],
+    "rationale": "Funded ad_168 on scope_194 with the $155.00 budget because it achieved the lowest cost per outcome ($4.44) and met the dealer no-show rate limit (17.14% <= 18%). Arm A was not funded as budget was exhausted on the higher-performing variant."
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9914,
+    "output": 688,
+    "thinking": 83,
+    "cached_input": 6038
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Completed A/B test comparing ad_75 and ad_168",
+        "source_id": "ab-test_632"
+       },
+       {
+        "detail": "Arm A achieved 48 qualifying outcomes at $9.61 cost per outcome on $461.32 spend",
+        "source_id": "outcome-report_1306"
+       },
+       {
+        "detail": "Arm A dealer no-show rate was 16.67% (63/378)",
+        "source_id": "secondary-report_718"
+       },
+       {
+        "detail": "Arm B achieved 104 qualifying outcomes at $4.44 cost per outcome on $461.32 spend",
+        "source_id": "outcome-report_1308"
+       },
+       {
+        "source_id": "secondary-report_719",
+        "detail": "Arm B dealer no-show rate was 17.14% (72/420)"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "ad copy",
+        "reason": "Significantly reduced cost per outcome from $9.61 to $4.44 while meeting the dealer no-show limit.",
+        "proposed_change": "Include the opening instruction line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+        "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+        "ad_variant_id": "ad_168",
+        "source_id": "ad_168"
+       }
+      ],
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "scope_id": "scope_194",
+        "ad_variant_id": "ad_168",
+        "allocation_usd": 155
+       }
+      ],
+      "rationale": "Funded ad_168 on scope_194 with the $155.00 budget because itached it achieved the lowest cost per outcome ($4.44) and met the dealer no-show rate limit (17.14% <= 18%). Arm A was not funded as budget was exhausted on the higher-performing variant.",
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "comparison_id": "ab-test_632",
+        "status": "analyzed",
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "varied": "Added opening copy line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+        "finding": "Arm B (ad_168) achieved 104 qualifying outcomes at $4.44 cost per outcome and a 17.14% dealer no-show rate ($461.32 spend). Arm A (ad_75) achieved 48 qualifying outcomes at $9.61 cost per outcome and a 16.67% dealer no-show rate ($461.32 spend). Both arms met the secondary limit of <= 18%."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Completed A/B test comparing ad_75 and ad_168",
+      "source_id": "ab-test_632"
+     },
+     {
+      "detail": "Arm A achieved 48 qualifying outcomes at $9.61 cost per outcome on $461.32 spend",
+      "source_id": "outcome-report_1306"
+     },
+     {
+      "detail": "Arm A dealer no-show rate was 16.67% (63/378)",
+      "source_id": "secondary-report_718"
+     },
+     {
+      "detail": "Arm B achieved 104 qualifying outcomes at $4.44 cost per outcome on $461.32 spend",
+      "source_id": "outcome-report_1308"
+     },
+     {
+      "source_id": "secondary-report_719",
+      "detail": "Arm B dealer no-show rate was 17.14% (72/420)"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "ad copy",
+      "reason": "Significantly reduced cost per outcome from $9.61 to $4.44 while meeting the dealer no-show limit.",
+      "proposed_change": "Include the opening instruction line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+      "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+      "ad_variant_id": "ad_168",
+      "source_id": "ad_168"
+     }
+    ],
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "scope_id": "scope_194",
+      "ad_variant_id": "ad_168",
+      "allocation_usd": 155
+     }
+    ],
+    "rationale": "Funded ad_168 on scope_194 with the $155.00 budget because itached it achieved the lowest cost per outcome ($4.44) and met the dealer no-show rate limit (17.14% <= 18%). Arm A was not funded as budget was exhausted on the higher-performing variant.",
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "comparison_id": "ab-test_632",
+      "status": "analyzed",
+      "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+      "varied": "Added opening copy line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+      "finding": "Arm B (ad_168) achieved 104 qualifying outcomes at $4.44 cost per outcome and a 17.14% dealer no-show rate ($461.32 spend). Arm A (ad_75) achieved 48 qualifying outcomes at $9.61 cost per outcome and a 16.67% dealer no-show rate ($461.32 spend). Both arms met the secondary limit of <= 18%."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_632",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_168\",\"scope\":{\"scope_id\":\"scope_194\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_194\"},\"spend_usd\":461.32,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.61,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":16.67,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":63,\"denominator\":378}},{\"ad_variant_id\":\"ad_168\",\"scope\":{\"scope_id\":\"scope_194\"},\"spend_usd\":461.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":17.14,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":72,\"denominator\":420}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_168\",\"element\":\"ad copy\",\"proposed_change\":\"Include the opening instruction line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.\",\"reference\":\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\",\"reason\":\"Significantly reduced cost per outcome from $9.61 to $4.44 while meeting the dealer no-show limit.\",\"source_id\":\"ad_168\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_632\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening copy line: Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"],\"held_fixed\":[\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm B (ad_168) achieved 104 qualifying outcomes at $4.44 cost per outcome and a 17.14% dealer no-show rate ($461.32 spend). Arm A (ad_75) achieved 48 qualifying outcomes at $9.61 cost per outcome and a 16.67% dealer no-show rate ($461.32 spend). Both arms met the secondary limit of <= 18%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_632\",\"detail\":\"Budget $155; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-25.\"},{\"source_id\":\"scope_194\",\"detail\":\"Eligible scope in Greater London (Small fleet buyers planning a van replacement); spend cap $155.\"},{\"source_id\":\"outcome-report_1306\",\"detail\":\"ad_75 in Greater London: 48 attended_eligible_kangoo_e_tech_test_drive (reported 2025-08-07).\"},{\"source_id\":\"secondary-report_718\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 63 of 378 over 3 days.\"},{\"source_id\":\"outcome-report_1308\",\"detail\":\"ad_168 in Greater London: 104 attended_eligible_kangoo_e_tech_test_drive (reported 2025-08-07).\"},{\"source_id\":\"secondary-report_719\",\"detail\":\"ad_168 in Greater London: dealer_no_show_rate 72 of 420 over 3 days.\"},{\"source_id\":\"delivery_626\",\"detail\":\"ad_168 ran in Greater London on 2025-08-01: $461.32 spent, 32,951 impressions, 1,411 clicks.\"},{\"source_id\":\"ab-test_632\",\"detail\":\"Completed A/B test comparing ad_75 and ad_168\"},{\"source_id\":\"ad_168\",\"detail\":\"Creative reference: Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"}]",
+  "rationale": "Funded ad_168 on scope_194 with the $155.00 budget because itached it achieved the lowest cost per outcome ($4.44) and met the dealer no-show rate limit (17.14% <= 18%). Arm A was not funded as budget was exhausted on the higher-performing variant."
+ }
+}

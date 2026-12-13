@@ -1,0 +1,362 @@
+{
+ "case_id": "case_299",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 39293,
+   "cached_input": 15942,
+   "output": 495,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 8,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 39293,
+  "cached_input": 15942,
+  "output": 495,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 8
+ },
+ "cost_usd": 0.01303,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3187,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_478\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_478\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_478\"}, \"spend_usd\": 688.24, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 12.0, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 54, \"denominator\": 450}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1042\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2155\"], \"secondary\": [\"secondary-report_1111\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_478\"}, \"spend_usd\": 688.24, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.78, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 49, \"denominator\": 490}, \"eligible_scope\": true, \"fundable\": tru"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4016,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_299\", \"campaign_id\": \"campaign_29\", \"question\": \"Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\", \"as_of\": \"2026-10-10\", \"decision_deadline\": \"2026-10-13\", \"budget_usd\": 125, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_submitted_review_of_passing_agent_change\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_exercise_test_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/cursor.md\", \"text\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers i"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4442,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1042"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1042"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1042\", \"ad_id\": \"ad_135\", \"scope_id\": \"scope_478\", \"delivery_date\": \"2026-09-23\", \"impressions\": 37817, \"clicks\": 1036, \"interactions\": 1390, \"video_starts\": 10773, \"spend_usd\": 688.24}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2154\", \"event\": \"starter_review_opened\", \"stage\": \"funnel\", \"count\": 455, \"reported_on\": \"2026-09-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2155\", \"event\": \"first_submitted_review_of_passing_agent_change\", \"stage\": \"outcome\", \"count\": 154, \"reported_on\": \"2026-09-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1111\", \"metric\": \"first_exercise_test_failure_rate\", \"numerator\": 54, \"denominator\": 450, \"window_days\": 3, \"reported_on\": \"2026-09-27\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4814,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1043"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1043"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1043\", \"ad_id\": \"ad_136\", \"scope_id\": \"scope_478\", \"delivery_date\": \"2026-09-23\", \"impressions\": 40246, \"clicks\": 1179, \"interactions\": 1433, \"video_starts\": 22673, \"spend_usd\": 688.24}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2156\", \"event\": \"starter_review_opened\", \"stage\": \"funnel\", \"count\": 490, \"reported_on\": \"2026-09-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2157\", \"event\": \"first_submitted_review_of_passing_agent_change\", \"stage\": \"outcome\", \"count\": 119, \"reported_on\": \"2026-09-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1112\", \"metric\": \"first_exercise_test_failure_rate\", \"numerator\": 49, \"denominator\": 490, \"window_days\": 3, \"reported_on\": \"2026-09-28\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5186,
+    "output": 22,
+    "thinking": 0,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_135"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_135\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"cta\": \"Open the starter exercise\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"media\": [{\"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"scene\": \"A man in a black sweater sitting at a table with a laptop, talking about how agents can use computers.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"So, agents can now use a computer. Uh, what changes? You do a lot of uh firing tasks off. So, instead of planning uh the work that you're going to do in sort of smaller chunks, you can just do more and you can fire these tasks off and we'll have like four of these running, we'll split it across different models, and when they come back they're coming back with a demo. So you can actually quickly scan through that those demos and see which one got the closest to the idea that you had in your head.\", \"product_or_offer_shown\": \"Cursor\", \"call_to_action_shown\": null, \"notable_details\": [\"Apple lapt"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5574,
+    "output": 22,
+    "thinking": 0,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_136"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_136\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/cursor/demo-first-review-1533986461599660.mp4\"], \"media\": [{\"media_path\": \"media/cursor/demo-first-review-1533986461599660.mp4\", \"media_type\": \"video\", \"scene\": \"A man sitting at a desk with a laptop talking about a software feature.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"One of the really cool things that we found and used a lot internally, having multiple agents run on a single prompt. Where before, if you have a bunch of agents go work on a single prompt, they'd come back with, you know, four times the code, and you just had to review a lot more code and it was not that helpful or not that enjoyable. Now, they can come back with, uh, working prototypes and demos of their work. And so you can really quickly move through and see which one gave you the best result.\", \"product_or_offer_shown\": \"Cursor\", \"call_to_action_shown\": null, \"notable_details\": [\"A man in a dark sweater speaking directly to the camera\", \"An Apple lap"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5967,
+    "output": 66,
+    "thinking": 0,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 688.24,
+      "b": 154,
+      "op": "cost_per_outcome"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 688.24,
+      "b": 119,
+      "op": "cost_per_outcome"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 688.24,
+    "b": 154,
+    "op": "cost_per_outcome"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 4.47, \"exact\": \"1229/275\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 688.24,
+    "b": 119,
+    "op": "cost_per_outcome"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 5.78, \"exact\": \"2458/425\"}"
+  },
+  {
+   "type": "model",
+   "step": 8,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6107,
+    "output": 306,
+    "thinking": 0,
+    "cached_input": 3979
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2155",
+        "detail": "ad_135 delivered 154 qualifying outcomes at a cost of USD 4.47 per outcome with a 12% first exercise test failure rate in scope_478 (report_id: outcome-report_2155, secondary-report_1111)"
+       },
+       {
+        "source_id": "outcome-report_2157",
+        "detail": "ad_136 delivered 119 qualifying outcomes at a cost of USD 5.78 per outcome with a 10% first exercise test failure rate in scope_478 (report_id: outcome-report_2157, secondary-report_1112)"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_478",
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_135"
+       }
+      ],
+      "rationale": "Ad ad_135 is funded for the next $125 because it achieves the lowest cost per qualifying outcome (USD 4.47) while meeting the secondary failure rate cap of 12% in scope_478. Ad ad_136 was skipped due to budget limits, as its cost per outcome is higher at USD 5.78."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2155",
+      "detail": "ad_135 delivered 154 qualifying outcomes at a cost of USD 4.47 per outcome with a 12% first exercise test failure rate in scope_478 (report_id: outcome-report_2155, secondary-report_1111)"
+     },
+     {
+      "source_id": "outcome-report_2157",
+      "detail": "ad_136 delivered 119 qualifying outcomes at a cost of USD 5.78 per outcome with a 10% first exercise test failure rate in scope_478 (report_id: outcome-report_2157, secondary-report_1112)"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_478",
+      "allocation_usd": 125,
+      "ad_variant_id": "ad_135"
+     }
+    ],
+    "rationale": "Ad ad_135 is funded for the next $125 because it achieves the lowest cost per qualifying outcome (USD 4.47) while meeting the secondary failure rate cap of 12% in scope_478. Ad ad_136 was skipped due to budget limits, as its cost per outcome is higher at USD 5.78."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_299",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":12.0,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":54,\"denominator\":450}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":49,\"denominator\":490}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_299\",\"detail\":\"Budget $125; objective cost_per_outcome; first_exercise_test_failure_rate <= 12%; evidence cutoff 2026-10-10.\"},{\"source_id\":\"scope_478\",\"detail\":\"Eligible scope in Northeast (Developers reviewing how to run the starter repo tests); spend cap $125.\"},{\"source_id\":\"outcome-report_2155\",\"detail\":\"ad_135 in Northeast: 154 first_submitted_review_of_passing_agent_change (reported 2026-09-27).\"},{\"source_id\":\"secondary-report_1111\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 54 of 450 over 3 days.\"},{\"source_id\":\"outcome-report_2157\",\"detail\":\"ad_136 in Northeast: 119 first_submitted_review_of_passing_agent_change (reported 2026-09-27).\"},{\"source_id\":\"secondary-report_1112\",\"detail\":\"ad_136 in Northeast: first_exercise_test_failure_rate 49 of 490 over 3 days.\"},{\"source_id\":\"delivery_1042\",\"detail\":\"ad_135 ran in Northeast on 2026-09-23: $688.24 spent, 37,817 impressions, 1,036 clicks.\"}]",
+  "rationale": "Ad ad_135 is funded for the next $125 because it achieves the lowest cost per qualifying outcome (USD 4.47) while meeting the secondary failure rate cap of 12% in scope_478. Ad ad_136 was skipped due to budget limits, as its cost per outcome is higher at USD 5.78."
+ }
+}

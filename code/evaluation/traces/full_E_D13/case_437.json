@@ -1,0 +1,463 @@
+{
+ "case_id": "case_437",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 25378,
+   "cached_input": 12039,
+   "output": 1715,
+   "thinking": 1863
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 8,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 25378,
+  "cached_input": 12039,
+  "output": 1715,
+  "thinking": 1863,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01656,
+ "seconds": 9.4,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3684,
+    "output": 44,
+    "thinking": 47,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_437\", \"campaign_id\": \"campaign_27\", \"question\": \"Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\", \"as_of\": \"2026-05-08\", \"decision_deadline\": \"2026-05-12\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_order_with_featured_creme_bar\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"featured_bar_substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/hersheys.md\", \"text\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars\\n\\n- **Campaign ID** `campaign_27`\\n\\n## What the campaign is about\\n\\nSell the featured Salted Caramel and "
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_237\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Shoppers looking for Creme Bars at participating retailers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_127\", \"ad_183\"]}, {\"scope_id\": \"scope_238\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"Shoppers looking for Creme Bars at participating retailers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_128\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_437\", \"arms\": {\"arm_01\": [\"delivery_690\"], \"arm_02\": [\"delivery_691\"]}, \"reported_on\": \"2026-05-06\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_237\"}, \"spend_usd\": 652.88, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.83, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 8.79, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 64, \"denominator\": 728}, \"option_id\": \"ad_127@scope_237\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_690\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1436\"], \"secondary\": [\"secondary-report_787\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_183\", \"scope\": {\"scope_id\": \"scope_237\"}, \"spend_usd\": 652.88, \"qualifying_outcomes\": 184, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.55, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 798}, \"option_id\":"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5230,
+    "output": 96,
+    "thinking": 156,
+    "cached_input": 1999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_127@scope_237"
+      ]
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_437"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_127"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_183"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_127@scope_237"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_127@scope_237\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_237\", \"allocation_usd\": 160, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_437"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_437\", \"reported_on\": \"2026-05-06\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_690\"], \"pooled\": false, \"ad_id\": \"ad_127\", \"scope_ids\": [\"scope_237\"], \"assignment_method\": \"Arm A drew its control group at random from “Shoppers looking for Creme Bars at participating retailers”. Hershey’s ran this ad in Northeast on 2026-04-25.\", \"changed_element\": \"This is the Hershey’s control in Northeast. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-25.\", \"spend_usd\": 652.88, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.83, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.79, \"status\": \"confirmed\", \"numerator\": 64, \"denominator\": 728, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_127\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A dynamic commercial set in a subway car and a subway platform where various people enjoy Hershey's chocolate bars and dance.\", \"on_screen_text\": [\"NEW\", \"HERSHEY'S\", \"Creme Bars\"], \"spoken_or_audio\": \"Upbeat background music with lyrics singing about how it goes.\", \"product_or_offer_shown\": \"HERSHEY'S Salted Caramel and Affogato Creme Bars\", \"call_to_action_shown\": null, \"notable_details\": [\"HERSHEY'S logo\", \"People dancing in a subway car\", \"Subway station setting\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_183\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A dynamic commercial set in a subway car and a subway platform where various people enjoy Hershey's chocolate bars and dance.\", \"on_screen_text\": [\"NEW\", \"HERSHEY'S\", \"Creme Bars\"], \"spoken_or_audio\": \"Upbeat background music with lyrics singing about how it goes.\", \"product_or_offer_shown\": \"HERSHEY'S Salted Caramel and Affogato Creme Bars\", \"call_to_action_shown\": null, \"notable_details\": [\"HERSHEY'S logo\", \"People dancing in a subway car\", \"Subway station setting\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7124,
+    "output": 796,
+    "thinking": 1349,
+    "cached_input": 4006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_183",
+        "source_id": "secondary-report_788",
+        "proposed_change": "Add opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+        "reason": "Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but rollout is blocked because the secondary substitution rate is pending.",
+        "element": "Ad copy",
+        "reference": "Look for the Affogato Creme Bar in your retailer’s current stock.\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer."
+       }
+      ],
+      "rationale": "Funded Ad 127 in scope_237 with $160.0 based on lowest cost per outcome among fundable options. Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but cannot be rolled out yet because its secondary featured bar substitution rate (secondary-report_788) is still pending.",
+      "evidence_refs": [
+       {
+        "detail": "Arm A (delivery_690) spend $652.88, 112 outcomes, $5.83 cost per outcome, 8.79% substitution rate (64/728, confirmed)",
+        "source_id": "secondary-report_787"
+       },
+       {
+        "detail": "Arm B (delivery_691) spend $652.88, 184 outcomes, $3.55 cost per outcome, substitution rate status pending",
+        "source_id": "secondary-report_788"
+       },
+       {
+        "source_id": "scope_237",
+        "detail": "Scope 237 eligible in Northeast with max spend $160"
+       },
+       {
+        "detail": "A/B comparison ID ab-test_437 reported on 2026-05-06",
+        "source_id": "ab-test_437"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "finding": "Arm A (ad_127, delivery_690) spent $652.88 with 112 qualifying outcomes ($5.83 cost per outcome) and a confirmed secondary featured bar substitution rate of 8.79% (64/728), meeting the <=10% limit. Arm B (ad_183, delivery_691) spent $652.88 with 184 qualifying outcomes ($3.55 cost per outcome), but its secondary featured bar substitution rate status is pending. Therefore, the team cannot apply the creative edit in Northeast before the next flight until secondary results settle.",
+        "comparison_id": "ab-test_437",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "varied": [
+         "Added an opening line to the existing ad copy ('Look for the Affogato Creme Bar in your retailer’s current stock.')"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_127",
+        "scope_id": "scope_237"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_127); you targeted ad_183"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_183",
+      "source_id": "secondary-report_788",
+      "proposed_change": "Add opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+      "reason": "Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but rollout is blocked because the secondary substitution rate is pending.",
+      "element": "Ad copy",
+      "reference": "Look for the Affogato Creme Bar in your retailer’s current stock.\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer."
+     }
+    ],
+    "rationale": "Funded Ad 127 in scope_237 with $160.0 based on lowest cost per outcome among fundable options. Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but cannot be rolled out yet because its secondary featured bar substitution rate (secondary-report_788) is still pending.",
+    "evidence_refs": [
+     {
+      "detail": "Arm A (delivery_690) spend $652.88, 112 outcomes, $5.83 cost per outcome, 8.79% substitution rate (64/728, confirmed)",
+      "source_id": "secondary-report_787"
+     },
+     {
+      "detail": "Arm B (delivery_691) spend $652.88, 184 outcomes, $3.55 cost per outcome, substitution rate status pending",
+      "source_id": "secondary-report_788"
+     },
+     {
+      "source_id": "scope_237",
+      "detail": "Scope 237 eligible in Northeast with max spend $160"
+     },
+     {
+      "detail": "A/B comparison ID ab-test_437 reported on 2026-05-06",
+      "source_id": "ab-test_437"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "finding": "Arm A (ad_127, delivery_690) spent $652.88 with 112 qualifying outcomes ($5.83 cost per outcome) and a confirmed secondary featured bar substitution rate of 8.79% (64/728), meeting the <=10% limit. Arm B (ad_183, delivery_691) spent $652.88 with 184 qualifying outcomes ($3.55 cost per outcome), but its secondary featured bar substitution rate status is pending. Therefore, the team cannot apply the creative edit in Northeast before the next flight until secondary results settle.",
+      "comparison_id": "ab-test_437",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+      "varied": [
+       "Added an opening line to the existing ad copy ('Look for the Affogato Creme Bar in your retailer’s current stock.')"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_237"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9340,
+    "output": 779,
+    "thinking": 311,
+    "cached_input": 6034
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_127",
+        "scope_id": "scope_237"
+       }
+      ],
+      "rationale": "Funded Ad 127 in scope_237 with $160.0 based on lowest cost per outcome among fundable options. Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but cannot be rolled out yet because its secondary featured bar substitution rate (secondary-report_788) is still pending.",
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "varied": [
+         "Added an opening line to the existing ad copy ('Look for the Affogato Creme Bar in your retailer’s current stock.')"
+        ],
+        "comparison_id": "ab-test_437",
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm A (ad_127, delivery_690) spent $652.88 with 112 qualifying outcomes ($5.83 cost per outcome) and a confirmed secondary featured bar substitution rate of 8.79% (64/728), meeting the <=10% limit. Arm B (ad_183, delivery_691) spent $652.88 with 184 qualifying outcomes ($3.55 cost per outcome), but its secondary featured bar substitution rate status is pending. Therefore, the team cannot apply the creative edit in Northeast before the next flight until secondary results settle.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Arm A (delivery_690) spend $652.88, 112 outcomes, $5.83 cost per outcome, 8.79% substitution rate (64/728, confirmed)",
+        "source_id": "secondary-report_787"
+       },
+       {
+        "source_id": "secondary-report_788",
+        "detail": "Arm B (delivery_691) spend $652.88, 184 outcomes, $3.55 cost per outcome, substitution rate status pending"
+       },
+       {
+        "source_id": "scope_237",
+        "detail": "Scope 237 eligible in Northeast with max spend $160"
+       },
+       {
+        "detail": "A/B comparison ID ab-test_437 reported on 2026-05-06",
+        "source_id": "ab-test_437"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_127",
+        "reason": "Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but rollout is blocked because the secondary substitution rate is pending.",
+        "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+        "element": "Ad copy",
+        "proposed_change": "Add opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+        "source_id": "secondary-report_788"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_237"
+     }
+    ],
+    "rationale": "Funded Ad 127 in scope_237 with $160.0 based on lowest cost per outcome among fundable options. Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but cannot be rolled out yet because its secondary featured bar substitution rate (secondary-report_788) is still pending.",
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "varied": [
+       "Added an opening line to the existing ad copy ('Look for the Affogato Creme Bar in your retailer’s current stock.')"
+      ],
+      "comparison_id": "ab-test_437",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+      "finding": "Arm A (ad_127, delivery_690) spent $652.88 with 112 qualifying outcomes ($5.83 cost per outcome) and a confirmed secondary featured bar substitution rate of 8.79% (64/728), meeting the <=10% limit. Arm B (ad_183, delivery_691) spent $652.88 with 184 qualifying outcomes ($3.55 cost per outcome), but its secondary featured bar substitution rate status is pending. Therefore, the team cannot apply the creative edit in Northeast before the next flight until secondary results settle.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Arm A (delivery_690) spend $652.88, 112 outcomes, $5.83 cost per outcome, 8.79% substitution rate (64/728, confirmed)",
+      "source_id": "secondary-report_787"
+     },
+     {
+      "source_id": "secondary-report_788",
+      "detail": "Arm B (delivery_691) spend $652.88, 184 outcomes, $3.55 cost per outcome, substitution rate status pending"
+     },
+     {
+      "source_id": "scope_237",
+      "detail": "Scope 237 eligible in Northeast with max spend $160"
+     },
+     {
+      "detail": "A/B comparison ID ab-test_437 reported on 2026-05-06",
+      "source_id": "ab-test_437"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "reason": "Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but rollout is blocked because the secondary substitution rate is pending.",
+      "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+      "element": "Ad copy",
+      "proposed_change": "Add opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+      "source_id": "secondary-report_788"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_437",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":8.79,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":64,\"denominator\":728}},{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":798}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_127\",\"element\":\"Ad copy\",\"proposed_change\":\"Add opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'\",\"reference\":\"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\"reason\":\"Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but rollout is blocked because the secondary substitution rate is pending.\",\"source_id\":\"secondary-report_788\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_437\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy ('Look for the Affogato Creme Bar in your retailer’s current stock.')\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm A (ad_127, delivery_690) spent $652.88 with 112 qualifying outcomes ($5.83 cost per outcome) and a confirmed secondary featured bar substitution rate of 8.79% (64/728), meeting the <=10% limit. Arm B (ad_183, delivery_691) spent $652.88 with 184 qualifying outcomes ($3.55 cost per outcome), but its secondary featured bar substitution rate status is pending. Therefore, the team cannot apply the creative edit in Northeast before the next flight until secondary results settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_437\",\"detail\":\"Budget $160; objective cost_per_outcome; featured_bar_substitution_rate <= 10%; evidence cutoff 2026-05-08.\"},{\"source_id\":\"scope_237\",\"detail\":\"Eligible scope in Northeast (Shoppers looking for Creme Bars at participating retailers); spend cap $160.\"},{\"source_id\":\"outcome-report_1436\",\"detail\":\"ad_127 in Northeast: 112 retained_order_with_featured_creme_bar (reported 2026-05-02).\"},{\"source_id\":\"secondary-report_787\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 64 of 728 over 3 days.\"},{\"source_id\":\"outcome-report_1438\",\"detail\":\"ad_183 in Northeast: 184 retained_order_with_featured_creme_bar (reported 2026-05-02).\"},{\"source_id\":\"secondary-report_788\",\"detail\":\"ad_183 in Northeast: featured_bar_substitution_rate pending; settles 2026-05-13.\"},{\"source_id\":\"delivery_690\",\"detail\":\"ad_127 ran in Northeast on 2026-04-25: $652.88 spent, 48,101 impressions, 2,118 clicks.\"},{\"source_id\":\"ab-test_437\",\"detail\":\"A/B comparison ID ab-test_437 reported on 2026-05-06\"},{\"source_id\":\"ad_127\",\"detail\":\"Creative reference: Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\"}]",
+  "rationale": "Funded Ad 127 in scope_237 with $160.0 based on lowest cost per outcome among fundable options. Arm B achieved a lower cost per outcome ($3.55 vs $5.83) and higher qualifying outcomes (184 vs 112) on $652.88 spend, but cannot be rolled out yet because its secondary featured bar substitution rate (secondary-report_788) is still pending."
+ }
+}

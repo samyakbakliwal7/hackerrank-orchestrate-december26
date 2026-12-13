@@ -1,0 +1,936 @@
+{
+ "case_id": "case_596",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 6,
+   "tool_calls": 9,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the proposed test compares different ads (ad_156, ad_41): test one change to one ad (its current version against the changed version), holding everything else fixed"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "the creative recommendation must target a funded ad or the ad in your proposed test (ad_41); you targeted ad_156"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 45535,
+   "cached_input": 26137,
+   "output": 1919,
+   "thinking": 3747
+  },
+  "gemini-4-hydrogen": {
+   "input": 23998,
+   "cached_input": 9918,
+   "output": 1273,
+   "thinking": 1023
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 6,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 69533,
+  "cached_input": 36055,
+  "output": 3192,
+  "thinking": 4770,
+  "calls": 10,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.06691,
+ "seconds": 27.5,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3697,
+    "output": 44,
+    "thinking": 167,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_596\", \"campaign_id\": \"campaign_09\", \"question\": \"Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.\", \"as_of\": \"2026-03-27\", \"decision_deadline\": \"2026-03-30\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_eligible_fold8_switcher_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_fold8_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/samsung.md\", \"text\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `cam"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_162\"}, \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.28, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 8.7, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 48, \"denominator\": 552}, \"option_id\": \"ad_41@scope_162\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_577\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1210\"], \"secondary\": [\"secondary-report_668\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_156\", \"scope\": {\"scope_id\": \"scope_162\"}, \"spend_usd\": 349.44, \"qualifying_outcomes\": 40, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.74, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 48, \"denominator\": 600}, \"option_id\": \"ad_156@scope"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_162\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"California\", \"audience\": \"People switching to Fold8 who want to keep their chats\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_41\", \"ad_156\"]}, {\"scope_id\": \"scope_163\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"People switching to Fold8 who want to keep their chats\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_42\"]}, {\"scope_id\": \"scope_164\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Open prospecting outside the assigned eligibility cohort\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_156\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_596\", \"arms\": {\"arm_01\": [\"delivery_577\"], \"arm_02\": [\"delivery_578\", \"delivery_579\"]}, \"reported_on\": \"2026-03-27\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5732,
+    "output": 65,
+    "thinking": 403,
+    "cached_input": 2003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_596"
+     }
+    },
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_41@scope_162",
+       "ad_156@scope_162"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_596"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_596\", \"reported_on\": \"2026-03-27\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_577\"], \"pooled\": false, \"ad_id\": \"ad_41\", \"scope_ids\": [\"scope_162\"], \"assignment_method\": \"Main control delivery. The refill block used the legacy CRM household mapping. Some already exposed households received an additional device assignment, and the reconciliation cannot clear household overlap. The earlier treatment delivery contains only households that responded to the opt-in reminder.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\", \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.28, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 8.7, \"status\": \"confirmed\", \"numerator\": 48, \"denominator\": 552, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1210\"], \"secondary\": [\"secondary-report_668\"]}, \"ad\": {\"ad_copy\": \"Curious what happens to your group chats when "
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_41@scope_162",
+     "ad_156@scope_162"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_41@scope_162\", \"ad_156@scope_162\"], \"not_funded\": [{\"option_id\": \"ad_156@scope_162\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_162\", \"allocation_usd\": 160, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7205,
+    "output": 43,
+    "thinking": 131,
+    "cached_input": 4015
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_41"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_156"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_41\", \"brand\": \"Samsung\", \"ad_source\": \"campaign\", \"ad_copy\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\"], \"media\": [{\"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"scene\": \"A therapy or support group session where two men are sitting on a couch talking to a therapist about messaging issues, mentioning being the green bubble guy. They transition to discussing Samsung features like RCS messaging.\", \"on_screen_text\": [\"SAMSUNG presents\", \"Switch\", \"Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \\\"Original quality\\\" to send higher resolution images.\", \"The all-new Galaxy Z Fold8 U"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_156"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_156\", \"brand\": \"Samsung\", \"ad_source\": \"campaign\", \"ad_copy\": \"See what happens to your group chats when you switch to the Fold8.\\nCurious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\"], \"media\": [{\"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"scene\": \"A therapy or support group session where two men are sitting on a couch talking to a therapist about messaging issues, mentioning being the green bubble guy. They transition to discussing Samsung features like RCS messaging.\", \"on_screen_text\": [\"SAMSUNG presents\", \"Switch\", \"Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \\\"Original qualit"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8478,
+    "output": 24,
+    "thinking": 67,
+    "cached_input": 6028
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_577"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_577"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_577\", \"ad_id\": \"ad_41\", \"media_paths\": [\"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8648,
+    "output": 876,
+    "thinking": 2189,
+    "cached_input": 6024
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "finding": "Arm 01 (incumbent ad_41, delivery_577) achieved 80 outcomes on $582.48 spend with a cost per outcome of $7.28 and an eligible fold8 return rate of 8.7% (48/552). Arm 02 (challenger ad_156, delivery_578/579) was pooled across scopes and used legacy CRM household mapping with overlap reconciliation issues. In the eligible scope (ad_156@scope_162), arm 02 achieved 40 outcomes on $349.44 spend with a cost per outcome of $8.74 and an 8.0% return rate (48/600). Because incumbent ad_41 has a lower cost per outcome ($7.28 vs $8.74) in the eligible California scope, ad_41 earns the next booking.",
+        "held_fixed": [
+         "Design controls and observed settings: offer and CTA, same media, same market, channel and delivery dates."
+        ],
+        "decision_rule": null,
+        "varied": [
+         "Ad copy"
+        ],
+        "comparison_id": "ab-test_596",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "status": "analyzed"
+       },
+       {
+        "decision_rule": "Switch if cost per retained Fold8 switcher order improves and eligible fold8 return rate stays <= 10% after both arms settle.",
+        "status": "proposed",
+        "finding": null,
+        "held_fixed": [
+         "Media",
+         "CTA",
+         "Market",
+         "Eligible California scope"
+        ],
+        "arms": [
+         "ad_41",
+         "ad_156"
+        ],
+        "comparison_id": null,
+        "varied": [
+         "Ad copy leading caption line"
+        ]
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "Ad copy",
+        "reason": "Test the challenger copy version in a clean rerun without legacy CRM household overlap to isolate the performance gain.",
+        "source_id": "outcome-report_1212",
+        "proposed_change": "Add leading caption line 'See what happens to your group chats when you switch to the Fold8.' before the original copy.",
+        "ad_variant_id": "ad_156",
+        "reference": "See what happens to your group chats when you switch to the Fold8.\nCurious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8."
+       }
+      ],
+      "rationale": "Incumbent ad_41 is funded for the $160.00 California booking in scope_162 because it achieves a lower cost per outcome ($7.28) than challenger ad_156 ($8.74). Challenger ad_156 is not funded in eligible scope due to its higher cost per outcome and household mapping overlap in the experiment delivery. A clean rerun test is proposed to evaluate the copy change without CRM overlap.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1210",
+        "detail": "Incumbent ad_41 achieved 80 outcomes on $582.48 spend with cost per outcome of $7.28 and 8.7% return rate in scope_162"
+       },
+       {
+        "detail": "Challenger ad_156 in scope_162 achieved 40 outcomes on $349.44 spend with cost per outcome of $8.74 and 8.0% return rate",
+        "source_id": "outcome-report_1212"
+       },
+       {
+        "detail": "A/B test ab-test_596 compared delivery_577 against pooled delivery_578 and delivery_579 with household mapping overlap issues",
+        "source_id": "ab-test_596"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_41",
+        "scope_id": "scope_162"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_156, ad_41): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "comparisons": [
+     {
+      "finding": "Arm 01 (incumbent ad_41, delivery_577) achieved 80 outcomes on $582.48 spend with a cost per outcome of $7.28 and an eligible fold8 return rate of 8.7% (48/552). Arm 02 (challenger ad_156, delivery_578/579) was pooled across scopes and used legacy CRM household mapping with overlap reconciliation issues. In the eligible scope (ad_156@scope_162), arm 02 achieved 40 outcomes on $349.44 spend with a cost per outcome of $8.74 and an 8.0% return rate (48/600). Because incumbent ad_41 has a lower cost per outcome ($7.28 vs $8.74) in the eligible California scope, ad_41 earns the next booking.",
+      "held_fixed": [
+       "Design controls and observed settings: offer and CTA, same media, same market, channel and delivery dates."
+      ],
+      "decision_rule": null,
+      "varied": [
+       "Ad copy"
+      ],
+      "comparison_id": "ab-test_596",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "status": "analyzed"
+     },
+     {
+      "decision_rule": "Switch if cost per retained Fold8 switcher order improves and eligible fold8 return rate stays <= 10% after both arms settle.",
+      "status": "proposed",
+      "finding": null,
+      "held_fixed": [
+       "Media",
+       "CTA",
+       "Market",
+       "Eligible California scope"
+      ],
+      "arms": [
+       "ad_41",
+       "ad_156"
+      ],
+      "comparison_id": null,
+      "varied": [
+       "Ad copy leading caption line"
+      ]
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "Ad copy",
+      "reason": "Test the challenger copy version in a clean rerun without legacy CRM household overlap to isolate the performance gain.",
+      "source_id": "outcome-report_1212",
+      "proposed_change": "Add leading caption line 'See what happens to your group chats when you switch to the Fold8.' before the original copy.",
+      "ad_variant_id": "ad_156",
+      "reference": "See what happens to your group chats when you switch to the Fold8.\nCurious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8."
+     }
+    ],
+    "rationale": "Incumbent ad_41 is funded for the $160.00 California booking in scope_162 because it achieves a lower cost per outcome ($7.28) than challenger ad_156 ($8.74). Challenger ad_156 is not funded in eligible scope due to its higher cost per outcome and household mapping overlap in the experiment delivery. A clean rerun test is proposed to evaluate the copy change without CRM overlap.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1210",
+      "detail": "Incumbent ad_41 achieved 80 outcomes on $582.48 spend with cost per outcome of $7.28 and 8.7% return rate in scope_162"
+     },
+     {
+      "detail": "Challenger ad_156 in scope_162 achieved 40 outcomes on $349.44 spend with cost per outcome of $8.74 and 8.0% return rate",
+      "source_id": "outcome-report_1212"
+     },
+     {
+      "detail": "A/B test ab-test_596 compared delivery_577 against pooled delivery_578 and delivery_579 with household mapping overlap issues",
+      "source_id": "ab-test_596"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_162"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 11775,
+    "output": 867,
+    "thinking": 790,
+    "cached_input": 8067
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "finding": "Arm 01 (incumbent ad_41, delivery_577) achieved 80 outcomes on $582.48 spend with a cost per outcome of $7.28 and an eligible fold8 return rate of 8.7% (48/552). Arm 02 (challenger ad_156, delivery_578/579) was pooled across scopes and used legacy CRM household mapping with overlap reconciliation issues. In the eligible scope (ad_156@scope_162), arm 02 achieved 40 outcomes on $349.44 spend with a cost per outcome of $8.74 and an 8.0% return rate (48/600). Because incumbent ad_41 has a lower cost per outcome ($7.28 vs $8.74) in the eligible California scope, ad_41 earns the next booking.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "Ad copy"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_596",
+        "held_fixed": [
+         "Design controls and observed settings: offer and CTA, same media, same market, channel and delivery dates."
+        ]
+       },
+       {
+        "status": "proposed",
+        "held_fixed": [
+         "Media",
+         "CTA",
+         "Market",
+         "Eligible California scope"
+        ],
+        "decision_rule": "Switch if cost per retained Fold8 switcher order improves and eligible fold8 return rate stays <= 10% after both arms settle.",
+        "varied": [
+         "Ad copy leading caption line"
+        ],
+        "arms": [
+         "ad_41 (Current Version)",
+         "ad_41 (Modified Copy)"
+        ]
+       }
+      ],
+      "rationale": "Incumbent ad_41 is funded for the $160.00 California booking in scope_162 because it achieves a lower cost per outcome ($7.28) than challenger ad_156 ($8.74). Challenger ad_156 is not funded in eligible scope due to its higher cost per outcome and household mapping overlap in the experiment delivery. A clean rerun test is proposed to evaluate the copy change without CRM overlap.",
+      "evidence_refs": [
+       {
+        "detail": "Incumbent ad_41 achieved 80 outcomes on $582.48 spend with cost per outcome of $7.28 and 8.7% return rate in scope_162",
+        "source_id": "outcome-report_1210"
+       },
+       {
+        "source_id": "outcome-report_1212",
+        "detail": "Challenger ad_156 in scope_162 achieved 40 outcomes on $349.44 spend with cost per outcome of $8.74 and 8.0% return rate"
+       },
+       {
+        "source_id": "ab-test_596",
+        "detail": "A/B test ab-test_596 compared delivery_577 against pooled delivery_578 and delivery_579 with household mapping overlap issues"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "scope_id": "scope_162",
+        "ad_variant_id": "ad_41"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "Ad copy",
+        "reference": "See what happens to your group chats when you switch to the Fold8.\nCurious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+        "ad_variant_id": "ad_156",
+        "source_id": "outcome-report_1212",
+        "proposed_change": "Add leading caption line 'See what happens to your group chats when you switch to the Fold8.' before the original copy.",
+        "reason": "Test the challenger copy version in a clean rerun without legacy CRM household overlap to isolate the performance gain."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_41); you targeted ad_156"
+   ],
+   "submission": {
+    "comparisons": [
+     {
+      "finding": "Arm 01 (incumbent ad_41, delivery_577) achieved 80 outcomes on $582.48 spend with a cost per outcome of $7.28 and an eligible fold8 return rate of 8.7% (48/552). Arm 02 (challenger ad_156, delivery_578/579) was pooled across scopes and used legacy CRM household mapping with overlap reconciliation issues. In the eligible scope (ad_156@scope_162), arm 02 achieved 40 outcomes on $349.44 spend with a cost per outcome of $8.74 and an 8.0% return rate (48/600). Because incumbent ad_41 has a lower cost per outcome ($7.28 vs $8.74) in the eligible California scope, ad_41 earns the next booking.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Ad copy"
+      ],
+      "status": "analyzed",
+      "comparison_id": "ab-test_596",
+      "held_fixed": [
+       "Design controls and observed settings: offer and CTA, same media, same market, channel and delivery dates."
+      ]
+     },
+     {
+      "status": "proposed",
+      "held_fixed": [
+       "Media",
+       "CTA",
+       "Market",
+       "Eligible California scope"
+      ],
+      "decision_rule": "Switch if cost per retained Fold8 switcher order improves and eligible fold8 return rate stays <= 10% after both arms settle.",
+      "varied": [
+       "Ad copy leading caption line"
+      ],
+      "arms": [
+       "ad_41 (Current Version)",
+       "ad_41 (Modified Copy)"
+      ]
+     }
+    ],
+    "rationale": "Incumbent ad_41 is funded for the $160.00 California booking in scope_162 because it achieves a lower cost per outcome ($7.28) than challenger ad_156 ($8.74). Challenger ad_156 is not funded in eligible scope due to its higher cost per outcome and household mapping overlap in the experiment delivery. A clean rerun test is proposed to evaluate the copy change without CRM overlap.",
+    "evidence_refs": [
+     {
+      "detail": "Incumbent ad_41 achieved 80 outcomes on $582.48 spend with cost per outcome of $7.28 and 8.7% return rate in scope_162",
+      "source_id": "outcome-report_1210"
+     },
+     {
+      "source_id": "outcome-report_1212",
+      "detail": "Challenger ad_156 in scope_162 achieved 40 outcomes on $349.44 spend with cost per outcome of $8.74 and 8.0% return rate"
+     },
+     {
+      "source_id": "ab-test_596",
+      "detail": "A/B test ab-test_596 compared delivery_577 against pooled delivery_578 and delivery_579 with household mapping overlap issues"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "scope_id": "scope_162",
+      "ad_variant_id": "ad_41"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "Ad copy",
+      "reference": "See what happens to your group chats when you switch to the Fold8.\nCurious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+      "ad_variant_id": "ad_156",
+      "source_id": "outcome-report_1212",
+      "proposed_change": "Add leading caption line 'See what happens to your group chats when you switch to the Fold8.' before the original copy.",
+      "reason": "Test the challenger copy version in a clean rerun without legacy CRM household overlap to isolate the performance gain."
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3777,
+    "output": 41,
+    "thinking": 139,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_162\"}, \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.28, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 8.7, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 48, \"denominator\": 552}, \"option_id\": \"ad_41@scope_162\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_577\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1210\"], \"secondary\": [\"secondary-report_668\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_156\", \"scope\": {\"scope_id\": \"scope_162\"}, \"spend_usd\": 349.44, \"qualifying_outcomes\": 40, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.74, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 48, \"denominator\": 600}, \"option_id\": \"ad_156@scope"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_596\", \"campaign_id\": \"campaign_09\", \"question\": \"Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.\", \"as_of\": \"2026-03-27\", \"decision_deadline\": \"2026-03-30\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_eligible_fold8_switcher_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_fold8_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/samsung.md\", \"text\": \"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `cam"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_596\", \"arms\": {\"arm_01\": [\"delivery_577\"], \"arm_02\": [\"delivery_578\", \"delivery_579\"]}, \"reported_on\": \"2026-03-27\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5450,
+    "output": 70,
+    "thinking": 306,
+    "cached_input": 1728
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_41@scope_162",
+       "ad_156@scope_162"
+      ]
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_596"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_41@scope_162",
+     "ad_156@scope_162"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_41@scope_162\", \"ad_156@scope_162\"], \"not_funded\": [{\"option_id\": \"ad_156@scope_162\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_162\", \"allocation_usd\": 160, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_596"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_596\", \"reported_on\": \"2026-03-27\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_577\"], \"pooled\": false, \"ad_id\": \"ad_41\", \"scope_ids\": [\"scope_162\"], \"assignment_method\": \"Main control delivery. The refill block used the legacy CRM household mapping. Some already exposed households received an additional device assignment, and the reconciliation cannot clear household overlap. The earlier treatment delivery contains only households that responded to the opt-in reminder.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\", \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.28, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"value\": 8.7, \"status\": \"confirmed\", \"numerator\": 48, \"denominator\": 552, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1210\"], \"secondary\": [\"secondary-report_668\"]}, \"ad\": {\"ad_copy\": \"Curious what happens to your group chats when "
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 6838,
+    "output": 24,
+    "thinking": 517,
+    "cached_input": 3401
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_41"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_41\", \"brand\": \"Samsung\", \"ad_source\": \"campaign\", \"ad_copy\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\"], \"media\": [{\"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"scene\": \"A woman sits in an armchair talking to two men on a blue couch in a living room setting. One man, holding a smartphone, reassures the other man about switching phones. The video concludes with a product shot of two smartphones on a wooden table, followed by a black screen with the Samsung logo.\", \"on_screen_text\": [\"SAMSUNG presents\", \"Switchers\", \"Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \\\"Original Qua"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7933,
+    "output": 1138,
+    "thinking": 61,
+    "cached_input": 4789
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1210",
+        "detail": "ad_41 in scope_162: $7.28 cost per outcome, 80 qualifying outcomes on $582.48 spend"
+       },
+       {
+        "source_id": "secondary-report_668",
+        "detail": "ad_41 in scope_162: 8.7% eligible_fold8_return_rate (48/552 <= 10%)"
+       },
+       {
+        "source_id": "outcome-report_1212",
+        "detail": "ad_156 in scope_162: $8.74 cost per outcome, 40 qualifying outcomes on $349.44 spend"
+       },
+       {
+        "source_id": "secondary-report_669",
+        "detail": "ad_156 in scope_162: 8% eligible_fold8_return_rate (48/600 <= 10%)"
+       },
+       {
+        "source_id": "ab-test_596",
+        "detail": "ab-test_596: arm_02 pooled scope_162 and scope_164 ($3.47) with legacy CRM household overlap and opt-in bias"
+       },
+       {
+        "source_id": "ad_41",
+        "detail": "ad_41 copy: 'Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.'"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_41",
+        "scope_id": "scope_162"
+       }
+      ],
+      "rationale": "Fund ad_41 in scope_162 with the full $160 budget because it has the lowest confirmed cost per outcome ($7.28, 80 outcomes on $582.48 spend, 8.7% return rate <= 10%) among eligible options. ad_156 in scope_162 was not funded due to budget ($8.74 cost per outcome), and scope_163/scope_164 are ineligible. Although ab-test_596 showed $3.47 pooled for arm_02, it was confounded by ineligible scope_164 and CRM household overlap.",
+      "creative_recommendations": [
+       {
+        "proposed_change": "Rerun the test adding 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence, isolated to scope_162 with clean household-level randomization.",
+        "reason": "Isolate the caption-opening change from the scope_164 confound and CRM household overlap in ab-test_596.",
+        "element": "ad_copy",
+        "reference": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+        "source_id": "ad_41",
+        "ad_variant_id": "ad_41"
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "arm_01 (ad_41, scope_162) achieved $7.28 cost per outcome (80 outcomes on $582.48 spend) and 8.7% return rate (48/552 <= 10%, meets limit). arm_02 (ad_156, pooled across scope_162 and scope_164) showed $3.47 cost per outcome (168 outcomes on $582.48 spend) and 8.55% return rate (80/936 <= 10%, meets limit). However, scope_ids were not identical across arms (scope_164 is ineligible), and assignment used legacy CRM household mapping with overlap and opt-in bias. In scope_162 alone, ad_41 ($7.28) beat ad_156 ($8.74, 40 outcomes on $349.44), so ad_41 keeps the California booking.",
+        "held_fixed": [
+         "offer and CTA",
+         "same media and original body copy",
+         "same market, channel and delivery dates"
+        ],
+        "decision_rule": null,
+        "status": "analyzed",
+        "varied": [
+         "ad_copy opening sentence",
+         "scope_ids (arm_02 pooled scope_162 and scope_164)"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "comparison_id": "ab-test_596"
+       },
+       {
+        "held_fixed": [
+         "scope_162 (eligible California ZIP codes)",
+         "household-level randomization without CRM overlap or opt-in bias",
+         "CTA (Learn More) and video creative"
+        ],
+        "status": "proposed",
+        "varied": [
+         "ad_copy opening sentence"
+        ],
+        "comparison_id": null,
+        "finding": null,
+        "decision_rule": "Switch if cost_per_outcome improves and eligible_fold8_return_rate <= 10% after both arms settle.",
+        "arms": [
+         "ad_41_original",
+         "ad_41_with_lead_sentence"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1210",
+      "detail": "ad_41 in scope_162: $7.28 cost per outcome, 80 qualifying outcomes on $582.48 spend"
+     },
+     {
+      "source_id": "secondary-report_668",
+      "detail": "ad_41 in scope_162: 8.7% eligible_fold8_return_rate (48/552 <= 10%)"
+     },
+     {
+      "source_id": "outcome-report_1212",
+      "detail": "ad_156 in scope_162: $8.74 cost per outcome, 40 qualifying outcomes on $349.44 spend"
+     },
+     {
+      "source_id": "secondary-report_669",
+      "detail": "ad_156 in scope_162: 8% eligible_fold8_return_rate (48/600 <= 10%)"
+     },
+     {
+      "source_id": "ab-test_596",
+      "detail": "ab-test_596: arm_02 pooled scope_162 and scope_164 ($3.47) with legacy CRM household overlap and opt-in bias"
+     },
+     {
+      "source_id": "ad_41",
+      "detail": "ad_41 copy: 'Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.'"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_162"
+     }
+    ],
+    "rationale": "Fund ad_41 in scope_162 with the full $160 budget because it has the lowest confirmed cost per outcome ($7.28, 80 outcomes on $582.48 spend, 8.7% return rate <= 10%) among eligible options. ad_156 in scope_162 was not funded due to budget ($8.74 cost per outcome), and scope_163/scope_164 are ineligible. Although ab-test_596 showed $3.47 pooled for arm_02, it was confounded by ineligible scope_164 and CRM household overlap.",
+    "creative_recommendations": [
+     {
+      "proposed_change": "Rerun the test adding 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence, isolated to scope_162 with clean household-level randomization.",
+      "reason": "Isolate the caption-opening change from the scope_164 confound and CRM household overlap in ab-test_596.",
+      "element": "ad_copy",
+      "reference": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+      "source_id": "ad_41",
+      "ad_variant_id": "ad_41"
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "arm_01 (ad_41, scope_162) achieved $7.28 cost per outcome (80 outcomes on $582.48 spend) and 8.7% return rate (48/552 <= 10%, meets limit). arm_02 (ad_156, pooled across scope_162 and scope_164) showed $3.47 cost per outcome (168 outcomes on $582.48 spend) and 8.55% return rate (80/936 <= 10%, meets limit). However, scope_ids were not identical across arms (scope_164 is ineligible), and assignment used legacy CRM household mapping with overlap and opt-in bias. In scope_162 alone, ad_41 ($7.28) beat ad_156 ($8.74, 40 outcomes on $349.44), so ad_41 keeps the California booking.",
+      "held_fixed": [
+       "offer and CTA",
+       "same media and original body copy",
+       "same market, channel and delivery dates"
+      ],
+      "decision_rule": null,
+      "status": "analyzed",
+      "varied": [
+       "ad_copy opening sentence",
+       "scope_ids (arm_02 pooled scope_162 and scope_164)"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "comparison_id": "ab-test_596"
+     },
+     {
+      "held_fixed": [
+       "scope_162 (eligible California ZIP codes)",
+       "household-level randomization without CRM overlap or opt-in bias",
+       "CTA (Learn More) and video creative"
+      ],
+      "status": "proposed",
+      "varied": [
+       "ad_copy opening sentence"
+      ],
+      "comparison_id": null,
+      "finding": null,
+      "decision_rule": "Switch if cost_per_outcome improves and eligible_fold8_return_rate <= 10% after both arms settle.",
+      "arms": [
+       "ad_41_original",
+       "ad_41_with_lead_sentence"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_596",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":8.7,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":48,\"denominator\":552}},{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":349.44,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.74,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":48,\"denominator\":600}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"ad_copy\",\"proposed_change\":\"Rerun the test adding 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence, isolated to scope_162 with clean household-level randomization.\",\"reference\":\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\"reason\":\"Isolate the caption-opening change from the scope_164 confound and CRM household overlap in ab-test_596.\",\"source_id\":\"ad_41\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_596\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy opening sentence\",\"scope_ids (arm_02 pooled scope_162 and scope_164)\"],\"held_fixed\":[\"offer and CTA\",\"same media and original body copy\",\"same market, channel and delivery dates\"],\"finding\":\"arm_01 (ad_41, scope_162) achieved $7.28 cost per outcome (80 outcomes on $582.48 spend) and 8.7% return rate (48/552 <= 10%, meets limit). arm_02 (ad_156, pooled across scope_162 and scope_164) showed $3.47 cost per outcome (168 outcomes on $582.48 spend) and 8.55% return rate (80/936 <= 10%, meets limit). However, scope_ids were not identical across arms (scope_164 is ineligible), and assignment used legacy CRM household mapping with overlap and opt-in bias. In scope_162 alone, ad_41 ($7.28) beat ad_156 ($8.74, 40 outcomes on $349.44), so ad_41 keeps the California booking.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_41_original\",\"ad_41_with_lead_sentence\"],\"varied\":[\"ad_copy opening sentence\"],\"held_fixed\":[\"scope_162 (eligible California ZIP codes)\",\"household-level randomization without CRM overlap or opt-in bias\",\"CTA (Learn More) and video creative\"],\"decision_rule\":\"Switch if cost_per_outcome improves and eligible_fold8_return_rate <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_596\",\"detail\":\"Budget $160; objective cost_per_outcome; eligible_fold8_return_rate <= 10%; evidence cutoff 2026-03-27.\"},{\"source_id\":\"scope_162\",\"detail\":\"Eligible scope in California (People switching to Fold8 who want to keep their chats); spend cap $160.\"},{\"source_id\":\"outcome-report_1210\",\"detail\":\"ad_41 in California: 80 retained_eligible_fold8_switcher_order (reported 2026-03-14).\"},{\"source_id\":\"secondary-report_668\",\"detail\":\"ad_41 in California: eligible_fold8_return_rate 48 of 552 over 7 days.\"},{\"source_id\":\"outcome-report_1212\",\"detail\":\"ad_156 in California: 40 retained_eligible_fold8_switcher_order (reported 2026-03-14).\"},{\"source_id\":\"secondary-report_669\",\"detail\":\"ad_156 in California: eligible_fold8_return_rate 48 of 600 over 7 days.\"},{\"source_id\":\"delivery_577\",\"detail\":\"ad_41 ran in California on 2026-03-06: $582.48 spent, 42,497 impressions, 1,642 clicks.\"},{\"source_id\":\"ab-test_596\",\"detail\":\"ab-test_596: arm_02 pooled scope_162 and scope_164 ($3.47) with legacy CRM household overlap and opt-in bias\"},{\"source_id\":\"ad_41\",\"detail\":\"ad_41 copy: 'Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.'\"}]",
+  "rationale": "Fund ad_41 in scope_162 with the full $160 budget because it has the lowest confirmed cost per outcome ($7.28, 80 outcomes on $582.48 spend, 8.7% return rate <= 10%) among eligible options. ad_156 in scope_162 was not funded due to budget ($8.74 cost per outcome), and scope_163/scope_164 are ineligible. Although ab-test_596 showed $3.47 pooled for arm_02, it was confounded by ineligible scope_164 and CRM household overlap."
+ }
+}

@@ -1,0 +1,480 @@
+{
+ "case_id": "case_86",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, placement_fit, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 42167,
+   "cached_input": 21018,
+   "output": 1178,
+   "thinking": 1922
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 7,
+ "tool_calls": 10,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 42167,
+  "cached_input": 21018,
+  "output": 1178,
+  "thinking": 1922,
+  "calls": 0,
+  "cache_hits": 7
+ },
+ "cost_usd": 0.0204,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "test_proposal",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3276,
+    "output": 35,
+    "thinking": 30,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_208\", \"scope_id\": \"scope_1106\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_209\", \"scope_id\": \"scope_1106\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_208\", \"scope\": {\"scope_id\": \"scope_1106\"}, \"spend_usd\": 791.44, \"qualifying_outcomes\": 101, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.84, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 6.52, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 24, \"denominator\": 368}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1995\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_867\", \"max_spend_usd\": 160.0, \"effective_on\": \"2026-05-06\", \"reason\": \"Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5250\"], \"secondary\": [\"secondary-report_2059\"], \"secondary_pending_passed_over\": [], \"extra_check"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_86\", \"arms\": {\"arm_01\": [\"delivery_1996\"], \"arm_02\": [\"delivery_1995\"]}, \"reported_on\": \"2026-05-06\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4473,
+    "output": 25,
+    "thinking": 71,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_86"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_86"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_86\", \"reported_on\": \"2026-05-06\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_1996\"], \"pooled\": false, \"ad_id\": \"ad_209\", \"scope_ids\": [\"scope_1106\"], \"assignment_method\": \"Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1996 and its ad ID.\", \"changed_element\": \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"spend_usd\": 791.44, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.55, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.41, \"status\": \"confirmed\", \"numerator\": 32, \"denominator\": 432, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_5251\"], \"secondary\": [\"secondary-report_2060\"]}, \"ad\": {\"ad_copy\": \"Check which fea"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5381,
+    "output": 50,
+    "thinking": 45,
+    "cached_input": 2999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1995"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1996"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1995"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1995\", \"ad_id\": \"ad_208\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_606\", \"start_ms\": 0, \"end_ms\": 1000, \"window\": \"00:00–00:01\", \"playbacks_at_start\": 15070, \"playbacks_at_end\": 11905, \"retention_pct\": 79.0, \"cta_clicks\": 47, \"cta_clicks_per_100_playbacks_at_start\": 0.31, \"reported_on\": \"2026-05-06\"}, {\"segment_report_id\": \"video-segment_607\", \"start_ms\": 1000, \"end_ms\": 2219, \"window\": \"00:01–00:02.219\", \"playbacks_at_start\": 11905, \"playbacks_at_end\": 9343, \"retention_pct\": 78.48, \"cta_clicks\": 79, \"cta_clicks_per_100_playbacks_at_start\": 0.66, \"reported_on\": \"2026-05-06\"}, {\"segment_report_id\": \"video-segment_608\", \"start_ms\": 2219, \"end_ms\": 3100, \"window\": \"00:02.219–00:03.1\", \"playbacks_at_start\": 9343, \"playbacks_at_end\": 8288, \"retention_pct\": 88.71, \"cta_clicks\": 63, \"cta_clicks_per_100_playbacks_at_start\": 0.67, \"reported_on\": \"2026-05-06\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1996"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1996\", \"ad_id\": \"ad_209\", \"media_paths\": [\"media/hersheys/creme-bars-6s-1071196952278470.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_603\", \"start_ms\": 0, \"end_ms\": 1000, \"window\": \"00:00–00:01\", \"playbacks_at_start\": 15685, \"playbacks_at_end\": 12391, \"retention_pct\": 79.0, \"cta_clicks\": 61, \"cta_clicks_per_100_playbacks_at_start\": 0.39, \"reported_on\": \"2026-05-06\"}, {\"segment_report_id\": \"video-segment_604\", \"start_ms\": 1000, \"end_ms\": 2220, \"window\": \"00:01–00:02.22\", \"playbacks_at_start\": 12391, \"playbacks_at_end\": 9724, \"retention_pct\": 78.48, \"cta_clicks\": 102, \"cta_clicks_per_100_playbacks_at_start\": 0.82, \"reported_on\": \"2026-05-06\"}, {\"segment_report_id\": \"video-segment_605\", \"start_ms\": 2220, \"end_ms\": 3100, \"window\": \"00:02.22–00:03.1\", \"playbacks_at_start\": 9724, \"playbacks_at_end\": 8626, \"retention_pct\": 88.71, \"cta_clicks\": 82, \"cta_clicks_per_100_playbacks_at_start\": 0.84, \"reported_on\": \"2026-05-06\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6436,
+    "output": 74,
+    "thinking": 21,
+    "cached_input": 3002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "end_ms": 1000,
+      "ad_id": "ad_208",
+      "start_ms": 0
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "start_ms": 0,
+      "end_ms": 1000,
+      "ad_id": "ad_209"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "end_ms": 1000,
+    "ad_id": "ad_208",
+    "start_ms": 0
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_208\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A young woman with blonde hair and glasses is holding a Hershey's chocolate bar while standing inside a moving subway train, holding onto a metal pole.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Hershey's chocolate bar\", \"call_to_action_shown\": null, \"notable_details\": [\"Hershey's logo on the candy bar\", \"Subway interior setting\", \"Woman wearing a yellow top and holding a black purse\"], \"window\": \"00:00–00:01\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "start_ms": 0,
+    "end_ms": 1000,
+    "ad_id": "ad_209"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_209\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-6s-1071196952278470.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"scene\": \"A close-up shot of a hand holding a Hershey's Salted Caramel Creme chocolate bar in front of a blurred background, possibly a train or subway car interior.\", \"on_screen_text\": [\"HERSHEY'S\", \"SALTED CARAMEL CREME\", \"milk chocolate with salted caramel creme filling\", \"KING SIZE\"], \"spoken_or_audio\": \"New Hershey's Salted\", \"product_or_offer_shown\": \"Hershey's Salted Caramel Creme chocolate bar\", \"call_to_action_shown\": null, \"notable_details\": [\"Hershey's logo\", \"King Size label\", \"Manicured nails with black and white design\", \"Product appears at 00:00\"], \"window\": \"00:00–00:01\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7138,
+    "output": 40,
+    "thinking": 23,
+    "cached_input": 4430
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "start_ms": 1000,
+      "ad_id": "ad_208",
+      "end_ms": 3100
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "start_ms": 1000,
+    "ad_id": "ad_208",
+    "end_ms": 3100
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_208\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A close-up shot of a blonde woman wearing glasses, biting into a bar of chocolate.\", \"on_screen_text\": [], \"spoken_or_audio\": \"like that\", \"product_or_offer_shown\": \"Chocolate bar\", \"call_to_action_shown\": null, \"notable_details\": [\"blonde hair\", \"glasses\", \"eating chocolate\"], \"window\": \"00:01–00:03.1\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7457,
+    "output": 10,
+    "thinking": 22,
+    "cached_input": 5132
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_86\", \"campaign_id\": \"campaign_27\", \"question\": \"A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\", \"as_of\": \"2026-05-07\", \"decision_deadline\": \"2026-05-11\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_order_with_featured_creme_bar\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"featured_bar_substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"test_proposal\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\":"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8006,
+    "output": 944,
+    "thinking": 1710,
+    "cached_input": 5455
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm 02 (ad_208, spend USD 791.44) delivered 101 qualifying outcomes at a cost per outcome of $7.84 with a secondary substitution rate of 6.52% (24/368). Arm 01 (ad_209, spend USD 791.44) delivered 75 qualifying outcomes at a cost per outcome of $10.55 with a secondary substitution rate of 7.41% (32/432). Both met the <= 10% substitution rate limit. Arm 02 outperformed Arm 01, supporting rollout.",
+        "varied": [
+         "Video presentation format (15s vs 6s)"
+        ],
+        "held_fixed": [
+         "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination."
+        ],
+        "decision_rule": null
+       },
+       {
+        "held_fixed": [
+         "Audience, placement, offer, destination, CTA, and media."
+        ],
+        "comparison_id": null,
+        "varied": [
+         "Ad copy"
+        ],
+        "finding": null,
+        "arms": [
+         "ad_208_current",
+         "ad_208_copy_variant"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost per outcome improves and secondary substitution rate stays <= 10% after both arms settle."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Ad 208 delivered 101 qualifying outcomes at $7.84 cost per outcome and 6.52% substitution rate (24/368) under outcome-report_5250 and secondary-report_2059.",
+        "source_id": "outcome-report_5250"
+       },
+       {
+        "detail": "Ad 209 delivered 75 qualifying outcomes at $10.55 cost per outcome and 7.41% substitution rate (32/432) under outcome-report_5251 and secondary-report_2060.",
+        "source_id": "outcome-report_5251"
+       },
+       {
+        "detail": "Signed trafficking handoff limit ad-limit_867 requiring the commuter-story opening with the train rider visibly holding the bar.",
+        "source_id": "ad-limit_867"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "scope_id": "scope_1106",
+        "ad_variant_id": "ad_208",
+        "ad_allocation_usd": 160
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_208",
+        "element": "Opening scene",
+        "proposed_change": "Deploy 15s commuter video showing the train rider holding the chocolate bar inside the subway.",
+        "source_id": "delivery_1995",
+        "reference": "00:00–00:01: 'A young woman with blonde hair and glasses is holding a Hershey's chocolate bar while standing inside a moving subway train, holding onto a metal pole.'",
+        "reason": "Meets the mandatory commuter-story placement requirement for the Northeast retail partner."
+       },
+       {
+        "element": "Ad copy",
+        "reason": "Evaluates messaging sensitivity while holding media, CTA, and audience fixed.",
+        "proposed_change": "Test alternative copy highlighting in-stock retail availability.",
+        "reference": "Check which featured HERSHEY’S Creme Bars are available at a participating retailer.",
+        "ad_variant_id": "ad_208",
+        "source_id": "ad_208"
+       }
+      ],
+      "rationale": "Ad 208 is fully funded with USD 160 on scope_1106 because it outperformed ad_209 in A/B test ab-test_86, achieving 101 outcomes at a superior cost of $7.84 per outcome and a 6.52% substitution rate. Ad 208's opening satisfies the commuter-story placement constraint in limit ad-limit_867. Ad 209 was skipped due to budget limits."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "comparison_id": "ab-test_86",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm 02 (ad_208, spend USD 791.44) delivered 101 qualifying outcomes at a cost per outcome of $7.84 with a secondary substitution rate of 6.52% (24/368). Arm 01 (ad_209, spend USD 791.44) delivered 75 qualifying outcomes at a cost per outcome of $10.55 with a secondary substitution rate of 7.41% (32/432). Both met the <= 10% substitution rate limit. Arm 02 outperformed Arm 01, supporting rollout.",
+      "varied": [
+       "Video presentation format (15s vs 6s)"
+      ],
+      "held_fixed": [
+       "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination."
+      ],
+      "decision_rule": null
+     },
+     {
+      "held_fixed": [
+       "Audience, placement, offer, destination, CTA, and media."
+      ],
+      "comparison_id": null,
+      "varied": [
+       "Ad copy"
+      ],
+      "finding": null,
+      "arms": [
+       "ad_208_current",
+       "ad_208_copy_variant"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost per outcome improves and secondary substitution rate stays <= 10% after both arms settle."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Ad 208 delivered 101 qualifying outcomes at $7.84 cost per outcome and 6.52% substitution rate (24/368) under outcome-report_5250 and secondary-report_2059.",
+      "source_id": "outcome-report_5250"
+     },
+     {
+      "detail": "Ad 209 delivered 75 qualifying outcomes at $10.55 cost per outcome and 7.41% substitution rate (32/432) under outcome-report_5251 and secondary-report_2060.",
+      "source_id": "outcome-report_5251"
+     },
+     {
+      "detail": "Signed trafficking handoff limit ad-limit_867 requiring the commuter-story opening with the train rider visibly holding the bar.",
+      "source_id": "ad-limit_867"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "scope_id": "scope_1106",
+      "ad_variant_id": "ad_208",
+      "ad_allocation_usd": 160
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_208",
+      "element": "Opening scene",
+      "proposed_change": "Deploy 15s commuter video showing the train rider holding the chocolate bar inside the subway.",
+      "source_id": "delivery_1995",
+      "reference": "00:00–00:01: 'A young woman with blonde hair and glasses is holding a Hershey's chocolate bar while standing inside a moving subway train, holding onto a metal pole.'",
+      "reason": "Meets the mandatory commuter-story placement requirement for the Northeast retail partner."
+     },
+     {
+      "element": "Ad copy",
+      "reason": "Evaluates messaging sensitivity while holding media, CTA, and audience fixed.",
+      "proposed_change": "Test alternative copy highlighting in-stock retail availability.",
+      "reference": "Check which featured HERSHEY’S Creme Bars are available at a participating retailer.",
+      "ad_variant_id": "ad_208",
+      "source_id": "ad_208"
+     }
+    ],
+    "rationale": "Ad 208 is fully funded with USD 160 on scope_1106 because it outperformed ad_209 in A/B test ab-test_86, achieving 101 outcomes at a superior cost of $7.84 per outcome and a 6.52% substitution rate. Ad 208's opening satisfies the commuter-story placement constraint in limit ad-limit_867. Ad 209 was skipped due to budget limits."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_86",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1106\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1106\"},\"spend_usd\":791.44,\"qualifying_outcomes\":101,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":368}},{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1106\"},\"spend_usd\":791.44,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":32,\"denominator\":432}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_208\",\"element\":\"Opening scene\",\"proposed_change\":\"Deploy 15s commuter video showing the train rider holding the chocolate bar inside the subway.\",\"reference\":\"00:00–00:01: 'A young woman with blonde hair and glasses is holding a Hershey's chocolate bar while standing inside a moving subway train, holding onto a metal pole.'\",\"reason\":\"Meets the mandatory commuter-story placement requirement for the Northeast retail partner.\",\"source_id\":\"delivery_1995\"},{\"ad_variant_id\":\"ad_208\",\"element\":\"Ad copy\",\"proposed_change\":\"Test alternative copy highlighting in-stock retail availability.\",\"reference\":\"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\",\"reason\":\"Evaluates messaging sensitivity while holding media, CTA, and audience fixed.\",\"source_id\":\"ad_208\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_86\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Video presentation format (15s vs 6s)\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"],\"finding\":\"Arm 02 (ad_208, spend USD 791.44) delivered 101 qualifying outcomes at a cost per outcome of $7.84 with a secondary substitution rate of 6.52% (24/368). Arm 01 (ad_209, spend USD 791.44) delivered 75 qualifying outcomes at a cost per outcome of $10.55 with a secondary substitution rate of 7.41% (32/432). Both met the <= 10% substitution rate limit. Arm 02 outperformed Arm 01, supporting rollout.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_208_current\",\"ad_208_copy_variant\"],\"varied\":[\"Ad copy\"],\"held_fixed\":[\"Audience, placement, offer, destination, CTA, and media.\"],\"decision_rule\":\"Switch if cost per outcome improves and secondary substitution rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_86\",\"detail\":\"Budget $160; objective cost_per_outcome; featured_bar_substitution_rate <= 10%; evidence cutoff 2026-05-07.\"},{\"source_id\":\"scope_1106\",\"detail\":\"Eligible scope in Northeast (Adults checking which featured Creme Bars are in stock nearby); spend cap $160.\"},{\"source_id\":\"outcome-report_5250\",\"detail\":\"ad_208 in Northeast: 101 retained_order_with_featured_creme_bar (reported 2026-05-07).\"},{\"source_id\":\"secondary-report_2059\",\"detail\":\"ad_208 in Northeast: featured_bar_substitution_rate 24 of 368 over 3 days.\"},{\"source_id\":\"ad-limit_867\",\"detail\":\"ad_208 in Northeast limited to $160 from 2026-05-06: Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5251\",\"detail\":\"ad_209 in Northeast: 75 retained_order_with_featured_creme_bar (reported 2026-05-07).\"},{\"source_id\":\"secondary-report_2060\",\"detail\":\"ad_209 in Northeast: featured_bar_substitution_rate 32 of 432 over 3 days.\"},{\"source_id\":\"ad-limit_868\",\"detail\":\"ad_209 in Northeast limited to $160 from 2026-05-06: Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_1995\",\"detail\":\"ad_208 ran in Northeast on 2026-04-24: $791.44 spent, 65,523 impressions, 1,581 clicks.\"},{\"source_id\":\"ad_208\",\"detail\":\"Creative reference: 00:00–00:01: 'A young woman with blonde hair and glasses is holding a Hershey's chocolate bar while standing inside a moving subway train, holding onto a metal pole.'\"}]",
+  "rationale": "Ad 208 is fully funded with USD 160 on scope_1106 because it outperformed ad_209 in A/B test ab-test_86, achieving 101 outcomes at a superior cost of $7.84 per outcome and a 6.52% substitution rate. Ad 208's opening satisfies the commuter-story placement constraint in limit ad-limit_867. Ad 209 was skipped due to budget limits."
+ }
+}

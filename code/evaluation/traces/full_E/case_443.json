@@ -1,0 +1,159 @@
+{
+ "case_id": "case_443",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7053,
+   "cached_input": 0,
+   "output": 216,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7053,
+  "cached_input": 0,
+  "output": 216,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00266,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3161,
+    "output": 24,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_923\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_924\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_923\"}, \"spend_usd\": 986.15, \"qualifying_outcomes\": 231, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.27, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.54, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 708}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1725\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_347\", \"max_spend_usd\": 140.0, \"effective_on\": \"2026-09-15\", \"reason\": \"Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3626\"], \"secondary\": [\"secondary-report_1794\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_924\"}, \"spend_usd\": 986.15, \"qualifying_outcomes\": 165, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.98, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3892,
+    "output": 192,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_63",
+        "allocation_usd": 140,
+        "scope_id": "scope_923"
+       }
+      ],
+      "creative_recommendations": [],
+      "rationale": "Fund ad_63 on scope_923 with the full available budget of 140.0 USD, as it is the engine-recommended option meeting all limits with confirmed primary and secondary metrics. Alternative ad_64 on scope_924 was skipped due to budget constraints (no_room_budget).",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_3626",
+        "detail": "ad_63 on scope_923 has spend_usd 986.15 and proposed allocation of 140.0 USD up to its budget limit"
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "allocation_usd": 140,
+      "scope_id": "scope_923"
+     }
+    ],
+    "creative_recommendations": [],
+    "rationale": "Fund ad_63 on scope_923 with the full available budget of 140.0 USD, as it is the engine-recommended option meeting all limits with confirmed primary and secondary metrics. Alternative ad_64 on scope_924 was skipped due to budget constraints (no_room_budget).",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3626",
+      "detail": "ad_63 on scope_923 has spend_usd 986.15 and proposed allocation of 140.0 USD up to its budget limit"
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_443",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_923\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_923\"},\"spend_usd\":986.15,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.54,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":708}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_924\"},\"spend_usd\":986.15,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.98,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":1.92,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":936}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_443\",\"detail\":\"Budget $140; objective cost_per_outcome; install_eligibility_rejection_rate <= 5%; evidence cutoff 2026-09-16.\"},{\"source_id\":\"scope_923\",\"detail\":\"Eligible scope in designated area A (Eligible adults viewing the lineup guide for a first contest); spend cap $140.\"},{\"source_id\":\"scope_924\",\"detail\":\"Eligible scope in designated area B (Eligible adults viewing the lineup guide for a first contest); spend cap $140.\"},{\"source_id\":\"outcome-report_3626\",\"detail\":\"ad_63 in designated area A: 231 eligible_attributed_first_app_open (reported 2026-09-02).\"},{\"source_id\":\"secondary-report_1794\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 18 of 708 over 3 days.\"},{\"source_id\":\"ad-limit_347\",\"detail\":\"ad_63 in designated area A limited to $140 from 2026-09-15: Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3628\",\"detail\":\"ad_64 in designated area B: 165 eligible_attributed_first_app_open (reported 2026-09-02).\"},{\"source_id\":\"secondary-report_1795\",\"detail\":\"ad_64 in designated area B: install_eligibility_rejection_rate 18 of 936 over 3 days.\"},{\"source_id\":\"ad-limit_349\",\"detail\":\"ad_64 in designated area B limited to $70 from 2026-09-15: Approved local backup capacity.\"},{\"source_id\":\"delivery_1725\",\"detail\":\"ad_63 ran in designated area A on 2026-08-30: $986.15 spent, 68,726 impressions, 2,381 clicks.\"}]",
+  "rationale": "Fund ad_63 on scope_923 with the full available budget of 140.0 USD, as it is the engine-recommended option meeting all limits with confirmed primary and secondary metrics. Alternative ad_64 on scope_924 was skipped due to budget constraints (no_room_budget)."
+ }
+}

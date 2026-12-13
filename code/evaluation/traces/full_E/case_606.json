@@ -1,0 +1,276 @@
+{
+ "case_id": "case_606",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20390,
+   "cached_input": 5990,
+   "output": 370,
+   "thinking": 1730
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 20390,
+  "cached_input": 5990,
+  "output": 370,
+  "thinking": 1730,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01137,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3192,
+    "output": 58,
+    "thinking": 119,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_1364\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_1364\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1363\"}, \"spend_usd\": 1247.2, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"unavailable\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": null}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"primary_unavailable\", \"secondary_unavailable\"], \"delivery_ids\": [\"delivery_2352\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [], \"secondary\": [], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1364\"}, \"spend_usd\": 1320.5, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3359.5, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 4.44, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 270}, \"eligible_scope\": true, \"fundable\": t"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"retained_eligible_playset_order\", \"secondary_metric\": \"late_gift_delivery_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_606\", \"campaign_id\": \"campaign_11\", \"question\": \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2352 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\", \"as_of\": \"2026-12-20\", \"decision_deadline\": \"2026-12-23\", \"budget_usd\": 125, \"objective\": \"net_value\", \"success_event\": \"retained_eligible_playset_order\", \"outcome_value_usd\": 26.0, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/barnes-and-noble.md\", \"text\": \"# Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\\n\\n- **Campaign ID** `campaign_11`\\n\\n## "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4918,
+    "output": 44,
+    "thinking": 229,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2352"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_50"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2352"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2352\", \"ad_id\": \"ad_50\", \"scope_id\": \"scope_1363\", \"delivery_date\": \"2026-11-18\", \"impressions\": 83690, \"clicks\": 2130, \"interactions\": 2760, \"video_starts\": 24240, \"spend_usd\": 1247.2}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4939\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 2130, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reporting window 2026-11-12 through 2026-11-18.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_50\", \"brand\": \"Barnes & Noble\", \"ad_source\": \"campaign\", \"ad_copy\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\", \"cta\": \"Shop now\", \"media_paths\": [\"media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4\"], \"media\": [{\"media_path\": \"media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4\", \"media_type\": \"video\", \"scene\": \"A commercial for Calico Critters showcasing children playing with the Red Roof Cozy Cottage Starter House and its animal figurines.\", \"on_screen_text\": [\"Calico Critters\", \"*Actual product may differ in design and specifications\", \"Red Roof Cozy Cottage\", \"Premier chalet douillet au toit rouge\", \"Calico Critters\", \"Red Roof Cozy Cottage Starter House\", \"Premier chalet douillet au toit rouge\"], \"spoken_or_audio\": \"Calico Critters! Hi, I'm Freya! Red Roof Cozy Cottage is a lovely two-story dollhouse. So many fun things to do at the house! Enjoy playing with Freya and with your friends! Calico Critters!\", \"product_or_offer_shown\": \"Calico Critters Red Roof Cozy Cottage Starter House\", \"call_to_action_shown\": null, \"notable_details\": [\"Calico "
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5822,
+    "output": 10,
+    "thinking": 301,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1363\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Playset shoppers checking delivery before the holiday\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_50\"]}, {\"scope_id\": \"scope_1364\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Playset shoppers checking delivery before the holiday\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_50\", \"ad_51\"]}, {\"scope_id\": \"scope_1365\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"Playset shoppers checking delivery before the holiday\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_51\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6458,
+    "output": 258,
+    "thinking": 1081,
+    "cached_input": 3995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "detail": "delivery_2352 in scope_1363 is ineligible and tracks outbound clicks rather than retained eligible playset orders (outcome-report_4939)",
+        "source_id": "delivery_2352"
+       },
+       {
+        "source_id": "scope_1364",
+        "detail": "scope_1364 is eligible and funds ad_50 with USD 125 meeting net contribution goals and secondary limits"
+       }
+      ],
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "allocation_usd": 125,
+        "ad_allocation_usd": 125,
+        "scope_id": "scope_1364",
+        "ad_variant_id": "ad_50"
+       }
+      ],
+      "rationale": "Delivery_2352 in scope_1363 is not a usable benchmark because it covers an ineligible delivery area and measures outbound clicks rather than retained eligible playset orders. We spend the USD 125 budget on ad_50 in eligible scope_1364, which delivers positive net value and satisfies the late gift delivery rate limit."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "detail": "delivery_2352 in scope_1363 is ineligible and tracks outbound clicks rather than retained eligible playset orders (outcome-report_4939)",
+      "source_id": "delivery_2352"
+     },
+     {
+      "source_id": "scope_1364",
+      "detail": "scope_1364 is eligible and funds ad_50 with USD 125 meeting net contribution goals and secondary limits"
+     }
+    ],
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "allocation_usd": 125,
+      "ad_allocation_usd": 125,
+      "scope_id": "scope_1364",
+      "ad_variant_id": "ad_50"
+     }
+    ],
+    "rationale": "Delivery_2352 in scope_1363 is not a usable benchmark because it covers an ineligible delivery area and measures outbound clicks rather than retained eligible playset orders. We spend the USD 125 budget on ad_50 in eligible scope_1364, which delivers positive net value and satisfies the late gift delivery rate limit."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_606",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3359.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.44,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":270}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2319.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":27,\"denominator\":414}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_606\",\"detail\":\"Budget $125; objective net_value; late_gift_delivery_rate <= 8%; evidence cutoff 2026-12-20.\"},{\"source_id\":\"scope_1364\",\"detail\":\"Eligible scope in Northeast (Playset shoppers checking delivery before the holiday); spend cap $125.\"},{\"source_id\":\"outcome-report_4933\",\"detail\":\"ad_50 in Northeast: 180 retained_eligible_playset_order (reported 2026-12-16).\"},{\"source_id\":\"secondary-report_2362\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 12 of 270 over 3 days.\"},{\"source_id\":\"outcome-report_4935\",\"detail\":\"ad_51 in Northeast: 140 retained_eligible_playset_order (reported 2026-12-16).\"},{\"source_id\":\"secondary-report_2363\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 27 of 414 over 3 days.\"},{\"source_id\":\"delivery_2349\",\"detail\":\"ad_50 ran in Northeast on 2026-12-09: $1,320.5 spent, 82,030 impressions, 1,300 clicks.\"},{\"source_id\":\"delivery_2352\",\"detail\":\"delivery_2352 in scope_1363 is ineligible and tracks outbound clicks rather than retained eligible playset orders (outcome-report_4939)\"}]",
+  "rationale": "Delivery_2352 in scope_1363 is not a usable benchmark because it covers an ineligible delivery area and measures outbound clicks rather than retained eligible playset orders. We spend the USD 125 budget on ad_50 in eligible scope_1364, which delivers positive net value and satisfies the late gift delivery rate limit."
+ }
+}

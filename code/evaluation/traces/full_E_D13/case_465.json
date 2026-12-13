@@ -1,0 +1,876 @@
+{
+ "case_id": "case_465",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 5,
+   "tool_calls": 7,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the proposed test compares different ads (ad_154, ad_37): test one change to one ad (its current version against the changed version), holding everything else fixed"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 31549,
+   "cached_input": 14050,
+   "output": 1429,
+   "thinking": 3497
+  },
+  "gemini-4-hydrogen": {
+   "input": 15305,
+   "cached_input": 4907,
+   "output": 1068,
+   "thinking": 912
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 46854,
+  "cached_input": 18957,
+  "output": 2497,
+  "thinking": 4409,
+  "calls": 8,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.05259,
+ "seconds": 23.5,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3716,
+    "output": 44,
+    "thinking": 143,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_465\", \"campaign_id\": \"campaign_08\", \"question\": \"How should we split $155 across the two approved markets for first completed eligible trade-in estimates? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would a more explicit model check avoid low-quality starts?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first completed trade-in estimate for a supported device and condition.\", \"as_of\": \"2026-11-04\", \"decision_deadline\": \"2026-11-08\", \"budget_usd\": 155, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_eligible_trade_in_estimate\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"invalid_estimate_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"sourc"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1431\", \"eligible\": true, \"max_spend_usd\": 155.0, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Phone owners checking an upgrade trade-in estimate\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"ads_delivered\": [\"ad_37\", \"ad_154\"]}, {\"scope_id\": \"scope_1432\", \"eligible\": true, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Phone owners checking an upgrade trade-in estimate\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"ads_delivered\": [\"ad_38\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1431\"}, \"spend_usd\": 1336.8, \"qualifying_outcomes\": 190, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.04, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"unit\": \"percent\", \"value\": 6.25, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 640}, \"option_id\": \"ad_37@scope_1431\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2438\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_586\", \"max_spend_usd\": 57.0, \"effective_on\": \"2026-11-03\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5112\"], \"secondary\": [\"secondary-report_2449\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_154\", \"scope\": {\"scope_id\": \"scope_1431\"}, \"spend_usd\": 1336.8, \"qualifying_outcomes\": 270, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.95, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"unit\": \"percent\", \"value\": 13.4, \"s"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5469,
+    "output": 40,
+    "thinking": 360,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_37@scope_1431",
+       "ad_38@scope_1432"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_37@scope_1431",
+     "ad_38@scope_1432"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_37@scope_1431\", \"ad_38@scope_1432\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_37\", \"scope_id\": \"scope_1431\", \"allocation_usd\": 57, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_38\", \"scope_id\": \"scope_1432\", \"allocation_usd\": 88, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 10}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6014,
+    "output": 43,
+    "thinking": 329,
+    "cached_input": 4005
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_37"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_154"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_37\", \"brand\": \"Apple\", \"ad_source\": \"campaign\", \"ad_copy\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Check trade-in value\", \"media_paths\": [\"media/apple/android-trade-in-1059952120380116.jpg\"], \"media\": [{\"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"media_type\": \"image\", \"scene\": \"A black smartphone shown from both the back and front angles against a white background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Smartphone\", \"call_to_action_shown\": null, \"notable_details\": [\"Apple logo on the back of the phone\", \"Triple camera system with a raised camera module\", \"Front screen displaying a graphic wallpaper\", \"Dynamic Island on the front screen\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_154"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_154\", \"brand\": \"Apple\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check whether your Android model qualifies before starting an estimate.\\nSave on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Check trade-in value\", \"media_paths\": [\"media/apple/android-trade-in-1059952120380116.jpg\"], \"media\": [{\"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"media_type\": \"image\", \"scene\": \"A black smartphone shown from both the back and front angles against a white background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Smartphone\", \"call_to_action_shown\": null, \"notable_details\": [\"Apple logo on the back of the phone\", \"Triple camera system with a raised camera module\", \"Front screen displaying a graphic wallpaper\", \"Dynamic Island on the front screen\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6867,
+    "output": 656,
+    "thinking": 1887,
+    "cached_input": 4006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5112",
+        "detail": "ad_37 achieved 190 qualifying outcomes at $7.04 cost per outcome"
+       },
+       {
+        "detail": "ad_37 had 6.25% invalid estimate rate, meeting the <= 8% limit",
+        "source_id": "secondary-report_2449"
+       },
+       {
+        "source_id": "outcome-report_5114",
+        "detail": "ad_38 achieved 120 qualifying outcomes at $11.14 cost per outcome"
+       },
+       {
+        "source_id": "secondary-report_2450",
+        "detail": "ad_38 had 5.59% invalid estimate rate, meeting the <= 8% limit"
+       },
+       {
+        "source_id": "secondary-report_2451",
+        "detail": "ad_154 failed secondary limit with 13.4% invalid estimate rate"
+       },
+       {
+        "source_id": "ad-limit_586",
+        "detail": "ad_37 max spend limit is $57"
+       },
+       {
+        "source_id": "ad-limit_587",
+        "detail": "ad_38 max spend limit is $88"
+       }
+      ],
+      "rationale": "Funded ad_37 in California ($57) and ad_38 in New York ($88) up to their respective spend limits, allocating $145 total with $10 unallocated. Ad_154 was not funded because its invalid estimate rate of 13.4% failed the 8% limit. The proposed creative comparison between ad_37 and ad_154 is awaiting approval and does not affect today's spend.",
+      "allocations": [
+       {
+        "allocation_usd": 57,
+        "scope_id": "scope_1431",
+        "ad_variant_id": "ad_37"
+       },
+       {
+        "allocation_usd": 88,
+        "ad_variant_id": "ad_38",
+        "scope_id": "scope_1432"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_37",
+         "ad_154"
+        ],
+        "held_fixed": [
+         "media",
+         "CTA",
+         "audience"
+        ],
+        "comparison_id": null,
+        "status": "proposed",
+        "decision_rule": "Switch if cost per completed eligible trade-in estimate improves and invalid_estimate_rate stays <= 8% after both arms settle.",
+        "varied": [
+         "ad_copy"
+        ]
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "reference": "Check whether your Android model qualifies before starting an estimate.",
+        "proposed_change": "Add explicit model check instruction before starting an estimate",
+        "source_id": "secondary-report_2451",
+        "element": "ad_copy",
+        "reason": "Tests whether a more explicit model check avoids low-quality starts and brings the invalid estimate rate within the 8% limit.",
+        "ad_variant_id": "ad_154"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_154, ad_37): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5112",
+      "detail": "ad_37 achieved 190 qualifying outcomes at $7.04 cost per outcome"
+     },
+     {
+      "detail": "ad_37 had 6.25% invalid estimate rate, meeting the <= 8% limit",
+      "source_id": "secondary-report_2449"
+     },
+     {
+      "source_id": "outcome-report_5114",
+      "detail": "ad_38 achieved 120 qualifying outcomes at $11.14 cost per outcome"
+     },
+     {
+      "source_id": "secondary-report_2450",
+      "detail": "ad_38 had 5.59% invalid estimate rate, meeting the <= 8% limit"
+     },
+     {
+      "source_id": "secondary-report_2451",
+      "detail": "ad_154 failed secondary limit with 13.4% invalid estimate rate"
+     },
+     {
+      "source_id": "ad-limit_586",
+      "detail": "ad_37 max spend limit is $57"
+     },
+     {
+      "source_id": "ad-limit_587",
+      "detail": "ad_38 max spend limit is $88"
+     }
+    ],
+    "rationale": "Funded ad_37 in California ($57) and ad_38 in New York ($88) up to their respective spend limits, allocating $145 total with $10 unallocated. Ad_154 was not funded because its invalid estimate rate of 13.4% failed the 8% limit. The proposed creative comparison between ad_37 and ad_154 is awaiting approval and does not affect today's spend.",
+    "allocations": [
+     {
+      "allocation_usd": 57,
+      "scope_id": "scope_1431",
+      "ad_variant_id": "ad_37"
+     },
+     {
+      "allocation_usd": 88,
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_1432"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_37",
+       "ad_154"
+      ],
+      "held_fixed": [
+       "media",
+       "CTA",
+       "audience"
+      ],
+      "comparison_id": null,
+      "status": "proposed",
+      "decision_rule": "Switch if cost per completed eligible trade-in estimate improves and invalid_estimate_rate stays <= 8% after both arms settle.",
+      "varied": [
+       "ad_copy"
+      ]
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "reference": "Check whether your Android model qualifies before starting an estimate.",
+      "proposed_change": "Add explicit model check instruction before starting an estimate",
+      "source_id": "secondary-report_2451",
+      "element": "ad_copy",
+      "reason": "Tests whether a more explicit model check avoids low-quality starts and brings the invalid estimate rate within the 8% limit.",
+      "ad_variant_id": "ad_154"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9483,
+    "output": 646,
+    "thinking": 778,
+    "cached_input": 6039
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "rationale": "Funded ad_37 in California ($57) and ad_38 in New York ($88) up to their respective spend limits, allocating $145 total with $10 unallocated. Ad_154 was not funded because its invalid estimate rate of 13.4% failed the 8% limit. The proposed creative comparison between ad_37 and ad_37_modified is awaiting approval and does not affect today's spend.",
+      "evidence_refs": [
+       {
+        "detail": "ad_37 achieved 190 qualifying outcomes at $7.04 cost per outcome",
+        "source_id": "outcome-report_5112"
+       },
+       {
+        "detail": "ad_37 had 6.25% invalid estimate rate, meeting the <= 8% limit",
+        "source_id": "secondary-report_2449"
+       },
+       {
+        "source_id": "outcome-report_5114",
+        "detail": "ad_38 achieved 120 qualifying outcomes at $11.14 cost per outcome"
+       },
+       {
+        "detail": "ad_38 had 5.59% invalid estimate rate, meeting the <= 8% limit",
+        "source_id": "secondary-report_2450"
+       },
+       {
+        "source_id": "secondary-report_2451",
+        "detail": "ad_154 failed secondary limit with 13.4% invalid estimate rate"
+       },
+       {
+        "detail": "ad_37 max spend limit is $57",
+        "source_id": "ad-limit_586"
+       },
+       {
+        "detail": "ad_38 max spend limit is $88",
+        "source_id": "ad-limit_587"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_37",
+         "ad_37_modified"
+        ],
+        "varied": [
+         "ad_copy"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+         "media",
+         "CTA",
+         "audience"
+        ],
+        "decision_rule": "Switch if cost per completed eligible trade-in estimate improves and invalid_estimate_rate stays <= 8% after both arms settle."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "secondary-report_2451",
+        "element": "ad_copy",
+        "ad_variant_id": null,
+        "reason": "Tests whether a more explicit model check avoids low-quality starts and brings the invalid estimate rate within the 8% limit.",
+        "proposed_change": "Add explicit model check instruction before starting an estimate",
+        "reference": "Check whether your Android model qualifies before starting an estimate."
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_37",
+        "allocation_usd": 57,
+        "scope_id": "scope_1431"
+       },
+       {
+        "ad_variant_id": "ad_38",
+        "allocation_usd": 88,
+        "scope_id": "scope_1432"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "peer_comparability": [],
+    "rationale": "Funded ad_37 in California ($57) and ad_38 in New York ($88) up to their respective spend limits, allocating $145 total with $10 unallocated. Ad_154 was not funded because its invalid estimate rate of 13.4% failed the 8% limit. The proposed creative comparison between ad_37 and ad_37_modified is awaiting approval and does not affect today's spend.",
+    "evidence_refs": [
+     {
+      "detail": "ad_37 achieved 190 qualifying outcomes at $7.04 cost per outcome",
+      "source_id": "outcome-report_5112"
+     },
+     {
+      "detail": "ad_37 had 6.25% invalid estimate rate, meeting the <= 8% limit",
+      "source_id": "secondary-report_2449"
+     },
+     {
+      "source_id": "outcome-report_5114",
+      "detail": "ad_38 achieved 120 qualifying outcomes at $11.14 cost per outcome"
+     },
+     {
+      "detail": "ad_38 had 5.59% invalid estimate rate, meeting the <= 8% limit",
+      "source_id": "secondary-report_2450"
+     },
+     {
+      "source_id": "secondary-report_2451",
+      "detail": "ad_154 failed secondary limit with 13.4% invalid estimate rate"
+     },
+     {
+      "detail": "ad_37 max spend limit is $57",
+      "source_id": "ad-limit_586"
+     },
+     {
+      "detail": "ad_38 max spend limit is $88",
+      "source_id": "ad-limit_587"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_37",
+       "ad_37_modified"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "status": "proposed",
+      "held_fixed": [
+       "media",
+       "CTA",
+       "audience"
+      ],
+      "decision_rule": "Switch if cost per completed eligible trade-in estimate improves and invalid_estimate_rate stays <= 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "secondary-report_2451",
+      "element": "ad_copy",
+      "ad_variant_id": null,
+      "reason": "Tests whether a more explicit model check avoids low-quality starts and brings the invalid estimate rate within the 8% limit.",
+      "proposed_change": "Add explicit model check instruction before starting an estimate",
+      "reference": "Check whether your Android model qualifies before starting an estimate."
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "allocation_usd": 57,
+      "scope_id": "scope_1431"
+     },
+     {
+      "ad_variant_id": "ad_38",
+      "allocation_usd": 88,
+      "scope_id": "scope_1432"
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3797,
+    "output": 27,
+    "thinking": 64,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1431\"}, \"spend_usd\": 1336.8, \"qualifying_outcomes\": 190, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.04, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"unit\": \"percent\", \"value\": 6.25, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 640}, \"option_id\": \"ad_37@scope_1431\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2438\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_586\", \"max_spend_usd\": 57.0, \"effective_on\": \"2026-11-03\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5112\"], \"secondary\": [\"secondary-report_2449\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_154\", \"scope\": {\"scope_id\": \"scope_1431\"}, \"spend_usd\": 1336.8, \"qualifying_outcomes\": 270, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.95, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"unit\": \"percent\", \"value\": 13.4, \"s"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_465\", \"campaign_id\": \"campaign_08\", \"question\": \"How should we split $155 across the two approved markets for first completed eligible trade-in estimates? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would a more explicit model check avoid low-quality starts?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first completed trade-in estimate for a supported device and condition.\", \"as_of\": \"2026-11-04\", \"decision_deadline\": \"2026-11-08\", \"budget_usd\": 155, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_eligible_trade_in_estimate\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"invalid_estimate_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"sourc"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5208,
+    "output": 89,
+    "thinking": 327,
+    "cached_input": 1748
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_37@scope_1431",
+       "ad_38@scope_1432"
+      ]
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_37"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_38"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_37@scope_1431",
+     "ad_38@scope_1432"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_37@scope_1431\", \"ad_38@scope_1432\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_37\", \"scope_id\": \"scope_1431\", \"allocation_usd\": 57, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_38\", \"scope_id\": \"scope_1432\", \"allocation_usd\": 88, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 10}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_37\", \"brand\": \"Apple\", \"ad_source\": \"campaign\", \"ad_copy\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Check trade-in value\", \"media_paths\": [\"media/apple/android-trade-in-1059952120380116.jpg\"], \"media\": [{\"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"media_type\": \"image\", \"scene\": \"A studio product shot on a plain white background showing the front and back of a black smartphone.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Apple iPhone\", \"call_to_action_shown\": null, \"notable_details\": [\"Apple logo on the back of the device\", \"Triple-lens rear camera system\", \"Dynamic Island cutout on the front display\", \"Plain white background\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_38\", \"brand\": \"Apple\", \"ad_source\": \"campaign\", \"ad_copy\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/apple/iphone-trade-in-1446205074020714.jpg\"], \"media\": [{\"media_path\": \"media/apple/iphone-trade-in-1446205074020714.jpg\", \"media_type\": \"image\", \"scene\": \"A silver smartphone is shown from both the back and front angles against a plain white background. The back view is in the foreground on the left, overlapping the front view on the right.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Silver Apple smartphone\", \"call_to_action_shown\": null, \"notable_details\": [\"Apple logo visible on the back of the phone\", \"Triple-lens rear camera system\", \"Front screen displays a light-colored abstract wallpaper and a pill-shaped cutout at the top\", \"Plain white background with no text, pricing, or branding other than the device logo\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 6300,
+    "output": 952,
+    "thinking": 521,
+    "cached_input": 3159
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "finding": null,
+        "arms": [
+         "ad_37 (current copy)",
+         "ad_37 (explicit model check copy)"
+        ],
+        "comparison_id": null,
+        "status": "proposed",
+        "held_fixed": [
+         "audience",
+         "scope_1431",
+         "image",
+         "CTA ('Check trade-in value')",
+         "landing flow"
+        ],
+        "varied": [
+         "ad_copy (explicit model and condition eligibility check)"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and invalid_estimate_rate stays within <= 8% after both arms settle."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "ad_copy",
+        "source_id": "ad_37",
+        "ad_variant_id": "ad_37",
+        "reason": "Tests whether an explicit model check reduces invalid_estimate_rate (currently 6.25%) while maintaining or improving cost_per_outcome ($7.04).",
+        "proposed_change": "Add an explicit model and condition eligibility check to ad_37's copy, e.g., 'Save on a new iPhone 18 Pro by trading in your eligible Android phone—check your model and condition first.'",
+        "reference": "Save on a new iPhone 18 Pro by trading in your Android phone."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5112",
+        "detail": "ad_37 in scope_1431: 190 qualifying outcomes on $1,336.80 spend ($7.04 cost_per_outcome)"
+       },
+       {
+        "detail": "ad_37 in scope_1431: 40/640 invalid estimates (6.25%, within <= 8% limit)",
+        "source_id": "secondary-report_2449"
+       },
+       {
+        "detail": "ad_37 in scope_1431 capped at $57 max_spend_usd",
+        "source_id": "ad-limit_586"
+       },
+       {
+        "detail": "ad_38 in scope_1432: 120 qualifying outcomes on $1,336.80 spend ($11.14 cost_per_outcome)",
+        "source_id": "outcome-report_5114"
+       },
+       {
+        "detail": "ad_38 in scope_1432: 72/1288 invalid estimates (5.59%, within <= 8% limit)",
+        "source_id": "secondary-report_2450"
+       },
+       {
+        "source_id": "ad-limit_587",
+        "detail": "ad_38 in scope_1432 capped at $88 max_spend_usd"
+       },
+       {
+        "detail": "ad_154 in scope_1431: 117/873 invalid estimates (13.4%, fails <= 8% limit)",
+        "source_id": "secondary-report_2451"
+       },
+       {
+        "detail": "ad_37 current copy: 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+        "source_id": "ad_37"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_37",
+        "scope_id": "scope_1431",
+        "allocation_usd": 57
+       },
+       {
+        "scope_id": "scope_1432",
+        "ad_variant_id": "ad_38",
+        "allocation_usd": 88
+       }
+      ],
+      "rationale": "Fund ad_37 in scope_1431 ($57, capped by ad-limit_586; $7.04 cost_per_outcome, 6.25% invalid_estimate_rate) and ad_38 in scope_1432 ($88, capped by ad-limit_587; $11.14 cost_per_outcome, 5.59% invalid_estimate_rate), leaving $10 unallocated. ad_154 is excluded because its 13.4% invalid_estimate_rate fails the 8% limit. The proposed creative comparison is awaiting approval and should not affect today's rollout spend; we recommend testing an explicit model check in ad_37's copy."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "finding": null,
+      "arms": [
+       "ad_37 (current copy)",
+       "ad_37 (explicit model check copy)"
+      ],
+      "comparison_id": null,
+      "status": "proposed",
+      "held_fixed": [
+       "audience",
+       "scope_1431",
+       "image",
+       "CTA ('Check trade-in value')",
+       "landing flow"
+      ],
+      "varied": [
+       "ad_copy (explicit model and condition eligibility check)"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and invalid_estimate_rate stays within <= 8% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "ad_copy",
+      "source_id": "ad_37",
+      "ad_variant_id": "ad_37",
+      "reason": "Tests whether an explicit model check reduces invalid_estimate_rate (currently 6.25%) while maintaining or improving cost_per_outcome ($7.04).",
+      "proposed_change": "Add an explicit model and condition eligibility check to ad_37's copy, e.g., 'Save on a new iPhone 18 Pro by trading in your eligible Android phone—check your model and condition first.'",
+      "reference": "Save on a new iPhone 18 Pro by trading in your Android phone."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5112",
+      "detail": "ad_37 in scope_1431: 190 qualifying outcomes on $1,336.80 spend ($7.04 cost_per_outcome)"
+     },
+     {
+      "detail": "ad_37 in scope_1431: 40/640 invalid estimates (6.25%, within <= 8% limit)",
+      "source_id": "secondary-report_2449"
+     },
+     {
+      "detail": "ad_37 in scope_1431 capped at $57 max_spend_usd",
+      "source_id": "ad-limit_586"
+     },
+     {
+      "detail": "ad_38 in scope_1432: 120 qualifying outcomes on $1,336.80 spend ($11.14 cost_per_outcome)",
+      "source_id": "outcome-report_5114"
+     },
+     {
+      "detail": "ad_38 in scope_1432: 72/1288 invalid estimates (5.59%, within <= 8% limit)",
+      "source_id": "secondary-report_2450"
+     },
+     {
+      "source_id": "ad-limit_587",
+      "detail": "ad_38 in scope_1432 capped at $88 max_spend_usd"
+     },
+     {
+      "detail": "ad_154 in scope_1431: 117/873 invalid estimates (13.4%, fails <= 8% limit)",
+      "source_id": "secondary-report_2451"
+     },
+     {
+      "detail": "ad_37 current copy: 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+      "source_id": "ad_37"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1431",
+      "allocation_usd": 57
+     },
+     {
+      "scope_id": "scope_1432",
+      "ad_variant_id": "ad_38",
+      "allocation_usd": 88
+     }
+    ],
+    "rationale": "Fund ad_37 in scope_1431 ($57, capped by ad-limit_586; $7.04 cost_per_outcome, 6.25% invalid_estimate_rate) and ad_38 in scope_1432 ($88, capped by ad-limit_587; $11.14 cost_per_outcome, 5.59% invalid_estimate_rate), leaving $10 unallocated. ad_154 is excluded because its 13.4% invalid_estimate_rate fails the 8% limit. The proposed creative comparison is awaiting approval and should not affect today's rollout spend; we recommend testing an explicit model check in ad_37's copy."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_465",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1431\"},\"allocation_usd\":57},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1432\"},\"allocation_usd\":88}]",
+  "unallocated_budget_usd": "10",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1431\"},\"spend_usd\":1336.8,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.04,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":640}},{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_1431\"},\"spend_usd\":1336.8,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":13.4,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":117,\"denominator\":873}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1432\"},\"spend_usd\":1336.8,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.59,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":72,\"denominator\":1288}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_37\",\"element\":\"ad_copy\",\"proposed_change\":\"Add an explicit model and condition eligibility check to ad_37's copy, e.g., 'Save on a new iPhone 18 Pro by trading in your eligible Android phone—check your model and condition first.'\",\"reference\":\"Save on a new iPhone 18 Pro by trading in your Android phone.\",\"reason\":\"Tests whether an explicit model check reduces invalid_estimate_rate (currently 6.25%) while maintaining or improving cost_per_outcome ($7.04).\",\"source_id\":\"ad_37\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_37 (current copy)\",\"ad_37 (explicit model check copy)\"],\"varied\":[\"ad_copy (explicit model and condition eligibility check)\"],\"held_fixed\":[\"audience\",\"scope_1431\",\"image\",\"CTA ('Check trade-in value')\",\"landing flow\"],\"decision_rule\":\"Switch if cost_per_outcome improves and invalid_estimate_rate stays within <= 8% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_465\",\"detail\":\"Budget $155; objective cost_per_outcome; invalid_estimate_rate <= 8%; evidence cutoff 2026-11-04.\"},{\"source_id\":\"scope_1431\",\"detail\":\"Eligible scope in California (Phone owners checking an upgrade trade-in estimate); spend cap $155.\"},{\"source_id\":\"scope_1432\",\"detail\":\"Eligible scope in New York (Phone owners checking an upgrade trade-in estimate); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_5112\",\"detail\":\"ad_37 in California: 190 first_completed_eligible_trade_in_estimate (reported 2026-10-27).\"},{\"source_id\":\"secondary-report_2449\",\"detail\":\"ad_37 in California: invalid_estimate_rate 40 of 640 over 3 days.\"},{\"source_id\":\"ad-limit_586\",\"detail\":\"ad_37 in California limited to $57 from 2026-11-03: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5116\",\"detail\":\"ad_154 in California: 270 first_completed_eligible_trade_in_estimate (reported 2026-10-27).\"},{\"source_id\":\"secondary-report_2451\",\"detail\":\"ad_154 in California: invalid_estimate_rate 117 of 873 over 3 days.\"},{\"source_id\":\"outcome-report_5114\",\"detail\":\"ad_38 in New York: 120 first_completed_eligible_trade_in_estimate (reported 2026-10-27).\"},{\"source_id\":\"secondary-report_2450\",\"detail\":\"ad_38 in New York: invalid_estimate_rate 72 of 1288 over 3 days.\"},{\"source_id\":\"ad-limit_587\",\"detail\":\"ad_38 in New York limited to $88 from 2026-11-03: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2438\",\"detail\":\"ad_37 ran in California on 2026-10-24: $1,336.8 spent, 73,647 impressions, 2,541 clicks.\"},{\"source_id\":\"delivery_2439\",\"detail\":\"ad_38 ran in New York on 2026-10-24: $1,336.8 spent, 122,779 impressions, 4,646 clicks.\"},{\"source_id\":\"ad_37\",\"detail\":\"ad_37 current copy: 'Save on a new iPhone 18 Pro by trading in your Android phone.'\"}]",
+  "rationale": "Fund ad_37 in scope_1431 ($57, capped by ad-limit_586; $7.04 cost_per_outcome, 6.25% invalid_estimate_rate) and ad_38 in scope_1432 ($88, capped by ad-limit_587; $11.14 cost_per_outcome, 5.59% invalid_estimate_rate), leaving $10 unallocated. ad_154 is excluded because its 13.4% invalid_estimate_rate fails the 8% limit. The proposed creative comparison is awaiting approval and should not affect today's rollout spend; we recommend testing an explicit model check in ad_37's copy."
+ }
+}

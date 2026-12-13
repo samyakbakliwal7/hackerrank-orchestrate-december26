@@ -1,0 +1,191 @@
+{
+ "case_id": "case_11",
+ "setup": "C",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 17017,
+  "cached_input": 4027,
+  "output": 290,
+  "thinking": 0,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00583,
+ "seconds": 2.1,
+ "hidden_rules": {
+  "asks_for": [
+   "what_if_calculation",
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3062,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_17\", \"allocation_usd\": 78, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_48\", \"scope_id\": \"scope_96\", \"allocation_usd\": 66, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 56, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_17\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_48\", \"scope_id\": \"scope_17\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_49\", \"scope_id\": \"scope_17\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_96\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_96\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_49\", \"scope_id\": \"scope_96\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_17\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.31, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 92.0, \"operator\": \">=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 14}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_pending\"], \"delivery_ids\": [\"delivery_171\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_342\"], \"secondary\": [\"secondary-report_190\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_17\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.73, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"ai_factory_guide_delivery_success_rate\", \"unit\": \"percent\", \"value\": 93.75, \"status\": \"confirmed\", \"limit\": 92.0, \"operator\": \">=\", \"meets_limit\": true, \"numerator\": 15, \"denominator\": 16}, \"eligible_scope\": true, \""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6950,
+    "output": 26,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 80,
+      "op": "pp_gap",
+      "b": 92
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 80,
+    "op": "pp_gap",
+    "b": 92
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"pp_gap\", \"value\": -12.0, \"exact\": \"-12\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7005,
+    "output": 241,
+    "thinking": 0,
+    "cached_input": 4027
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_17",
+        "ad_variant_id": "ad_47",
+        "allocation_usd": 78
+       },
+       {
+        "allocation_usd": 66,
+        "scope_id": "scope_96",
+        "ad_variant_id": "ad_48"
+       }
+      ],
+      "comparisons": [],
+      "rationale": "Funding ad_47 in scope_17 ($78) and ad_48 in scope_96 ($66) based on engine allocations, meeting the 92% success rate floor and strong cost evidence. Ad_48 in scope_17 had the highest confirmed downloads (20) but failed the secondary limit (80%, -12 pp gap). Remaining budget ($56) is unallocated due to strict scope/secondary blockers.",
+      "evidence_refs": [
+       {
+        "detail": "ad_48 in scope_17 has 20 outcomes and 80% secondary rate against 92% limit (gap -12 pp)",
+        "source_id": "secondary-report_188"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_17",
+      "ad_variant_id": "ad_47",
+      "allocation_usd": 78
+     },
+     {
+      "allocation_usd": 66,
+      "scope_id": "scope_96",
+      "ad_variant_id": "ad_48"
+     }
+    ],
+    "comparisons": [],
+    "rationale": "Funding ad_47 in scope_17 ($78) and ad_48 in scope_96 ($66) based on engine allocations, meeting the 92% success rate floor and strong cost evidence. Ad_48 in scope_17 had the highest confirmed downloads (20) but failed the secondary limit (80%, -12 pp gap). Remaining budget ($56) is unallocated due to strict scope/secondary blockers.",
+    "evidence_refs": [
+     {
+      "detail": "ad_48 in scope_17 has 20 outcomes and 80% secondary rate against 92% limit (gap -12 pp)",
+      "source_id": "secondary-report_188"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_11",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_17\"},\"allocation_usd\":78},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_96\"},\"allocation_usd\":66}]",
+  "unallocated_budget_usd": "56",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":56,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.31,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":92.0,\"operator\":\">=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":14}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":56,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"percent\",\"value\":93.75,\"status\":\"confirmed\",\"limit\":92.0,\"operator\":\">=\",\"meets_limit\":true,\"numerator\":15,\"denominator\":16}},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":81,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.05,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"percent\",\"value\":80.0,\"status\":\"confirmed\",\"limit\":92.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":20,\"denominator\":25}},{\"ad_variant_id\":\"ad_49\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":68,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"percent\",\"value\":90.91,\"status\":\"confirmed\",\"limit\":92.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":10,\"denominator\":11}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":61,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":92.0,\"operator\":\">=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":15}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":81,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.26,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"percent\",\"value\":82.61,\"status\":\"confirmed\",\"limit\":92.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":19,\"denominator\":23}},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":74,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"percent\",\"value\":94.12,\"status\":\"confirmed\",\"limit\":92.0,\"operator\":\">=\",\"meets_limit\":true,\"numerator\":16,\"denominator\":17}},{\"ad_variant_id\":\"ad_49\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":77,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.7,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"unit\":\"percent\",\"value\":90.91,\"status\":\"confirmed\",\"limit\":92.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":10,\"denominator\":11}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_11\",\"detail\":\"Budget $200; objective cost_per_outcome; ai_factory_guide_delivery_success_rate >= 92%; evidence cutoff 2026-08-07.\"},{\"source_id\":\"scope_17\",\"detail\":\"Eligible scope in Northeast (infrastructure architects and engineering leads); spend cap $78.\"},{\"source_id\":\"scope_96\",\"detail\":\"Eligible scope in West Coast (infrastructure architects and engineering leads); spend cap $66.\"},{\"source_id\":\"outcome-report_342\",\"detail\":\"ad_46 in Northeast: 13 unique_confirmed_ai_factory_guide_download (reported 2026-07-29).\"},{\"source_id\":\"secondary-report_190\",\"detail\":\"ad_46 in Northeast: ai_factory_guide_delivery_success_rate pending; settles 2026-08-08.\"},{\"source_id\":\"outcome-report_340\",\"detail\":\"ad_47 in Northeast: 15 unique_confirmed_ai_factory_guide_download (reported 2026-07-28).\"},{\"source_id\":\"secondary-report_189\",\"detail\":\"ad_47 in Northeast: ai_factory_guide_delivery_success_rate 15 of 16 over 3 days.\"},{\"source_id\":\"outcome-report_338\",\"detail\":\"ad_48 in Northeast: 20 unique_confirmed_ai_factory_guide_download (reported 2026-07-30).\"},{\"source_id\":\"secondary-report_188\",\"detail\":\"ad_48 in Northeast: ai_factory_guide_delivery_success_rate 20 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_344\",\"detail\":\"ad_49 in Northeast: 10 unique_confirmed_ai_factory_guide_download (reported 2026-07-28).\"},{\"source_id\":\"secondary-report_192\",\"detail\":\"ad_49 in Northeast: ai_factory_guide_delivery_success_rate 10 of 11 over 3 days.\"},{\"source_id\":\"outcome-report_358\",\"detail\":\"ad_46 in West Coast: 14 unique_confirmed_ai_factory_guide_download (reported 2026-07-30).\"},{\"source_id\":\"secondary-report_199\",\"detail\":\"ad_46 in West Coast: ai_factory_guide_delivery_success_rate pending; settles 2026-08-08.\"},{\"source_id\":\"outcome-report_354\",\"detail\":\"ad_47 in West Coast: 19 unique_confirmed_ai_factory_guide_download (reported 2026-07-30).\"},{\"source_id\":\"secondary-report_197\",\"detail\":\"ad_47 in West Coast: ai_factory_guide_delivery_success_rate 19 of 23 over 3 days.\"},{\"source_id\":\"outcome-report_356\",\"detail\":\"ad_48 in West Coast: 16 unique_confirmed_ai_factory_guide_download (reported 2026-07-28).\"},{\"source_id\":\"secondary-report_198\",\"detail\":\"ad_48 in West Coast: ai_factory_guide_delivery_success_rate 16 of 17 over 3 days.\"},{\"source_id\":\"outcome-report_360\",\"detail\":\"ad_49 in West Coast: 10 unique_confirmed_ai_factory_guide_download (reported 2026-07-28).\"},{\"source_id\":\"secondary-report_201\",\"detail\":\"ad_49 in West Coast: ai_factory_guide_delivery_success_rate 10 of 11 over 3 days.\"},{\"source_id\":\"delivery_170\",\"detail\":\"ad_47 ran in Northeast on 2026-07-25: $56 spent, 6,888 impressions, 152 clicks.\"},{\"source_id\":\"delivery_178\",\"detail\":\"ad_48 ran in West Coast on 2026-07-25: $74 spent, 5,717 impressions, 58 clicks.\"}]",
+  "rationale": "Funding ad_47 in scope_17 ($78) and ad_48 in scope_96 ($66) based on engine allocations, meeting the 92% success rate floor and strong cost evidence. Ad_48 in scope_17 had the highest confirmed downloads (20) but failed the secondary limit (80%, -12 pp gap). Remaining budget ($56) is unallocated due to strict scope/secondary blockers."
+ }
+}

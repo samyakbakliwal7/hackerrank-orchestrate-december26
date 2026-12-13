@@ -1,0 +1,307 @@
+{
+ "case_id": "case_55",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 18284,
+   "cached_input": 3991,
+   "output": 559,
+   "thinking": 2151
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 6,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 18284,
+  "cached_input": 3991,
+  "output": 559,
+  "thinking": 2151,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01226,
+ "seconds": 0.1,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3216,
+    "output": 35,
+    "thinking": 227,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_338\", \"allocation_usd\": 60, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 60, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_338\", \"blockers\": [\"primary_unavailable\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_338\"}, \"spend_usd\": 266.9, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 5.52, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 725}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_unavailable\"], \"delivery_ids\": [\"delivery_828\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1661\"], \"secondary\": [\"secondary-report_897\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_338\"}, \"spend_usd\": 316.95, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.28, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 5.31, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 30, \"denominator\": 565}, \"eligible_scope\": true, \"fundable\": t"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4341,
+    "output": 42,
+    "thinking": 251,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_46"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_47"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_46\", \"brand\": \"NVIDIA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/nvidia/ai-factory-build-1713723466935127.jpg\"], \"media\": [{\"media_path\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\", \"media_type\": \"image\", \"scene\": \"A woman with long braided red hair and a black top is standing in a server room, opening or adjusting a large server rack unit with textured, beige-colored panels.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Server rack unit featuring the NVIDIA logo\", \"call_to_action_shown\": null, \"notable_details\": [\"NVIDIA logo visible on the vertical edge of the server rack units\", \"Textured beige panels on the server units\", \"Woman wearing a black long-sleeved shirt and earrings\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_47"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_47\", \"brand\": \"NVIDIA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\", \"cta\": \"Download\", \"media_paths\": [\"media/nvidia/ai-factory-roi-1124811817134233.jpg\"], \"media\": [{\"media_path\": \"media/nvidia/ai-factory-roi-1124811817134233.jpg\", \"media_type\": \"image\", \"scene\": \"An indoor server room or data center aisle with rows of server racks, bright overhead lighting, and a raised grid floor.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": null, \"call_to_action_shown\": null, \"notable_details\": [\"Rows of server racks\", \"Raised access flooring with white grates\", \"Bright overhead linear lighting\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5121,
+    "output": 10,
+    "thinking": 33,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_55\", \"campaign_id\": \"campaign_10\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\", \"as_of\": \"2026-08-19\", \"decision_deadline\": \"2026-08-22\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"unique_confirmed_ai_factory_guide_download\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"failed_guide_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/nvidia.md\", \"text\": \"# N"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5606,
+    "output": 472,
+    "thinking": 1640,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_46",
+        "source_id": "ad_46",
+        "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+        "proposed_change": "Update ad copy to emphasize cost and capacity considerations like ad_47.",
+        "reason": "ad_46 achieved zero qualifying outcomes after USD 266.90 spend, whereas ad_47 achieved 60 qualifying outcomes at USD 5.28 per outcome.",
+        "element": "ad_copy"
+       }
+      ],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost per unique confirmed AI factory guide download improves and failed_guide_delivery_rate stays within its limit after both arms settle.",
+        "held_fixed": [
+         "audience",
+         "platform",
+         "placement"
+        ],
+        "comparison_id": null,
+        "arms": [
+         "ad_46",
+         "ad_46_v2"
+        ],
+        "status": "proposed",
+        "varied": [
+         "ad_copy"
+        ]
+       }
+      ],
+      "rationale": "We commit USD 60 to ad_47 in scope_338, which achieved 60 qualifying outcomes at USD 5.28 per outcome. Ad_46 is blocked with primary_unavailable after 0 qualifying outcomes and USD 266.90 spend, leaving USD 60 unallocated. We propose a follow-up creative test revising ad_46's copy to adopt the higher-performing cost and capacity angle.",
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_47",
+        "scope_id": "scope_338"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1661",
+        "detail": "ad_46 had 0 qualifying outcomes and USD 266.90 spend."
+       },
+       {
+        "source_id": "outcome-report_1659",
+        "detail": "ad_47 had 60 qualifying outcomes at USD 5.28 per outcome."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_46",
+      "source_id": "ad_46",
+      "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+      "proposed_change": "Update ad copy to emphasize cost and capacity considerations like ad_47.",
+      "reason": "ad_46 achieved zero qualifying outcomes after USD 266.90 spend, whereas ad_47 achieved 60 qualifying outcomes at USD 5.28 per outcome.",
+      "element": "ad_copy"
+     }
+    ],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost per unique confirmed AI factory guide download improves and failed_guide_delivery_rate stays within its limit after both arms settle.",
+      "held_fixed": [
+       "audience",
+       "platform",
+       "placement"
+      ],
+      "comparison_id": null,
+      "arms": [
+       "ad_46",
+       "ad_46_v2"
+      ],
+      "status": "proposed",
+      "varied": [
+       "ad_copy"
+      ]
+     }
+    ],
+    "rationale": "We commit USD 60 to ad_47 in scope_338, which achieved 60 qualifying outcomes at USD 5.28 per outcome. Ad_46 is blocked with primary_unavailable after 0 qualifying outcomes and USD 266.90 spend, leaving USD 60 unallocated. We propose a follow-up creative test revising ad_46's copy to adopt the higher-performing cost and capacity angle.",
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "allocation_usd": 60,
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_338"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1661",
+      "detail": "ad_46 had 0 qualifying outcomes and USD 266.90 spend."
+     },
+     {
+      "source_id": "outcome-report_1659",
+      "detail": "ad_47 had 60 qualifying outcomes at USD 5.28 per outcome."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_55",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": "60",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":266.9,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.52,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":725}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":316.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.31,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":565}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"ad_copy\",\"proposed_change\":\"Update ad copy to emphasize cost and capacity considerations like ad_47.\",\"reference\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"reason\":\"ad_46 achieved zero qualifying outcomes after USD 266.90 spend, whereas ad_47 achieved 60 qualifying outcomes at USD 5.28 per outcome.\",\"source_id\":\"ad_46\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_46\",\"ad_46_v2\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\"],\"decision_rule\":\"Switch if cost per unique confirmed AI factory guide download improves and failed_guide_delivery_rate stays within its limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_55\",\"detail\":\"Budget $120; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-08-19.\"},{\"source_id\":\"scope_338\",\"detail\":\"Eligible scope in Northeast (Infrastructure teams pricing their first DGX deployment); spend cap $120.\"},{\"source_id\":\"outcome-report_1661\",\"detail\":\"ad_46 in Northeast: 0 unique_confirmed_ai_factory_guide_download (reported 2026-08-19).\"},{\"source_id\":\"secondary-report_897\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 40 of 725 over 3 days.\"},{\"source_id\":\"outcome-report_1659\",\"detail\":\"ad_47 in Northeast: 60 unique_confirmed_ai_factory_guide_download (reported 2026-08-11).\"},{\"source_id\":\"secondary-report_898\",\"detail\":\"ad_47 in Northeast: failed_guide_delivery_rate 30 of 565 over 3 days.\"},{\"source_id\":\"ad-limit_72\",\"detail\":\"ad_47 in Northeast limited to $60 from 2026-08-18: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_829\",\"detail\":\"ad_47 ran in Northeast on 2026-08-06: $316.95 spent, 29,469 impressions, 1,058 clicks.\"},{\"source_id\":\"ad_46\",\"detail\":\"Creative reference: Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\"}]",
+  "rationale": "We commit USD 60 to ad_47 in scope_338, which achieved 60 qualifying outcomes at USD 5.28 per outcome. Ad_46 is blocked with primary_unavailable after 0 qualifying outcomes and USD 266.90 spend, leaving USD 60 unallocated. We propose a follow-up creative test revising ad_46's copy to adopt the higher-performing cost and capacity angle."
+ }
+}

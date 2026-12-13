@@ -1,0 +1,385 @@
+{
+ "case_id": "case_366",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 24149,
+   "cached_input": 10015,
+   "output": 676,
+   "thinking": 2603
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 10,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 24149,
+  "cached_input": 10015,
+  "output": 676,
+  "thinking": 2603,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01544,
+ "seconds": 9.3,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3726,
+    "output": 34,
+    "thinking": 72,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_366\", \"campaign_id\": \"campaign_06\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\", \"as_of\": \"2026-03-11\", \"decision_deadline\": \"2026-03-15\", \"budget_usd\": 145, \"objective\": \"cost_per_outcome\", \"success_event\": \"four_distinct_lines_active_and_ports_complete\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, "
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_517\"}, \"spend_usd\": 518.6, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"unit\": \"percent\", \"value\": 7.87, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 50, \"denominator\": 635}, \"option_id\": \"ad_28@scope_517\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\"], \"delivery_ids\": [\"delivery_1101\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2291\"], \"secondary\": [\"secondary-report_1170\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_517\"}, \"spend_usd\": 615.8, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.26, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"unit\": \"percent\", \"value\": 7.55, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 530}, \"o"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5160,
+    "output": 113,
+    "thinking": 270,
+    "cached_input": 2002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_29@scope_517"
+      ]
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1101"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1102"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_28"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_29"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_29@scope_517"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_29@scope_517\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_517\", \"allocation_usd\": 72, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 73}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1101"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1101\", \"ad_id\": \"ad_28\", \"scope_id\": \"scope_517\", \"delivery_date\": \"2026-02-25\", \"impressions\": 45205, \"clicks\": 1624, \"interactions\": 2106, \"video_starts\": null, \"spend_usd\": 518.6}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2288\", \"event\": \"household_switch_started\", \"stage\": \"funnel\", \"count\": 635, \"reported_on\": \"2026-03-01\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2291\", \"event\": \"four_distinct_lines_active_and_ports_complete\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-03-08\", \"settles_on\": \"2026-03-16\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_2295\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"count\": 0, \"reported_on\": \"2026-03-11\", \"settles_on\": null, \"measurement_definition\": \"Dashboard placeholder. The signed qualifying outcome report controls the decision.\", \"trust_label\": \"placeholder\", \"used_for_primary\": false}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1170\", \"metric\": "
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1102"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1102\", \"ad_id\": \"ad_29\", \"scope_id\": \"scope_517\", \"delivery_date\": \"2026-02-25\", \"impressions\": 46393, \"clicks\": 2357, \"interactions\": 2658, \"video_starts\": 13815, \"spend_usd\": 615.8}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2289\", \"event\": \"household_switch_started\", \"stage\": \"funnel\", \"count\": 530, \"reported_on\": \"2026-03-01\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2290\", \"event\": \"four_distinct_lines_active_and_ports_complete\", \"stage\": \"outcome\", \"count\": 60, \"reported_on\": \"2026-03-08\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1171\", \"metric\": \"number_transfer_failure_rate\", \"numerator\": 40, \"denominator\": 530, \"window_days\": 3, \"reported_on\": \"2026-03-03\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_28\", \"brand\": \"AT&T\", \"ad_source\": \"campaign\", \"ad_copy\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/att/bring-your-phone-still-1448495016928983.jpg\"], \"media\": [{\"media_path\": \"media/att/bring-your-phone-still-1448495016928983.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for AT&T with a bright blue background featuring four hands holding different colored smartphones (lime green, white, orange, and teal). The AT&T logo and promotional offer text are displayed prominently at the top.\", \"on_screen_text\": [\"AT&T\", \"Learn how to get\", \"AT&T unlimited\", \"starting at\", \"$25 mo\", \"per line\", \"for 4 lines\", \"AT&T may temporarily slow data speeds if the network is busy.\", \"Taxes & fees extra. Terms & rest's apply.\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"AT&T unlimited starting at $25/mo per line for 4 lines\", \"call_to_action_shown\": \"Learn how to get AT&T unlimited starting at $25 mo per line for 4 lines\", \"notable_details\": [\"AT&T logo at the top\", \"Four smartphones in various colors (lime g"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_29"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_29\", \"brand\": \"AT&T\", \"ad_source\": \"campaign\", \"ad_copy\": \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/att/bring-your-phone-video-1001434886017838.mp4\"], \"media\": [{\"media_path\": \"media/att/bring-your-phone-video-1001434886017838.mp4\", \"media_type\": \"video\", \"scene\": \"An AT&T advertisement showcasing mobile phones and a new unlimited plan starting at $25 per month for 4 lines. The video starts with the AT&T globe logo on a blue background, text reading \\\"Same phones. New plan.\\\", hands holding up multiple colored smartphones, and ends with an offer screen featuring multiple people holding phones.\", \"on_screen_text\": [\"Same phones.\", \"New plan.\", \"AT&T\", \"Learn how to get\", \"AT&T unlimited\", \"starting at\", \"$25 mo per line\", \"for 4 lines\", \"AT&T may temporarily slow data speeds if the network is busy. Taxes & fees extra.\", \"Terms & rest's apply\"], \"spoken_or_audio\": \"Upbeat background music with a voiceover presenting the offer.\", \"product_or_offer_shown\": \"AT&T unlimited mobile plan starting at $25 per month per line for 4 lines\", \"call_to_action_shown\":"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7272,
+    "output": 70,
+    "thinking": 494,
+    "cached_input": 4007
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_517",
+      "ad_id": "ad_28"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_29",
+      "scope_id": "scope_517"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_517",
+    "ad_id": "ad_28"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_29",
+    "scope_id": "scope_517"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_106\", \"ad_id\": \"ad_29\", \"scope_id\": \"scope_517\", \"max_spend_usd\": 72.0, \"remaining_capacity\": null, \"effective_on\": \"2026-03-10\", \"reported_on\": \"2026-03-10\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7991,
+    "output": 459,
+    "thinking": 1767,
+    "cached_input": 4006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "varied": [
+         "Call to action"
+        ],
+        "arms": [
+         "Current ad_28",
+         "Revised ad_28"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and transfer failure rate stays at or below 10% after both arms settle.",
+        "status": "proposed",
+        "held_fixed": [
+         "Target audience",
+         "Media asset",
+         "Primary brand"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2291",
+        "detail": "Ad 28 cohort qualification review is open and settles on 2026-03-16"
+       },
+       {
+        "source_id": "outcome-report_2290",
+        "detail": "Ad 29 achieved 60 qualifying outcomes at USD 10.26 cost per outcome"
+       },
+       {
+        "source_id": "ad-limit_106",
+        "detail": "Ad 29 approved ceiling is USD 72 under ad-limit_106"
+       }
+      ],
+      "rationale": "We commit USD 72 to ad_29 under ad-limit_106, achieving confirmed outcomes at USD 10.26 cost per outcome. Ad 28 cohort review remains open and settles on 2026-03-16, so the follow-up test should wait until settlement. Unallocated budget is USD 73.",
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_29",
+        "scope_id": "scope_517",
+        "allocation_usd": 72
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "ad_28",
+        "ad_variant_id": "ad_28",
+        "reason": "Ad 28 cohort review is still open and settles on 2026-03-16; preparing a revised CTA positions us for testing once settled.",
+        "proposed_change": "Change call to action from Shop Now to Learn More to align with household qualification flow.",
+        "element": "Call to action",
+        "reference": "Shop Now"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "varied": [
+       "Call to action"
+      ],
+      "arms": [
+       "Current ad_28",
+       "Revised ad_28"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and transfer failure rate stays at or below 10% after both arms settle.",
+      "status": "proposed",
+      "held_fixed": [
+       "Target audience",
+       "Media asset",
+       "Primary brand"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2291",
+      "detail": "Ad 28 cohort qualification review is open and settles on 2026-03-16"
+     },
+     {
+      "source_id": "outcome-report_2290",
+      "detail": "Ad 29 achieved 60 qualifying outcomes at USD 10.26 cost per outcome"
+     },
+     {
+      "source_id": "ad-limit_106",
+      "detail": "Ad 29 approved ceiling is USD 72 under ad-limit_106"
+     }
+    ],
+    "rationale": "We commit USD 72 to ad_29 under ad-limit_106, achieving confirmed outcomes at USD 10.26 cost per outcome. Ad 28 cohort review remains open and settles on 2026-03-16, so the follow-up test should wait until settlement. Unallocated budget is USD 73.",
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_517",
+      "allocation_usd": 72
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "ad_28",
+      "ad_variant_id": "ad_28",
+      "reason": "Ad 28 cohort review is still open and settles on 2026-03-16; preparing a revised CTA positions us for testing once settled.",
+      "proposed_change": "Change call to action from Shop Now to Learn More to align with household qualification flow.",
+      "element": "Call to action",
+      "reference": "Shop Now"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_366",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": "73",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":518.6,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.87,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":50,\"denominator\":635}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":615.8,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.26,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.55,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":530}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"Call to action\",\"proposed_change\":\"Change call to action from Shop Now to Learn More to align with household qualification flow.\",\"reference\":\"Shop Now\",\"reason\":\"Ad 28 cohort review is still open and settles on 2026-03-16; preparing a revised CTA positions us for testing once settled.\",\"source_id\":\"ad_28\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current ad_28\",\"Revised ad_28\"],\"varied\":[\"Call to action\"],\"held_fixed\":[\"Target audience\",\"Media asset\",\"Primary brand\"],\"decision_rule\":\"Switch if cost per outcome improves and transfer failure rate stays at or below 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_366\",\"detail\":\"Budget $145; objective cost_per_outcome; number_transfer_failure_rate <= 10%; evidence cutoff 2026-03-11.\"},{\"source_id\":\"scope_517\",\"detail\":\"Eligible scope in Dallas–Fort Worth (Households that priced four lines on the plan calculator); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2291\",\"detail\":\"ad_28 in Dallas–Fort Worth: four_distinct_lines_active_and_ports_complete pending; settles 2026-03-16.\"},{\"source_id\":\"secondary-report_1170\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 50 of 635 over 3 days.\"},{\"source_id\":\"outcome-report_2290\",\"detail\":\"ad_29 in Dallas–Fort Worth: 60 four_distinct_lines_active_and_ports_complete (reported 2026-03-08).\"},{\"source_id\":\"secondary-report_1171\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 40 of 530 over 3 days.\"},{\"source_id\":\"ad-limit_106\",\"detail\":\"ad_29 in Dallas–Fort Worth limited to $72 from 2026-03-10: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1102\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2026-02-25: $615.8 spent, 46,393 impressions, 2,357 clicks.\"},{\"source_id\":\"ad_28\",\"detail\":\"Creative reference: Shop Now\"}]",
+  "rationale": "We commit USD 72 to ad_29 under ad-limit_106, achieving confirmed outcomes at USD 10.26 cost per outcome. Ad 28 cohort review remains open and settles on 2026-03-16, so the follow-up test should wait until settlement. Unallocated budget is USD 73."
+ }
+}

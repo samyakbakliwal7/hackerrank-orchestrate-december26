@@ -1,0 +1,177 @@
+{
+ "case_id": "case_584",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7394,
+   "cached_input": 1197,
+   "output": 298,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7394,
+  "cached_input": 1197,
+  "output": 298,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00296,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3197,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_1033\", \"allocation_usd\": 80, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_1034\", \"allocation_usd\": 35, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 45, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_1033\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1033\"}, \"spend_usd\": 948.09, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.77, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 7.06, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 42, \"denominator\": 595}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1882\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_456\", \"max_spend_usd\": 80.0, \"effective_on\": \"2026-03-24\", \"reason\": \"Placement approval for this variant and segment.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3957\"], \"secondary\": [\"secondary-report_1951\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_1033\"}, \"spend_usd\": 948.09, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.16, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 6.25, \"status\": \"confirmed\", \"lim"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4197,
+    "output": 275,
+    "thinking": 0,
+    "cached_input": 1197
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We fund ad_42 in scope_1033 for $80 and scope_1034 for $35 as proposed by the engine, respecting the available room and approved delivery results where return rates meet the secondary limit. $45 remains unallocated due to scope caps.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_3959",
+        "detail": "ad_42 funded $80 in scope_1033 with cost_per_outcome 6.16 USD and return rate 6.25%"
+       },
+       {
+        "source_id": "outcome-report_3961",
+        "detail": "ad_42 funded $35 in scope_1034 with cost_per_outcome 18.32 USD and return rate 7.25%"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1033",
+        "allocation_usd": 80,
+        "ad_variant_id": "ad_42"
+       },
+       {
+        "allocation_usd": 35,
+        "scope_id": "scope_1034",
+        "ad_variant_id": "ad_42"
+       }
+      ],
+      "creative_recommendations": [],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We fund ad_42 in scope_1033 for $80 and scope_1034 for $35 as proposed by the engine, respecting the available room and approved delivery results where return rates meet the secondary limit. $45 remains unallocated due to scope caps.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3959",
+      "detail": "ad_42 funded $80 in scope_1033 with cost_per_outcome 6.16 USD and return rate 6.25%"
+     },
+     {
+      "source_id": "outcome-report_3961",
+      "detail": "ad_42 funded $35 in scope_1034 with cost_per_outcome 18.32 USD and return rate 7.25%"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1033",
+      "allocation_usd": 80,
+      "ad_variant_id": "ad_42"
+     },
+     {
+      "allocation_usd": 35,
+      "scope_id": "scope_1034",
+      "ad_variant_id": "ad_42"
+     }
+    ],
+    "creative_recommendations": [],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_584",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": "45",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.77,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.06,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":42,\"denominator\":595}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.16,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":43,\"denominator\":688}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"spend_usd\":1007.38,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":18.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.25,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":483}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_584\",\"detail\":\"Budget $160; objective cost_per_outcome; eligible_fold8_return_rate <= 10%; evidence cutoff 2026-03-25.\"},{\"source_id\":\"scope_1033\",\"detail\":\"Eligible scope in California (Fold8 shoppers who opened the Smart Switch guide); spend cap $80.\"},{\"source_id\":\"scope_1034\",\"detail\":\"Eligible scope in Texas (Fold8 shoppers who opened the Smart Switch guide); spend cap $35.\"},{\"source_id\":\"outcome-report_3957\",\"detail\":\"ad_41 in California: 88 retained_eligible_fold8_switcher_order (reported 2026-03-16).\"},{\"source_id\":\"secondary-report_1951\",\"detail\":\"ad_41 in California: eligible_fold8_return_rate 42 of 595 over 7 days.\"},{\"source_id\":\"ad-limit_456\",\"detail\":\"ad_41 in California limited to $80 from 2026-03-24: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3959\",\"detail\":\"ad_42 in California: 154 retained_eligible_fold8_switcher_order (reported 2026-03-16).\"},{\"source_id\":\"secondary-report_1952\",\"detail\":\"ad_42 in California: eligible_fold8_return_rate 43 of 688 over 7 days.\"},{\"source_id\":\"ad-limit_457\",\"detail\":\"ad_42 in California limited to $80 from 2026-03-24: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3961\",\"detail\":\"ad_42 in Texas: 55 retained_eligible_fold8_switcher_order (reported 2026-03-16).\"},{\"source_id\":\"secondary-report_1953\",\"detail\":\"ad_42 in Texas: eligible_fold8_return_rate 35 of 483 over 7 days.\"},{\"source_id\":\"delivery_1883\",\"detail\":\"ad_42 ran in California on 2026-03-08: $948.09 spent, 66,311 impressions, 3,091 clicks.\"},{\"source_id\":\"delivery_1884\",\"detail\":\"ad_42 ran in Texas on 2026-03-08: $1,007.38 spent, 71,946 impressions, 2,321 clicks.\"}]",
+  "rationale": "We fund ad_42 in scope_1033 for $80 and scope_1034 for $35 as proposed by the engine, respecting the available room and approved delivery results where return rates meet the secondary limit. $45 remains unallocated due to scope caps."
+ }
+}

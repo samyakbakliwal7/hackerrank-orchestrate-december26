@@ -1,0 +1,263 @@
+{
+ "case_id": "case_597",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 21006,
+   "cached_input": 5975,
+   "output": 374,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 21006,
+  "cached_input": 5975,
+  "output": 374,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.00724,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 10,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 10 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3198,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_642\", \"allocation_usd\": 62, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 63, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_642\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"10\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_642\"}, \"spend_usd\": 87.76, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 2.96, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 135}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1293\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2720\"], \"secondary\": [\"secondary-report_1362\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_642\"}, \"spend_usd\": 87.76, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 12, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 3.54, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 113}, \"eligib"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3865,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_597\", \"campaign_id\": \"campaign_02\", \"question\": \"Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.\", \"as_of\": \"2026-12-16\", \"decision_deadline\": \"2026-12-19\", \"budget_usd\": 125, \"objective\": \"max_confirmed_outcomes\", \"success_event\": \"net_fulfilled_featured_apple_unit\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"late_gift_fulfillment_rate\", \"operator\": \"<=\", \"limit_pct\": 6.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 10, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 10 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/target.md\", \"text\": \"# Target · Sell more Apple gifts\\n\\n- **Campaign ID** `cam"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4357,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1294"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1294"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1294\", \"ad_id\": \"ad_11\", \"scope_id\": \"scope_642\", \"delivery_date\": \"2026-12-05\", \"impressions\": 7336, \"clicks\": 304, \"interactions\": 378, \"video_starts\": null, \"spend_usd\": 87.76}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2718\", \"event\": \"featured_units_ordered\", \"stage\": \"funnel\", \"count\": 113, \"reported_on\": \"2026-12-06\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2719\", \"event\": \"net_fulfilled_featured_apple_unit\", \"stage\": \"outcome\", \"count\": 12, \"reported_on\": \"2026-12-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1363\", \"metric\": \"late_gift_fulfillment_rate\", \"numerator\": 4, \"denominator\": 113, \"window_days\": 3, \"reported_on\": \"2026-12-12\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4706,
+    "output": 35,
+    "thinking": 0,
+    "cached_input": 1992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_11",
+      "scope_id": "scope_642"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_11",
+    "scope_id": "scope_642"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_125\", \"ad_id\": \"ad_11\", \"scope_id\": \"scope_642\", \"max_spend_usd\": 62.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-15\", \"reported_on\": \"2026-12-15\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4880,
+    "output": 283,
+    "thinking": 0,
+    "cached_input": 1990
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2719",
+        "detail": "ad_11 has 12 confirmed outcomes (outcome-report_2719) and meets the min_confirmed_outcomes rule of 10."
+       },
+       {
+        "source_id": "ad-limit_125",
+        "detail": "ad_11 has an ad limit of $62 spend (ad-limit_125)."
+       },
+       {
+        "source_id": "outcome-report_2720",
+        "detail": "ad_09 has pending primary status and is blocked below min outcomes."
+       }
+      ],
+      "rationale": "We can allocate $62 to ad_11 (scope_642) up to its ad limit (ad-limit_125), which has 12 confirmed outcomes (outcome-report_2719) satisfying the minimum of 10. Variant ad_09 is blocked due to pending primary status and not meeting the min outcomes rule. The remaining $63 is unallocated due to the ad limit.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_642",
+        "allocation_usd": 62,
+        "ad_variant_id": "ad_11"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2719",
+      "detail": "ad_11 has 12 confirmed outcomes (outcome-report_2719) and meets the min_confirmed_outcomes rule of 10."
+     },
+     {
+      "source_id": "ad-limit_125",
+      "detail": "ad_11 has an ad limit of $62 spend (ad-limit_125)."
+     },
+     {
+      "source_id": "outcome-report_2720",
+      "detail": "ad_09 has pending primary status and is blocked below min outcomes."
+     }
+    ],
+    "rationale": "We can allocate $62 to ad_11 (scope_642) up to its ad limit (ad-limit_125), which has 12 confirmed outcomes (outcome-report_2719) satisfying the minimum of 10. Variant ad_09 is blocked due to pending primary status and not meeting the min outcomes rule. The remaining $63 is unallocated due to the ad limit.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_642",
+      "allocation_usd": 62,
+      "ad_variant_id": "ad_11"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_597",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_642\"},\"allocation_usd\":62}]",
+  "unallocated_budget_usd": "63",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_642\"},\"spend_usd\":87.76,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":2.96,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":135}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_642\"},\"spend_usd\":87.76,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.54,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":113}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_597\",\"detail\":\"Budget $125; objective max_confirmed_outcomes; late_gift_fulfillment_rate <= 6%; evidence cutoff 2026-12-16.\"},{\"source_id\":\"scope_642\",\"detail\":\"Eligible scope in Twin Cities (Target Circle members who saved an Apple item for later); spend cap $125.\"},{\"source_id\":\"outcome-report_2720\",\"detail\":\"ad_09 in Twin Cities: net_fulfilled_featured_apple_unit pending; settles 2026-12-20.\"},{\"source_id\":\"secondary-report_1362\",\"detail\":\"ad_09 in Twin Cities: late_gift_fulfillment_rate 4 of 135 over 3 days.\"},{\"source_id\":\"outcome-report_2719\",\"detail\":\"ad_11 in Twin Cities: 12 net_fulfilled_featured_apple_unit (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_1363\",\"detail\":\"ad_11 in Twin Cities: late_gift_fulfillment_rate 4 of 113 over 3 days.\"},{\"source_id\":\"ad-limit_125\",\"detail\":\"ad_11 in Twin Cities limited to $62 from 2026-12-15: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1294\",\"detail\":\"ad_11 ran in Twin Cities on 2026-12-05: $87.76 spent, 7,336 impressions, 304 clicks.\"}]",
+  "rationale": "We can allocate $62 to ad_11 (scope_642) up to its ad limit (ad-limit_125), which has 12 confirmed outcomes (outcome-report_2719) satisfying the minimum of 10. Variant ad_09 is blocked due to pending primary status and not meeting the min outcomes rule. The remaining $63 is unallocated due to the ad limit."
+ }
+}

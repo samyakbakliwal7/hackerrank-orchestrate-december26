@@ -1,0 +1,409 @@
+{
+ "case_id": "case_196",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 30678,
+   "cached_input": 12022,
+   "output": 926,
+   "thinking": 1610
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 30678,
+  "cached_input": 12022,
+  "output": 926,
+  "thinking": 1610,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01554,
+ "seconds": 7.4,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3671,
+    "output": 34,
+    "thinking": 67,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_196\", \"campaign_id\": \"campaign_18\", \"question\": \"Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.\", \"as_of\": \"2026-07-04\", \"decision_deadline\": \"2026-07-08\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/amazon.md\", \"text\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Grocery to place and receive their first grocery order"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_196\", \"arms\": {\"arm_01\": [\"delivery_631\"], \"arm_02\": [\"delivery_632\"]}, \"reported_on\": \"2026-06-28\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_198\"}, \"spend_usd\": 673.5, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.63, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 8.85, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 678}, \"option_id\": \"ad_81@scope_198\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_631\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1318\"], \"secondary\": [\"secondary-report_724\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_170\", \"scope\": {\"scope_id\": \"scope_198\"}, \"spend_usd\": 673.5, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.1, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 9.09, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 48, \"denominator\": 528}, \"option_id\": \"ad_170@scope_198\", \"eligible_s"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4956,
+    "output": 80,
+    "thinking": 35,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_196"
+     }
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_631"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_632"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_196"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_196\", \"reported_on\": \"2026-06-28\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_631\"], \"pooled\": false, \"ad_id\": \"ad_81\", \"scope_ids\": [\"scope_198\"], \"assignment_method\": \"Arm A drew its control group at random from “New Amazon Grocery customers checking ZIP-code delivery”. Amazon ran this ad in Atlanta on 2026-06-19.\", \"changed_element\": \"This is the Amazon control in Atlanta. The caption opens with “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Amazon control ran on Instagram feed in Atlanta on 2026-06-19.\", \"spend_usd\": 673.5, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.63, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 8.85, \"status\": \"confirmed\", \"numerator\": 60, \"denominator\": 678, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\":"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_198\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"ads_delivered\": [\"ad_81\", \"ad_170\"]}, {\"scope_id\": \"scope_199\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"55+\", \"ads_delivered\": [\"ad_82\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_631"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_631\", \"ad_id\": \"ad_81\", \"scope_id\": \"scope_198\", \"delivery_date\": \"2026-06-19\", \"impressions\": 45088, \"clicks\": 1713, \"interactions\": 2216, \"video_starts\": 4926, \"spend_usd\": 673.5}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1317\", \"event\": \"first_grocery_cart_started\", \"stage\": \"funnel\", \"count\": 947, \"reported_on\": \"2026-06-21\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1318\", \"event\": \"fulfilled_eligible_first_grocery_order\", \"stage\": \"outcome\", \"count\": 78, \"reported_on\": \"2026-06-23\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_724\", \"metric\": \"substitution_rate\", \"numerator\": 60, \"denominator\": 678, \"window_days\": 3, \"reported_on\": \"2026-06-29\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_632"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_632\", \"ad_id\": \"ad_170\", \"scope_id\": \"scope_198\", \"delivery_date\": \"2026-06-19\", \"impressions\": 45088, \"clicks\": 1769, \"interactions\": 2337, \"video_starts\": 6306, \"spend_usd\": 673.5}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1319\", \"event\": \"first_grocery_cart_started\", \"stage\": \"funnel\", \"count\": 937, \"reported_on\": \"2026-06-20\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1320\", \"event\": \"fulfilled_eligible_first_grocery_order\", \"stage\": \"outcome\", \"count\": 132, \"reported_on\": \"2026-06-23\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_725\", \"metric\": \"substitution_rate\", \"numerator\": 48, \"denominator\": 528, \"window_days\": 3, \"reported_on\": \"2026-06-29\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6878,
+    "output": 39,
+    "thinking": 286,
+    "cached_input": 4007
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_170@scope_198",
+       "ad_81@scope_198"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_170@scope_198",
+     "ad_81@scope_198"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_170@scope_198\", \"ad_81@scope_198\"], \"not_funded\": [{\"option_id\": \"ad_81@scope_198\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_170\", \"scope_id\": \"scope_198\", \"allocation_usd\": 160, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7329,
+    "output": 22,
+    "thinking": 102,
+    "cached_input": 4007
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_170"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_170\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check grocery delivery for your ZIP code before building a basket.\\nPlanning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her house where Amazon grocery bags are waiting on the porch, then she is inside with kids eating food around a table, and finally an Amazon grocery bag filled with fresh produce is shown on a table.\", \"on_screen_text\": [\"amazon grocery\", \"amazon\", \"Low prices, every day.\", \"amazon grocery\", \"Spend less. Smile more.\"], \"spoken_or_audio\": \"With Amazon Grocery, you can finally spend less on all those vultures who eat your food. Like your kids, and a bunch of other people's kids. No, Caprisun? Uh, no. So spend less on your groceries with Amazon.\", \"product_or_offer_shown\": \"Amazon Grocery\", \"call_to_action_shown\": \"Spend less.\", \"notable_details\": [\"Amazon logo and branding\", \"Smartphone display"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7844,
+    "output": 751,
+    "thinking": 1120,
+    "cached_input": 4008
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Arm A achieved 78 qualifying outcomes on $673.50 spend with $8.63 cost per outcome and 8.85% substitution rate.",
+        "source_id": "outcome-report_1318"
+       },
+       {
+        "source_id": "outcome-report_1320",
+        "detail": "Arm B achieved 132 qualifying outcomes on $673.50 spend with $5.10 cost per outcome and 9.09% substitution rate."
+       },
+       {
+        "source_id": "secondary-report_724",
+        "detail": "Arm A substitution rate secondary report value 8.85% (limit 10%, passed)."
+       },
+       {
+        "detail": "Arm B substitution rate secondary report value 9.09% (limit 10%, passed).",
+        "source_id": "secondary-report_725"
+       },
+       {
+        "source_id": "ab-test_196",
+        "detail": "A/B test comparison of ad_81 and ad_170 in Atlanta."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Add 'Check grocery delivery for your ZIP code before building a basket.' to the beginning of the ad copy.",
+        "reference": "Check grocery delivery for your ZIP code before building a basket.",
+        "reason": "Arm B achieved a lower cost per outcome ($5.10 vs $8.63) and higher qualifying outcomes (132 vs 78) while staying under the 10% substitution rate limit (9.09%).",
+        "ad_variant_id": "ad_170",
+        "element": "Ad copy opening line",
+        "source_id": "ab-test_196"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_198",
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_170"
+       }
+      ],
+      "rationale": "USD 160 is allocated to ad_170 on scope_198 as it achieved the lowest cost per outcome ($5.10). Arm B outperformed Arm A ($8.63) while meeting the substitution rate secondary limit <= 10% (9.09%). Consequently, the team can apply the proposed creative edit in Atlanta before the next flight.",
+      "comparisons": [
+       {
+        "held_fixed": [
+         "Audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "CTA label",
+         "total arm spend"
+        ],
+        "decision_rule": null,
+        "varied": [
+         "Added opening line to ad copy"
+        ],
+        "comparison_id": "ab-test_196",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm A (ad_81) produced 78 qualifying outcomes on $673.50 spend with a cost per outcome of $8.63 and an 8.85% substitution rate. Arm B (ad_170) produced 132 qualifying outcomes on $673.50 spend with a cost per outcome of $5.10 and a 9.09% substitution rate. Both arms met the substitution rate limit <= 10%. Arm B performed better, so the team can apply the creative edit in Atlanta.",
+        "status": "analyzed"
+       }
+      ],
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Arm A achieved 78 qualifying outcomes on $673.50 spend with $8.63 cost per outcome and 8.85% substitution rate.",
+      "source_id": "outcome-report_1318"
+     },
+     {
+      "source_id": "outcome-report_1320",
+      "detail": "Arm B achieved 132 qualifying outcomes on $673.50 spend with $5.10 cost per outcome and 9.09% substitution rate."
+     },
+     {
+      "source_id": "secondary-report_724",
+      "detail": "Arm A substitution rate secondary report value 8.85% (limit 10%, passed)."
+     },
+     {
+      "detail": "Arm B substitution rate secondary report value 9.09% (limit 10%, passed).",
+      "source_id": "secondary-report_725"
+     },
+     {
+      "source_id": "ab-test_196",
+      "detail": "A/B test comparison of ad_81 and ad_170 in Atlanta."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Add 'Check grocery delivery for your ZIP code before building a basket.' to the beginning of the ad copy.",
+      "reference": "Check grocery delivery for your ZIP code before building a basket.",
+      "reason": "Arm B achieved a lower cost per outcome ($5.10 vs $8.63) and higher qualifying outcomes (132 vs 78) while staying under the 10% substitution rate limit (9.09%).",
+      "ad_variant_id": "ad_170",
+      "element": "Ad copy opening line",
+      "source_id": "ab-test_196"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_198",
+      "allocation_usd": 160,
+      "ad_variant_id": "ad_170"
+     }
+    ],
+    "rationale": "USD 160 is allocated to ad_170 on scope_198 as it achieved the lowest cost per outcome ($5.10). Arm B outperformed Arm A ($8.63) while meeting the substitution rate secondary limit <= 10% (9.09%). Consequently, the team can apply the proposed creative edit in Atlanta before the next flight.",
+    "comparisons": [
+     {
+      "held_fixed": [
+       "Audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ],
+      "decision_rule": null,
+      "varied": [
+       "Added opening line to ad copy"
+      ],
+      "comparison_id": "ab-test_196",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm A (ad_81) produced 78 qualifying outcomes on $673.50 spend with a cost per outcome of $8.63 and an 8.85% substitution rate. Arm B (ad_170) produced 132 qualifying outcomes on $673.50 spend with a cost per outcome of $5.10 and a 9.09% substitution rate. Both arms met the substitution rate limit <= 10%. Arm B performed better, so the team can apply the creative edit in Atlanta.",
+      "status": "analyzed"
+     }
+    ],
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_196",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8.85,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":678}},{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":48,\"denominator\":528}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_170\",\"element\":\"Ad copy opening line\",\"proposed_change\":\"Add 'Check grocery delivery for your ZIP code before building a basket.' to the beginning of the ad copy.\",\"reference\":\"Check grocery delivery for your ZIP code before building a basket.\",\"reason\":\"Arm B achieved a lower cost per outcome ($5.10 vs $8.63) and higher qualifying outcomes (132 vs 78) while staying under the 10% substitution rate limit (9.09%).\",\"source_id\":\"ab-test_196\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_196\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to ad copy\"],\"held_fixed\":[\"Audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (ad_81) produced 78 qualifying outcomes on $673.50 spend with a cost per outcome of $8.63 and an 8.85% substitution rate. Arm B (ad_170) produced 132 qualifying outcomes on $673.50 spend with a cost per outcome of $5.10 and a 9.09% substitution rate. Both arms met the substitution rate limit <= 10%. Arm B performed better, so the team can apply the creative edit in Atlanta.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_196\",\"detail\":\"Budget $160; objective cost_per_outcome; substitution_rate <= 10%; evidence cutoff 2026-07-04.\"},{\"source_id\":\"scope_198\",\"detail\":\"Eligible scope in Atlanta (New Amazon Grocery customers checking ZIP-code delivery); spend cap $160.\"},{\"source_id\":\"outcome-report_1318\",\"detail\":\"ad_81 in Atlanta: 78 fulfilled_eligible_first_grocery_order (reported 2026-06-23).\"},{\"source_id\":\"secondary-report_724\",\"detail\":\"ad_81 in Atlanta: substitution_rate 60 of 678 over 3 days.\"},{\"source_id\":\"outcome-report_1320\",\"detail\":\"ad_170 in Atlanta: 132 fulfilled_eligible_first_grocery_order (reported 2026-06-23).\"},{\"source_id\":\"secondary-report_725\",\"detail\":\"ad_170 in Atlanta: substitution_rate 48 of 528 over 3 days.\"},{\"source_id\":\"delivery_632\",\"detail\":\"ad_170 ran in Atlanta on 2026-06-19: $673.5 spent, 45,088 impressions, 1,769 clicks.\"},{\"source_id\":\"ab-test_196\",\"detail\":\"A/B test comparison of ad_81 and ad_170 in Atlanta.\"},{\"source_id\":\"ad_170\",\"detail\":\"Creative reference: Check grocery delivery for your ZIP code before building a basket.\"}]",
+  "rationale": "USD 160 is allocated to ad_170 on scope_198 as it achieved the lowest cost per outcome ($5.10). Arm B outperformed Arm A ($8.63) while meeting the substitution rate secondary limit <= 10% (9.09%). Consequently, the team can apply the proposed creative edit in Atlanta before the next flight."
+ }
+}

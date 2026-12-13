@@ -1,0 +1,529 @@
+{
+ "case_id": "case_47",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 19990,
+   "cached_input": 6004,
+   "output": 1732,
+   "thinking": 1937
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 6,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 19990,
+  "cached_input": 6004,
+  "output": 1732,
+  "thinking": 1937,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01517,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3183,
+    "output": 35,
+    "thinking": 109,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_162\", \"scope_id\": \"scope_177\", \"allocation_usd\": 135, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_58\", \"scope_id\": \"scope_177\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_177\"}, \"spend_usd\": 453.12, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent\", \"value\": 11.24, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 356}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_599\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1254\"], \"secondary\": [\"secondary-report_691\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_162\", \"scope\": {\"scope_id\": \"scope_177\"}, \"spend_usd\": 453.12, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.36, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent\", \"value\": 10.75, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 372}, \"eligible_scope\": true, \"fundable"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_47\", \"arms\": {\"arm_01\": [\"delivery_599\"], \"arm_02\": [\"delivery_600\"]}, \"reported_on\": \"2025-10-20\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4206,
+    "output": 68,
+    "thinking": 188,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_47"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_58"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_162"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_47"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_47\", \"reported_on\": \"2025-10-20\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_599\"], \"pooled\": false, \"ad_id\": \"ad_58\", \"scope_ids\": [\"scope_177\"], \"assignment_method\": \"Arm A drew its control group at random from “Small marketing teams writing their first cross-post”. Fanout ran this ad in US Eastern on 2025-10-11.\", \"changed_element\": \"This is the Fanout control in US Eastern. The caption opens with “Schedule a test post”. The button reads “Schedule a test post”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Fanout control ran on workspace home prompt in US Eastern on 2025-10-11.\", \"spend_usd\": 453.12, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"value\": 11.24, \"status\": \"confirmed\", \"numerator\": 40, \"denominator\": 356, \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1254\"]"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_58\", \"brand\": \"Fanout\", \"ad_source\": \"campaign\", \"ad_copy\": \"Schedule a test post\\nOpen on the calendar\", \"cta\": \"Schedule a test post\", \"media_paths\": [], \"media\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_162"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_162\", \"brand\": \"Fanout\", \"ad_source\": \"campaign\", \"ad_copy\": \"Open the preview and check both publishing destinations.\\nSchedule a test post\\nOpen on the calendar\", \"cta\": \"Schedule a test post\", \"media_paths\": [], \"media\": []}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5456,
+    "output": 728,
+    "thinking": 914,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "proposed_change": "Add opening line: 'Open the preview and check both publishing destinations.'",
+        "element": "Ad copy",
+        "reason": "Adding this opening line improved cost per outcome from $9.44 to $4.36 while keeping failure rate at 10.75%.",
+        "ad_variant_id": "ad_162",
+        "source_id": "outcome-report_1256",
+        "reference": "Open the preview and check both publishing destinations."
+       }
+      ],
+      "rationale": "$135 is allocated to ad_162 on scope_177 because it demonstrated superior cost per outcome ($4.36 vs $9.44) and higher qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (10.75% <= 12%). Ad_58 was skipped due to budget limits. There is $0 unallocated budget.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1254",
+        "detail": "Arm 01 outcome report and spend ($453.12, 48 outcomes, $9.44 cost per outcome)"
+       },
+       {
+        "source_id": "outcome-report_1256",
+        "detail": "Arm 02 outcome report and spend ($453.12, 104 outcomes, $4.36 cost per outcome)"
+       },
+       {
+        "detail": "Arm 01 secondary report (11.24% failure rate, 40/356)",
+        "source_id": "secondary-report_691"
+       },
+       {
+        "source_id": "secondary-report_692",
+        "detail": "Arm 02 secondary report (10.75% failure rate, 40/372)"
+       }
+      ],
+      "comparisons": [
+       {
+        "decision_rule": null,
+        "finding": "Arm 01 (ad_58, spend $453.12) achieved 48 qualifying outcomes at $9.44 per outcome, with a failure rate of 11.24% (numerator 40, denominator 356). Arm 02 (ad_162, spend $453.12) achieved 104 qualifying outcomes at $4.36 per outcome, with a failure rate of 10.75% (numerator 40, denominator 372). Both arms met the secondary limit of <= 12%. Neither is pending. Arm 02's single creative edit (adding an opening line to the ad copy) improved performance and supports funding ad_162.",
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "held_fixed": [
+         "audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "CTA label",
+         "total arm spend"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "opening line added to ad copy"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 135,
+        "scope_id": "scope_177",
+        "ad_variant_id": "ad_162"
+       }
+      ],
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the question asks for a test: add a proposed comparison"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "proposed_change": "Add opening line: 'Open the preview and check both publishing destinations.'",
+      "element": "Ad copy",
+      "reason": "Adding this opening line improved cost per outcome from $9.44 to $4.36 while keeping failure rate at 10.75%.",
+      "ad_variant_id": "ad_162",
+      "source_id": "outcome-report_1256",
+      "reference": "Open the preview and check both publishing destinations."
+     }
+    ],
+    "rationale": "$135 is allocated to ad_162 on scope_177 because it demonstrated superior cost per outcome ($4.36 vs $9.44) and higher qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (10.75% <= 12%). Ad_58 was skipped due to budget limits. There is $0 unallocated budget.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1254",
+      "detail": "Arm 01 outcome report and spend ($453.12, 48 outcomes, $9.44 cost per outcome)"
+     },
+     {
+      "source_id": "outcome-report_1256",
+      "detail": "Arm 02 outcome report and spend ($453.12, 104 outcomes, $4.36 cost per outcome)"
+     },
+     {
+      "detail": "Arm 01 secondary report (11.24% failure rate, 40/356)",
+      "source_id": "secondary-report_691"
+     },
+     {
+      "source_id": "secondary-report_692",
+      "detail": "Arm 02 secondary report (10.75% failure rate, 40/372)"
+     }
+    ],
+    "comparisons": [
+     {
+      "decision_rule": null,
+      "finding": "Arm 01 (ad_58, spend $453.12) achieved 48 qualifying outcomes at $9.44 per outcome, with a failure rate of 11.24% (numerator 40, denominator 356). Arm 02 (ad_162, spend $453.12) achieved 104 qualifying outcomes at $4.36 per outcome, with a failure rate of 10.75% (numerator 40, denominator 372). Both arms met the secondary limit of <= 12%. Neither is pending. Arm 02's single creative edit (adding an opening line to the ad copy) improved performance and supports funding ad_162.",
+      "status": "analyzed",
+      "comparison_id": "ab-test_47",
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line added to ad copy"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 135,
+      "scope_id": "scope_177",
+      "ad_variant_id": "ad_162"
+     }
+    ],
+    "peer_comparability": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7145,
+    "output": 901,
+    "thinking": 726,
+    "cached_input": 4009
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 135,
+        "scope_id": "scope_177",
+        "ad_variant_id": "ad_162"
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "reason": "Adding this opening line improved cost per outcome from $9.44 to $4.36 while keeping failure rate at 10.75%.",
+        "reference": "Open the preview and check both publishing destinations.",
+        "source_id": "outcome-report_1256",
+        "proposed_change": "Add opening line: 'Open the preview and check both publishing destinations.'",
+        "ad_variant_id": "ad_162",
+        "element": "Ad copy"
+       },
+       {
+        "source_id": "outcome-report_1256",
+        "reason": "Test whether a clearer call to action further improves conversion rate.",
+        "element": "CTA",
+        "reference": "Schedule a test post",
+        "proposed_change": "Change CTA to 'Preview and schedule'",
+        "ad_variant_id": "ad_162"
+       }
+      ],
+      "rationale": "$135 is allocated to ad_162 on scope_177 because it demonstrated superior cost per outcome ($4.36 vs $9.44) and higher qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (10.75% <= 12%). Ad_58 was skipped due to budget limits. There is $0 unallocated budget.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1254",
+        "detail": "Arm 01 outcome report and spend ($453.12, 48 outcomes, $9.44 cost per outcome)"
+       },
+       {
+        "source_id": "outcome-report_1256",
+        "detail": "Arm 02 outcome report and spend ($453.12, 104 outcomes, $4.36 cost per outcome)"
+       },
+       {
+        "source_id": "secondary-report_691",
+        "detail": "Arm 01 secondary report (11.24% failure rate, 40/356)"
+       },
+       {
+        "detail": "Arm 02 secondary report (10.75% failure rate, 40/372)",
+        "source_id": "secondary-report_692"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "opening line added to ad copy"
+        ],
+        "finding": "Arm 01 (ad_58, spend $453.12) achieved 48 qualifying outcomes at $9.44 per outcome, with a failure rate of 11.24% (numerator 40, denominator 356). Arm 02 (ad_162, spend $453.12) achieved 104 qualifying outcomes at $4.36 per outcome, with a failure rate of 10.75% (numerator 40, denominator 372). Both arms met the secondary limit of <= 12%. Neither is pending. Arm 02's single creative edit (adding an opening line to the ad copy) improved performance and supports funding ad_162.",
+        "comparison_id": "ab-test_47",
+        "held_fixed": [
+         "audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "CTA label",
+         "total arm spend"
+        ]
+       },
+       {
+        "decision_rule": "Switch if cost per outcome improves and two_channel_publication_failure_rate stays within its limit after both arms settle.",
+        "status": "proposed",
+        "held_fixed": [
+         "audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "body copy"
+        ],
+        "varied": [
+         "CTA label"
+        ],
+        "arms": [
+         "ad_162",
+         "ad_162_variation"
+        ],
+        "comparison_id": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 135,
+      "scope_id": "scope_177",
+      "ad_variant_id": "ad_162"
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "reason": "Adding this opening line improved cost per outcome from $9.44 to $4.36 while keeping failure rate at 10.75%.",
+      "reference": "Open the preview and check both publishing destinations.",
+      "source_id": "outcome-report_1256",
+      "proposed_change": "Add opening line: 'Open the preview and check both publishing destinations.'",
+      "ad_variant_id": "ad_162",
+      "element": "Ad copy"
+     },
+     {
+      "source_id": "outcome-report_1256",
+      "reason": "Test whether a clearer call to action further improves conversion rate.",
+      "element": "CTA",
+      "reference": "Schedule a test post",
+      "proposed_change": "Change CTA to 'Preview and schedule'",
+      "ad_variant_id": "ad_162"
+     }
+    ],
+    "rationale": "$135 is allocated to ad_162 on scope_177 because it demonstrated superior cost per outcome ($4.36 vs $9.44) and higher qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (10.75% <= 12%). Ad_58 was skipped due to budget limits. There is $0 unallocated budget.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1254",
+      "detail": "Arm 01 outcome report and spend ($453.12, 48 outcomes, $9.44 cost per outcome)"
+     },
+     {
+      "source_id": "outcome-report_1256",
+      "detail": "Arm 02 outcome report and spend ($453.12, 104 outcomes, $4.36 cost per outcome)"
+     },
+     {
+      "source_id": "secondary-report_691",
+      "detail": "Arm 01 secondary report (11.24% failure rate, 40/356)"
+     },
+     {
+      "detail": "Arm 02 secondary report (10.75% failure rate, 40/372)",
+      "source_id": "secondary-report_692"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "opening line added to ad copy"
+      ],
+      "finding": "Arm 01 (ad_58, spend $453.12) achieved 48 qualifying outcomes at $9.44 per outcome, with a failure rate of 11.24% (numerator 40, denominator 356). Arm 02 (ad_162, spend $453.12) achieved 104 qualifying outcomes at $4.36 per outcome, with a failure rate of 10.75% (numerator 40, denominator 372). Both arms met the secondary limit of <= 12%. Neither is pending. Arm 02's single creative edit (adding an opening line to the ad copy) improved performance and supports funding ad_162.",
+      "comparison_id": "ab-test_47",
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ]
+     },
+     {
+      "decision_rule": "Switch if cost per outcome improves and two_channel_publication_failure_rate stays within its limit after both arms settle.",
+      "status": "proposed",
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "body copy"
+      ],
+      "varied": [
+       "CTA label"
+      ],
+      "arms": [
+       "ad_162",
+       "ad_162_variation"
+      ],
+      "comparison_id": null
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_47",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":11.24,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":356}},{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":10.75,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":372}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_162\",\"element\":\"Ad copy\",\"proposed_change\":\"Add opening line: 'Open the preview and check both publishing destinations.'\",\"reference\":\"Open the preview and check both publishing destinations.\",\"reason\":\"Adding this opening line improved cost per outcome from $9.44 to $4.36 while keeping failure rate at 10.75%.\",\"source_id\":\"outcome-report_1256\"},{\"ad_variant_id\":\"ad_162\",\"element\":\"CTA\",\"proposed_change\":\"Change CTA to 'Preview and schedule'\",\"reference\":\"Schedule a test post\",\"reason\":\"Test whether a clearer call to action further improves conversion rate.\",\"source_id\":\"outcome-report_1256\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_47\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm 01 (ad_58, spend $453.12) achieved 48 qualifying outcomes at $9.44 per outcome, with a failure rate of 11.24% (numerator 40, denominator 356). Arm 02 (ad_162, spend $453.12) achieved 104 qualifying outcomes at $4.36 per outcome, with a failure rate of 10.75% (numerator 40, denominator 372). Both arms met the secondary limit of <= 12%. Neither is pending. Arm 02's single creative edit (adding an opening line to the ad copy) improved performance and supports funding ad_162.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_162\",\"ad_162_variation\"],\"varied\":[\"CTA label\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"body copy\"],\"decision_rule\":\"Switch if cost per outcome improves and two_channel_publication_failure_rate stays within its limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_47\",\"detail\":\"Budget $135; objective cost_per_outcome; two_channel_publication_failure_rate <= 12%; evidence cutoff 2026-04-10.\"},{\"source_id\":\"scope_177\",\"detail\":\"Eligible scope in US Eastern (Small marketing teams writing their first cross-post); spend cap $135.\"},{\"source_id\":\"outcome-report_1254\",\"detail\":\"ad_58 in US Eastern: 48 first_confirmed_two_channel_cross_post (reported 2025-10-14).\"},{\"source_id\":\"secondary-report_691\",\"detail\":\"ad_58 in US Eastern: two_channel_publication_failure_rate 40 of 356 over 3 days.\"},{\"source_id\":\"outcome-report_1256\",\"detail\":\"ad_162 in US Eastern: 104 first_confirmed_two_channel_cross_post (reported 2025-10-14).\"},{\"source_id\":\"secondary-report_692\",\"detail\":\"ad_162 in US Eastern: two_channel_publication_failure_rate 40 of 372 over 3 days.\"},{\"source_id\":\"delivery_600\",\"detail\":\"ad_162 ran in US Eastern on 2025-10-11: $453.12 spent, 28,189 impressions, 1,407 clicks.\"},{\"source_id\":\"ad_162\",\"detail\":\"Creative reference: Open the preview and check both publishing destinations.\"}]",
+  "rationale": "$135 is allocated to ad_162 on scope_177 because it demonstrated superior cost per outcome ($4.36 vs $9.44) and higher qualifying outcomes (104 vs 48) while meeting the secondary failure rate limit (10.75% <= 12%). Ad_58 was skipped due to budget limits. There is $0 unallocated budget."
+ }
+}

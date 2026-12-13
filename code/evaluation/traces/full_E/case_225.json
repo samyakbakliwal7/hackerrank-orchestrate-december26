@@ -1,0 +1,163 @@
+{
+ "case_id": "case_225",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7057,
+   "cached_input": 992,
+   "output": 282,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7057,
+  "cached_input": 992,
+  "output": 282,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00282,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 8,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 8 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3196,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_432\", \"allocation_usd\": 75, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 75, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_72\", \"scope_id\": \"scope_431\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"8\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_431\"}, \"spend_usd\": 67.94, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"unit\": \"percent\", \"value\": 7.56, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 9, \"denominator\": 119}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_970\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1989\"], \"secondary\": [\"secondary-report_1039\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_432\"}, \"spend_usd\": 67.94, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.79, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"unit\": \"percent\", \"value\": 7.96, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 9, \"denominator\": 113}, \"eligible_scope\": tr"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3861,
+    "output": 259,
+    "thinking": 0,
+    "cached_input": 992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1988",
+        "detail": "ad_71 spent 67.94 USD with 10 qualifying outcomes and cost per outcome 6.79 USD, meeting the secondary limit with 7.96 percent invalid campaign code rate"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_allocation_usd": 75,
+        "ad_variant_id": "ad_71",
+        "allocation_usd": 75,
+        "scope_id": "scope_432"
+       }
+      ],
+      "rationale": "We allocate 75 USD to ad_71 under scope_432 because it has 10 confirmed qualifying outcomes (exceeding the minimum of 8) and a confirmed cost per outcome of 6.79 USD with a 7.96 percent invalid campaign code rate. ad_72 is blocked due to a pending primary report and being below minimum outcomes. There remains 75 USD unallocated out of the 150 USD budget because only ad_71 is eligible and fundable within the ad limit ceiling of 75 USD."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1988",
+      "detail": "ad_71 spent 67.94 USD with 10 qualifying outcomes and cost per outcome 6.79 USD, meeting the secondary limit with 7.96 percent invalid campaign code rate"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_allocation_usd": 75,
+      "ad_variant_id": "ad_71",
+      "allocation_usd": 75,
+      "scope_id": "scope_432"
+     }
+    ],
+    "rationale": "We allocate 75 USD to ad_71 under scope_432 because it has 10 confirmed qualifying outcomes (exceeding the minimum of 8) and a confirmed cost per outcome of 6.79 USD with a 7.96 percent invalid campaign code rate. ad_72 is blocked due to a pending primary report and being below minimum outcomes. There remains 75 USD unallocated out of the 150 USD budget because only ad_71 is eligible and fundable within the ad limit ceiling of 75 USD."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_225",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"allocation_usd\":75}]",
+  "unallocated_budget_usd": "75",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_431\"},\"spend_usd\":67.94,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":7.56,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":119}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"spend_usd\":67.94,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":7.96,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":113}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_225\",\"detail\":\"Budget $150; objective cost_per_outcome; invalid_campaign_code_rate <= 10%; evidence cutoff 2026-05-19.\"},{\"source_id\":\"scope_431\",\"detail\":\"Eligible scope in Parbhani (Nearby customers who opened the Amul parlour menu); spend cap $150.\"},{\"source_id\":\"scope_432\",\"detail\":\"Eligible scope in Nashik (Nearby customers who opened the Amul parlour menu); spend cap $150.\"},{\"source_id\":\"outcome-report_1989\",\"detail\":\"ad_72 in Parbhani: verified_eligible_in_store_purchase pending; settles 2026-05-22.\"},{\"source_id\":\"secondary-report_1039\",\"detail\":\"ad_72 in Parbhani: invalid_campaign_code_rate 9 of 119 over 3 days.\"},{\"source_id\":\"outcome-report_1988\",\"detail\":\"ad_71 in Nashik: 10 verified_eligible_in_store_purchase (reported 2026-05-11).\"},{\"source_id\":\"secondary-report_1040\",\"detail\":\"ad_71 in Nashik: invalid_campaign_code_rate 9 of 113 over 3 days.\"},{\"source_id\":\"ad-limit_91\",\"detail\":\"ad_71 in Nashik limited to $75 from 2026-05-18: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_971\",\"detail\":\"ad_71 ran in Nashik on 2026-05-08: $67.94 spent, 19,667 impressions, 612 clicks.\"}]",
+  "rationale": "We allocate 75 USD to ad_71 under scope_432 because it has 10 confirmed qualifying outcomes (exceeding the minimum of 8) and a confirmed cost per outcome of 6.79 USD with a 7.96 percent invalid campaign code rate. ad_72 is blocked due to a pending primary report and being below minimum outcomes. There remains 75 USD unallocated out of the 150 USD budget because only ad_71 is eligible and fundable within the ad limit ceiling of 75 USD."
+ }
+}

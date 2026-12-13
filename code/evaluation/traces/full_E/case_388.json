@@ -1,0 +1,409 @@
+{
+ "case_id": "case_388",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 25715,
+   "cached_input": 7999,
+   "output": 968,
+   "thinking": 1121
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 25715,
+  "cached_input": 7999,
+  "output": 968,
+  "thinking": 1121,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01294,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3274,
+    "output": 35,
+    "thinking": 78,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_216\", \"scope_id\": \"scope_1273\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_217\", \"scope_id\": \"scope_1273\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_216\", \"scope\": {\"scope_id\": \"scope_1273\"}, \"spend_usd\": 509.04, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 7.46, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 35, \"denominator\": 469}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2226\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_915\", \"max_spend_usd\": 120.0, \"effective_on\": \"2026-11-18\", \"reason\": \"Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5266\"], \"secondary\": [\"secondary-report_2254\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_388\", \"arms\": {\"arm_01\": [\"delivery_2227\"], \"arm_02\": [\"delivery_2226\"]}, \"reported_on\": \"2026-11-18\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4520,
+    "output": 26,
+    "thinking": 18,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_388"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_388"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_388\", \"reported_on\": \"2026-11-18\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2227\"], \"pooled\": false, \"ad_id\": \"ad_217\", \"scope_ids\": [\"scope_1273\"], \"assignment_method\": \"Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2227 and its ad ID.\", \"changed_element\": \"The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"spend_usd\": 509.04, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.38, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.81, \"status\": \"confirmed\", \"numerator\": 35, \"denominator\": 448, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_5267\"], \"secondary\": [\"secondary-report_22"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5422,
+    "output": 44,
+    "thinking": 28,
+    "cached_input": 2000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_216"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_217"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_216\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh logo and wordmark on the left chest of the polo\", \"Plain light background studio shot\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_217\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh logo and wordmark on the left chest of the polo\", \"Plain light background studio shot\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5986,
+    "output": 10,
+    "thinking": 13,
+    "cached_input": 1999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_388\", \"campaign_id\": \"campaign_19\", \"question\": \"The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\", \"as_of\": \"2026-11-19\", \"decision_deadline\": \"2026-11-22\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_paid_delivered_eligible_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": nu"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6513,
+    "output": 853,
+    "thinking": 984,
+    "cached_input": 4000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_1273",
+        "ad_variant_id": "ad_216",
+        "allocation_usd": 120
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Refine wording within the approved English body copy to test engagement while keeping the CTA and offer fixed.",
+        "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+        "ad_variant_id": "ad_216",
+        "reason": "Ad 216 delivered a superior cost per outcome of USD 5.47 and met delivery failure limits, making it the rollout-ready creative.",
+        "source_id": "ad_216",
+        "element": "ad_copy"
+       }
+      ],
+      "comparisons": [
+       {
+        "held_fixed": [
+         "Audience",
+         "placement",
+         "delivery dates",
+         "qualifying cohort",
+         "offer",
+         "destination",
+         "CTA",
+         "media"
+        ],
+        "varied": [
+         "Ad copy language (Telugu vs English)"
+        ],
+        "decision_rule": null,
+        "comparison_id": "ab-test_388",
+        "finding": "Arm 01 (ad_217, spend USD 509.04, qualifying outcomes 69) achieved cost per outcome USD 7.38 with delivery failure rate 7.81% (35/448). Arm 02 (ad_216, spend USD 509.04, qualifying outcomes 93) achieved cost per outcome USD 5.47 with delivery failure rate 7.46% (35/469). Both met the <= 10% secondary limit. Arm 02 outperformed Arm 01, supporting releasing the budget to ad_216.",
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ]
+       },
+       {
+        "varied": [
+         "Minor wording variation within approved English body copy"
+        ],
+        "finding": null,
+        "arms": [
+         "ad_216",
+         "ad_216_variant"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate stays within its limit (<= 10%) after both arms settle.",
+        "comparison_id": null,
+        "held_fixed": [
+         "Audience",
+         "placement",
+         "offer",
+         "destination",
+         "CTA",
+         "media",
+         "Language (English)"
+        ],
+        "status": "proposed"
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "detail": "Completed A/B test ab-test_388 compared arm_01 (ad_217) and arm_02 (ad_216).",
+        "source_id": "ab-test_388"
+       },
+       {
+        "source_id": "delivery_2226",
+        "detail": "Delivery 2226 for ad_216 achieved cost per outcome $5.47 with 93 qualifying outcomes and delivery failure rate 7.46%."
+       },
+       {
+        "source_id": "delivery_2227",
+        "detail": "Delivery 2227 for ad_217 achieved cost per outcome $7.38 with 69 qualifying outcomes and delivery failure rate 7.81%."
+       },
+       {
+        "detail": "Ad limit ad-limit_915 authorized maximum spend of $120 for ad_216 with English body copy signed off.",
+        "source_id": "ad-limit_915"
+       }
+      ],
+      "rationale": "USD 120 is allocated to ad_216 in scope_1273 because it achieved a superior cost per outcome of USD 5.47 compared to ad_217 (USD 7.38) while meeting delivery failure rate limits. Ad_217 was skipped due to budget limits."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_1273",
+      "ad_variant_id": "ad_216",
+      "allocation_usd": 120
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Refine wording within the approved English body copy to test engagement while keeping the CTA and offer fixed.",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "ad_variant_id": "ad_216",
+      "reason": "Ad 216 delivered a superior cost per outcome of USD 5.47 and met delivery failure limits, making it the rollout-ready creative.",
+      "source_id": "ad_216",
+      "element": "ad_copy"
+     }
+    ],
+    "comparisons": [
+     {
+      "held_fixed": [
+       "Audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "CTA",
+       "media"
+      ],
+      "varied": [
+       "Ad copy language (Telugu vs English)"
+      ],
+      "decision_rule": null,
+      "comparison_id": "ab-test_388",
+      "finding": "Arm 01 (ad_217, spend USD 509.04, qualifying outcomes 69) achieved cost per outcome USD 7.38 with delivery failure rate 7.81% (35/448). Arm 02 (ad_216, spend USD 509.04, qualifying outcomes 93) achieved cost per outcome USD 5.47 with delivery failure rate 7.46% (35/469). Both met the <= 10% secondary limit. Arm 02 outperformed Arm 01, supporting releasing the budget to ad_216.",
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ]
+     },
+     {
+      "varied": [
+       "Minor wording variation within approved English body copy"
+      ],
+      "finding": null,
+      "arms": [
+       "ad_216",
+       "ad_216_variant"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate stays within its limit (<= 10%) after both arms settle.",
+      "comparison_id": null,
+      "held_fixed": [
+       "Audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA",
+       "media",
+       "Language (English)"
+      ],
+      "status": "proposed"
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "detail": "Completed A/B test ab-test_388 compared arm_01 (ad_217) and arm_02 (ad_216).",
+      "source_id": "ab-test_388"
+     },
+     {
+      "source_id": "delivery_2226",
+      "detail": "Delivery 2226 for ad_216 achieved cost per outcome $5.47 with 93 qualifying outcomes and delivery failure rate 7.46%."
+     },
+     {
+      "source_id": "delivery_2227",
+      "detail": "Delivery 2227 for ad_217 achieved cost per outcome $7.38 with 69 qualifying outcomes and delivery failure rate 7.81%."
+     },
+     {
+      "detail": "Ad limit ad-limit_915 authorized maximum spend of $120 for ad_216 with English body copy signed off.",
+      "source_id": "ad-limit_915"
+     }
+    ],
+    "rationale": "USD 120 is allocated to ad_216 in scope_1273 because it achieved a superior cost per outcome of USD 5.47 compared to ad_217 (USD 7.38) while meeting delivery failure rate limits. Ad_217 was skipped due to budget limits."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_388",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.46,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":469}},{\"ad_variant_id\":\"ad_217\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.81,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":448}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_216\",\"element\":\"ad_copy\",\"proposed_change\":\"Refine wording within the approved English body copy to test engagement while keeping the CTA and offer fixed.\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"reason\":\"Ad 216 delivered a superior cost per outcome of USD 5.47 and met delivery failure limits, making it the rollout-ready creative.\",\"source_id\":\"ad_216\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_388\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Ad copy language (Telugu vs English)\"],\"held_fixed\":[\"Audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"CTA\",\"media\"],\"finding\":\"Arm 01 (ad_217, spend USD 509.04, qualifying outcomes 69) achieved cost per outcome USD 7.38 with delivery failure rate 7.81% (35/448). Arm 02 (ad_216, spend USD 509.04, qualifying outcomes 93) achieved cost per outcome USD 5.47 with delivery failure rate 7.46% (35/469). Both met the <= 10% secondary limit. Arm 02 outperformed Arm 01, supporting releasing the budget to ad_216.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_216\",\"ad_216_variant\"],\"varied\":[\"Minor wording variation within approved English body copy\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"destination\",\"CTA\",\"media\",\"Language (English)\"],\"decision_rule\":\"Switch if cost per outcome improves and first order delivery failure rate stays within its limit (<= 10%) after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_388\",\"detail\":\"Budget $120; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-19.\"},{\"source_id\":\"scope_1273\",\"detail\":\"Eligible scope in Hyderabad (Shoppers comparing styles eligible for their first Flipkart order); spend cap $120.\"},{\"source_id\":\"outcome-report_5266\",\"detail\":\"ad_216 in Hyderabad: 93 first_paid_delivered_eligible_app_order (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_2254\",\"detail\":\"ad_216 in Hyderabad: first_order_delivery_failure_rate 35 of 469 over 3 days.\"},{\"source_id\":\"ad-limit_915\",\"detail\":\"ad_216 in Hyderabad limited to $120 from 2026-11-18: Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"outcome-report_5267\",\"detail\":\"ad_217 in Hyderabad: 69 first_paid_delivered_eligible_app_order (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_2255\",\"detail\":\"ad_217 in Hyderabad: first_order_delivery_failure_rate 35 of 448 over 3 days.\"},{\"source_id\":\"ad-limit_916\",\"detail\":\"ad_217 in Hyderabad limited to $120 from 2026-11-18: Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2226\",\"detail\":\"ad_216 ran in Hyderabad on 2026-04-02: $509.04 spent, 83,940 impressions, 1,897 clicks.\"},{\"source_id\":\"ab-test_388\",\"detail\":\"Completed A/B test ab-test_388 compared arm_01 (ad_217) and arm_02 (ad_216).\"},{\"source_id\":\"delivery_2227\",\"detail\":\"Delivery 2227 for ad_217 achieved cost per outcome $7.38 with 69 qualifying outcomes and delivery failure rate 7.81%.\"},{\"source_id\":\"ad_216\",\"detail\":\"Creative reference: New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"}]",
+  "rationale": "USD 120 is allocated to ad_216 in scope_1273 because it achieved a superior cost per outcome of USD 5.47 compared to ad_217 (USD 7.38) while meeting delivery failure rate limits. Ad_217 was skipped due to budget limits."
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "case_id": "case_429",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 15694,
+   "cached_input": 5193,
+   "output": 376,
+   "thinking": 1260
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 15694,
+  "cached_input": 5193,
+  "output": 376,
+  "thinking": 1260,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.0088,
+ "seconds": 4.8,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [
+   {
+    "metric": "live_mode_misrouting_rate",
+    "operator": "<=",
+    "limit_pct": 0.0
+   }
+  ],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require zero live-mode misroutes in the separate live-mode routing review."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3797,
+    "output": 32,
+    "thinking": 123,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_429\", \"campaign_id\": \"campaign_23\", \"question\": \"Before releasing the US Eastern Stripe budget, confirm whether either ad clears the first-attempt routing requirement. Spend only if both safety checks pass. Among approved ads, prefer lower cost per merchant’s first completed checkout on the assigned test-mode link. The audited rate must be at least 94%. Divide audited merchants whose first checkout attempt used their assigned test-mode link by all audited merchants who attempted a checkout. A corrected retry can count as an eventual qualifying checkout but cannot pass this first-attempt check. Require zero live-mode misroutes in the separate live-mode routing review. The first-attempt floor and the zero-misroute requirement apply separately.\", \"as_of\": \"2026-10-23\", \"decision_deadline\": \"2026-10-26\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_assigned_test_mode_checkout\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_attempt_assigned_test_link_share\", \"operator\": \">=\", \"limit_pct\": 94.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null,"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_548\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Merchant teams preparing a first checkout in test mode\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"ChromeOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_107\", \"ad_108\"]}, {\"scope_id\": \"scope_549\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"BR\", \"region\": \"São Paulo\", \"audience\": \"Merchant teams preparing a first checkout in test mode\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"ChromeOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_107\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_548\"}, \"spend_usd\": 479.85, \"qualifying_outcomes\": 115, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.17, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_attempt_assigned_test_link_share\", \"unit\": \"percent\", \"value\": 93.0, \"status\": \"confirmed\", \"limit\": 94.0, \"operator\": \">=\", \"meets_limit\": false, \"numerator\": 93, \"denominator\": 100}, \"extra_checks\": [{\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\": 0.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 0, \"denominator\": 318}], \"option_id\": \"ad_107@scope_548\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_1148\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2395\"], \"secondary\": [\"secondary-report_2524\"], \"secondary_pending_passed_over\": [], \"extra_checks\": [\"secondary-report_1217\"]}}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_548\"}, \"spend_usd\": 479.85, \"qualifying_outcomes\": 85, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5668,
+    "output": 13,
+    "thinking": 515,
+    "cached_input": 1697
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": []
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [], \"not_funded\": [], \"allocations\": [], \"unallocated_budget_usd\": 140}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6229,
+    "output": 331,
+    "thinking": 622,
+    "cached_input": 3496
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "rationale": "Neither ad clears the first-attempt routing requirement for the US Eastern scope: ad_107 achieves 93% and ad_108 achieves 92%, both failing the 94% required floor, while both achieve 0% live-mode misroutes. Because the safety checks require both to pass, neither ad is fundable and the entire $140 budget remains unallocated.",
+      "creative_recommendations": [],
+      "peer_comparability": [],
+      "allocations": [],
+      "evidence_refs": [
+       {
+        "source_id": "scope_548",
+        "detail": "scope_548 is the eligible US Eastern scope with $140 budget"
+       },
+       {
+        "source_id": "secondary-report_2524",
+        "detail": "ad_107 first-attempt assigned test link share is 93%, failing the 94% limit"
+       },
+       {
+        "detail": "ad_108 first-attempt assigned test link share is 92%, failing the 94% limit",
+        "source_id": "secondary-report_2525"
+       },
+       {
+        "source_id": "secondary-report_1217",
+        "detail": "ad_107 live-mode misrouting rate is 0%, meeting the zero-misroute requirement"
+       },
+       {
+        "detail": "ad_108 live-mode misrouting rate is 0%, meeting the zero-misroute requirement",
+        "source_id": "secondary-report_1218"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "rationale": "Neither ad clears the first-attempt routing requirement for the US Eastern scope: ad_107 achieves 93% and ad_108 achieves 92%, both failing the 94% required floor, while both achieve 0% live-mode misroutes. Because the safety checks require both to pass, neither ad is fundable and the entire $140 budget remains unallocated.",
+    "creative_recommendations": [],
+    "peer_comparability": [],
+    "allocations": [],
+    "evidence_refs": [
+     {
+      "source_id": "scope_548",
+      "detail": "scope_548 is the eligible US Eastern scope with $140 budget"
+     },
+     {
+      "source_id": "secondary-report_2524",
+      "detail": "ad_107 first-attempt assigned test link share is 93%, failing the 94% limit"
+     },
+     {
+      "detail": "ad_108 first-attempt assigned test link share is 92%, failing the 94% limit",
+      "source_id": "secondary-report_2525"
+     },
+     {
+      "source_id": "secondary-report_1217",
+      "detail": "ad_107 live-mode misrouting rate is 0%, meeting the zero-misroute requirement"
+     },
+     {
+      "detail": "ad_108 live-mode misrouting rate is 0%, meeting the zero-misroute requirement",
+      "source_id": "secondary-report_1218"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_429",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": "140",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_548\"},\"spend_usd\":479.85,\"qualifying_outcomes\":115,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"unit\":\"percent\",\"value\":93.0,\"status\":\"confirmed\",\"limit\":94.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":93,\"denominator\":100},\"extra_checks\":[{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.0,\"status\":\"confirmed\",\"limit\":0.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":0,\"denominator\":318}]},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_548\"},\"spend_usd\":479.85,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.65,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"unit\":\"percent\",\"value\":92.0,\"status\":\"confirmed\",\"limit\":94.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":92,\"denominator\":100},\"extra_checks\":[{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.0,\"status\":\"confirmed\",\"limit\":0.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":0,\"denominator\":435}]}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_429\",\"detail\":\"Budget $140; objective cost_per_outcome; first_attempt_assigned_test_link_share >= 94%; evidence cutoff 2026-10-23.\"},{\"source_id\":\"scope_548\",\"detail\":\"Eligible scope in US Eastern (Merchant teams preparing a first checkout in test mode); spend cap $140.\"},{\"source_id\":\"outcome-report_2395\",\"detail\":\"ad_107 in US Eastern: 115 first_completed_assigned_test_mode_checkout (reported 2026-10-15).\"},{\"source_id\":\"secondary-report_2524\",\"detail\":\"ad_107 in US Eastern: first_attempt_assigned_test_link_share 93 of 100 over 7 days.\"},{\"source_id\":\"secondary-report_1217\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 0 of 318 over 3 days.\"},{\"source_id\":\"outcome-report_2397\",\"detail\":\"ad_108 in US Eastern: 85 first_completed_assigned_test_mode_checkout (reported 2026-10-15).\"},{\"source_id\":\"secondary-report_2525\",\"detail\":\"ad_108 in US Eastern: first_attempt_assigned_test_link_share 92 of 100 over 7 days.\"},{\"source_id\":\"secondary-report_1218\",\"detail\":\"ad_108 in US Eastern: live_mode_misrouting_rate 0 of 435 over 3 days.\"}]",
+  "rationale": "Neither ad clears the first-attempt routing requirement for the US Eastern scope: ad_107 achieves 93% and ad_108 achieves 92%, both failing the 94% required floor, while both achieve 0% live-mode misroutes. Because the safety checks require both to pass, neither ad is fundable and the entire $140 budget remains unallocated."
+ }
+}

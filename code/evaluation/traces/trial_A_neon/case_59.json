@@ -1,0 +1,154 @@
+{
+ "case_id": "case_59",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "default",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7649,
+  "cached_input": 1165,
+  "output": 380,
+  "thinking": 251,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.01455,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": false,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Use at most one",
+   "rounding down"
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3214,
+    "output": 28,
+    "thinking": 26,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_340\", \"allocation_usd\": 135, \"rank\": 1, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_340\", \"reason\": \"max_bookings_1_reached\"}], \"blocked\": [], \"rules_applied\": {\"max_allocations\": \"1\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_340\"}, \"spend_usd\": 1024.2, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 359.8, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 6.19, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 970}, \"projection\": {\"block_usd\": 135, \"projected_outcomes\": 21, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"135 / 1024.2 x 160 = 21.090, rounded down to 21\", \"projected_net_value_usd\": 46.65}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_832\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_737\", \"max_spend_usd\": 135.0, \"effective_on\": \"2026-07-23\", \"reason\": \"Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_1668\"], \"secondary\": [\"secondary-report_901\"], \"secondary_pend"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 4435,
+    "output": 352,
+    "thinking": 225,
+    "cached_input": 1165
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_101 in scope_340 for $135.00 (the full budget, leaving $0 unallocated). It projects 21 qualifying outcomes and $46.65 net value with a 6.19% paid pickup cancellation rate (60/970, within the 8% limit). ad_102 in scope_340 is also eligible (5.88% cancellation rate, 47/799) but projects lower net value ($26.00 from 28 outcomes) and is skipped because only one booking is allowed. ad_102 in scope_341 is ineligible.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1668",
+        "detail": "ad_101 in scope_340: projected 21 outcomes, projected net value $46.65, cancellation rate 6.19% (60/970 <= 8%)."
+       },
+       {
+        "detail": "ad_102 in scope_340: projected 28 outcomes, projected net value $26.00, cancellation rate 5.88% (47/799 <= 8%); skipped due to max_bookings_1_reached.",
+        "source_id": "outcome-report_1666"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_340",
+        "allocation_usd": 135
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_101 in scope_340 for $135.00 (the full budget, leaving $0 unallocated). It projects 21 qualifying outcomes and $46.65 net value with a 6.19% paid pickup cancellation rate (60/970, within the 8% limit). ad_102 in scope_340 is also eligible (5.88% cancellation rate, 47/799) but projects lower net value ($26.00 from 28 outcomes) and is skipped because only one booking is allowed. ad_102 in scope_341 is ineligible.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1668",
+      "detail": "ad_101 in scope_340: projected 21 outcomes, projected net value $46.65, cancellation rate 6.19% (60/970 <= 8%)."
+     },
+     {
+      "detail": "ad_102 in scope_340: projected 28 outcomes, projected net value $26.00, cancellation rate 5.88% (47/799 <= 8%); skipped due to max_bookings_1_reached.",
+      "source_id": "outcome-report_1666"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_340",
+      "allocation_usd": 135
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_59",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":359.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":6.19,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":970},\"projection\":{\"block_usd\":135,\"projected_outcomes\":21,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"135 / 1024.2 x 160 = 21.090, rounded down to 21\",\"projected_net_value_usd\":46.65}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":220,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":240.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":47,\"denominator\":799},\"projection\":{\"block_usd\":135,\"projected_outcomes\":28,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"135 / 1024.2 x 220 = 28.998, rounded down to 28\",\"projected_net_value_usd\":26}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_59\",\"detail\":\"Budget $135; objective net_value; paid_pickup_cancellation_rate <= 8%; evidence cutoff 2026-07-24.\"},{\"source_id\":\"scope_340\",\"detail\":\"Eligible scope in Los Angeles (Customers choosing between the oolong and matcha pickup drinks); spend cap $135.\"},{\"source_id\":\"outcome-report_1668\",\"detail\":\"ad_101 in Los Angeles: 160 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-16).\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 60 of 970 over 3 days.\"},{\"source_id\":\"ad-limit_737\",\"detail\":\"ad_101 in Los Angeles limited to $135 from 2026-07-23: Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_1666\",\"detail\":\"ad_102 in Los Angeles: 220 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-16).\"},{\"source_id\":\"secondary-report_900\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 47 of 799 over 3 days.\"},{\"source_id\":\"ad-limit_739\",\"detail\":\"ad_102 in Los Angeles limited to $135 from 2026-07-23: Signed account finance terms for this full $135 booking. Contribution is $6.30 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_832\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-10: $1,024.2 spent, 71,155 impressions, 2,996 clicks.\"}]",
+  "rationale": "Fund ad_101 in scope_340 for $135.00 (the full budget, leaving $0 unallocated). It projects 21 qualifying outcomes and $46.65 net value with a 6.19% paid pickup cancellation rate (60/970, within the 8% limit). ad_102 in scope_340 is also eligible (5.88% cancellation rate, 47/799) but projects lower net value ($26.00 from 28 outcomes) and is skipped because only one booking is allowed. ad_102 in scope_341 is ineligible."
+ }
+}

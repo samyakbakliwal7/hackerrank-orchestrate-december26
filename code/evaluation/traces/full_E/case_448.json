@@ -1,0 +1,261 @@
+{
+ "case_id": "case_448",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 13261,
+   "cached_input": 1996,
+   "output": 527,
+   "thinking": 1873
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 6,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 13261,
+  "cached_input": 1996,
+  "output": 527,
+  "thinking": 1873,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00998,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3199,
+    "output": 36,
+    "thinking": 159,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_1292\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_1292\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1291\"}, \"spend_usd\": 777.2, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"unavailable\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": null}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"primary_unavailable\", \"secondary_unavailable\"], \"delivery_ids\": [\"delivery_2255\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [], \"secondary\": [], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1292\"}, \"spend_usd\": 822.9, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.88, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.51, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 470}, \"eligible_scope\": true,"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"fulfilled_first_app_order_from_new_install\", \"secondary_metric\": \"seven_day_uninstall_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4473,
+    "output": 54,
+    "thinking": 100,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2255"
+     }
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_97"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2255"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2255\", \"ad_id\": \"ad_97\", \"scope_id\": \"scope_1291\", \"delivery_date\": \"2026-09-16\", \"impressions\": 79390, \"clicks\": 2980, \"interactions\": 3680, \"video_starts\": null, \"spend_usd\": 777.2}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4739\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 2980, \"reported_on\": \"2026-09-17\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_448\", \"campaign_id\": \"campaign_21\", \"question\": \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2255 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\", \"as_of\": \"2026-10-18\", \"decision_deadline\": \"2026-10-22\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_first_app_order_from_new_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/puma.md\", \"text\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_97\", \"brand\": \"PUMA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/puma/app-early-access-1829335934289583.jpg\"], \"media\": [{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"scene\": \"An indoor setting with two models posing in vintage-inspired Puma apparel and sneakers. A male model is seated on a large speaker wearing a patterned tracksuit and red sneakers, while a female model stands behind him wearing a cropped top and a red plaid skirt. The room features retro items like a boombox on a table and a small electric fan.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Puma apparel and sneakers\", \"call_to_action_shown\": null, \"notable_details\": [\"Puma leaping cat logo in the top left corner\", \"Vintage retro room decor including a boombox, posters, and a fan\", \"Male model wearing a patterned tracksuit with red and white sneakers\", \"Female model wearing a crop top and red plaid skirt\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5589,
+    "output": 437,
+    "thinking": 1614,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "scope_id": "scope_1292",
+        "ad_variant_id": "ad_97"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_2255",
+        "detail": "Delivery 2255 (ad_97 in scope_1291) tracked outbound clicks (2980 clicks for USD 777.2 spend) rather than fulfilled first app orders."
+       },
+       {
+        "detail": "Outcome report 4739 records 2980 outbound clicks.",
+        "source_id": "outcome-report_4739"
+       },
+       {
+        "source_id": "delivery_2252",
+        "detail": "Delivery 2252 (ad_97 in scope_1292) achieved 140 qualifying outcomes at USD 5.88 cost per outcome with an 8.51% 7-day uninstall rate."
+       },
+       {
+        "detail": "Outcome report 4733 records 140 qualifying outcomes.",
+        "source_id": "outcome-report_4733"
+       },
+       {
+        "detail": "Secondary report 2278 records 40 uninstalls out of 470 denominator (8.51%), meeting the <= 10% limit.",
+        "source_id": "secondary-report_2278"
+       }
+      ],
+      "creative_recommendations": [],
+      "comparisons": [],
+      "rationale": "We allocate USD 130.0 to ad_97 in scope_1292, which achieved a confirmed cost per fulfilled first app order of USD 5.88 and an 8.51% 7-day uninstall rate (meeting the <=10% limit). Delivery 2255 does not provide a usable benchmark because it measured outbound clicks (2980 clicks) rather than fulfilled first app orders and lacked secondary uninstall metrics. Peer benchmarks are unavailable.",
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "scope_id": "scope_1292",
+      "ad_variant_id": "ad_97"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2255",
+      "detail": "Delivery 2255 (ad_97 in scope_1291) tracked outbound clicks (2980 clicks for USD 777.2 spend) rather than fulfilled first app orders."
+     },
+     {
+      "detail": "Outcome report 4739 records 2980 outbound clicks.",
+      "source_id": "outcome-report_4739"
+     },
+     {
+      "source_id": "delivery_2252",
+      "detail": "Delivery 2252 (ad_97 in scope_1292) achieved 140 qualifying outcomes at USD 5.88 cost per outcome with an 8.51% 7-day uninstall rate."
+     },
+     {
+      "detail": "Outcome report 4733 records 140 qualifying outcomes.",
+      "source_id": "outcome-report_4733"
+     },
+     {
+      "detail": "Secondary report 2278 records 40 uninstalls out of 470 denominator (8.51%), meeting the <= 10% limit.",
+      "source_id": "secondary-report_2278"
+     }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "rationale": "We allocate USD 130.0 to ad_97 in scope_1292, which achieved a confirmed cost per fulfilled first app order of USD 5.88 and an 8.51% 7-day uninstall rate (meeting the <=10% limit). Delivery 2255 does not provide a usable benchmark because it measured outbound clicks (2980 clicks) rather than fulfilled first app orders and lacked secondary uninstall metrics. Peer benchmarks are unavailable.",
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_448",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1292\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1292\"},\"spend_usd\":822.9,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.51,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":470}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1292\"},\"spend_usd\":822.9,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.84,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":28,\"denominator\":357}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_448\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-10-18.\"},{\"source_id\":\"scope_1292\",\"detail\":\"Eligible scope in Colorado (PUMA app users who have yet to place their first order); spend cap $130.\"},{\"source_id\":\"outcome-report_4733\",\"detail\":\"ad_97 in Colorado: 140 fulfilled_first_app_order_from_new_install (reported 2026-10-11).\"},{\"source_id\":\"secondary-report_2278\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 40 of 470 over 7 days.\"},{\"source_id\":\"outcome-report_4735\",\"detail\":\"ad_98 in Colorado: 100 fulfilled_first_app_order_from_new_install (reported 2026-10-11).\"},{\"source_id\":\"secondary-report_2279\",\"detail\":\"ad_98 in Colorado: seven_day_uninstall_rate 28 of 357 over 7 days.\"},{\"source_id\":\"delivery_2252\",\"detail\":\"ad_97 ran in Colorado on 2026-10-07: $822.9 spent, 71,260 impressions, 1,550 clicks.\"},{\"source_id\":\"delivery_2255\",\"detail\":\"Delivery 2255 (ad_97 in scope_1291) tracked outbound clicks (2980 clicks for USD 777.2 spend) rather than fulfilled first app orders.\"},{\"source_id\":\"outcome-report_4739\",\"detail\":\"Outcome report 4739 records 2980 outbound clicks.\"}]",
+  "rationale": "We allocate USD 130.0 to ad_97 in scope_1292, which achieved a confirmed cost per fulfilled first app order of USD 5.88 and an 8.51% 7-day uninstall rate (meeting the <=10% limit). Delivery 2255 does not provide a usable benchmark because it measured outbound clicks (2980 clicks) rather than fulfilled first app orders and lacked secondary uninstall metrics. Peer benchmarks are unavailable."
+ }
+}

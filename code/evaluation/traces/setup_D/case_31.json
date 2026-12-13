@@ -1,0 +1,478 @@
+{
+ "case_id": "case_31",
+ "setup": "D",
+ "model": "gemini-4-hydrogen",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 15,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 30190,
+  "cached_input": 15578,
+  "output": 1220,
+  "thinking": 3015,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.05485,
+ "seconds": 21.5,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3138,
+    "output": 54,
+    "thinking": 104,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_82\", \"allocation_usd\": 79, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_61\", \"allocation_usd\": 72, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_140\", \"scope_id\": \"scope_61\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_141\", \"scope_id\": \"scope_61\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_142\", \"scope_id\": \"scope_61\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_140\", \"scope_id\": \"scope_82\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_141\", \"scope_id\": \"scope_82\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_142\", \"scope_id\": \"scope_82\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_61\"}, \"spend_usd\": 60, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.75, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 5.88, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 17}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_510\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1020\"], \"secondary\": [\"secondary-report_570\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_61\"}, \"spend_usd\": 69, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.31, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 14}, \"eligible_scope\": true, \"fundable\": false, \"blockers\":"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_31\", \"campaign_id\": \"campaign_30\", \"question\": \"The GitHub Copilot install chart is being used to justify the next rollout. Rebuild the comparison around first verified workflow completions for the two funded cohorts. Give their cost per verified workflow and show which current booking could still expand if a small amount of new money became available. Count the first assigned workflow after an attributed new install if its output matches the expected result.\", \"as_of\": \"2026-11-26\", \"decision_deadline\": \"2026-11-28\", \"budget_usd\": 151, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_verified_assigned_workflow_after_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 6.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"what_if_calculation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/github.md\", \"text\": \""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7514,
+    "output": 135,
+    "thinking": 142,
+    "cached_input": 3139
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_139",
+      "scope_id": "scope_82"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_139",
+      "scope_id": "scope_61"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_502"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_510"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_61\", \"eligible\": true, \"max_spend_usd\": 79.0, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"eligible new Copilot app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_139\", \"ad_140\", \"ad_141\", \"ad_142\"]}, {\"scope_id\": \"scope_75\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"JP\", \"region\": \"Yokohama\", \"audience\": \"open-source maintainers testing a first practice workflow\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"ja-JP\", \"age_band\": \"20–54\", \"ads_delivered\": [\"ad_139\", \"ad_140\", \"ad_141\", \"ad_142\"]}, {\"scope_id\": \"scope_82\", \"eligible\": true, \"max_spend_usd\": 79.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"eligible new Copilot app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_139\", \"ad_140\", \"ad_141\", \"ad_142\"]}, {\"scope_id\": \"scope_100\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"eligible new Copilot"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_139",
+    "scope_id": "scope_82"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_139",
+    "scope_id": "scope_61"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_502"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_502\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_82\", \"delivery_date\": \"2026-11-13\", \"impressions\": 9099, \"clicks\": 73, \"interactions\": 94, \"video_starts\": 529, \"spend_usd\": 52.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1003\", \"event\": \"attributed_new_copilot_app_install\", \"stage\": \"funnel\", \"count\": 51, \"reported_on\": \"2026-11-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1004\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 17, \"reported_on\": \"2026-11-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_561\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 1, \"denominator\": 18, \"window_days\": 3, \"reported_on\": \"2026-11-21\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_510"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_510\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_61\", \"delivery_date\": \"2026-11-13\", \"impressions\": 4837, \"clicks\": 152, \"interactions\": 169, \"video_starts\": 628, \"spend_usd\": 60.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1019\", \"event\": \"attributed_new_copilot_app_install\", \"stage\": \"funnel\", \"count\": 50, \"reported_on\": \"2026-11-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1020\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 16, \"reported_on\": \"2026-11-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_570\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 1, \"denominator\": 17, \"window_days\": 3, \"reported_on\": \"2026-11-21\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 9023,
+    "output": 192,
+    "thinking": 1096,
+    "cached_input": 5465
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 51,
+      "op": "cost_per_outcome",
+      "a": 52
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "cost_per_outcome",
+      "b": 50,
+      "a": 60
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "projected_outcomes",
+      "c": 16,
+      "b": 60,
+      "a": 72
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 79,
+      "c": 16,
+      "op": "projected_outcomes",
+      "b": 60
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 7,
+      "c": 16,
+      "op": "projected_outcomes",
+      "b": 60
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 79,
+      "op": "projected_outcomes",
+      "c": 17,
+      "b": 52
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 51,
+    "op": "cost_per_outcome",
+    "a": 52
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 1.02, \"exact\": \"52/51\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "cost_per_outcome",
+    "b": 50,
+    "a": 60
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 1.2, \"exact\": \"6/5\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "projected_outcomes",
+    "c": 16,
+    "b": 60,
+    "a": 72
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 19.0, \"exact\": \"19\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 79,
+    "c": 16,
+    "op": "projected_outcomes",
+    "b": 60
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 21.0, \"exact\": \"21\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 7,
+    "c": 16,
+    "op": "projected_outcomes",
+    "b": 60
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 1.0, \"exact\": \"1\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 79,
+    "op": "projected_outcomes",
+    "c": 17,
+    "b": 52
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 25.0, \"exact\": \"25\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 10515,
+    "output": 839,
+    "thinking": 1673,
+    "cached_input": 6974
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "delivery_502",
+        "detail": "ad_139 in scope_82: $52 spend, 17 verified workflows ($3.06/outcome, outcome-report_1004) vs 51 installs ($1.02/install, outcome-report_1003); 5.56% failure rate (1/18 <= 6%, secondary-report_561)."
+       },
+       {
+        "detail": "ad_139 in scope_61: $60 spend, 16 verified workflows ($3.75/outcome, outcome-report_1020) vs 50 installs ($1.20/install, outcome-report_1019); 5.88% failure rate (1/17 <= 6%, secondary-report_570).",
+        "source_id": "delivery_510"
+       },
+       {
+        "source_id": "scope_82",
+        "detail": "Scope cap $79 reached by ad_139 ($79 allocated, binding_limit scope_cap); cannot expand further."
+       },
+       {
+        "detail": "Scope cap $79 vs $72 allocated (binding_limit budget); $7 headroom could lift projected verified workflows from 19 to 21.",
+        "source_id": "scope_61"
+       },
+       {
+        "detail": "ad_141 in scope_82 failed <=6% limit at 17.39% (4/23).",
+        "source_id": "secondary-report_560"
+       },
+       {
+        "detail": "ad_140 in scope_82 failed <=6% limit at 9.09% (1/11).",
+        "source_id": "secondary-report_564"
+       },
+       {
+        "detail": "ad_142 in scope_82 has pending secondary report.",
+        "source_id": "secondary-report_562"
+       },
+       {
+        "source_id": "secondary-report_569",
+        "detail": "ad_141 in scope_61 failed <=6% limit at 20% (5/25)."
+       },
+       {
+        "source_id": "secondary-report_571",
+        "detail": "ad_140 in scope_61 has pending secondary report."
+       },
+       {
+        "source_id": "secondary-report_573",
+        "detail": "ad_142 in scope_61 failed <=6% limit at 10% (1/10)."
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_139",
+        "scope_id": "scope_82",
+        "allocation_usd": 79
+       },
+       {
+        "allocation_usd": 72,
+        "scope_id": "scope_61",
+        "ad_variant_id": "ad_139"
+       }
+      ],
+      "rationale": "Fund ad_139 in scope_82 ($79, at scope_cap; $3.06 per verified workflow, 17/51 installs, 5.56% failure rate) and scope_61 ($72, budget-bound; $3.75 per verified workflow, 16/50 installs, 5.88% failure rate), leaving $0 unallocated. Alternatives in eligible scopes failed the <=6% failure limit (ad_141 in both, ad_140 in scope_82, ad_142 in scope_61) or have pending reports (ad_140 in scope_61, ad_142 in scope_82). Only scope_61 can expand with small new budget, up to $7 more to hit its $79 cap (projected outcomes 19 to 21).",
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "delivery_502",
+      "detail": "ad_139 in scope_82: $52 spend, 17 verified workflows ($3.06/outcome, outcome-report_1004) vs 51 installs ($1.02/install, outcome-report_1003); 5.56% failure rate (1/18 <= 6%, secondary-report_561)."
+     },
+     {
+      "detail": "ad_139 in scope_61: $60 spend, 16 verified workflows ($3.75/outcome, outcome-report_1020) vs 50 installs ($1.20/install, outcome-report_1019); 5.88% failure rate (1/17 <= 6%, secondary-report_570).",
+      "source_id": "delivery_510"
+     },
+     {
+      "source_id": "scope_82",
+      "detail": "Scope cap $79 reached by ad_139 ($79 allocated, binding_limit scope_cap); cannot expand further."
+     },
+     {
+      "detail": "Scope cap $79 vs $72 allocated (binding_limit budget); $7 headroom could lift projected verified workflows from 19 to 21.",
+      "source_id": "scope_61"
+     },
+     {
+      "detail": "ad_141 in scope_82 failed <=6% limit at 17.39% (4/23).",
+      "source_id": "secondary-report_560"
+     },
+     {
+      "detail": "ad_140 in scope_82 failed <=6% limit at 9.09% (1/11).",
+      "source_id": "secondary-report_564"
+     },
+     {
+      "detail": "ad_142 in scope_82 has pending secondary report.",
+      "source_id": "secondary-report_562"
+     },
+     {
+      "source_id": "secondary-report_569",
+      "detail": "ad_141 in scope_61 failed <=6% limit at 20% (5/25)."
+     },
+     {
+      "source_id": "secondary-report_571",
+      "detail": "ad_140 in scope_61 has pending secondary report."
+     },
+     {
+      "source_id": "secondary-report_573",
+      "detail": "ad_142 in scope_61 failed <=6% limit at 10% (1/10)."
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_82",
+      "allocation_usd": 79
+     },
+     {
+      "allocation_usd": 72,
+      "scope_id": "scope_61",
+      "ad_variant_id": "ad_139"
+     }
+    ],
+    "rationale": "Fund ad_139 in scope_82 ($79, at scope_cap; $3.06 per verified workflow, 17/51 installs, 5.56% failure rate) and scope_61 ($72, budget-bound; $3.75 per verified workflow, 16/50 installs, 5.88% failure rate), leaving $0 unallocated. Alternatives in eligible scopes failed the <=6% failure limit (ad_141 in both, ad_140 in scope_82, ad_142 in scope_61) or have pending reports (ad_140 in scope_61, ad_142 in scope_82). Only scope_61 can expand with small new budget, up to $7 more to hit its $79 cap (projected outcomes 19 to 21).",
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_31",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_82\"},\"allocation_usd\":79},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_61\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":60,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":17}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":69,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.31,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":14}},{\"ad_variant_id\":\"ad_141\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":74,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.7,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":25}},{\"ad_variant_id\":\"ad_142\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":56,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.22,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":10}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":52,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.06,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":18}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":74,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":11}},{\"ad_variant_id\":\"ad_141\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":79,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.16,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":17.39,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":4,\"denominator\":23}},{\"ad_variant_id\":\"ad_142\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":52,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":13}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_31\",\"detail\":\"Budget $151; objective cost_per_outcome; workflow_verification_failure_rate <= 6%; evidence cutoff 2026-11-26.\"},{\"source_id\":\"scope_61\",\"detail\":\"Eligible scope in West Coast (eligible new Copilot app users); spend cap $79.\"},{\"source_id\":\"scope_82\",\"detail\":\"Eligible scope in Northeast (eligible new Copilot app users); spend cap $79.\"},{\"source_id\":\"outcome-report_1020\",\"detail\":\"ad_139 in West Coast: 16 first_verified_assigned_workflow_after_install (reported 2026-11-17).\"},{\"source_id\":\"secondary-report_570\",\"detail\":\"ad_139 in West Coast: workflow_verification_failure_rate 1 of 17 over 3 days.\"},{\"source_id\":\"outcome-report_1022\",\"detail\":\"ad_140 in West Coast: 13 first_verified_assigned_workflow_after_install (reported 2026-11-18).\"},{\"source_id\":\"secondary-report_571\",\"detail\":\"ad_140 in West Coast: workflow_verification_failure_rate pending; settles 2026-11-27.\"},{\"source_id\":\"outcome-report_1018\",\"detail\":\"ad_141 in West Coast: 20 first_verified_assigned_workflow_after_install (reported 2026-11-17).\"},{\"source_id\":\"secondary-report_569\",\"detail\":\"ad_141 in West Coast: workflow_verification_failure_rate 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_1024\",\"detail\":\"ad_142 in West Coast: 9 first_verified_assigned_workflow_after_install (reported 2026-11-18).\"},{\"source_id\":\"secondary-report_573\",\"detail\":\"ad_142 in West Coast: workflow_verification_failure_rate 1 of 10 over 3 days.\"},{\"source_id\":\"outcome-report_1004\",\"detail\":\"ad_139 in Northeast: 17 first_verified_assigned_workflow_after_install (reported 2026-11-17).\"},{\"source_id\":\"secondary-report_561\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 1 of 18 over 3 days.\"},{\"source_id\":\"outcome-report_1008\",\"detail\":\"ad_140 in Northeast: 10 first_verified_assigned_workflow_after_install (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_564\",\"detail\":\"ad_140 in Northeast: workflow_verification_failure_rate 1 of 11 over 3 days.\"},{\"source_id\":\"outcome-report_1002\",\"detail\":\"ad_141 in Northeast: 19 first_verified_assigned_workflow_after_install (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_560\",\"detail\":\"ad_141 in Northeast: workflow_verification_failure_rate 4 of 23 over 3 days.\"},{\"source_id\":\"outcome-report_1006\",\"detail\":\"ad_142 in Northeast: 12 first_verified_assigned_workflow_after_install (reported 2026-11-17).\"},{\"source_id\":\"secondary-report_562\",\"detail\":\"ad_142 in Northeast: workflow_verification_failure_rate pending; settles 2026-11-27.\"},{\"source_id\":\"delivery_502\",\"detail\":\"ad_139 ran in Northeast on 2026-11-13: $52 spent, 9,099 impressions, 73 clicks.\"},{\"source_id\":\"delivery_510\",\"detail\":\"ad_139 ran in West Coast on 2026-11-13: $60 spent, 4,837 impressions, 152 clicks.\"}]",
+  "rationale": "Fund ad_139 in scope_82 ($79, at scope_cap; $3.06 per verified workflow, 17/51 installs, 5.56% failure rate) and scope_61 ($72, budget-bound; $3.75 per verified workflow, 16/50 installs, 5.88% failure rate), leaving $0 unallocated. Alternatives in eligible scopes failed the <=6% failure limit (ad_141 in both, ad_140 in scope_82, ad_142 in scope_61) or have pending reports (ad_140 in scope_61, ad_142 in scope_82). Only scope_61 can expand with small new budget, up to $7 more to hit its $79 cap (projected outcomes 19 to 21)."
+ }
+}

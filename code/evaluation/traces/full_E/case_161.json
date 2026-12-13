@@ -1,0 +1,519 @@
+{
+ "case_id": "case_161",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 29707,
+   "cached_input": 7996,
+   "output": 1613,
+   "thinking": 3638
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 29707,
+  "cached_input": 7996,
+  "output": 1613,
+  "thinking": 3638,
+  "calls": 1,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.02204,
+ "seconds": 3.8,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3216,
+    "output": 35,
+    "thinking": 249,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope_id\": \"scope_208\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_173\", \"scope_id\": \"scope_208\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_208\"}, \"spend_usd\": 638.85, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.83, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"unit\": \"percent\", \"value\": 9.35, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 50, \"denominator\": 535}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_647\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1350\"], \"secondary\": [\"secondary-report_741\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_173\", \"scope\": {\"scope_id\": \"scope_208\"}, \"spend_usd\": 638.85, \"qualifying_outcomes\": 113, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.65, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"unit\": \"percent\", \"value\": 10.46, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 57, \"denominator\": 545}, \"eligible_scope\": true, \"fundable\":"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_161\", \"arms\": {\"arm_01\": [\"delivery_647\"], \"arm_02\": [\"delivery_648\", \"delivery_649\"]}, \"reported_on\": \"2026-09-26\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4451,
+    "output": 36,
+    "thinking": 78,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_161"
+     }
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_161"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_161\", \"reported_on\": \"2026-09-26\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_647\"], \"pooled\": false, \"ad_id\": \"ad_92\", \"scope_ids\": [\"scope_208\"], \"assignment_method\": \"Main control delivery. The returns team added seven returns for the second treatment block. Those orders were removed from the retained-order count. The assignment roster passed deduplication and no replacements joined it.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"spend_usd\": 638.85, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.83, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 9.35, \"status\": \"confirmed\", \"numerator\": 50, \"denominator\": 535, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1350\"], \"secondary\": [\"secondary-report_741\"]}, \"ad\": {\"ad_copy\": \"A trainer for days on and off the field. See availabl"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_161\", \"campaign_id\": \"campaign_20\", \"question\": \"California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.\", \"as_of\": \"2026-09-26\", \"decision_deadline\": \"2026-09-29\", \"budget_usd\": 125, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_eligible_air_monarch_iv_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_air_monarch_iv_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/nike.md\", \"text\": \"# Nike · Sell the Air Monarch IV on and off the field\\n\\"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5874,
+    "output": 43,
+    "thinking": 27,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_92"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_173"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_92"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_92\", \"brand\": \"Nike\", \"ad_source\": \"campaign\", \"ad_copy\": \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\"], \"media\": [{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"scene\": \"A single white Nike sneaker with navy blue accents displayed against a plain white background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Nike white and navy sneaker\", \"call_to_action_shown\": null, \"notable_details\": [\"Nike swoosh logo\", \"Text 'AIR' on the heel and tongue\", \"White and navy colorway\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_173"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_173\", \"brand\": \"Nike\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check available Air Monarch IV sizes before ordering.\\nA trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\"], \"media\": [{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"scene\": \"A single white Nike sneaker with navy blue accents displayed against a plain white background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Nike white and navy sneaker\", \"call_to_action_shown\": null, \"notable_details\": [\"Nike swoosh logo\", \"Text 'AIR' on the heel and tongue\", \"White and navy colorway\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6435,
+    "output": 706,
+    "thinking": 2506,
+    "cached_input": 4000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "proposed_change": "Refine the size check caption with explicit fit guidance (e.g., adding true-to-size information) to reduce returns below the 10% threshold while maintaining conversion gains.",
+        "source_id": "delivery_648",
+        "reason": "Arm 02 successfully improved cost per outcome to USD 5.65 but exceeded the return rate limit at 10.46%.",
+        "ad_variant_id": "ad_173",
+        "element": "ad_copy",
+        "reference": "Check available Air Monarch IV sizes before ordering."
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "Control ad_92 is funded with USD 125.0 in scope_208 because treatment ad_173 failed the secondary return rate limit (10.46% > 10%). Although ad_173 achieved a superior cost per outcome (USD 5.65 vs USD 9.83, with 113 vs 65 outcomes), its return rate breached the 10% ceiling. A follow-up test is proposed to refine the sizing copy and mitigate return risk.",
+      "evidence_refs": [
+       {
+        "source_id": "delivery_647",
+        "detail": "Arm 01 spend USD 638.85, 65 outcomes, cost per outcome USD 9.83."
+       },
+       {
+        "source_id": "delivery_648",
+        "detail": "Arm 02 spend USD 638.85, 113 outcomes, cost per outcome USD 5.65."
+       },
+       {
+        "source_id": "secondary-report_741",
+        "detail": "Arm 01 return rate 9.35% (50/535) meets the 10% limit."
+       },
+       {
+        "source_id": "secondary-report_742",
+        "detail": "Arm 02 return rate 10.46% (57/545) fails the 10% limit."
+       }
+      ],
+      "comparisons": [
+       {
+        "held_fixed": [
+         "media",
+         "cta",
+         "delivery dates",
+         "market"
+        ],
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "ad_copy"
+        ],
+        "finding": "Arm 01 (ad_92) achieved 65 outcomes at USD 9.83 cost per outcome with a 9.35% return rate (50/535), meeting the 10% limit. Arm 02 (ad_173) achieved 113 outcomes at USD 5.65 cost per outcome with a 10.46% return rate (57/545), failing the 10% limit. The test supports that adding the size check caption improves sales efficiency, but the higher return rate blocks Arm 02 from shipping.",
+        "comparison_id": "ab-test_161"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_92",
+        "scope_id": "scope_208"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_92); you targeted ad_173",
+    "the question asks for a test: add a proposed comparison"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "proposed_change": "Refine the size check caption with explicit fit guidance (e.g., adding true-to-size information) to reduce returns below the 10% threshold while maintaining conversion gains.",
+      "source_id": "delivery_648",
+      "reason": "Arm 02 successfully improved cost per outcome to USD 5.65 but exceeded the return rate limit at 10.46%.",
+      "ad_variant_id": "ad_173",
+      "element": "ad_copy",
+      "reference": "Check available Air Monarch IV sizes before ordering."
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "Control ad_92 is funded with USD 125.0 in scope_208 because treatment ad_173 failed the secondary return rate limit (10.46% > 10%). Although ad_173 achieved a superior cost per outcome (USD 5.65 vs USD 9.83, with 113 vs 65 outcomes), its return rate breached the 10% ceiling. A follow-up test is proposed to refine the sizing copy and mitigate return risk.",
+    "evidence_refs": [
+     {
+      "source_id": "delivery_647",
+      "detail": "Arm 01 spend USD 638.85, 65 outcomes, cost per outcome USD 9.83."
+     },
+     {
+      "source_id": "delivery_648",
+      "detail": "Arm 02 spend USD 638.85, 113 outcomes, cost per outcome USD 5.65."
+     },
+     {
+      "source_id": "secondary-report_741",
+      "detail": "Arm 01 return rate 9.35% (50/535) meets the 10% limit."
+     },
+     {
+      "source_id": "secondary-report_742",
+      "detail": "Arm 02 return rate 10.46% (57/545) fails the 10% limit."
+     }
+    ],
+    "comparisons": [
+     {
+      "held_fixed": [
+       "media",
+       "cta",
+       "delivery dates",
+       "market"
+      ],
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "finding": "Arm 01 (ad_92) achieved 65 outcomes at USD 9.83 cost per outcome with a 9.35% return rate (50/535), meeting the 10% limit. Arm 02 (ad_173) achieved 113 outcomes at USD 5.65 cost per outcome with a 10.46% return rate (57/545), failing the 10% limit. The test supports that adding the size check caption improves sales efficiency, but the higher return rate blocks Arm 02 from shipping.",
+      "comparison_id": "ab-test_161"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 125,
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_208"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9731,
+    "output": 793,
+    "thinking": 778,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "delivery_647",
+        "detail": "Arm 01 spend USD 638.85, 65 outcomes, cost per outcome USD 9.83."
+       },
+       {
+        "detail": "Arm 02 spend USD 638.85, 113 outcomes, cost per outcome USD 5.65.",
+        "source_id": "delivery_648"
+       },
+       {
+        "source_id": "secondary-report_741",
+        "detail": "Arm 01 return rate 9.35% (50/535) meets the 10% limit."
+       },
+       {
+        "detail": "Arm 02 return rate 10.46% (57/545) fails the 10% limit.",
+        "source_id": "secondary-report_742"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_208",
+        "ad_variant_id": "ad_92",
+        "allocation_usd": 125
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "finding": "Arm 01 (ad_92) achieved 65 outcomes at USD 9.83 cost per outcome with a 9.35% return rate (50/535), meeting the 10% limit. Arm 02 (ad_173) achieved 113 outcomes at USD 5.65 cost per outcome with a 10.46% return rate (57/545), failing the 10% limit. The test supports that adding the size check caption improves sales efficiency, but the higher return rate blocks Arm 02 from shipping.",
+        "comparison_id": "ab-test_161",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": [
+         "media",
+         "cta",
+         "delivery dates",
+         "market"
+        ],
+        "status": "analyzed",
+        "varied": [
+         "ad_copy"
+        ]
+       },
+       {
+        "status": "proposed",
+        "varied": [
+         "ad_copy"
+        ],
+        "held_fixed": [
+         "media",
+         "cta",
+         "market"
+        ],
+        "comparison_id": null,
+        "arms": [
+         "current_ad_92",
+         "refined_size_ad_92"
+        ],
+        "decision_rule": "Switch if cost per outcome remains efficient and eligible return rate stays at or below 10% after both arms settle."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+        "element": "ad_copy",
+        "proposed_change": "Add a refined size check note with fit guidance ('Check true-to-size fit and available Air Monarch IV sizes before ordering.') to reduce return risk.",
+        "reason": "To test whether a clearer size prompt can retain the conversion efficiency of the size message while bringing the return rate below the 10% limit.",
+        "source_id": "delivery_647",
+        "ad_variant_id": "ad_92"
+       }
+      ],
+      "rationale": "Control ad_92 is funded with USD 125.0 in scope_208 because treatment ad_173 failed the secondary return rate limit (10.46% > 10%). Although ad_173 achieved a superior cost per outcome (USD 5.65 vs USD 9.83), its return rate breached the 10% ceiling. A follow-up test on ad_92 is proposed to refine the sizing copy and mitigate return risk."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "delivery_647",
+      "detail": "Arm 01 spend USD 638.85, 65 outcomes, cost per outcome USD 9.83."
+     },
+     {
+      "detail": "Arm 02 spend USD 638.85, 113 outcomes, cost per outcome USD 5.65.",
+      "source_id": "delivery_648"
+     },
+     {
+      "source_id": "secondary-report_741",
+      "detail": "Arm 01 return rate 9.35% (50/535) meets the 10% limit."
+     },
+     {
+      "detail": "Arm 02 return rate 10.46% (57/545) fails the 10% limit.",
+      "source_id": "secondary-report_742"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_208",
+      "ad_variant_id": "ad_92",
+      "allocation_usd": 125
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "finding": "Arm 01 (ad_92) achieved 65 outcomes at USD 9.83 cost per outcome with a 9.35% return rate (50/535), meeting the 10% limit. Arm 02 (ad_173) achieved 113 outcomes at USD 5.65 cost per outcome with a 10.46% return rate (57/545), failing the 10% limit. The test supports that adding the size check caption improves sales efficiency, but the higher return rate blocks Arm 02 from shipping.",
+      "comparison_id": "ab-test_161",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": [
+       "media",
+       "cta",
+       "delivery dates",
+       "market"
+      ],
+      "status": "analyzed",
+      "varied": [
+       "ad_copy"
+      ]
+     },
+     {
+      "status": "proposed",
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "media",
+       "cta",
+       "market"
+      ],
+      "comparison_id": null,
+      "arms": [
+       "current_ad_92",
+       "refined_size_ad_92"
+      ],
+      "decision_rule": "Switch if cost per outcome remains efficient and eligible return rate stays at or below 10% after both arms settle."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+      "element": "ad_copy",
+      "proposed_change": "Add a refined size check note with fit guidance ('Check true-to-size fit and available Air Monarch IV sizes before ordering.') to reduce return risk.",
+      "reason": "To test whether a clearer size prompt can retain the conversion efficiency of the size message while bringing the return rate below the 10% limit.",
+      "source_id": "delivery_647",
+      "ad_variant_id": "ad_92"
+     }
+    ],
+    "rationale": "Control ad_92 is funded with USD 125.0 in scope_208 because treatment ad_173 failed the secondary return rate limit (10.46% > 10%). Although ad_173 achieved a superior cost per outcome (USD 5.65 vs USD 9.83), its return rate breached the 10% ceiling. A follow-up test on ad_92 is proposed to refine the sizing copy and mitigate return risk."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_161",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":9.35,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":50,\"denominator\":535}},{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":113,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.65,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":10.46,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":57,\"denominator\":545}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"ad_copy\",\"proposed_change\":\"Add a refined size check note with fit guidance ('Check true-to-size fit and available Air Monarch IV sizes before ordering.') to reduce return risk.\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"reason\":\"To test whether a clearer size prompt can retain the conversion efficiency of the size message while bringing the return rate below the 10% limit.\",\"source_id\":\"delivery_647\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_161\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"media\",\"cta\",\"delivery dates\",\"market\"],\"finding\":\"Arm 01 (ad_92) achieved 65 outcomes at USD 9.83 cost per outcome with a 9.35% return rate (50/535), meeting the 10% limit. Arm 02 (ad_173) achieved 113 outcomes at USD 5.65 cost per outcome with a 10.46% return rate (57/545), failing the 10% limit. The test supports that adding the size check caption improves sales efficiency, but the higher return rate blocks Arm 02 from shipping.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current_ad_92\",\"refined_size_ad_92\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"media\",\"cta\",\"market\"],\"decision_rule\":\"Switch if cost per outcome remains efficient and eligible return rate stays at or below 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_161\",\"detail\":\"Budget $125; objective cost_per_outcome; eligible_air_monarch_iv_return_rate <= 10%; evidence cutoff 2026-09-26.\"},{\"source_id\":\"scope_208\",\"detail\":\"Eligible scope in California (People shopping for Air Monarch IV everyday trainers); spend cap $125.\"},{\"source_id\":\"outcome-report_1350\",\"detail\":\"ad_92 in California: 65 retained_eligible_air_monarch_iv_order (reported 2026-09-14).\"},{\"source_id\":\"secondary-report_741\",\"detail\":\"ad_92 in California: eligible_air_monarch_iv_return_rate 50 of 535 over 7 days.\"},{\"source_id\":\"outcome-report_1352\",\"detail\":\"ad_173 in California: 30 retained_eligible_air_monarch_iv_order (reported 2026-09-14).\"},{\"source_id\":\"outcome-report_5217\",\"detail\":\"ad_173 in California: 83 retained_eligible_air_monarch_iv_order (reported 2026-09-25).\"},{\"source_id\":\"secondary-report_742\",\"detail\":\"ad_173 in California: eligible_air_monarch_iv_return_rate 30 of 330 over 7 days.\"},{\"source_id\":\"secondary-report_2500\",\"detail\":\"ad_173 in California: eligible_air_monarch_iv_return_rate 27 of 215 over 7 days.\"},{\"source_id\":\"delivery_647\",\"detail\":\"ad_92 ran in California on 2026-09-06: $638.85 spent, 46,312 impressions, 2,643 clicks.\"},{\"source_id\":\"delivery_648\",\"detail\":\"Arm 02 spend USD 638.85, 113 outcomes, cost per outcome USD 5.65.\"},{\"source_id\":\"ad_92\",\"detail\":\"Creative reference: A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"}]",
+  "rationale": "Control ad_92 is funded with USD 125.0 in scope_208 because treatment ad_173 failed the secondary return rate limit (10.46% > 10%). Although ad_173 achieved a superior cost per outcome (USD 5.65 vs USD 9.83), its return rate breached the 10% ceiling. A follow-up test on ad_92 is proposed to refine the sizing copy and mitigate return risk."
+ }
+}

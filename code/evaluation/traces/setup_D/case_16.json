@@ -1,0 +1,168 @@
+{
+ "case_id": "case_16",
+ "setup": "D",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 10014,
+  "cached_input": 4032,
+  "output": 314,
+  "thinking": 0,
+  "calls": 2,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00379,
+ "seconds": 1.7,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3052,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_69\", \"scope_id\": \"scope_93\", \"allocation_usd\": 30, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_70\", \"scope_id\": \"scope_121\", \"allocation_usd\": 89, \"rank\": 2, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_70\", \"scope_id\": \"scope_93\", \"allocation_usd\": 45, \"rank\": 3, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 36, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_68\", \"scope_id\": \"scope_121\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [{\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_93\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_68\", \"scope_id\": \"scope_93\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_121\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_69\", \"scope_id\": \"scope_121\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_30\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 29, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.41, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"unit\": \"percent\", \"value\": 19.44, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 7, \"denominator\": 36}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_265\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_530\"], \"secondary\": [\"secondary-report_296\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_30\"}, \"spend_usd\": 57, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.71, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"multipack_stock_cancellation_rate\", \"unit\": \"percent\", \"value\": 4.55, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 22}, \"eligible"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6962,
+    "output": 291,
+    "thinking": 0,
+    "cached_input": 4032
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "delivery_254",
+        "detail": "Allocations match the engine proposal exactly: ad_69 in scope_93 for $30 (ad_limit_05), ad_70 in scope_121 for $89 (scope_cap), and ad_70 in scope_93 for $45."
+       }
+      ],
+      "creative_recommendations": [],
+      "comparisons": [],
+      "allocations": [
+       {
+        "allocation_usd": 30,
+        "scope_id": "scope_93",
+        "ad_variant_id": "ad_69"
+       },
+       {
+        "scope_id": "scope_121",
+        "allocation_usd": 89,
+        "ad_variant_id": "ad_70"
+       },
+       {
+        "scope_id": "scope_93",
+        "ad_variant_id": "ad_70",
+        "allocation_usd": 45
+       }
+      ],
+      "rationale": "Funded ad_69 in London (scope_93) for $30, ad_70 in West Midlands (scope_121) for $89, and ad_70 in London (scope_93) for $45, totaling $164 out of $200 with $36 unallocated due to scope caps and ad stock limits."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "delivery_254",
+      "detail": "Allocations match the engine proposal exactly: ad_69 in scope_93 for $30 (ad_limit_05), ad_70 in scope_121 for $89 (scope_cap), and ad_70 in scope_93 for $45."
+     }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "allocations": [
+     {
+      "allocation_usd": 30,
+      "scope_id": "scope_93",
+      "ad_variant_id": "ad_69"
+     },
+     {
+      "scope_id": "scope_121",
+      "allocation_usd": 89,
+      "ad_variant_id": "ad_70"
+     },
+     {
+      "scope_id": "scope_93",
+      "ad_variant_id": "ad_70",
+      "allocation_usd": 45
+     }
+    ],
+    "rationale": "Funded ad_69 in London (scope_93) for $30, ad_70 in West Midlands (scope_121) for $89, and ad_70 in London (scope_93) for $45, totaling $164 out of $200 with $36 unallocated due to scope caps and ad stock limits."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_16",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_69\",\"scope\":{\"scope_id\":\"scope_93\"},\"allocation_usd\":30},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_121\"},\"allocation_usd\":89},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_93\"},\"allocation_usd\":45}]",
+  "unallocated_budget_usd": "36",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":52,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":14}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":67,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.35,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":25}},{\"ad_variant_id\":\"ad_69\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":58,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":17}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":73,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":12}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":59,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":25}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":76,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":13}},{\"ad_variant_id\":\"ad_69\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":61,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":15}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":82,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":19}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_16\",\"detail\":\"Budget $200; objective cost_per_outcome; multipack_stock_cancellation_rate <= 10%; evidence cutoff 2026-12-17.\"},{\"source_id\":\"scope_93\",\"detail\":\"Eligible scope in Greater London (adults in eligible retailer delivery areas); spend cap $75.\"},{\"source_id\":\"scope_121\",\"detail\":\"Eligible scope in West Midlands (adults in eligible retailer delivery areas); spend cap $89.\"},{\"source_id\":\"outcome-report_510\",\"detail\":\"ad_67 in Greater London: 13 fulfilled_featured_multipack_order (reported 2026-12-09).\"},{\"source_id\":\"secondary-report_284\",\"detail\":\"ad_67 in Greater London: multipack_stock_cancellation_rate pending; settles 2026-12-18.\"},{\"source_id\":\"outcome-report_506\",\"detail\":\"ad_68 in Greater London: 20 fulfilled_featured_multipack_order (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_282\",\"detail\":\"ad_68 in Greater London: multipack_stock_cancellation_rate 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_508\",\"detail\":\"ad_69 in Greater London: 16 fulfilled_featured_multipack_order (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_283\",\"detail\":\"ad_69 in Greater London: multipack_stock_cancellation_rate 1 of 17 over 3 days.\"},{\"source_id\":\"ad-limit_05\",\"detail\":\"ad_69 in Greater London limited to $30 from 2026-12-17: The available stock supports only $30 of additional spend for this version in the scope.\"},{\"source_id\":\"outcome-report_512\",\"detail\":\"ad_70 in Greater London: 11 fulfilled_featured_multipack_order (reported 2026-12-11).\"},{\"source_id\":\"secondary-report_286\",\"detail\":\"ad_70 in Greater London: multipack_stock_cancellation_rate 1 of 12 over 3 days.\"},{\"source_id\":\"outcome-report_522\",\"detail\":\"ad_67 in West Midlands: 20 fulfilled_featured_multipack_order (reported 2026-12-09).\"},{\"source_id\":\"secondary-report_291\",\"detail\":\"ad_67 in West Midlands: multipack_stock_cancellation_rate 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_528\",\"detail\":\"ad_68 in West Midlands: 12 fulfilled_featured_multipack_order (reported 2026-12-09).\"},{\"source_id\":\"secondary-report_295\",\"detail\":\"ad_68 in West Midlands: multipack_stock_cancellation_rate 1 of 13 over 3 days.\"},{\"source_id\":\"outcome-report_526\",\"detail\":\"ad_69 in West Midlands: 14 fulfilled_featured_multipack_order (reported 2026-12-09).\"},{\"source_id\":\"secondary-report_293\",\"detail\":\"ad_69 in West Midlands: multipack_stock_cancellation_rate pending; settles 2026-12-18.\"},{\"source_id\":\"outcome-report_524\",\"detail\":\"ad_70 in West Midlands: 18 fulfilled_featured_multipack_order (reported 2026-12-11).\"},{\"source_id\":\"secondary-report_292\",\"detail\":\"ad_70 in West Midlands: multipack_stock_cancellation_rate 1 of 19 over 3 days.\"},{\"source_id\":\"delivery_254\",\"detail\":\"ad_69 ran in Greater London on 2026-12-05: $58 spent, 6,384 impressions, 132 clicks.\"},{\"source_id\":\"delivery_262\",\"detail\":\"ad_70 ran in West Midlands on 2026-12-06: $82 spent, 5,252 impressions, 61 clicks.\"},{\"source_id\":\"delivery_256\",\"detail\":\"ad_70 ran in Greater London on 2026-12-06: $73 spent, 7,324 impressions, 93 clicks.\"}]",
+  "rationale": "Funded ad_69 in London (scope_93) for $30, ad_70 in West Midlands (scope_121) for $89, and ad_70 in London (scope_93) for $45, totaling $164 out of $200 with $36 unallocated due to scope caps and ad stock limits."
+ }
+}

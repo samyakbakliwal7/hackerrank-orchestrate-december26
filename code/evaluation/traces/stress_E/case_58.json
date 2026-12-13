@@ -1,0 +1,537 @@
+{
+ "case_id": "case_58",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 29171,
+   "cached_input": 14032,
+   "output": 1810,
+   "thinking": 3356
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 29171,
+  "cached_input": 14032,
+  "output": 1810,
+  "thinking": 3356,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02167,
+ "seconds": 13.6,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3203,
+    "output": 35,
+    "thinking": 42,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_241\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_184\", \"scope_id\": \"scope_241\", \"blockers\": [\"primary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_241\"}, \"spend_usd\": 615.9, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 11.2, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 8.89, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 28, \"denominator\": 315}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_697\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1450\"], \"secondary\": [\"secondary-report_795\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_184\", \"scope\": {\"scope_id\": \"scope_241\"}, \"spend_usd\": 615.9, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 8.77, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 50, \"denominator\": 570}, \"eligible_scope\": true, \"fundable\": false"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_58\", \"arms\": {\"arm_01\": [\"delivery_697\"], \"arm_02\": [\"delivery_698\", \"delivery_699\"]}, \"reported_on\": \"2026-08-28\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4200,
+    "output": 35,
+    "thinking": 70,
+    "cached_input": 1992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_58"
+     }
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_58"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_58\", \"reported_on\": \"2026-08-28\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_697\"], \"pooled\": false, \"ad_id\": \"ad_131\", \"scope_ids\": [\"scope_241\"], \"assignment_method\": \"Main control delivery. The draft-to-publish dashboard keys completion rows to browser sessions. Primary outcome review uses the verified sandbox campaign ID. The publisher check for both treatment batches is still open at the booking cutoff, including migrated draft IDs.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"spend_usd\": 615.9, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.2, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 8.89, \"status\": \"confirmed\", \"numerator\": 28, \"denominator\": 315, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1450\"], \"secondary\": [\"secondary-report_795\"]}, \"ad\": {\"ad_copy\": \"New to"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_58\", \"campaign_id\": \"campaign_28\", \"question\": \"Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.\", \"as_of\": \"2026-08-28\", \"decision_deadline\": \"2026-08-31\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"verified_first_sandbox_campaign_published\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/linkedin.md\", \"text\": \"# LinkedIn · Get B2B marketers to launch thei"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5589,
+    "output": 44,
+    "thinking": 48,
+    "cached_input": 1999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_131"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_184"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_131\", \"brand\": \"LinkedIn\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/linkedin/designed-to-work-1117316390974202.jpg\"], \"media\": [{\"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"scene\": \"A man in a red sweater and dark trousers is sitting comfortably in an unusual, curvy green lounge chair in an office setting. He has his feet up on the back of the chair and is holding a laptop on his lap, looking up thoughtfully.\", \"on_screen_text\": [\"Cut the\", \"bull$pend.\", \"Linked in\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"LinkedIn\", \"call_to_action_shown\": null, \"notable_details\": [\"LinkedIn logo is displayed at the bottom left\", \"Word 'bull$pend' features a dollar sign replacing the 's'\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_184"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_184\", \"brand\": \"LinkedIn\", \"ad_source\": \"campaign\", \"ad_copy\": \"Create a draft in the sandbox, then publish your first test campaign.\\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/linkedin/designed-to-work-1117316390974202.jpg\"], \"media\": [{\"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"scene\": \"A man in a red sweater and dark trousers is sitting comfortably in an unusual, curvy green lounge chair in an office setting. He has his feet up on the back of the chair and is holding a laptop on his lap, looking up thoughtfully.\", \"on_screen_text\": [\"Cut the\", \"bull$pend.\", \"Linked in\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"LinkedIn\", \"call_to_action_shown\": null, \"notable_details\": [\"LinkedIn logo is displayed at the bottom left\", \"Word 'bull$pend' features a dollar sign replacing the 's'\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6244,
+    "output": 860,
+    "thinking": 2749,
+    "cached_input": 3997
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "decision_rule": null,
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "comparison_id": "ab-test_58",
+        "finding": "Arm 01 (ad_131) achieved 55 qualifying outcomes at USD 11.20 cost per outcome (spend USD 615.90, outcome-report_1450) with 8.89% first sandbox publish failure rate (28/315, secondary-report_795), meeting the <= 10% limit. Arm 02 (ad_184) spent USD 615.90 with 8.77% secondary failure rate (50/570, secondary-report_796, secondary-report_797), but its primary cost per outcome is pending because the first-publication publisher check remains open at the cutoff. Therefore, ad_184 cannot be financed yet.",
+        "varied": [
+         "The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence."
+        ],
+        "held_fixed": [
+         "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ]
+       },
+       {
+        "status": "proposed",
+        "decision_rule": "Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.",
+        "arms": [
+         "ad_131",
+         "ad_184"
+        ],
+        "finding": null,
+        "held_fixed": [
+         "Media, CTA, scope, and target audience"
+        ],
+        "comparison_id": "ab-test_58",
+        "varied": [
+         "Ad copy caption addition"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_131",
+        "scope_id": "scope_241",
+        "allocation_usd": 120
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "Create a draft in the sandbox, then publish your first test campaign.\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "proposed_change": "Add 'Create a draft in the sandbox, then publish your first test campaign.' before the incumbent opening sentence.",
+        "reason": "To test whether priming marketers with draft creation instructions improves first-campaign publication rates and cost per outcome.",
+        "source_id": "secondary-report_796",
+        "ad_variant_id": "ad_184",
+        "element": "Ad copy caption"
+       }
+      ],
+      "rationale": "Texas allocates USD 120.00 to ad_131 (binding limit budget), achieving confirmed cost per outcome of USD 11.20 across 55 outcomes and an 8.89% publish failure rate. The newer sandbox ad variant (ad_184) cannot be financed yet because its primary outcome is pending while publisher checks remain open. Unallocated budget is USD 0.00.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1450",
+        "detail": "Arm 01 (ad_131) achieved 55 outcomes at USD 11.20 cost per outcome with USD 615.90 spend"
+       },
+       {
+        "detail": "Arm 01 secondary first sandbox publish failure rate 8.89% (28/315)",
+        "source_id": "secondary-report_795"
+       },
+       {
+        "source_id": "secondary-report_796",
+        "detail": "Arm 02 secondary first sandbox publish failure rate 8.77% (50/570)"
+       },
+       {
+        "source_id": "outcome-report_5213",
+        "detail": "Arm 02 primary cost per outcome status is pending"
+       }
+      ],
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "a proposed comparison must have comparison_id null",
+    "the proposed test compares different ads (ad_131, ad_184): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "decision_rule": null,
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "comparison_id": "ab-test_58",
+      "finding": "Arm 01 (ad_131) achieved 55 qualifying outcomes at USD 11.20 cost per outcome (spend USD 615.90, outcome-report_1450) with 8.89% first sandbox publish failure rate (28/315, secondary-report_795), meeting the <= 10% limit. Arm 02 (ad_184) spent USD 615.90 with 8.77% secondary failure rate (50/570, secondary-report_796, secondary-report_797), but its primary cost per outcome is pending because the first-publication publisher check remains open at the cutoff. Therefore, ad_184 cannot be financed yet.",
+      "varied": [
+       "The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence."
+      ],
+      "held_fixed": [
+       "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+      ]
+     },
+     {
+      "status": "proposed",
+      "decision_rule": "Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.",
+      "arms": [
+       "ad_131",
+       "ad_184"
+      ],
+      "finding": null,
+      "held_fixed": [
+       "Media, CTA, scope, and target audience"
+      ],
+      "comparison_id": "ab-test_58",
+      "varied": [
+       "Ad copy caption addition"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_241",
+      "allocation_usd": 120
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "Create a draft in the sandbox, then publish your first test campaign.\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+      "proposed_change": "Add 'Create a draft in the sandbox, then publish your first test campaign.' before the incumbent opening sentence.",
+      "reason": "To test whether priming marketers with draft creation instructions improves first-campaign publication rates and cost per outcome.",
+      "source_id": "secondary-report_796",
+      "ad_variant_id": "ad_184",
+      "element": "Ad copy caption"
+     }
+    ],
+    "rationale": "Texas allocates USD 120.00 to ad_131 (binding limit budget), achieving confirmed cost per outcome of USD 11.20 across 55 outcomes and an 8.89% publish failure rate. The newer sandbox ad variant (ad_184) cannot be financed yet because its primary outcome is pending while publisher checks remain open. Unallocated budget is USD 0.00.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1450",
+      "detail": "Arm 01 (ad_131) achieved 55 outcomes at USD 11.20 cost per outcome with USD 615.90 spend"
+     },
+     {
+      "detail": "Arm 01 secondary first sandbox publish failure rate 8.89% (28/315)",
+      "source_id": "secondary-report_795"
+     },
+     {
+      "source_id": "secondary-report_796",
+      "detail": "Arm 02 secondary first sandbox publish failure rate 8.77% (50/570)"
+     },
+     {
+      "source_id": "outcome-report_5213",
+      "detail": "Arm 02 primary cost per outcome status is pending"
+     }
+    ],
+    "peer_comparability": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9935,
+    "output": 836,
+    "thinking": 447,
+    "cached_input": 6044
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Arm 01 (ad_131) achieved 55 outcomes at USD 11.20 cost per outcome with USD 615.90 spend",
+        "source_id": "outcome-report_1450"
+       },
+       {
+        "source_id": "secondary-report_795",
+        "detail": "Arm 01 secondary first sandbox publish failure rate 8.89% (28/315)"
+       },
+       {
+        "source_id": "secondary-report_796",
+        "detail": "Arm 02 secondary first sandbox publish failure rate 8.77% (50/570)"
+       },
+       {
+        "detail": "Arm 02 primary cost per outcome status is pending",
+        "source_id": "outcome-report_5213"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "finding": "Arm 01 (ad_131) achieved 55 qualifying outcomes at USD 11.20 cost per outcome (spend USD 615.90, outcome-report_1450) with 8.89% first sandbox publish failure rate (28/315, secondary-report_795), meeting the <= 10% limit. Arm 02 (ad_184) spent USD 615.90 with 8.77% secondary failure rate (50/570, secondary-report_796, secondary-report_797), but its primary cost per outcome is pending because the first-publication publisher check remains open at the cutoff. Therefore, ad_184 cannot be financed yet.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": [
+         "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "varied": [
+         "The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence."
+        ],
+        "comparison_id": "ab-test_58"
+       },
+       {
+        "arms": [
+         "incumbent",
+         "treatment"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.",
+        "varied": [
+         "Ad copy caption addition"
+        ],
+        "comparison_id": null,
+        "held_fixed": [
+         "Media, CTA, scope, and target audience"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 120,
+        "scope_id": "scope_241",
+        "ad_variant_id": "ad_131"
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "Texas allocates USD 120.00 to ad_131 (binding limit budget), achieving confirmed cost per outcome of USD 11.20 across 55 outcomes and an 8.89% publish failure rate. The newer sandbox ad variant (ad_184) cannot be financed yet because its primary outcome is pending while publisher checks remain open. Unallocated budget is USD 0.00.",
+      "creative_recommendations": [
+       {
+        "element": "Ad copy caption",
+        "ad_variant_id": "ad_184",
+        "proposed_change": "Add 'Create a draft in the sandbox, then publish your first test campaign.' before the incumbent opening sentence.",
+        "source_id": "secondary-report_796",
+        "reference": "Create a draft in the sandbox, then publish your first test campaign.\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "reason": "To test whether priming marketers with draft creation instructions improves first-campaign publication rates and cost per outcome."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Arm 01 (ad_131) achieved 55 outcomes at USD 11.20 cost per outcome with USD 615.90 spend",
+      "source_id": "outcome-report_1450"
+     },
+     {
+      "source_id": "secondary-report_795",
+      "detail": "Arm 01 secondary first sandbox publish failure rate 8.89% (28/315)"
+     },
+     {
+      "source_id": "secondary-report_796",
+      "detail": "Arm 02 secondary first sandbox publish failure rate 8.77% (50/570)"
+     },
+     {
+      "detail": "Arm 02 primary cost per outcome status is pending",
+      "source_id": "outcome-report_5213"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "finding": "Arm 01 (ad_131) achieved 55 qualifying outcomes at USD 11.20 cost per outcome (spend USD 615.90, outcome-report_1450) with 8.89% first sandbox publish failure rate (28/315, secondary-report_795), meeting the <= 10% limit. Arm 02 (ad_184) spent USD 615.90 with 8.77% secondary failure rate (50/570, secondary-report_796, secondary-report_797), but its primary cost per outcome is pending because the first-publication publisher check remains open at the cutoff. Therefore, ad_184 cannot be financed yet.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": [
+       "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+      ],
+      "varied": [
+       "The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence."
+      ],
+      "comparison_id": "ab-test_58"
+     },
+     {
+      "arms": [
+       "incumbent",
+       "treatment"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.",
+      "varied": [
+       "Ad copy caption addition"
+      ],
+      "comparison_id": null,
+      "held_fixed": [
+       "Media, CTA, scope, and target audience"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 120,
+      "scope_id": "scope_241",
+      "ad_variant_id": "ad_131"
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "Texas allocates USD 120.00 to ad_131 (binding limit budget), achieving confirmed cost per outcome of USD 11.20 across 55 outcomes and an 8.89% publish failure rate. The newer sandbox ad variant (ad_184) cannot be financed yet because its primary outcome is pending while publisher checks remain open. Unallocated budget is USD 0.00.",
+    "creative_recommendations": [
+     {
+      "element": "Ad copy caption",
+      "ad_variant_id": "ad_184",
+      "proposed_change": "Add 'Create a draft in the sandbox, then publish your first test campaign.' before the incumbent opening sentence.",
+      "source_id": "secondary-report_796",
+      "reference": "Create a draft in the sandbox, then publish your first test campaign.\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+      "reason": "To test whether priming marketers with draft creation instructions improves first-campaign publication rates and cost per outcome."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_58",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_241\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_241\"},\"spend_usd\":615.9,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.89,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":28,\"denominator\":315}},{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_241\"},\"spend_usd\":615.9,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.77,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":50,\"denominator\":570}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_184\",\"element\":\"Ad copy caption\",\"proposed_change\":\"Add 'Create a draft in the sandbox, then publish your first test campaign.' before the incumbent opening sentence.\",\"reference\":\"Create a draft in the sandbox, then publish your first test campaign.\\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"reason\":\"To test whether priming marketers with draft creation instructions improves first-campaign publication rates and cost per outcome.\",\"source_id\":\"secondary-report_796\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_58\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"Arm 01 (ad_131) achieved 55 qualifying outcomes at USD 11.20 cost per outcome (spend USD 615.90, outcome-report_1450) with 8.89% first sandbox publish failure rate (28/315, secondary-report_795), meeting the <= 10% limit. Arm 02 (ad_184) spent USD 615.90 with 8.77% secondary failure rate (50/570, secondary-report_796, secondary-report_797), but its primary cost per outcome is pending because the first-publication publisher check remains open at the cutoff. Therefore, ad_184 cannot be financed yet.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"incumbent\",\"treatment\"],\"varied\":[\"Ad copy caption addition\"],\"held_fixed\":[\"Media, CTA, scope, and target audience\"],\"decision_rule\":\"Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_58\",\"detail\":\"Budget $120; objective cost_per_outcome; first_sandbox_publish_failure_rate <= 10%; evidence cutoff 2026-08-28.\"},{\"source_id\":\"scope_241\",\"detail\":\"Eligible scope in Texas (B2B marketers building their first Campaign Manager draft); spend cap $120.\"},{\"source_id\":\"outcome-report_1450\",\"detail\":\"ad_131 in Texas: 55 verified_first_sandbox_campaign_published (reported 2026-05-29).\"},{\"source_id\":\"secondary-report_795\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 28 of 315 over 3 days.\"},{\"source_id\":\"outcome-report_5213\",\"detail\":\"ad_184 in Texas: verified_first_sandbox_campaign_published pending; settles 2026-09-01.\"},{\"source_id\":\"outcome-report_5215\",\"detail\":\"ad_184 in Texas: verified_first_sandbox_campaign_published pending; settles 2026-09-01.\"},{\"source_id\":\"secondary-report_796\",\"detail\":\"ad_184 in Texas: first_sandbox_publish_failure_rate 30 of 355 over 3 days.\"},{\"source_id\":\"secondary-report_797\",\"detail\":\"ad_184 in Texas: first_sandbox_publish_failure_rate 20 of 215 over 3 days.\"},{\"source_id\":\"delivery_697\",\"detail\":\"ad_131 ran in Texas on 2026-05-25: $615.9 spent, 35,519 impressions, 1,096 clicks.\"},{\"source_id\":\"ad_184\",\"detail\":\"Creative reference: Create a draft in the sandbox, then publish your first test campaign.\\nNew to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"}]",
+  "rationale": "Texas allocates USD 120.00 to ad_131 (binding limit budget), achieving confirmed cost per outcome of USD 11.20 across 55 outcomes and an 8.89% publish failure rate. The newer sandbox ad variant (ad_184) cannot be financed yet because its primary outcome is pending while publisher checks remain open. Unallocated budget is USD 0.00."
+ }
+}

@@ -1,0 +1,591 @@
+{
+ "case_id": "case_221",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 76127,
+   "cached_input": 43876,
+   "output": 1048,
+   "thinking": 5886
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 10,
+ "tool_calls": 15,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 76127,
+  "cached_input": 43876,
+  "output": 1048,
+  "thinking": 5886,
+  "calls": 10,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.04017,
+ "seconds": 19.3,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3789,
+    "output": 34,
+    "thinking": 89,
+    "cached_input": 1779
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_221\", \"campaign_id\": \"campaign_30\", \"question\": \"The client has $130 left. How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later? The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $115. The draft creative question is ‘can a result verification cue improve completed practice runs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first assigned workflow after an attributed new install if its output matches the expected result.\", \"as_of\": \"2026-11-11\", \"decision_deadline\": \"2026-11-14\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_verified_assigned_workflow_after_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null,"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1396\"}, \"spend_usd\": 717, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.97, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 9.15, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 70, \"denominator\": 765}, \"option_id\": \"ad_139@scope_1396\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2395\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_518\", \"max_spend_usd\": 75.0, \"effective_on\": \"2026-11-10\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5026\"], \"secondary\": [\"secondary-report_2406\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_1397\"}, \"spend_usd\": 717, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.97, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"perce"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5070,
+    "output": 42,
+    "thinking": 453,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_139@scope_1396",
+       "ad_140@scope_1397"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_139@scope_1396",
+     "ad_140@scope_1397"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_139@scope_1396\", \"ad_140@scope_1397\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_1396\", \"allocation_usd\": 75, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_140\", \"scope_id\": \"scope_1397\", \"allocation_usd\": 55, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5711,
+    "output": 74,
+    "thinking": 186,
+    "cached_input": 2003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1396",
+      "ad_id": "ad_139"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_140",
+      "scope_id": "scope_1397"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1396",
+    "ad_id": "ad_139"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_517\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_1396\", \"max_spend_usd\": 87.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-04\", \"reported_on\": \"2026-11-04\", \"in_force\": false, \"reason\": \"Earlier provisional allocation limit.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": false, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_518\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_1396\", \"max_spend_usd\": 75.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-10\", \"reported_on\": \"2026-11-10\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_520\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_1396\", \"max_spend_usd\": 130.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-15\", \"reported_on\": \"2026-11-11\", \"in_force\": false, \"reason\": \"Next allocation window after the current booking closes.\", \"note_facts\": "
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_140",
+    "scope_id": "scope_1397"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_519\", \"ad_id\": \"ad_140\", \"scope_id\": \"scope_1397\", \"max_spend_usd\": 55.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-10\", \"reported_on\": \"2026-11-10\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6496,
+    "output": 24,
+    "thinking": 332,
+    "cached_input": 4005
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_140"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_519\", \"ad_id\": \"ad_140\", \"scope_id\": \"scope_1397\", \"max_spend_usd\": 55.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-10\", \"reported_on\": \"2026-11-10\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6993,
+    "output": 46,
+    "thinking": 52,
+    "cached_input": 4006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2395"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2396"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2395"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2395\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_1396\", \"delivery_date\": \"2026-10-26\", \"impressions\": 59339, \"clicks\": 2177, \"interactions\": 2952, \"video_starts\": 9220, \"spend_usd\": 717.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_5025\", \"event\": \"attributed_new_copilot_app_install\", \"stage\": \"funnel\", \"count\": 765, \"reported_on\": \"2026-10-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_5026\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 120, \"reported_on\": \"2026-10-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2406\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 70, \"denominator\": 765, \"window_days\": 3, \"reported_on\": \"2026-10-30\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2396"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2396\", \"ad_id\": \"ad_140\", \"scope_id\": \"scope_1397\", \"delivery_date\": \"2026-10-26\", \"impressions\": 55640, \"clicks\": 1612, \"interactions\": 1972, \"video_starts\": 11830, \"spend_usd\": 717.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_5027\", \"event\": \"attributed_new_copilot_app_install\", \"stage\": \"funnel\", \"count\": 280, \"reported_on\": \"2026-10-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_5028\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 90, \"reported_on\": \"2026-10-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2407\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 25, \"denominator\": 280, \"window_days\": 3, \"reported_on\": \"2026-10-30\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7783,
+    "output": 44,
+    "thinking": 18,
+    "cached_input": 4006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_139"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_140"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_139\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen recording showing the GitHub Copilot App interface demonstrating how to set up automations for repetitive work, with a mouse cursor clicking on 'New automation' and filling out a form.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Home\", \"My work\", \"Automations\", \"Customize\", \"Settings\", \"New automation\", \"Set up automations\", \"Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing skill into an automation.\", \"Start automating\", \"Issue triage\", \"Review the latest GitHub issues and propose priorities and owners.\", \"Weekly\", \"Changelog draft\", \"Summarize key merged PRs this week into a release-note draft.\", \"Weekly\", \"Repo audit\", \"Audit open PRs "
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_140"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_140\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/one-patch-every-repo-1029248403561261.mp4\"], \"media\": [{\"media_path\": \"media/github/one-patch-every-repo-1029248403561261.mp4\", \"media_type\": \"video\", \"scene\": \"A screen recording showing the GitHub Copilot app interface, demonstrating typing a prompt, selecting repositories, and executing a change across multiple parts of the stack with UI zoom-ins.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"A single change, scaled across the stack.\", \"Ask anything, paste a URL, type / for commands, # for issues or & for sessions...\", \"Interactive\", \"GPT-5.6 Sol\", \"Medium\", \"400k\", \"Select repositories\", \"New worktree\", \"main\", \"Unsandboxed\", \"+ Add project\", \"Chat\", \"github/release-dashboard\", \"github/release-api\", \"Up next\", \"Recently updated pull requests and issues across your connected repos.\", \"View all\", \"Replace static GitHub logo with waving octocat in session empty state #4705\", \"github/github-app - RodBotas - 1 hour ago +41 -9\", \"Harden invertocat ho"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9220,
+    "output": 50,
+    "thinking": 58,
+    "cached_input": 6018
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2395"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2396"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2395"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2395\", \"ad_id\": \"ad_139\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2396"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2396\", \"ad_id\": \"ad_140\", \"media_paths\": [\"media/github/one-patch-every-repo-1029248403561261.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 8,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9482,
+    "output": 10,
+    "thinking": 732,
+    "cached_input": 6010
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1396\", \"eligible\": true, \"max_spend_usd\": 90.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"New Copilot app users who viewed the sample workflow\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_139\"]}, {\"scope_id\": \"scope_1397\", \"eligible\": true, \"max_spend_usd\": 75.0, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"New Copilot app users who viewed the sample workflow\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_140\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 9,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10462,
+    "output": 25,
+    "thinking": 493,
+    "cached_input": 8023
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1397"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1397"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_519\", \"ad_id\": \"ad_140\", \"scope_id\": \"scope_1397\", \"max_spend_usd\": 55.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-10\", \"reported_on\": \"2026-11-10\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 10,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 11121,
+    "output": 699,
+    "thinking": 3473,
+    "cached_input": 8026
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We allocate $75 to ad_139 and $55 to ad_140 using the remaining $130 budget, prioritizing lowest cost per outcome ($5.97 and $7.97) while meeting the secondary failure rate limit (<=12%). Next week's budget for ad_139 is supported by a $130 limit (ad-limit_520). A proposed test will evaluate adding a result verification cue to ad_139.",
+      "evidence_refs": [
+       {
+        "detail": "Current signed spend clearance of $75 for ad_139.",
+        "source_id": "ad-limit_518"
+       },
+       {
+        "source_id": "ad-limit_519",
+        "detail": "Current signed spend clearance of $55 for ad_140."
+       },
+       {
+        "detail": "Next allocation window limit of $130 for ad_139 effective 2026-11-15.",
+        "source_id": "ad-limit_520"
+       },
+       {
+        "detail": "120 qualifying outcomes for ad_139 at $5.97 cost per outcome.",
+        "source_id": "outcome-report_5026"
+       },
+       {
+        "detail": "90 qualifying outcomes for ad_140 at $7.97 cost per outcome.",
+        "source_id": "outcome-report_5028"
+       },
+       {
+        "detail": "Workflow verification failure rate of 9.15% for ad_139 meeting the <=12% limit.",
+        "source_id": "secondary-report_2406"
+       },
+       {
+        "source_id": "secondary-report_2407",
+        "detail": "Workflow verification failure rate of 8.93% for ad_140 meeting the <=12% limit."
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Add result verification cue to clarify expected results and improve completed practice runs.",
+        "element": "ad_copy",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+        "source_id": "ad_139",
+        "ad_variant_id": "ad_139",
+        "reason": "Tests whether a result verification cue improves completed practice runs as requested in the draft creative question."
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1396",
+        "ad_variant_id": "ad_139",
+        "allocation_usd": 75
+       },
+       {
+        "ad_variant_id": "ad_140",
+        "scope_id": "scope_1397",
+        "allocation_usd": 55
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "ad_copy"
+        ],
+        "comparison_id": null,
+        "status": "proposed",
+        "finding": null,
+        "decision_rule": "Switch if cost per first verified assigned workflow improves and workflow verification failure rate stays within 12% after both arms settle.",
+        "held_fixed": [
+         "CTA",
+         "media"
+        ],
+        "arms": [
+         "ad_139",
+         "ad_139_variant"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We allocate $75 to ad_139 and $55 to ad_140 using the remaining $130 budget, prioritizing lowest cost per outcome ($5.97 and $7.97) while meeting the secondary failure rate limit (<=12%). Next week's budget for ad_139 is supported by a $130 limit (ad-limit_520). A proposed test will evaluate adding a result verification cue to ad_139.",
+    "evidence_refs": [
+     {
+      "detail": "Current signed spend clearance of $75 for ad_139.",
+      "source_id": "ad-limit_518"
+     },
+     {
+      "source_id": "ad-limit_519",
+      "detail": "Current signed spend clearance of $55 for ad_140."
+     },
+     {
+      "detail": "Next allocation window limit of $130 for ad_139 effective 2026-11-15.",
+      "source_id": "ad-limit_520"
+     },
+     {
+      "detail": "120 qualifying outcomes for ad_139 at $5.97 cost per outcome.",
+      "source_id": "outcome-report_5026"
+     },
+     {
+      "detail": "90 qualifying outcomes for ad_140 at $7.97 cost per outcome.",
+      "source_id": "outcome-report_5028"
+     },
+     {
+      "detail": "Workflow verification failure rate of 9.15% for ad_139 meeting the <=12% limit.",
+      "source_id": "secondary-report_2406"
+     },
+     {
+      "source_id": "secondary-report_2407",
+      "detail": "Workflow verification failure rate of 8.93% for ad_140 meeting the <=12% limit."
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Add result verification cue to clarify expected results and improve completed practice runs.",
+      "element": "ad_copy",
+      "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+      "source_id": "ad_139",
+      "ad_variant_id": "ad_139",
+      "reason": "Tests whether a result verification cue improves completed practice runs as requested in the draft creative question."
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1396",
+      "ad_variant_id": "ad_139",
+      "allocation_usd": 75
+     },
+     {
+      "ad_variant_id": "ad_140",
+      "scope_id": "scope_1397",
+      "allocation_usd": 55
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "ad_copy"
+      ],
+      "comparison_id": null,
+      "status": "proposed",
+      "finding": null,
+      "decision_rule": "Switch if cost per first verified assigned workflow improves and workflow verification failure rate stays within 12% after both arms settle.",
+      "held_fixed": [
+       "CTA",
+       "media"
+      ],
+      "arms": [
+       "ad_139",
+       "ad_139_variant"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_221",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"allocation_usd\":55}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"spend_usd\":717,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":9.15,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":70,\"denominator\":765}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"spend_usd\":717,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.93,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":25,\"denominator\":280}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_139\",\"element\":\"ad_copy\",\"proposed_change\":\"Add result verification cue to clarify expected results and improve completed practice runs.\",\"reference\":\"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\"reason\":\"Tests whether a result verification cue improves completed practice runs as requested in the draft creative question.\",\"source_id\":\"ad_139\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_139\",\"ad_139_variant\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"CTA\",\"media\"],\"decision_rule\":\"Switch if cost per first verified assigned workflow improves and workflow verification failure rate stays within 12% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_221\",\"detail\":\"Budget $130; objective cost_per_outcome; workflow_verification_failure_rate <= 12%; evidence cutoff 2026-11-11.\"},{\"source_id\":\"scope_1396\",\"detail\":\"Eligible scope in Northeast (New Copilot app users who viewed the sample workflow); spend cap $90.\"},{\"source_id\":\"scope_1397\",\"detail\":\"Eligible scope in West Coast (New Copilot app users who viewed the sample workflow); spend cap $75.\"},{\"source_id\":\"outcome-report_5026\",\"detail\":\"ad_139 in Northeast: 120 first_verified_assigned_workflow_after_install (reported 2026-10-30).\"},{\"source_id\":\"secondary-report_2406\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 70 of 765 over 3 days.\"},{\"source_id\":\"ad-limit_518\",\"detail\":\"ad_139 in Northeast limited to $75 from 2026-11-10: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5028\",\"detail\":\"ad_140 in West Coast: 90 first_verified_assigned_workflow_after_install (reported 2026-10-30).\"},{\"source_id\":\"secondary-report_2407\",\"detail\":\"ad_140 in West Coast: workflow_verification_failure_rate 25 of 280 over 3 days.\"},{\"source_id\":\"ad-limit_519\",\"detail\":\"ad_140 in West Coast limited to $55 from 2026-11-10: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2395\",\"detail\":\"ad_139 ran in Northeast on 2026-10-26: $717 spent, 59,339 impressions, 2,177 clicks.\"},{\"source_id\":\"delivery_2396\",\"detail\":\"ad_140 ran in West Coast on 2026-10-26: $717 spent, 55,640 impressions, 1,612 clicks.\"},{\"source_id\":\"ad-limit_520\",\"detail\":\"Next allocation window limit of $130 for ad_139 effective 2026-11-15.\"},{\"source_id\":\"ad_139\",\"detail\":\"Creative reference: Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"}]",
+  "rationale": "We allocate $75 to ad_139 and $55 to ad_140 using the remaining $130 budget, prioritizing lowest cost per outcome ($5.97 and $7.97) while meeting the secondary failure rate limit (<=12%). Next week's budget for ad_139 is supported by a $130 limit (ad-limit_520). A proposed test will evaluate adding a result verification cue to ad_139."
+ }
+}

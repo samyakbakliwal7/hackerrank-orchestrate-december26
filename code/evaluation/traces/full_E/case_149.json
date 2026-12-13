@@ -1,0 +1,183 @@
+{
+ "case_id": "case_149",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11368,
+   "cached_input": 0,
+   "output": 225,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11368,
+  "cached_input": 0,
+  "output": 225,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00397,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 8,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 8 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3196,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_393\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_393\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {\"min_outcomes\": \"8\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_393\"}, \"spend_usd\": 110.51, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.82, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 7.28, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 11, \"denominator\": 151}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_912\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1857\"], \"secondary\": [\"secondary-report_981\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_393\"}, \"spend_usd\": 110.51, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 11.05, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 8.14, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 7, \"denominator\": 86}, \"eligible_scope\": true, \"fundable\": true"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3862,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_149\", \"campaign_id\": \"campaign_28\", \"question\": \"Can we commit the last $120 today? The client needs verified first sandbox campaigns published and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count each eligible organization once when its first campaign is verified as published in the sandbox.\", \"as_of\": \"2026-08-25\", \"decision_deadline\": \"2026-08-28\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"verified_first_sandbox_campaign_published\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 8, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 8 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/linkedin.md\", \"text\": \"# LinkedIn · Get B2B marketers to launch their firs"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4310,
+    "output": 192,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_131 has 19 qualifying outcomes (at least 8 required) and meets secondary limit (7.28% <= 10%)",
+        "source_id": "outcome-report_1857"
+       }
+      ],
+      "rationale": "We allocate the full $120 to ad_131 in scope_393 because it satisfies all rules with 19 confirmed outcomes (exceeding the minimum requirement of 8) and a 7.28% failure rate meeting the 10% limit. Option ad_132 is skipped due to budget limits. There is no unallocated budget.",
+      "allocations": [
+       {
+        "scope_id": "scope_393",
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_131"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_131 has 19 qualifying outcomes (at least 8 required) and meets secondary limit (7.28% <= 10%)",
+      "source_id": "outcome-report_1857"
+     }
+    ],
+    "rationale": "We allocate the full $120 to ad_131 in scope_393 because it satisfies all rules with 19 confirmed outcomes (exceeding the minimum requirement of 8) and a 7.28% failure rate meeting the 10% limit. Option ad_132 is skipped due to budget limits. There is no unallocated budget.",
+    "allocations": [
+     {
+      "scope_id": "scope_393",
+      "allocation_usd": 120,
+      "ad_variant_id": "ad_131"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_149",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_393\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_393\"},\"spend_usd\":110.51,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.82,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":7.28,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":11,\"denominator\":151}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_393\"},\"spend_usd\":110.51,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.05,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.14,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":7,\"denominator\":86}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_149\",\"detail\":\"Budget $120; objective cost_per_outcome; first_sandbox_publish_failure_rate <= 10%; evidence cutoff 2026-08-25.\"},{\"source_id\":\"scope_393\",\"detail\":\"Eligible scope in Texas (Agency buyers with a first Campaign Manager draft); spend cap $120.\"},{\"source_id\":\"outcome-report_1857\",\"detail\":\"ad_131 in Texas: 19 verified_first_sandbox_campaign_published (reported 2026-08-24).\"},{\"source_id\":\"secondary-report_981\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 11 of 151 over 3 days.\"},{\"source_id\":\"outcome-report_1855\",\"detail\":\"ad_132 in Texas: 10 verified_first_sandbox_campaign_published (reported 2026-08-18).\"},{\"source_id\":\"secondary-report_982\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 7 of 86 over 3 days.\"},{\"source_id\":\"ad-limit_86\",\"detail\":\"ad_132 in Texas limited to $60 from 2026-08-24: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_912\",\"detail\":\"ad_131 ran in Texas on 2026-08-14: $110.51 spent, 6,752 impressions, 186 clicks.\"}]",
+  "rationale": "We allocate the full $120 to ad_131 in scope_393 because it satisfies all rules with 19 confirmed outcomes (exceeding the minimum requirement of 8) and a 7.28% failure rate meeting the 10% limit. Option ad_132 is skipped due to budget limits. There is no unallocated budget."
+ }
+}

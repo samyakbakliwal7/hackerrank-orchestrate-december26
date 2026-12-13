@@ -1,0 +1,505 @@
+{
+ "case_id": "case_561",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 24039,
+   "cached_input": 4000,
+   "output": 1684,
+   "thinking": 1926
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 9,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 24039,
+  "cached_input": 4000,
+  "output": 1684,
+  "thinking": 1926,
+  "calls": 1,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.01624,
+ "seconds": 2.8,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3181,
+    "output": 45,
+    "thinking": 79,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_561\", \"campaign_id\": \"campaign_15\", \"question\": \"Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.\", \"as_of\": \"2026-12-19\", \"decision_deadline\": \"2026-12-22\", \"budget_usd\": 145, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_featured_multipack_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"stock_related_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/red-bull.md\", \"text\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festiv"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_187\", \"allocation_usd\": 145, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_166\", \"scope_id\": \"scope_187\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"unit\": \"percent\", \"value\": 7.29, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 49, \"denominator\": 672}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_614\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1284\"], \"secondary\": [\"secondary-report_706\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_166\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.98, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 636}, \"eligible_scope\": true, \"fundable\": false, \"blo"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_561\", \"arms\": {\"arm_01\": [\"delivery_614\"], \"arm_02\": [\"delivery_615\"]}, \"reported_on\": \"2026-12-17\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4566,
+    "output": 113,
+    "thinking": 81,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_561"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_614"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_615"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_67"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_166"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_561"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_561\", \"reported_on\": \"2026-12-17\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_614\"], \"pooled\": false, \"ad_id\": \"ad_67\", \"scope_ids\": [\"scope_187\"], \"assignment_method\": \"Arm A drew its control group at random from “Shoppers adding drinks to a festive grocery order”. Red Bull ran this ad in Greater London on 2026-12-05.\", \"changed_element\": \"This is the Red Bull control in Greater London. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-12-05.\", \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 7.29, \"status\": \"confirmed\", \"numerator\": 49, \"denominator\": 672, \"operator\": \"<=\", \"limit\": "
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_614"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_614\", \"ad_id\": \"ad_67\", \"scope_id\": \"scope_187\", \"delivery_date\": \"2026-12-05\", \"impressions\": 53365, \"clicks\": 2048, \"interactions\": 2698, \"video_starts\": 5537, \"spend_usd\": 641.41}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1283\", \"event\": \"retailer_order_started\", \"stage\": \"funnel\", \"count\": 906, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1284\", \"event\": \"fulfilled_featured_multipack_order\", \"stage\": \"outcome\", \"count\": 98, \"reported_on\": \"2026-12-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_706\", \"metric\": \"stock_related_cancellation_rate\", \"numerator\": 49, \"denominator\": 672, \"window_days\": 3, \"reported_on\": \"2026-12-18\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_615"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_615\", \"ad_id\": \"ad_166\", \"scope_id\": \"scope_187\", \"delivery_date\": \"2026-12-05\", \"impressions\": 53365, \"clicks\": 2525, \"interactions\": 3111, \"video_starts\": 4641, \"spend_usd\": 641.41}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1285\", \"event\": \"retailer_order_started\", \"stage\": \"funnel\", \"count\": 723, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1286\", \"event\": \"fulfilled_featured_multipack_order\", \"stage\": \"outcome\", \"count\": 161, \"reported_on\": \"2026-12-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_707\", \"metric\": \"stock_related_cancellation_rate\", \"numerator\": null, \"denominator\": 636, \"window_days\": 3, \"reported_on\": \"2026-12-18\", \"settles_on\": \"2026-12-23\", \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_67\", \"brand\": \"Red Bull\", \"ad_source\": \"campaign\", \"ad_copy\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/red-bull/festive-plans-1-1141689365129194.mp4\"], \"media\": [{\"media_path\": \"media/red-bull/festive-plans-1-1141689365129194.mp4\", \"media_type\": \"video\", \"scene\": \"Animated cartoon characters and reindeers dancing happily in a festive setting with fairy lights, and later a sleigh carrying Red Bull cans.\", \"on_screen_text\": [\"Red Bull\", \"ZERO\", \"CALORIES\", \"THE PINK EDITION SUGARFREE\", \"forest fruits\", \"ENERGY DRINK\", \"Red Bull gives you wiiings.\"], \"spoken_or_audio\": \"Upbeat holiday-themed song with singing about Christmas time.\", \"product_or_offer_shown\": \"Red Bull Zero and The Pink Edition Sugarfree Forest Fruits energy drink cans\", \"call_to_action_shown\": null, \"notable_details\": [\"Animated illustration style\", \"Christmas and holiday theme with reindeer and festive lights\", \"Red Bull logo prominently displayed on cans\", \"Slogan: Red Bull gives you wiiings.\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_166\", \"brand\": \"Red Bull\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check participating retailers for the featured multipack before the holidays.\\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/red-bull/festive-plans-1-1141689365129194.mp4\"], \"media\": [{\"media_path\": \"media/red-bull/festive-plans-1-1141689365129194.mp4\", \"media_type\": \"video\", \"scene\": \"Animated cartoon characters and reindeers dancing happily in a festive setting with fairy lights, and later a sleigh carrying Red Bull cans.\", \"on_screen_text\": [\"Red Bull\", \"ZERO\", \"CALORIES\", \"THE PINK EDITION SUGARFREE\", \"forest fruits\", \"ENERGY DRINK\", \"Red Bull gives you wiiings.\"], \"spoken_or_audio\": \"Upbeat holiday-themed song with singing about Christmas time.\", \"product_or_offer_shown\": \"Red Bull Zero and The Pink Edition Sugarfree Forest Fruits energy drink cans\", \"call_to_action_shown\": null, \"notable_details\": [\"Animated illustration style\", \"Christmas and holiday theme with reindeer and festive lights\", \"Red Bull logo prominently displayed on cans\", \"Slogan: Red Bull gives you wiiings.\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7047,
+    "output": 782,
+    "thinking": 1352,
+    "cached_input": 4000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Funded control ad_67 with $145.0 in scope_187 as engine recommended because treatment ad_166 has a pending secondary stock-related cancellation rate. Arm B achieved 161 outcomes at $3.98 cost per outcome versus Arm A's 98 outcomes at $6.54, but cannot be rolled out before the 2026-12-22 decision deadline since secondary data settles on 2026-12-23.",
+      "comparisons": [
+       {
+        "held_fixed": [
+         "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+        ],
+        "comparison_id": "ab-test_561",
+        "finding": "Arm A (ad_67) spent $641.41 with 98 outcomes, achieving a confirmed cost per outcome of $6.54 and a confirmed stock-related cancellation rate of 7.29% (49/672) meeting the <=8% limit. Arm B (ad_166) spent $641.41 with 161 outcomes and a confirmed cost per outcome of $3.98, but its secondary stock-related cancellation rate is pending (settles on 2026-12-23). Because Arm B's secondary metric settles after the decision deadline of 2026-12-22, the team cannot apply the proposed creative edit before the next flight.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "status": "analyzed",
+        "varied": [
+         "ad copy opening line"
+        ],
+        "decision_rule": null
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ab-test_561",
+        "detail": "A/B test comparison between ad_67 and ad_166 in Greater London"
+       },
+       {
+        "detail": "Arm A delivery with spend $641.41 and 98 outcomes",
+        "source_id": "delivery_614"
+       },
+       {
+        "detail": "Arm B delivery with spend $641.41 and 161 outcomes",
+        "source_id": "delivery_615"
+       },
+       {
+        "source_id": "secondary-report_706",
+        "detail": "Arm A secondary stock-related cancellation rate 7.29% (49/672), confirmed"
+       },
+       {
+        "detail": "Arm B secondary stock-related cancellation rate pending, settles on 2026-12-23",
+        "source_id": "secondary-report_707"
+       }
+      ],
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_67",
+        "scope_id": "scope_187",
+        "allocation_usd": 145
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "secondary-report_707",
+        "ad_variant_id": "ad_166",
+        "element": "ad copy",
+        "reason": "Arm B improved primary cost per outcome to $3.98 (161 outcomes) compared to Arm A's $6.54 (98 outcomes), but cannot be rolled out yet because its secondary cancellation rate is pending.",
+        "proposed_change": "Add an opening line: 'Check participating retailers for the featured multipack before the holidays.'",
+        "reference": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_67); you targeted ad_166"
+   ],
+   "submission": {
+    "rationale": "Funded control ad_67 with $145.0 in scope_187 as engine recommended because treatment ad_166 has a pending secondary stock-related cancellation rate. Arm B achieved 161 outcomes at $3.98 cost per outcome versus Arm A's 98 outcomes at $6.54, but cannot be rolled out before the 2026-12-22 decision deadline since secondary data settles on 2026-12-23.",
+    "comparisons": [
+     {
+      "held_fixed": [
+       "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+      ],
+      "comparison_id": "ab-test_561",
+      "finding": "Arm A (ad_67) spent $641.41 with 98 outcomes, achieving a confirmed cost per outcome of $6.54 and a confirmed stock-related cancellation rate of 7.29% (49/672) meeting the <=8% limit. Arm B (ad_166) spent $641.41 with 161 outcomes and a confirmed cost per outcome of $3.98, but its secondary stock-related cancellation rate is pending (settles on 2026-12-23). Because Arm B's secondary metric settles after the decision deadline of 2026-12-22, the team cannot apply the proposed creative edit before the next flight.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "status": "analyzed",
+      "varied": [
+       "ad copy opening line"
+      ],
+      "decision_rule": null
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_561",
+      "detail": "A/B test comparison between ad_67 and ad_166 in Greater London"
+     },
+     {
+      "detail": "Arm A delivery with spend $641.41 and 98 outcomes",
+      "source_id": "delivery_614"
+     },
+     {
+      "detail": "Arm B delivery with spend $641.41 and 161 outcomes",
+      "source_id": "delivery_615"
+     },
+     {
+      "source_id": "secondary-report_706",
+      "detail": "Arm A secondary stock-related cancellation rate 7.29% (49/672), confirmed"
+     },
+     {
+      "detail": "Arm B secondary stock-related cancellation rate pending, settles on 2026-12-23",
+      "source_id": "secondary-report_707"
+     }
+    ],
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_187",
+      "allocation_usd": 145
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "secondary-report_707",
+      "ad_variant_id": "ad_166",
+      "element": "ad copy",
+      "reason": "Arm B improved primary cost per outcome to $3.98 (161 outcomes) compared to Arm A's $6.54 (98 outcomes), but cannot be rolled out yet because its secondary cancellation rate is pending.",
+      "proposed_change": "Add an opening line: 'Check participating retailers for the featured multipack before the holidays.'",
+      "reference": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer."
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9245,
+    "output": 744,
+    "thinking": 414,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+        "reason": "Arm B demonstrated lower cost per outcome ($3.98 vs $6.54) but cannot be deployed yet as secondary metrics are pending past the deadline.",
+        "source_id": "secondary-report_706",
+        "element": "ad copy",
+        "ad_variant_id": "ad_67",
+        "proposed_change": "Add opening line 'Check participating retailers for the featured multipack before the holidays.'"
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "Funded control ad_67 with $145.0 in scope_187 as engine recommended because treatment ad_166 has a pending secondary stock-related cancellation rate. Arm B achieved 161 outcomes at $3.98 cost per outcome versus Arm A's 98 outcomes at $6.54, but cannot be rolled out before the 2026-12-22 decision deadline since secondary data settles on 2026-12-23.",
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "ad copy opening line"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "finding": "Arm A (ad_67) spent $641.41 with 98 outcomes, achieving a confirmed cost per outcome of $6.54 and a confirmed stock-related cancellation rate of 7.29% (49/672) meeting the <=8% limit. Arm B (ad_166) spent $641.41 with 161 outcomes and a confirmed cost per outcome of $3.98, but its secondary stock-related cancellation rate is pending (settles on 2026-12-23). Because Arm B's secondary metric settles after the decision deadline of 2026-12-22, the team cannot apply the proposed creative edit before the next flight.",
+        "held_fixed": [
+         "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "A/B test comparison between ad_67 and ad_166 in Greater London",
+        "source_id": "ab-test_561"
+       },
+       {
+        "detail": "Arm A delivery with spend $641.41 and 98 outcomes",
+        "source_id": "delivery_614"
+       },
+       {
+        "source_id": "delivery_615",
+        "detail": "Arm B delivery with spend $641.41 and 161 outcomes"
+       },
+       {
+        "detail": "Arm A secondary stock-related cancellation rate 7.29% (49/672), confirmed",
+        "source_id": "secondary-report_706"
+       },
+       {
+        "detail": "Arm B secondary stock-related cancellation rate pending, settles on 2026-12-23",
+        "source_id": "secondary-report_707"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_67",
+        "allocation_usd": 145,
+        "scope_id": "scope_187"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+      "reason": "Arm B demonstrated lower cost per outcome ($3.98 vs $6.54) but cannot be deployed yet as secondary metrics are pending past the deadline.",
+      "source_id": "secondary-report_706",
+      "element": "ad copy",
+      "ad_variant_id": "ad_67",
+      "proposed_change": "Add opening line 'Check participating retailers for the featured multipack before the holidays.'"
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "Funded control ad_67 with $145.0 in scope_187 as engine recommended because treatment ad_166 has a pending secondary stock-related cancellation rate. Arm B achieved 161 outcomes at $3.98 cost per outcome versus Arm A's 98 outcomes at $6.54, but cannot be rolled out before the 2026-12-22 decision deadline since secondary data settles on 2026-12-23.",
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad copy opening line"
+      ],
+      "status": "analyzed",
+      "comparison_id": "ab-test_561",
+      "finding": "Arm A (ad_67) spent $641.41 with 98 outcomes, achieving a confirmed cost per outcome of $6.54 and a confirmed stock-related cancellation rate of 7.29% (49/672) meeting the <=8% limit. Arm B (ad_166) spent $641.41 with 161 outcomes and a confirmed cost per outcome of $3.98, but its secondary stock-related cancellation rate is pending (settles on 2026-12-23). Because Arm B's secondary metric settles after the decision deadline of 2026-12-22, the team cannot apply the proposed creative edit before the next flight.",
+      "held_fixed": [
+       "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "A/B test comparison between ad_67 and ad_166 in Greater London",
+      "source_id": "ab-test_561"
+     },
+     {
+      "detail": "Arm A delivery with spend $641.41 and 98 outcomes",
+      "source_id": "delivery_614"
+     },
+     {
+      "source_id": "delivery_615",
+      "detail": "Arm B delivery with spend $641.41 and 161 outcomes"
+     },
+     {
+      "detail": "Arm A secondary stock-related cancellation rate 7.29% (49/672), confirmed",
+      "source_id": "secondary-report_706"
+     },
+     {
+      "detail": "Arm B secondary stock-related cancellation rate pending, settles on 2026-12-23",
+      "source_id": "secondary-report_707"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "allocation_usd": 145,
+      "scope_id": "scope_187"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_561",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":7.29,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":49,\"denominator\":672}},{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.98,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":636}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_67\",\"element\":\"ad copy\",\"proposed_change\":\"Add opening line 'Check participating retailers for the featured multipack before the holidays.'\",\"reference\":\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\"reason\":\"Arm B demonstrated lower cost per outcome ($3.98 vs $6.54) but cannot be deployed yet as secondary metrics are pending past the deadline.\",\"source_id\":\"secondary-report_706\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_561\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad copy opening line\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend\"],\"finding\":\"Arm A (ad_67) spent $641.41 with 98 outcomes, achieving a confirmed cost per outcome of $6.54 and a confirmed stock-related cancellation rate of 7.29% (49/672) meeting the <=8% limit. Arm B (ad_166) spent $641.41 with 161 outcomes and a confirmed cost per outcome of $3.98, but its secondary stock-related cancellation rate is pending (settles on 2026-12-23). Because Arm B's secondary metric settles after the decision deadline of 2026-12-22, the team cannot apply the proposed creative edit before the next flight.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_561\",\"detail\":\"Budget $145; objective cost_per_outcome; stock_related_cancellation_rate <= 8%; evidence cutoff 2026-12-19.\"},{\"source_id\":\"scope_187\",\"detail\":\"Eligible scope in Greater London (Shoppers adding drinks to a festive grocery order); spend cap $145.\"},{\"source_id\":\"outcome-report_1284\",\"detail\":\"ad_67 in Greater London: 98 fulfilled_featured_multipack_order (reported 2026-12-13).\"},{\"source_id\":\"secondary-report_706\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 49 of 672 over 3 days.\"},{\"source_id\":\"outcome-report_1286\",\"detail\":\"ad_166 in Greater London: 161 fulfilled_featured_multipack_order (reported 2026-12-13).\"},{\"source_id\":\"secondary-report_707\",\"detail\":\"ad_166 in Greater London: stock_related_cancellation_rate pending; settles 2026-12-23.\"},{\"source_id\":\"delivery_614\",\"detail\":\"ad_67 ran in Greater London on 2026-12-05: $641.41 spent, 53,365 impressions, 2,048 clicks.\"},{\"source_id\":\"ab-test_561\",\"detail\":\"A/B test comparison between ad_67 and ad_166 in Greater London\"},{\"source_id\":\"delivery_615\",\"detail\":\"Arm B delivery with spend $641.41 and 161 outcomes\"},{\"source_id\":\"ad_67\",\"detail\":\"Creative reference: Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\"}]",
+  "rationale": "Funded control ad_67 with $145.0 in scope_187 as engine recommended because treatment ad_166 has a pending secondary stock-related cancellation rate. Arm B achieved 161 outcomes at $3.98 cost per outcome versus Arm A's 98 outcomes at $6.54, but cannot be rolled out before the 2026-12-22 decision deadline since secondary data settles on 2026-12-23."
+ }
+}

@@ -1,0 +1,903 @@
+{
+ "case_id": "case_232",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 5,
+   "tool_calls": 9,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the question asks for a test: add a proposed comparison",
+      "the question asks for a creative change or a test: add the creative recommendation (element, proposed change, reference) behind it"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "creative reference text 'polaroid photo style presentation with handwritten-style font annotations pointing to specific parts of the drink' is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)",
+      "the creative recommendation must target a funded ad or the ad in your proposed test (ad_101); you targeted ad_102"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 31409,
+   "cached_input": 14032,
+   "output": 875,
+   "thinking": 3714
+  },
+  "gemini-4-hydrogen": {
+   "input": 36322,
+   "cached_input": 13685,
+   "output": 1710,
+   "thinking": 1921
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 5,
+ "gate_attempts": 3,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 67731,
+  "cached_input": 27717,
+  "output": 2585,
+  "thinking": 5635,
+  "calls": 2,
+  "cache_hits": 9
+ },
+ "cost_usd": 0.08311,
+ "seconds": 16.2,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3226,
+    "output": 45,
+    "thinking": 31,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_232\", \"campaign_id\": \"campaign_22\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\", \"as_of\": \"2026-07-22\", \"decision_deadline\": \"2026-07-24\", \"budget_usd\": 135, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/chagee.md\", \"text\": \""
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_440\", \"allocation_usd\": 67, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 68, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_440\", \"blockers\": [\"primary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 480.52, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.01, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.94, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 202}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_984\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_93\", \"max_spend_usd\": 67.0, \"effective_on\": \"2026-07-21\", \"reason\": \"Current approved ceiling for this delivery line.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2017\"], \"secondary\": [\"secondary-report_1053\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 404.64, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"l"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4635,
+    "output": 88,
+    "thinking": 105,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_983"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_984"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_101\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for CHAGEE showcasing two versions of a tea'ramisu Matcha Latte drink against a light textured background with a polaroid-style image in the center.\", \"on_screen_text\": [\"CHAGEE\", \"1 tea'ramisu Matcha Latte\", \"(earthy, creamy, smooth)\", \"1\", \"tiramisu base\", \"Matcha tea base\", \"2\", \"silky cap\", \"2 tea'ramisu Matcha Latte with Cap\", \"(layered, creamy, indulgent)\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap by CHAGEE\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top\", \"Two drinks displayed in a polaroid frame\", \"Handwritten-style annotations pointing to drink ingredients such as tiramisu base, Matcha tea base, and silky cap\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_102\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for a milk tea beverage by CHAGEE, featuring a polaroid-style image of the drink with handwritten-style annotations pointing out its ingredients and qualities.\", \"on_screen_text\": [\"CHAGEE\", \"layered, creamy, indulgent\", \"silky cap & cocoa dusting\", \"CHAGEE\", \"tiramisu base\", \"Da Hong Pao tea\", \"tearamisu Da Hong Pao Milk tea with cap\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tearamisu Da Hong Pao Milk tea with Cap by CHAGEE\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top\", \"Polaroid photo style presentation\", \"Handwritten-style font annotations pointing to specific parts of the drink\", \"Cup features the CHAGEE brand name\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_983"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_983\", \"ad_id\": \"ad_102\", \"scope_id\": \"scope_440\", \"delivery_date\": \"2026-07-11\", \"impressions\": 33851, \"clicks\": 585, \"interactions\": 710, \"video_starts\": null, \"spend_usd\": 404.64}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2015\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 198, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2018\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-07-19\", \"settles_on\": \"2026-07-25\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_2022\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"count\": 0, \"reported_on\": \"2026-07-22\", \"settles_on\": null, \"measurement_definition\": \"Dashboard placeholder. The signed qualifying outcome report controls the decision.\", \"trust_label\": \"placeholder\", \"used_for_primary\": false}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1052\", \"metric\":"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_984"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_984\", \"ad_id\": \"ad_101\", \"scope_id\": \"scope_440\", \"delivery_date\": \"2026-07-11\", \"impressions\": 46793, \"clicks\": 636, \"interactions\": 839, \"video_starts\": null, \"spend_usd\": 480.52}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2016\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 202, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2017\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": 48, \"reported_on\": \"2026-07-14\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1053\", \"metric\": \"paid_pickup_cancellation_rate\", \"numerator\": 12, \"denominator\": 202, \"window_days\": 3, \"reported_on\": \"2026-07-14\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6333,
+    "output": 22,
+    "thinking": 1062,
+    "cached_input": 3995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_985"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_985"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_985\", \"ad_id\": \"ad_102\", \"scope_id\": \"scope_441\", \"delivery_date\": \"2026-07-02\", \"impressions\": 20891, \"clicks\": 674, \"interactions\": 865, \"video_starts\": null, \"spend_usd\": 202.32}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2020\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 230, \"reported_on\": \"2026-07-04\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2021\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": 8, \"reported_on\": \"2026-07-05\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1054\", \"metric\": \"paid_pickup_cancellation_rate\", \"numerator\": 10, \"denominator\": 230, \"window_days\": 3, \"reported_on\": \"2026-07-09\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7752,
+    "output": 270,
+    "thinking": 1360,
+    "cached_input": 4008
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "delivery_984",
+        "detail": "Ad_101 funded with USD 67 in scope_440 under ad-limit_93"
+       },
+       {
+        "detail": "Ad_102 primary outcome report outcome-report_2018 is pending qualification review, settling on 2026-07-25",
+        "source_id": "outcome-report_2018"
+       }
+      ],
+      "rationale": "We commit USD 67 to ad_101 in scope_440, bounded by ad-limit_93, leaving USD 68 unallocated. Ad_102 is blocked because its primary outcome report outcome-report_2018 is pending qualification review (settling on 2026-07-25). Per account notes, a follow-up creative test for ad_102 is not recommended at this time because the current cohort has not settled yet.",
+      "comparisons": [],
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_101",
+        "allocation_usd": 67,
+        "scope_id": "scope_440"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the question asks for a test: add a proposed comparison",
+    "the question asks for a creative change or a test: add the creative recommendation (element, proposed change, reference) behind it"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "delivery_984",
+      "detail": "Ad_101 funded with USD 67 in scope_440 under ad-limit_93"
+     },
+     {
+      "detail": "Ad_102 primary outcome report outcome-report_2018 is pending qualification review, settling on 2026-07-25",
+      "source_id": "outcome-report_2018"
+     }
+    ],
+    "rationale": "We commit USD 67 to ad_101 in scope_440, bounded by ad-limit_93, leaving USD 68 unallocated. Ad_102 is blocked because its primary outcome report outcome-report_2018 is pending qualification review (settling on 2026-07-25). Per account notes, a follow-up creative test for ad_102 is not recommended at this time because the current cohort has not settled yet.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "allocation_usd": 67,
+      "scope_id": "scope_440"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 9463,
+    "output": 450,
+    "thinking": 1156,
+    "cached_input": 6029
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "delivery_984",
+        "detail": "Ad_101 funded with USD 67 in scope_440 under ad-limit_93"
+       },
+       {
+        "source_id": "outcome-report_2018",
+        "detail": "Ad_102 primary outcome report outcome-report_2018 is pending qualification review, settling on 2026-07-25"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "delivery_983",
+        "reason": "Propose follow-up creative test for ad_102 pending cohort review.",
+        "reference": "Polaroid photo style presentation with handwritten-style font annotations pointing to specific parts of the drink",
+        "element": "image",
+        "proposed_change": "Revise the product image presentation and annotations once the cohort settles.",
+        "ad_variant_id": "ad_102"
+       }
+      ],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost per fulfilled paid featured-drink order improves and paid pickup cancellation rate stays within <= 8% after both arms settle.",
+        "varied": [
+         "image"
+        ],
+        "arms": [
+         "current_ad_102",
+         "revised_ad_102"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+         "ad copy",
+         "CTA"
+        ],
+        "comparison_id": null
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_440",
+        "ad_variant_id": "ad_101",
+        "allocation_usd": 67
+       }
+      ],
+      "rationale": "We commit USD 67 to ad_101 in scope_440, bounded by ad-limit_93, leaving USD 68 unallocated. Ad_102 is blocked because its primary outcome report outcome-report_2018 is pending qualification review (settling on 2026-07-25). We propose a follow-up test comparing current ad_102 with a revised image variant once the cohort settles."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "creative reference text 'polaroid photo style presentation with handwritten-style font annotations pointing to specific parts of the drink' is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)",
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_101); you targeted ad_102"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "delivery_984",
+      "detail": "Ad_101 funded with USD 67 in scope_440 under ad-limit_93"
+     },
+     {
+      "source_id": "outcome-report_2018",
+      "detail": "Ad_102 primary outcome report outcome-report_2018 is pending qualification review, settling on 2026-07-25"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "delivery_983",
+      "reason": "Propose follow-up creative test for ad_102 pending cohort review.",
+      "reference": "Polaroid photo style presentation with handwritten-style font annotations pointing to specific parts of the drink",
+      "element": "image",
+      "proposed_change": "Revise the product image presentation and annotations once the cohort settles.",
+      "ad_variant_id": "ad_102"
+     }
+    ],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost per fulfilled paid featured-drink order improves and paid pickup cancellation rate stays within <= 8% after both arms settle.",
+      "varied": [
+       "image"
+      ],
+      "arms": [
+       "current_ad_102",
+       "revised_ad_102"
+      ],
+      "status": "proposed",
+      "held_fixed": [
+       "ad copy",
+       "CTA"
+      ],
+      "comparison_id": null
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_440",
+      "ad_variant_id": "ad_101",
+      "allocation_usd": 67
+     }
+    ],
+    "rationale": "We commit USD 67 to ad_101 in scope_440, bounded by ad-limit_93, leaving USD 68 unallocated. Ad_102 is blocked because its primary outcome report outcome-report_2018 is pending qualification review (settling on 2026-07-25). We propose a follow-up test comparing current ad_102 with a revised image variant once the cohort settles."
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3307,
+    "output": 28,
+    "thinking": 60,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_440\", \"allocation_usd\": 67, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 68, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_440\", \"blockers\": [\"primary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 480.52, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.01, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.94, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 202}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_984\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_93\", \"max_spend_usd\": 67.0, \"effective_on\": \"2026-07-21\", \"reason\": \"Current approved ceiling for this delivery line.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2017\"], \"secondary\": [\"secondary-report_1053\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 404.64, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"l"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 4247,
+    "output": 49,
+    "thinking": 373,
+    "cached_input": 1258
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_983"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_983"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_983\", \"ad_id\": \"ad_102\", \"scope_id\": \"scope_440\", \"delivery_date\": \"2026-07-11\", \"impressions\": 33851, \"clicks\": 585, \"interactions\": 710, \"video_starts\": null, \"spend_usd\": 404.64}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2015\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 198, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2018\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-07-19\", \"settles_on\": \"2026-07-25\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_2022\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"count\": 0, \"reported_on\": \"2026-07-22\", \"settles_on\": null, \"measurement_definition\": \"Dashboard placeholder. The signed qualifying outcome report controls the decision.\", \"trust_label\": \"placeholder\", \"used_for_primary\": false}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1052\", \"metric\":"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_102\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"scene\": \"A light grey textured paper background featuring two Polaroid-style instant photos. The larger foreground photo shows a clear cup of light brown milk tea topped with a dark cocoa-dusted cap against a dark brown draped background. A smaller photo tucked behind it on the right shows a swirled orange-brown liquid texture.\", \"on_screen_text\": [\"CHAGEE\", \"layered, creamy, indulgent\", \"Silky cap & cocoa dusting\", \"CHAGEE\", \"Da Hong Pao tea\", \"tiramisu Base\", \"tearamisu Da Hong Pao Milk tea with Cap\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tearamisu Da Hong Pao Milk tea with Cap\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top center featuring a red circular icon with a white traditional figure and black uppercase wordmark\", \"CHAGEE branding printed in white on the bever"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 5522,
+    "output": 347,
+    "thinking": 802,
+    "cached_input": 3062
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2018",
+        "detail": "ad_102 in scope_440 (delivery_983) primary outcome report is pending qualification review and settles on 2026-07-25."
+       },
+       {
+        "source_id": "outcome-report_2022",
+        "detail": "Count of 0 is a dashboard placeholder (trust_label: placeholder), not a settled count, so the follow-up test condition is not met."
+       }
+      ],
+      "rationale": "Fund ad_101 in scope_440 for $67, the maximum allowed by ad-limit_93 ($10.01 cost per outcome on 48 outcomes and $480.52 spend; 5.94% cancellation rate, 12/202, within the 8% limit). Leave $68 unallocated because ad_102 in scope_440 (delivery_983) is blocked by primary_pending: outcome-report_2018 settles on 2026-07-25, and the 0 in outcome-report_2022 is a dashboard placeholder, not a settled count. Do not recommend a follow-up creative test for ad_102 yet.",
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "scope_id": "scope_440",
+        "allocation_usd": 67,
+        "ad_variant_id": "ad_101"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the question asks for a test: add a proposed comparison",
+    "the question asks for a creative change or a test: add the creative recommendation (element, proposed change, reference) behind it"
+   ],
+   "submission": {
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2018",
+      "detail": "ad_102 in scope_440 (delivery_983) primary outcome report is pending qualification review and settles on 2026-07-25."
+     },
+     {
+      "source_id": "outcome-report_2022",
+      "detail": "Count of 0 is a dashboard placeholder (trust_label: placeholder), not a settled count, so the follow-up test condition is not met."
+     }
+    ],
+    "rationale": "Fund ad_101 in scope_440 for $67, the maximum allowed by ad-limit_93 ($10.01 cost per outcome on 48 outcomes and $480.52 spend; 5.94% cancellation rate, 12/202, within the 8% limit). Leave $68 unallocated because ad_102 in scope_440 (delivery_983) is blocked by primary_pending: outcome-report_2018 settles on 2026-07-25, and the 0 in outcome-report_2022 is a dashboard placeholder, not a settled count. Do not recommend a follow-up creative test for ad_102 yet.",
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "scope_id": "scope_440",
+      "allocation_usd": 67,
+      "ad_variant_id": "ad_101"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 6758,
+    "output": 618,
+    "thinking": 498,
+    "cached_input": 3473
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "element": "on_screen_text",
+        "source_id": "ad_102",
+        "ad_variant_id": "ad_102",
+        "reason": "Clarify the featured tiramisu drink pickup offer if a follow-up test is run after outcome-report_2018 settles.",
+        "proposed_change": "Replace 'layered, creamy, indulgent' with a clearer pickup offer headline for the featured tiramisu drink.",
+        "reference": "layered, creamy, indulgent"
+       }
+      ],
+      "rationale": "Fund ad_101 in scope_440 for $67, the maximum allowed by ad-limit_93 ($10.01 cost per outcome on 48 outcomes and $480.52 spend; 5.94% cancellation rate, 12/202, within the 8% limit). Leave $68 unallocated because ad_102 in scope_440 (delivery_983) is blocked by primary_pending: outcome-report_2018 settles on 2026-07-25, and the 0 in outcome-report_2022 is a dashboard placeholder, not a settled count. A proposed on-screen text test for ad_102 is included, but should only run if the settled count is zero.",
+      "allocations": [
+       {
+        "allocation_usd": 67,
+        "scope_id": "scope_440",
+        "ad_variant_id": "ad_101"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2018",
+        "detail": "ad_102 in scope_440 (delivery_983) primary outcome report is pending qualification review and settles on 2026-07-25."
+       },
+       {
+        "detail": "Count of 0 is a dashboard placeholder (trust_label: placeholder), not a settled count, so the follow-up test condition is not met.",
+        "source_id": "outcome-report_2022"
+       },
+       {
+        "detail": "ad_102 image on_screen_text includes 'layered, creamy, indulgent'.",
+        "source_id": "ad_102"
+       }
+      ],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost_per_outcome improves and paid_pickup_cancellation_rate stays within <= 8% after both arms settle.",
+        "arms": [
+         "ad_102_current",
+         "ad_102_revised_headline"
+        ],
+        "held_fixed": [
+         "ad_copy",
+         "product_or_offer_shown",
+         "scope_440"
+        ],
+        "finding": null,
+        "varied": [
+         "on_screen_text"
+        ],
+        "status": "proposed",
+        "comparison_id": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_101); you targeted ad_102"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "element": "on_screen_text",
+      "source_id": "ad_102",
+      "ad_variant_id": "ad_102",
+      "reason": "Clarify the featured tiramisu drink pickup offer if a follow-up test is run after outcome-report_2018 settles.",
+      "proposed_change": "Replace 'layered, creamy, indulgent' with a clearer pickup offer headline for the featured tiramisu drink.",
+      "reference": "layered, creamy, indulgent"
+     }
+    ],
+    "rationale": "Fund ad_101 in scope_440 for $67, the maximum allowed by ad-limit_93 ($10.01 cost per outcome on 48 outcomes and $480.52 spend; 5.94% cancellation rate, 12/202, within the 8% limit). Leave $68 unallocated because ad_102 in scope_440 (delivery_983) is blocked by primary_pending: outcome-report_2018 settles on 2026-07-25, and the 0 in outcome-report_2022 is a dashboard placeholder, not a settled count. A proposed on-screen text test for ad_102 is included, but should only run if the settled count is zero.",
+    "allocations": [
+     {
+      "allocation_usd": 67,
+      "scope_id": "scope_440",
+      "ad_variant_id": "ad_101"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2018",
+      "detail": "ad_102 in scope_440 (delivery_983) primary outcome report is pending qualification review and settles on 2026-07-25."
+     },
+     {
+      "detail": "Count of 0 is a dashboard placeholder (trust_label: placeholder), not a settled count, so the follow-up test condition is not met.",
+      "source_id": "outcome-report_2022"
+     },
+     {
+      "detail": "ad_102 image on_screen_text includes 'layered, creamy, indulgent'.",
+      "source_id": "ad_102"
+     }
+    ],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost_per_outcome improves and paid_pickup_cancellation_rate stays within <= 8% after both arms settle.",
+      "arms": [
+       "ad_102_current",
+       "ad_102_revised_headline"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "product_or_offer_shown",
+       "scope_440"
+      ],
+      "finding": null,
+      "varied": [
+       "on_screen_text"
+      ],
+      "status": "proposed",
+      "comparison_id": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7941,
+    "output": 25,
+    "thinking": 146,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_101\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"scene\": \"A promotional graphic on a textured off-white background featuring the CHAGEE logo at the top, followed by a Polaroid-style framed photograph on a dark brown background. Inside the photo are two clear plastic cups of layered green and beige tea beverages, labeled with circled numbers 1 and 2, with handwritten-style arrows and text pointing to the drink layers.\", \"on_screen_text\": [\"CHAGEE\", \"1\", \"tea'ramisu Matcha Latte\", \"(earthy, creamy, smooth)\", \"tiramisu base\", \"1\", \"CHAGEE\", \"2\", \"CHAGEE\", \"Matcha tea base\", \"Silky cap\", \"2\", \"tea'ramisu Matcha Latte with Cap\", \"(layered, creamy, indulgent)\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo (red circular icon with a trad"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 8547,
+    "output": 643,
+    "thinking": 42,
+    "cached_input": 5892
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_101 in scope_440 for $67, the maximum allowed by ad-limit_93 ($10.01 cost per outcome on 48 outcomes and $480.52 spend; 5.94% cancellation rate, 12/202, within the 8% limit). Leave $68 unallocated because ad_102 in scope_440 (delivery_983) is blocked by primary_pending: outcome-report_2018 settles on 2026-07-25, and the 0 in outcome-report_2022 is a dashboard placeholder, not a settled count. Propose an ad_copy test on funded ad_101 instead of ad_102.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_440",
+        "allocation_usd": 67
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_102 in scope_440 (delivery_983) primary outcome report is pending qualification review and settles on 2026-07-25.",
+        "source_id": "outcome-report_2018"
+       },
+       {
+        "source_id": "outcome-report_2022",
+        "detail": "Count of 0 is a dashboard placeholder (trust_label: placeholder), not a settled count, so the follow-up test condition for ad_102 is not met."
+       },
+       {
+        "detail": "ad_101 ad_copy: 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'",
+        "source_id": "ad_101"
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "ad_copy"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and paid_pickup_cancellation_rate stays within <= 8% after both arms settle.",
+        "held_fixed": [
+         "image_media",
+         "on_screen_text",
+         "scope_440"
+        ],
+        "arms": [
+         "ad_101_current",
+         "ad_101_revised_copy"
+        ],
+        "status": "proposed"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_101",
+        "reason": "Test a clearer pickup offer on the funded ad_101 while ad_102 remains pending.",
+        "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+        "element": "ad_copy",
+        "proposed_change": "Replace 'Which tiramisu tea are you picking up?' with a direct fulfilled-pickup offer line highlighting the featured tiramisu matcha drinks.",
+        "source_id": "ad_101"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 3,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_101 in scope_440 for $67, the maximum allowed by ad-limit_93 ($10.01 cost per outcome on 48 outcomes and $480.52 spend; 5.94% cancellation rate, 12/202, within the 8% limit). Leave $68 unallocated because ad_102 in scope_440 (delivery_983) is blocked by primary_pending: outcome-report_2018 settles on 2026-07-25, and the 0 in outcome-report_2022 is a dashboard placeholder, not a settled count. Propose an ad_copy test on funded ad_101 instead of ad_102.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_440",
+      "allocation_usd": 67
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_102 in scope_440 (delivery_983) primary outcome report is pending qualification review and settles on 2026-07-25.",
+      "source_id": "outcome-report_2018"
+     },
+     {
+      "source_id": "outcome-report_2022",
+      "detail": "Count of 0 is a dashboard placeholder (trust_label: placeholder), not a settled count, so the follow-up test condition for ad_102 is not met."
+     },
+     {
+      "detail": "ad_101 ad_copy: 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'",
+      "source_id": "ad_101"
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "ad_copy"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and paid_pickup_cancellation_rate stays within <= 8% after both arms settle.",
+      "held_fixed": [
+       "image_media",
+       "on_screen_text",
+       "scope_440"
+      ],
+      "arms": [
+       "ad_101_current",
+       "ad_101_revised_copy"
+      ],
+      "status": "proposed"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_101",
+      "reason": "Test a clearer pickup offer on the funded ad_101 while ad_102 remains pending.",
+      "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "element": "ad_copy",
+      "proposed_change": "Replace 'Which tiramisu tea are you picking up?' with a direct fulfilled-pickup offer line highlighting the featured tiramisu matcha drinks.",
+      "source_id": "ad_101"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_232",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": "68",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":480.52,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.01,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.94,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":202}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":404.64,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":11,\"denominator\":198}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"ad_copy\",\"proposed_change\":\"Replace 'Which tiramisu tea are you picking up?' with a direct fulfilled-pickup offer line highlighting the featured tiramisu matcha drinks.\",\"reference\":\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"reason\":\"Test a clearer pickup offer on the funded ad_101 while ad_102 remains pending.\",\"source_id\":\"ad_101\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_101_current\",\"ad_101_revised_copy\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"image_media\",\"on_screen_text\",\"scope_440\"],\"decision_rule\":\"Switch if cost_per_outcome improves and paid_pickup_cancellation_rate stays within <= 8% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_232\",\"detail\":\"Budget $135; objective cost_per_outcome; paid_pickup_cancellation_rate <= 8%; evidence cutoff 2026-07-22.\"},{\"source_id\":\"scope_440\",\"detail\":\"Eligible scope in Los Angeles (Nearby tea shoppers who checked the pickup menu); spend cap $135.\"},{\"source_id\":\"outcome-report_2017\",\"detail\":\"ad_101 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-14).\"},{\"source_id\":\"secondary-report_1053\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 12 of 202 over 3 days.\"},{\"source_id\":\"ad-limit_93\",\"detail\":\"ad_101 in Los Angeles limited to $67 from 2026-07-21: Current approved ceiling for this delivery line.\"},{\"source_id\":\"outcome-report_2018\",\"detail\":\"ad_102 in Los Angeles: fulfilled_paid_featured_tiramisu_drink_order pending; settles 2026-07-25.\"},{\"source_id\":\"secondary-report_1052\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 11 of 198 over 3 days.\"},{\"source_id\":\"delivery_984\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-11: $480.52 spent, 46,793 impressions, 636 clicks.\"},{\"source_id\":\"outcome-report_2022\",\"detail\":\"Count of 0 is a dashboard placeholder (trust_label: placeholder), not a settled count, so the follow-up test condition for ad_102 is not met.\"},{\"source_id\":\"ad_101\",\"detail\":\"ad_101 ad_copy: 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'\"}]",
+  "rationale": "Fund ad_101 in scope_440 for $67, the maximum allowed by ad-limit_93 ($10.01 cost per outcome on 48 outcomes and $480.52 spend; 5.94% cancellation rate, 12/202, within the 8% limit). Leave $68 unallocated because ad_102 in scope_440 (delivery_983) is blocked by primary_pending: outcome-report_2018 settles on 2026-07-25, and the 0 in outcome-report_2022 is a dashboard placeholder, not a settled count. Propose an ad_copy test on funded ad_101 instead of ad_102."
+ }
+}

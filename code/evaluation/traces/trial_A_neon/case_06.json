@@ -1,0 +1,225 @@
+{
+ "case_id": "case_06",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "default",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 17966,
+  "cached_input": 7987,
+  "output": 536,
+  "thinking": 660,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.02454,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3139,
+    "output": 28,
+    "thinking": 22,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_27\", \"scope_id\": \"scope_02\", \"allocation_usd\": 74, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_27\", \"scope_id\": \"scope_104\", \"allocation_usd\": 86, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_02\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_02\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_26\", \"scope_id\": \"scope_02\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_104\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_104\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_26\", \"scope_id\": \"scope_104\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_02\"}, \"spend_usd\": 56, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.8, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"guide_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 20.0, \"status\": \"confirmed\", \"limit\": 7.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 5, \"denominator\": 25}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_85\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_170\"], \"secondary\": [\"secondary-report_94\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_02\"}, \"spend_usd\": 63, \"qualifying_outcomes\": 14, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.5, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"guide_delivery_failure_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 7.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 15}, \"eligible_scope\": true, \"fundable\": false, \"blocke"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 6896,
+    "output": 78,
+    "thinking": 280,
+    "cached_input": 3140
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_86"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_94"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "b": 37,
+      "a": 105,
+      "op": "cost_per_outcome"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_86"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_86\", \"ad_id\": \"ad_27\", \"scope_id\": \"scope_02\", \"delivery_date\": \"2026-01-22\", \"impressions\": 4540, \"clicks\": 58, \"interactions\": 71, \"video_starts\": null, \"spend_usd\": 51.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_171\", \"event\": \"guide_form_submitted\", \"stage\": \"funnel\", \"count\": 30, \"reported_on\": \"2026-01-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_172\", \"event\": \"unique_confirmed_intended_guide_download\", \"stage\": \"outcome\", \"count\": 18, \"reported_on\": \"2026-01-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_95\", \"metric\": \"guide_delivery_failure_rate\", \"numerator\": 1, \"denominator\": 19, \"window_days\": 3, \"reported_on\": \"2026-01-30\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_94"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_94\", \"ad_id\": \"ad_27\", \"scope_id\": \"scope_104\", \"delivery_date\": \"2026-01-24\", \"impressions\": 9025, \"clicks\": 136, \"interactions\": 143, \"video_starts\": null, \"spend_usd\": 54.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_187\", \"event\": \"guide_form_submitted\", \"stage\": \"funnel\", \"count\": 51, \"reported_on\": \"2026-01-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_188\", \"event\": \"unique_confirmed_intended_guide_download\", \"stage\": \"outcome\", \"count\": 19, \"reported_on\": \"2026-01-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_104\", \"metric\": \"guide_delivery_failure_rate\", \"numerator\": 1, \"denominator\": 20, \"window_days\": 3, \"reported_on\": \"2026-02-01\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 37,
+    "a": 105,
+    "op": "cost_per_outcome"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 2.84, \"exact\": \"105/37\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 7931,
+    "output": 430,
+    "thinking": 358,
+    "cached_input": 4847
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_27",
+        "allocation_usd": 74,
+        "scope_id": "scope_02"
+       },
+       {
+        "ad_variant_id": "ad_27",
+        "allocation_usd": 86,
+        "scope_id": "scope_104"
+       }
+      ],
+      "rationale": "Fund ad_27 in scope_02 ($74, scope cap) and scope_104 ($86, remaining budget), leaving $0 unallocated. Across delivery_86 and delivery_94, ad_27 achieved a pooled $2.84 cost per confirmed download ($105 / 37), compared with 81 form submissions, while meeting the <=7% failure-rate limit (5.26% and 5.0%). Alternatives were blocked: in scope_02, ad_24 (20%) and ad_26 (7.14%) failed the limit and ad_25 was pending; in scope_104, ad_25 (7.69%) and ad_26 (20%) failed and ad_24 was pending.",
+      "evidence_refs": [
+       {
+        "source_id": "delivery_86",
+        "detail": "delivery_86 (scope_02): $51 spend, 18 confirmed downloads (outcome-report_172) vs 30 form submissions (outcome-report_171), 5.26% failure rate (1/19, secondary-report_95)."
+       },
+       {
+        "detail": "delivery_94 (scope_104): $54 spend, 19 confirmed downloads (outcome-report_188) vs 51 form submissions (outcome-report_187), 5.0% failure rate (1/20, secondary-report_104).",
+        "source_id": "delivery_94"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_27",
+      "allocation_usd": 74,
+      "scope_id": "scope_02"
+     },
+     {
+      "ad_variant_id": "ad_27",
+      "allocation_usd": 86,
+      "scope_id": "scope_104"
+     }
+    ],
+    "rationale": "Fund ad_27 in scope_02 ($74, scope cap) and scope_104 ($86, remaining budget), leaving $0 unallocated. Across delivery_86 and delivery_94, ad_27 achieved a pooled $2.84 cost per confirmed download ($105 / 37), compared with 81 form submissions, while meeting the <=7% failure-rate limit (5.26% and 5.0%). Alternatives were blocked: in scope_02, ad_24 (20%) and ad_26 (7.14%) failed the limit and ad_25 was pending; in scope_104, ad_25 (7.69%) and ad_26 (20%) failed and ad_24 was pending.",
+    "evidence_refs": [
+     {
+      "source_id": "delivery_86",
+      "detail": "delivery_86 (scope_02): $51 spend, 18 confirmed downloads (outcome-report_172) vs 30 form submissions (outcome-report_171), 5.26% failure rate (1/19, secondary-report_95)."
+     },
+     {
+      "detail": "delivery_94 (scope_104): $54 spend, 19 confirmed downloads (outcome-report_188) vs 51 form submissions (outcome-report_187), 5.0% failure rate (1/20, secondary-report_104).",
+      "source_id": "delivery_94"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_06",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_02\"},\"allocation_usd\":74},{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_104\"},\"allocation_usd\":86}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_02\"},\"spend_usd\":56,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":25}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_02\"},\"spend_usd\":63,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":15}},{\"ad_variant_id\":\"ad_26\",\"scope\":{\"scope_id\":\"scope_02\"},\"spend_usd\":76,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":14}},{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_02\"},\"spend_usd\":51,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":19}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_104\"},\"spend_usd\":71,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":16}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_104\"},\"spend_usd\":69,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":13}},{\"ad_variant_id\":\"ad_26\",\"scope\":{\"scope_id\":\"scope_104\"},\"spend_usd\":52,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":25}},{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_104\"},\"spend_usd\":54,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":20}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_06\",\"detail\":\"Budget $160; objective cost_per_outcome; guide_delivery_failure_rate <= 7%; evidence cutoff 2026-02-04.\"},{\"source_id\":\"scope_02\",\"detail\":\"Eligible scope in United States (platform engineering leads); spend cap $74.\"},{\"source_id\":\"scope_104\",\"detail\":\"Eligible scope in Canada (platform engineering leads); spend cap $95.\"},{\"source_id\":\"outcome-report_170\",\"detail\":\"ad_24 in United States: 20 unique_confirmed_intended_guide_download (reported 2026-01-27).\"},{\"source_id\":\"secondary-report_94\",\"detail\":\"ad_24 in United States: guide_delivery_failure_rate 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_174\",\"detail\":\"ad_25 in United States: 14 unique_confirmed_intended_guide_download (reported 2026-01-27).\"},{\"source_id\":\"secondary-report_96\",\"detail\":\"ad_25 in United States: guide_delivery_failure_rate pending; settles 2026-02-05.\"},{\"source_id\":\"outcome-report_176\",\"detail\":\"ad_26 in United States: 13 unique_confirmed_intended_guide_download (reported 2026-01-27).\"},{\"source_id\":\"secondary-report_98\",\"detail\":\"ad_26 in United States: guide_delivery_failure_rate 1 of 14 over 3 days.\"},{\"source_id\":\"outcome-report_172\",\"detail\":\"ad_27 in United States: 18 unique_confirmed_intended_guide_download (reported 2026-01-25).\"},{\"source_id\":\"secondary-report_95\",\"detail\":\"ad_27 in United States: guide_delivery_failure_rate 1 of 19 over 3 days.\"},{\"source_id\":\"outcome-report_190\",\"detail\":\"ad_24 in Canada: 15 unique_confirmed_intended_guide_download (reported 2026-01-25).\"},{\"source_id\":\"secondary-report_105\",\"detail\":\"ad_24 in Canada: guide_delivery_failure_rate pending; settles 2026-02-05.\"},{\"source_id\":\"outcome-report_192\",\"detail\":\"ad_25 in Canada: 12 unique_confirmed_intended_guide_download (reported 2026-01-25).\"},{\"source_id\":\"secondary-report_107\",\"detail\":\"ad_25 in Canada: guide_delivery_failure_rate 1 of 13 over 3 days.\"},{\"source_id\":\"outcome-report_186\",\"detail\":\"ad_26 in Canada: 20 unique_confirmed_intended_guide_download (reported 2026-01-26).\"},{\"source_id\":\"secondary-report_103\",\"detail\":\"ad_26 in Canada: guide_delivery_failure_rate 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_188\",\"detail\":\"ad_27 in Canada: 19 unique_confirmed_intended_guide_download (reported 2026-01-27).\"},{\"source_id\":\"secondary-report_104\",\"detail\":\"ad_27 in Canada: guide_delivery_failure_rate 1 of 20 over 3 days.\"},{\"source_id\":\"delivery_86\",\"detail\":\"ad_27 ran in United States on 2026-01-22: $51 spent, 4,540 impressions, 58 clicks.\"},{\"source_id\":\"delivery_94\",\"detail\":\"ad_27 ran in Canada on 2026-01-24: $54 spent, 9,025 impressions, 136 clicks.\"}]",
+  "rationale": "Fund ad_27 in scope_02 ($74, scope cap) and scope_104 ($86, remaining budget), leaving $0 unallocated. Across delivery_86 and delivery_94, ad_27 achieved a pooled $2.84 cost per confirmed download ($105 / 37), compared with 81 form submissions, while meeting the <=7% failure-rate limit (5.26% and 5.0%). Alternatives were blocked: in scope_02, ad_24 (20%) and ad_26 (7.14%) failed the limit and ad_25 was pending; in scope_104, ad_25 (7.69%) and ad_26 (20%) failed and ad_24 was pending."
+ }
+}

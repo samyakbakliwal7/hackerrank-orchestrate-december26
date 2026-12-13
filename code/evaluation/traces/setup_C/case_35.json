@@ -1,0 +1,225 @@
+{
+ "case_id": "case_35",
+ "setup": "C",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 10677,
+  "cached_input": 0,
+  "output": 508,
+  "thinking": 0,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00447,
+ "seconds": 2.4,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3051,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_126\", \"allocation_usd\": 50, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 20, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_126\", \"blockers\": [\"ad_limit_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_126\"}, \"spend_usd\": 45, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 2, \"denominator\": 20}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"ad_limit_zero\"], \"delivery_ids\": [\"delivery_521\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_07\", \"max_spend_usd\": 0.0, \"effective_on\": \"2026-04-15\", \"reason\": \"The dealer on this route has no remaining eligible appointments.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1042\"], \"secondary\": [\"secondary-report_582\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_126\"}, \"spend_usd\": 60, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3758,
+    "output": 56,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "cost_per_outcome",
+      "a": 45,
+      "b": 15
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "cost_per_outcome",
+      "a": 60,
+      "b": 12
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "cost_per_outcome",
+    "a": 45,
+    "b": 15
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 3.0, \"exact\": \"3\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "cost_per_outcome",
+    "a": 60,
+    "b": 12
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 5.0, \"exact\": \"5\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3868,
+    "output": 429,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1042",
+        "detail": "Ad ad_75 has historical spend 45 USD and 15 qualifying outcomes, cost per outcome is 3 USD (source outcome-report_1042)."
+       },
+       {
+        "source_id": "outcome-report_1044",
+        "detail": "Ad ad_76 has historical spend 60 USD and 12 qualifying outcomes, cost per outcome is 5 USD (source outcome-report_1044)."
+       },
+       {
+        "detail": "Ad ad_75 has limit zero due to no remaining eligible appointments (source ad-limit_07).",
+        "source_id": "ad-limit_07"
+       },
+       {
+        "detail": "Ad ad_76 has max spend 50 USD (source ad-limit_08).",
+        "source_id": "ad-limit_08"
+       }
+      ],
+      "creative_recommendations": [],
+      "rationale": "Funded ad_76 with 50 USD on scope_126 up to its limit of 50 USD, leaving 20 USD unallocated because ad_75 has a limit of zero (ad-limit_07). The cheaper route (ad_75) had a cost per attended drive of 3 USD (spend 45 USD, outcomes 15, source outcome-report_1042), whereas the more expensive route (ad_76) had a cost per attended drive of 5 USD (spend 60 USD, outcomes 12, source outcome-report_1044). We would ask the dealer on the cheaper route (ad_75) to reopen appointments to absorb the unused money due to its lower historical cost per outcome.",
+      "allocations": [
+       {
+        "scope_id": "scope_126",
+        "allocation_usd": 50,
+        "ad_variant_id": "ad_76"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1042",
+      "detail": "Ad ad_75 has historical spend 45 USD and 15 qualifying outcomes, cost per outcome is 3 USD (source outcome-report_1042)."
+     },
+     {
+      "source_id": "outcome-report_1044",
+      "detail": "Ad ad_76 has historical spend 60 USD and 12 qualifying outcomes, cost per outcome is 5 USD (source outcome-report_1044)."
+     },
+     {
+      "detail": "Ad ad_75 has limit zero due to no remaining eligible appointments (source ad-limit_07).",
+      "source_id": "ad-limit_07"
+     },
+     {
+      "detail": "Ad ad_76 has max spend 50 USD (source ad-limit_08).",
+      "source_id": "ad-limit_08"
+     }
+    ],
+    "creative_recommendations": [],
+    "rationale": "Funded ad_76 with 50 USD on scope_126 up to its limit of 50 USD, leaving 20 USD unallocated because ad_75 has a limit of zero (ad-limit_07). The cheaper route (ad_75) had a cost per attended drive of 3 USD (spend 45 USD, outcomes 15, source outcome-report_1042), whereas the more expensive route (ad_76) had a cost per attended drive of 5 USD (spend 60 USD, outcomes 12, source outcome-report_1044). We would ask the dealer on the cheaper route (ad_75) to reopen appointments to absorb the unused money due to its lower historical cost per outcome.",
+    "allocations": [
+     {
+      "scope_id": "scope_126",
+      "allocation_usd": 50,
+      "ad_variant_id": "ad_76"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_35",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_126\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": "20",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_126\"},\"spend_usd\":45,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":2,\"denominator\":20}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_126\"},\"spend_usd\":60,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":2,\"denominator\":20}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_35\",\"detail\":\"Budget $70; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-15.\"},{\"source_id\":\"scope_126\",\"detail\":\"Eligible scope in West Midlands (eligible owner-operators and small fleets); spend cap $70.\"},{\"source_id\":\"outcome-report_1042\",\"detail\":\"ad_75 in West Midlands: 15 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-13).\"},{\"source_id\":\"secondary-report_582\",\"detail\":\"ad_75 in West Midlands: dealer_no_show_rate 2 of 20 over 4 days.\"},{\"source_id\":\"ad-limit_07\",\"detail\":\"ad_75 in West Midlands limited to $0 from 2026-04-15: The dealer on this route has no remaining eligible appointments.\"},{\"source_id\":\"outcome-report_1044\",\"detail\":\"ad_76 in West Midlands: 12 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-13).\"},{\"source_id\":\"secondary-report_583\",\"detail\":\"ad_76 in West Midlands: dealer_no_show_rate 2 of 20 over 4 days.\"},{\"source_id\":\"ad-limit_08\",\"detail\":\"ad_76 in West Midlands limited to $50 from 2026-04-15: The dealer can support $50 of additional spend in this window.\"},{\"source_id\":\"delivery_522\",\"detail\":\"ad_76 ran in West Midlands on 2026-04-05: $60 spent, 6,000 impressions, 150 clicks.\"}]",
+  "rationale": "Funded ad_76 with 50 USD on scope_126 up to its limit of 50 USD, leaving 20 USD unallocated because ad_75 has a limit of zero (ad-limit_07). The cheaper route (ad_75) had a cost per attended drive of 3 USD (spend 45 USD, outcomes 15, source outcome-report_1042), whereas the more expensive route (ad_76) had a cost per attended drive of 5 USD (spend 60 USD, outcomes 12, source outcome-report_1044). We would ask the dealer on the cheaper route (ad_75) to reopen appointments to absorb the unused money due to its lower historical cost per outcome."
+ }
+}

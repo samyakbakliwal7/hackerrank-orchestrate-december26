@@ -1,0 +1,352 @@
+{
+ "case_id": "case_640",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 26830,
+   "cached_input": 10010,
+   "output": 847,
+   "thinking": 1644
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 26830,
+  "cached_input": 10010,
+  "output": 847,
+  "thinking": 1644,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01428,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3191,
+    "output": 45,
+    "thinking": 66,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_640\", \"campaign_id\": \"campaign_19\", \"question\": \"Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next budget go, and what can the team credit to the translation? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.\", \"as_of\": \"2026-11-20\", \"decision_deadline\": \"2026-11-23\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_paid_delivered_eligible_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/flipkart.md\", \"text\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Fl"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_189\", \"scope_id\": \"scope_1458\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_1458\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"spend_usd\": 706.79, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.21, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 9.09, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 660}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2476\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5188\"], \"secondary\": [\"secondary-report_2487\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_189\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"spend_usd\": 706.79, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.61, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 9.09, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 77, \"denominator\": 847}, \"eligible_scope\": true, \"fundable\": t"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_640\", \"arms\": {\"arm_01\": [\"delivery_2476\"], \"arm_02\": [\"delivery_2477\"]}, \"reported_on\": \"2026-10-20\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4609,
+    "output": 26,
+    "thinking": 48,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_640"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_640"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_640\", \"reported_on\": \"2026-10-20\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2476\"], \"pooled\": false, \"ad_id\": \"ad_85\", \"scope_ids\": [\"scope_1458\"], \"assignment_method\": \"Arm A drew its control group at random from “New Flipkart app shoppers checking PIN-code delivery (Telugu preferred)”. Flipkart ran this ad in Hyderabad on 2026-10-11.\", \"changed_element\": \"This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Primary ad copy language from English to Telugu.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Flipkart control ran on Instagram feed in Hyderabad on 2026-10-11.\", \"spend_usd\": 706.79, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.21, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 9.09, \"status\": \"confirmed\", \"numerator\": 60, \"denominator\": 660, \"operator\": \"<=\", \"limit\":"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5668,
+    "output": 22,
+    "thinking": 596,
+    "cached_input": 2000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_189"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_189"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_189\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh logo and wordmark on the left chest of the polo\", \"Plain light background studio shot\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6543,
+    "output": 21,
+    "thinking": 19,
+    "cached_input": 4006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_85"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_85\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh logo and wordmark on the left chest of the polo\", \"Plain light background studio shot\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6819,
+    "output": 733,
+    "thinking": 915,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "Primary ad copy language from English to Telugu"
+        ],
+        "held_fixed": [
+         "audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "destination",
+         "CTA label",
+         "total arm spend"
+        ],
+        "comparison_id": "ab-test_640",
+        "status": "analyzed",
+        "finding": "Arm 01 (English ad_85, delivery_2476) earned 98 qualifying outcomes with $706.79 spend, cost per outcome of $7.21, and first-order delivery failure rate of 9.09% (60 failures / 660 denominator), meeting the <= 10% limit. Arm 02 (Telugu ad_189, delivery_2477) earned 196 qualifying outcomes with $706.79 spend, cost per outcome of $3.61, and first-order delivery failure rate of 9.09% (77 failures / 847 denominator), meeting the <= 10% limit. Arm 02 outperformed Arm 01 by halving the cost per outcome ($3.61 vs $7.21) while maintaining delivery failure rates well within limit. Nothing is pending."
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "ab-test_640",
+        "detail": "Comparison ab-test_640 evaluated ad_85 and ad_189 in scope_1458."
+       },
+       {
+        "detail": "Arm 01 (delivery_2476) spend $706.79, outcomes 98, cost per outcome $7.21.",
+        "source_id": "delivery_2476"
+       },
+       {
+        "source_id": "delivery_2477",
+        "detail": "Arm 02 (delivery_2477) spend $706.79, outcomes 196, cost per outcome $3.61."
+       },
+       {
+        "detail": "Arm 01 secondary delivery failure rate 9.09% (60/660).",
+        "source_id": "secondary-report_2487"
+       },
+       {
+        "detail": "Arm 02 secondary delivery failure rate 9.09% (77/847).",
+        "source_id": "secondary-report_2488"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_189",
+        "scope_id": "scope_1458"
+       }
+      ],
+      "rationale": "The next budget of USD 120 is allocated entirely to ad_189 (Telugu version) in scope_1458. Arm 02 (ad_189) achieved a superior cost per outcome of $3.61 compared to $7.21 for Arm 01 (ad_85), while both met the secondary delivery failure rate limit of <= 10% (9.09%). Alternative ad_85 had no room in budget. The team can credit the translation to Telugu for doubling qualifying outcomes at the same spend."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Primary ad copy language from English to Telugu"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "destination",
+       "CTA label",
+       "total arm spend"
+      ],
+      "comparison_id": "ab-test_640",
+      "status": "analyzed",
+      "finding": "Arm 01 (English ad_85, delivery_2476) earned 98 qualifying outcomes with $706.79 spend, cost per outcome of $7.21, and first-order delivery failure rate of 9.09% (60 failures / 660 denominator), meeting the <= 10% limit. Arm 02 (Telugu ad_189, delivery_2477) earned 196 qualifying outcomes with $706.79 spend, cost per outcome of $3.61, and first-order delivery failure rate of 9.09% (77 failures / 847 denominator), meeting the <= 10% limit. Arm 02 outperformed Arm 01 by halving the cost per outcome ($3.61 vs $7.21) while maintaining delivery failure rates well within limit. Nothing is pending."
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_640",
+      "detail": "Comparison ab-test_640 evaluated ad_85 and ad_189 in scope_1458."
+     },
+     {
+      "detail": "Arm 01 (delivery_2476) spend $706.79, outcomes 98, cost per outcome $7.21.",
+      "source_id": "delivery_2476"
+     },
+     {
+      "source_id": "delivery_2477",
+      "detail": "Arm 02 (delivery_2477) spend $706.79, outcomes 196, cost per outcome $3.61."
+     },
+     {
+      "detail": "Arm 01 secondary delivery failure rate 9.09% (60/660).",
+      "source_id": "secondary-report_2487"
+     },
+     {
+      "detail": "Arm 02 secondary delivery failure rate 9.09% (77/847).",
+      "source_id": "secondary-report_2488"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 120,
+      "ad_variant_id": "ad_189",
+      "scope_id": "scope_1458"
+     }
+    ],
+    "rationale": "The next budget of USD 120 is allocated entirely to ad_189 (Telugu version) in scope_1458. Arm 02 (ad_189) achieved a superior cost per outcome of $3.61 compared to $7.21 for Arm 01 (ad_85), while both met the secondary delivery failure rate limit of <= 10% (9.09%). Alternative ad_85 had no room in budget. The team can credit the translation to Telugu for doubling qualifying outcomes at the same spend."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_640",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_189\",\"scope\":{\"scope_id\":\"scope_1458\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1458\"},\"spend_usd\":706.79,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":660}},{\"ad_variant_id\":\"ad_189\",\"scope\":{\"scope_id\":\"scope_1458\"},\"spend_usd\":706.79,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.61,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":77,\"denominator\":847}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_640\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Primary ad copy language from English to Telugu\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm 01 (English ad_85, delivery_2476) earned 98 qualifying outcomes with $706.79 spend, cost per outcome of $7.21, and first-order delivery failure rate of 9.09% (60 failures / 660 denominator), meeting the <= 10% limit. Arm 02 (Telugu ad_189, delivery_2477) earned 196 qualifying outcomes with $706.79 spend, cost per outcome of $3.61, and first-order delivery failure rate of 9.09% (77 failures / 847 denominator), meeting the <= 10% limit. Arm 02 outperformed Arm 01 by halving the cost per outcome ($3.61 vs $7.21) while maintaining delivery failure rates well within limit. Nothing is pending.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_640\",\"detail\":\"Budget $120; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-20.\"},{\"source_id\":\"scope_1458\",\"detail\":\"Eligible scope in Hyderabad (New Flipkart app shoppers checking PIN-code delivery (Telugu preferred)); spend cap $120.\"},{\"source_id\":\"outcome-report_5188\",\"detail\":\"ad_85 in Hyderabad: 98 first_paid_delivered_eligible_app_order (reported 2026-10-16).\"},{\"source_id\":\"secondary-report_2487\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 60 of 660 over 3 days.\"},{\"source_id\":\"outcome-report_5190\",\"detail\":\"ad_189 in Hyderabad: 196 first_paid_delivered_eligible_app_order (reported 2026-10-16).\"},{\"source_id\":\"secondary-report_2488\",\"detail\":\"ad_189 in Hyderabad: first_order_delivery_failure_rate 77 of 847 over 3 days.\"},{\"source_id\":\"delivery_2477\",\"detail\":\"ad_189 ran in Hyderabad on 2026-10-11: $706.79 spent, 103,647 impressions, 3,734 clicks.\"},{\"source_id\":\"ab-test_640\",\"detail\":\"Comparison ab-test_640 evaluated ad_85 and ad_189 in scope_1458.\"},{\"source_id\":\"delivery_2476\",\"detail\":\"Arm 01 (delivery_2476) spend $706.79, outcomes 98, cost per outcome $7.21.\"}]",
+  "rationale": "The next budget of USD 120 is allocated entirely to ad_189 (Telugu version) in scope_1458. Arm 02 (ad_189) achieved a superior cost per outcome of $3.61 compared to $7.21 for Arm 01 (ad_85), while both met the secondary delivery failure rate limit of <= 10% (9.09%). Alternative ad_85 had no room in budget. The team can credit the translation to Telugu for doubling qualifying outcomes at the same spend."
+ }
+}

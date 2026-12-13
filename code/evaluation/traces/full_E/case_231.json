@@ -1,0 +1,165 @@
+{
+ "case_id": "case_231",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7161,
+   "cached_input": 0,
+   "output": 282,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7161,
+  "cached_input": 0,
+  "output": 282,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00285,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3173,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_438\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_438\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_438\"}, \"spend_usd\": 251.19, \"qualifying_outcomes\": 63, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.99, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 9.0, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 18, \"denominator\": 200}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_980\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2010\"], \"secondary\": [\"secondary-report_1049\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_438\"}, \"spend_usd\": 251.19, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.23, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 6.0, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 200}, \"eligible_scope\": true, \"fundable\":"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3988,
+    "output": 259,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_25",
+        "scope_id": "scope_438"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_25 has a confirmed failed guide delivery rate of 6% which meets the limit of 8% (secondary-report_1050), with cost per outcome of $5.23 (outcome-report_2012) and 48 outcomes (delivery_981).",
+        "source_id": "secondary-report_1050"
+       },
+       {
+        "source_id": "secondary-report_1049",
+        "detail": "ad_24 is blocked because its failed guide delivery rate is 9%, failing the limit of 8% (secondary-report_1049)."
+       }
+      ],
+      "comparisons": [],
+      "rationale": "Ad ad_25 is funded with $140 because its failed guide delivery rate of 6% successfully meets the 8% limit, while alternative ad_24 is blocked for failing the secondary limit with a rate of 9%. There is $0 unallocated budget remaining."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 140,
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_438"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_25 has a confirmed failed guide delivery rate of 6% which meets the limit of 8% (secondary-report_1050), with cost per outcome of $5.23 (outcome-report_2012) and 48 outcomes (delivery_981).",
+      "source_id": "secondary-report_1050"
+     },
+     {
+      "source_id": "secondary-report_1049",
+      "detail": "ad_24 is blocked because its failed guide delivery rate is 9%, failing the limit of 8% (secondary-report_1049)."
+     }
+    ],
+    "comparisons": [],
+    "rationale": "Ad ad_25 is funded with $140 because its failed guide delivery rate of 6% successfully meets the 8% limit, while alternative ad_24 is blocked for failing the secondary limit with a rate of 9%. There is $0 unallocated budget remaining."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_231",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_438\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_438\"},\"spend_usd\":251.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":9.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":18,\"denominator\":200}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_438\"},\"spend_usd\":251.19,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":200}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_231\",\"detail\":\"Budget $140; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-02-22.\"},{\"source_id\":\"scope_438\",\"detail\":\"Eligible scope in United States (API owners who visited the governance guide page); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2010\",\"detail\":\"ad_24 in United States: 63 unique_confirmed_intended_guide_download (reported 2025-09-02).\"},{\"source_id\":\"secondary-report_1049\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 18 of 200 over 3 days.\"},{\"source_id\":\"outcome-report_2012\",\"detail\":\"ad_25 in United States: 48 unique_confirmed_intended_guide_download (reported 2025-09-02).\"},{\"source_id\":\"secondary-report_1050\",\"detail\":\"ad_25 in United States: failed_guide_delivery_rate 12 of 200 over 3 days.\"},{\"source_id\":\"delivery_981\",\"detail\":\"ad_25 ran in United States on 2025-08-30: $251.19 spent, 13,434 impressions, 433 clicks.\"}]",
+  "rationale": "Ad ad_25 is funded with $140 because its failed guide delivery rate of 6% successfully meets the 8% limit, while alternative ad_24 is blocked for failing the secondary limit with a rate of 9%. There is $0 unallocated budget remaining."
+ }
+}

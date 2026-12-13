@@ -1,0 +1,639 @@
+{
+ "case_id": "case_293",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 86117,
+   "cached_input": 54356,
+   "output": 889,
+   "thinking": 3549
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 10,
+ "tool_calls": 10,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 86117,
+  "cached_input": 54356,
+  "output": 889,
+  "thinking": 3549,
+  "calls": 10,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.03693,
+ "seconds": 14.9,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": {
+   "options": [
+    {
+     "name": "Seattle video",
+     "lines": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_291",
+       "spend_usd": 60.0,
+       "projected_outcomes": 12.0,
+       "secondary_numerator": 3.0,
+       "secondary_denominator": 20.0
+      }
+     ]
+    },
+    {
+     "name": "Boston text",
+     "lines": [
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_292",
+       "spend_usd": 60.0,
+       "projected_outcomes": 8.0,
+       "secondary_numerator": 1.0,
+       "secondary_denominator": 20.0
+      }
+     ]
+    },
+    {
+     "name": "Two-market bundle",
+     "lines": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_291",
+       "spend_usd": 42.0,
+       "projected_outcomes": 10.0,
+       "secondary_numerator": 1.0,
+       "secondary_denominator": 12.0
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_292",
+       "spend_usd": 58.0,
+       "projected_outcomes": 7.0,
+       "secondary_numerator": 1.0,
+       "secondary_denominator": 18.0
+      }
+     ]
+    }
+   ],
+   "exclusive_groups": [
+    [
+     "Seattle video",
+     "Two-market bundle"
+    ],
+    [
+     "Boston text",
+     "Two-market bundle"
+    ]
+   ],
+   "limit_applies_to": "combined"
+  },
+  "supporting_quotes": [
+   "The signed media plan offers three fixed booking options.",
+   "Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls.",
+   "Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall.",
+   "Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7.",
+   "The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs.",
+   "The bundle overlaps both standalone buys.",
+   "Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4230,
+    "output": 22,
+    "thinking": 65,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_293\", \"campaign_id\": \"campaign_03\", \"question\": \"Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\", \"as_of\": \"2026"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_291\"}, \"spend_usd\": 105, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 30, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 12.07, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 7, \"denominator\": 58}, \"option_id\": \"ad_12@scope_291\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_758\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1515\"], \"secondary\": [\"secondary-report_827\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_291\"}, \"spend_usd\": 105, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 23, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 50}, \"o"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6243,
+    "output": 21,
+    "thinking": 1208,
+    "cached_input": 4025
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "menu_items": [
+       "Two-market bundle"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "menu_items": [
+     "Two-market bundle"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"menu_items\": [\"Two-market bundle\"], \"verdict\": {\"options\": [\"Two-market bundle\"], \"feasible\": true, \"reason\": \"feasible\", \"meets_limit\": true, \"projected_outcomes\": 17.0, \"spend_usd\": 100.0, \"combined_secondary\": \"2/30\"}, \"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_291\", \"allocation_usd\": 42, \"binding_limit\": \"booking_menu\"}, {\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_292\", \"allocation_usd\": 58, \"binding_limit\": \"booking_menu\"}], \"unallocated_budget_usd\": 20}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7647,
+    "output": 38,
+    "thinking": 42,
+    "cached_input": 4032
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "menu_items": [
+       "Seattle video"
+      ]
+     }
+    },
+    {
+     "name": "fill_budget",
+     "args": {
+      "menu_items": [
+       "Boston text"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "menu_items": [
+     "Seattle video"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"menu_items\": [\"Seattle video\"], \"verdict\": {\"options\": [\"Seattle video\"], \"feasible\": false, \"reason\": \"combined 3/20 misses the secondary limit\", \"meets_limit\": false}, \"allocations\": [], \"unallocated_budget_usd\": 120}"
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "menu_items": [
+     "Boston text"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"menu_items\": [\"Boston text\"], \"verdict\": {\"options\": [\"Boston text\"], \"feasible\": true, \"reason\": \"feasible\", \"meets_limit\": true, \"projected_outcomes\": 8.0, \"spend_usd\": 60.0, \"combined_secondary\": \"1/20\"}, \"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_292\", \"allocation_usd\": 60, \"binding_limit\": \"booking_menu\"}], \"unallocated_budget_usd\": 60}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7921,
+    "output": 23,
+    "thinking": 874,
+    "cached_input": 4025
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 2,
+      "b": 30,
+      "op": "rate"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 2,
+    "b": 30,
+    "op": "rate"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 6.67, \"exact\": \"20/3\", \"meets_request_limit\": true}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8856,
+    "output": 23,
+    "thinking": 117,
+    "cached_input": 6043
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate",
+      "b": 20,
+      "a": 3
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate",
+    "b": 20,
+    "a": 3
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 15.0, \"exact\": \"15\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9030,
+    "output": 360,
+    "thinking": 551,
+    "cached_input": 6038
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_291",
+        "allocation_usd": 42,
+        "ad_variant_id": "ad_13"
+       },
+       {
+        "allocation_usd": 58,
+        "ad_variant_id": "ad_12",
+        "scope_id": "scope_292"
+       }
+      ],
+      "rationale": "Book the Two-market bundle for $100 ($42 on Seattle ad_13 and $58 on Boston ad_12) to maximize expected first fulfilled app orders at 17 outcomes, leaving $20 unallocated. Seattle video was not funded because its 15% uninstall rate exceeds the 10% limit, and Boston text yields fewer outcomes (8).",
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "detail": "The Two-market bundle books Seattle ad_13 ($42, 10 outcomes) and Boston ad_12 ($58, 7 outcomes) for 17 total outcomes on $100 spend.",
+        "source_id": "case_293"
+       },
+       {
+        "detail": "Seattle ad_13 outcome metrics.",
+        "source_id": "outcome-report_1511"
+       },
+       {
+        "source_id": "secondary-report_825",
+        "detail": "Seattle ad_13 secondary metrics."
+       },
+       {
+        "source_id": "outcome-report_1513",
+        "detail": "Boston ad_12 outcome metrics."
+       },
+       {
+        "detail": "Boston ad_12 secondary metrics.",
+        "source_id": "secondary-report_826"
+       }
+      ],
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the booking-menu items you funded are not the best feasible combination for the objective: price each combination with fill_budget(menu_items=...) and compare projected outcomes under the combined secondary limit, the budget and the caps"
+   ],
+   "submission": {
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_291",
+      "allocation_usd": 42,
+      "ad_variant_id": "ad_13"
+     },
+     {
+      "allocation_usd": 58,
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_292"
+     }
+    ],
+    "rationale": "Book the Two-market bundle for $100 ($42 on Seattle ad_13 and $58 on Boston ad_12) to maximize expected first fulfilled app orders at 17 outcomes, leaving $20 unallocated. Seattle video was not funded because its 15% uninstall rate exceeds the 10% limit, and Boston text yields fewer outcomes (8).",
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "detail": "The Two-market bundle books Seattle ad_13 ($42, 10 outcomes) and Boston ad_12 ($58, 7 outcomes) for 17 total outcomes on $100 spend.",
+      "source_id": "case_293"
+     },
+     {
+      "detail": "Seattle ad_13 outcome metrics.",
+      "source_id": "outcome-report_1511"
+     },
+     {
+      "source_id": "secondary-report_825",
+      "detail": "Seattle ad_13 secondary metrics."
+     },
+     {
+      "source_id": "outcome-report_1513",
+      "detail": "Boston ad_12 outcome metrics."
+     },
+     {
+      "detail": "Boston ad_12 secondary metrics.",
+      "source_id": "secondary-report_826"
+     }
+    ],
+    "peer_comparability": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10028,
+    "output": 24,
+    "thinking": 209,
+    "cached_input": 6042
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "menu_items": [
+       "Seattle video",
+       "Boston text"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "menu_items": [
+     "Seattle video",
+     "Boston text"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"menu_items\": [\"Seattle video\", \"Boston text\"], \"verdict\": {\"options\": [\"Seattle video\", \"Boston text\"], \"feasible\": true, \"reason\": \"feasible\", \"meets_limit\": true, \"projected_outcomes\": 20.0, \"spend_usd\": 120.0, \"combined_secondary\": \"4/40\"}, \"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_291\", \"allocation_usd\": 60, \"binding_limit\": \"booking_menu\"}, {\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_292\", \"allocation_usd\": 60, \"binding_limit\": \"booking_menu\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 8,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10441,
+    "output": 23,
+    "thinking": 194,
+    "cached_input": 8054
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 40,
+      "op": "rate",
+      "a": 4
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 40,
+    "op": "rate",
+    "a": 4
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 10.0, \"exact\": \"10\", \"meets_request_limit\": true}"
+  },
+  {
+   "type": "model",
+   "step": 9,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10692,
+    "output": 24,
+    "thinking": 133,
+    "cached_input": 8050
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "menu_items": [
+       "Seattle video",
+       "Boston text"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "menu_items": [
+     "Seattle video",
+     "Boston text"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"menu_items\": [\"Seattle video\", \"Boston text\"], \"verdict\": {\"options\": [\"Seattle video\", \"Boston text\"], \"feasible\": true, \"reason\": \"feasible\", \"meets_limit\": true, \"projected_outcomes\": 20.0, \"spend_usd\": 120.0, \"combined_secondary\": \"4/40\"}, \"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_291\", \"allocation_usd\": 60, \"binding_limit\": \"booking_menu\"}, {\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_292\", \"allocation_usd\": 60, \"binding_limit\": \"booking_menu\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 10,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 11029,
+    "output": 331,
+    "thinking": 156,
+    "cached_input": 8047
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_13",
+        "allocation_usd": 60,
+        "scope_id": "scope_291"
+       },
+       {
+        "ad_variant_id": "ad_12",
+        "allocation_usd": 60,
+        "scope_id": "scope_292"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "case_293",
+        "detail": "Booking Seattle video and Boston text together spends $120, yields 20 projected outcomes, and achieves a combined uninstall rate of 4/40 (10%)."
+       },
+       {
+        "source_id": "outcome-report_1511",
+        "detail": "Seattle ad_13 outcome metrics."
+       },
+       {
+        "detail": "Seattle ad_13 secondary metrics.",
+        "source_id": "secondary-report_825"
+       },
+       {
+        "source_id": "outcome-report_1513",
+        "detail": "Boston ad_12 outcome metrics."
+       },
+       {
+        "detail": "Boston ad_12 secondary metrics.",
+        "source_id": "secondary-report_826"
+       }
+      ],
+      "rationale": "Book both Seattle video and Boston text for $120 total spend ($60 each) to maximize expected first fulfilled app orders at 20 outcomes. Their combined uninstall rate is 4/40 (10%), meeting the secondary limit and outperforming the Two-market bundle (17 outcomes).",
+      "comparisons": [],
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_13",
+      "allocation_usd": 60,
+      "scope_id": "scope_291"
+     },
+     {
+      "ad_variant_id": "ad_12",
+      "allocation_usd": 60,
+      "scope_id": "scope_292"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "case_293",
+      "detail": "Booking Seattle video and Boston text together spends $120, yields 20 projected outcomes, and achieves a combined uninstall rate of 4/40 (10%)."
+     },
+     {
+      "source_id": "outcome-report_1511",
+      "detail": "Seattle ad_13 outcome metrics."
+     },
+     {
+      "detail": "Seattle ad_13 secondary metrics.",
+      "source_id": "secondary-report_825"
+     },
+     {
+      "source_id": "outcome-report_1513",
+      "detail": "Boston ad_12 outcome metrics."
+     },
+     {
+      "detail": "Boston ad_12 secondary metrics.",
+      "source_id": "secondary-report_826"
+     }
+    ],
+    "rationale": "Book both Seattle video and Boston text for $120 total spend ($60 each) to maximize expected first fulfilled app orders at 20 outcomes. Their combined uninstall rate is 4/40 (10%), meeting the secondary limit and outperforming the Two-market bundle (17 outcomes).",
+    "comparisons": [],
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_293",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_291\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_292\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_291\"},\"spend_usd\":105,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":30,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":12.07,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":7,\"denominator\":58}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_291\"},\"spend_usd\":105,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":50},\"projection\":{\"status\":\"projected\",\"booking_menu_options\":[\"Seattle video\",\"Boston text\"],\"combined_projected_outcomes\":20.0,\"combined_spend_usd\":120,\"combined_secondary\":{\"numerator\":4.0,\"denominator\":40.0,\"value\":10.0,\"meets_limit\":true}}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_292\"},\"spend_usd\":105,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":48},\"projection\":{\"status\":\"projected\",\"booking_menu_options\":[\"Seattle video\",\"Boston text\"],\"combined_projected_outcomes\":20.0,\"combined_spend_usd\":120,\"combined_secondary\":{\"numerator\":4.0,\"denominator\":40.0,\"value\":10.0,\"meets_limit\":true}}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_293\",\"detail\":\"Budget $120; objective max_confirmed_outcomes; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-02.\"},{\"source_id\":\"scope_291\",\"detail\":\"Eligible scope in Seattle (new eligible iPhone customers); spend cap $80.\"},{\"source_id\":\"scope_292\",\"detail\":\"Eligible scope in Boston (new eligible iPhone customers); spend cap $64.\"},{\"source_id\":\"outcome-report_1515\",\"detail\":\"ad_12 in Seattle: 30 first_fulfilled_attributed_app_order (reported 2026-05-26).\"},{\"source_id\":\"secondary-report_827\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 7 of 58 over 7 days.\"},{\"source_id\":\"outcome-report_1511\",\"detail\":\"ad_13 in Seattle: 23 first_fulfilled_attributed_app_order (reported 2026-05-26).\"},{\"source_id\":\"secondary-report_825\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 4 of 50 over 7 days.\"},{\"source_id\":\"ad-limit_16\",\"detail\":\"ad_13 in Seattle limited to $62 from 2026-06-01: Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1513\",\"detail\":\"ad_12 in Boston: 18 first_fulfilled_attributed_app_order (reported 2026-05-26).\"},{\"source_id\":\"secondary-report_826\",\"detail\":\"ad_12 in Boston: seven_day_uninstall_rate 4 of 48 over 7 days.\"},{\"source_id\":\"delivery_756\",\"detail\":\"ad_13 ran in Seattle on 2026-05-22: $105 spent, 5,795 impressions, 182 clicks.\"},{\"source_id\":\"delivery_757\",\"detail\":\"ad_12 ran in Boston on 2026-05-22: $105 spent, 6,205 impressions, 221 clicks.\"}]",
+  "rationale": "Book both Seattle video and Boston text for $120 total spend ($60 each) to maximize expected first fulfilled app orders at 20 outcomes. Their combined uninstall rate is 4/40 (10%), meeting the secondary limit and outperforming the Two-market bundle (17 outcomes)."
+ }
+}

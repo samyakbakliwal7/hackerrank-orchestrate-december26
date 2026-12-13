@@ -1,0 +1,195 @@
+{
+ "case_id": "case_576",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11149,
+   "cached_input": 1905,
+   "output": 303,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11149,
+  "cached_input": 1905,
+  "output": 303,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.0041,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3167,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_61\", \"scope_id\": \"scope_1032\", \"allocation_usd\": 67, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 68, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_58\", \"scope_id\": \"scope_1031\", \"blockers\": [\"ad_limit_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1031\"}, \"spend_usd\": 465.85, \"qualifying_outcomes\": 95, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.9, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent\", \"value\": 8.75, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 35, \"denominator\": 400}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"ad_limit_zero\"], \"delivery_ids\": [\"delivery_1880\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_453\", \"max_spend_usd\": 0.0, \"effective_on\": \"2026-04-07\", \"reason\": \"Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3953\"], \"secondary\": [\"secondary-report_1949\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_1032\"}, \"spend_usd\": 465.85, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.17, \"status\": \"confirmed\"}, \"s"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3910,
+    "output": 25,
+    "thinking": 0,
+    "cached_input": 1905
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1032"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1032"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_455\", \"ad_id\": \"ad_61\", \"scope_id\": \"scope_1032\", \"max_spend_usd\": 67.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-07\", \"reported_on\": \"2026-04-07\", \"in_force\": true, \"reason\": \"Approved local backup capacity.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4072,
+    "output": 255,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_61",
+        "allocation_usd": 67,
+        "scope_id": "scope_1032"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_455",
+        "detail": "Ad ad_61 in scope scope_1032 is allocated 67.00 USD with a binding max spend limit of 67 USD due to approved local backup capacity."
+       },
+       {
+        "source_id": "ad-limit_453",
+        "detail": "Ad ad_58 in scope scope_1031 is blocked because of ad_limit_zero max spend limit."
+       }
+      ],
+      "comparisons": [],
+      "rationale": "We fund ad_61 in scope_1032 with 67.00 USD, which is the exact amount permitted by its binding ad limit of 67 USD (Approved local backup capacity). Alternative ad_58 in scope_1031 is blocked with a zero max spend limit. This leaves 68.00 USD unallocated out of the 135.00 USD budget."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_61",
+      "allocation_usd": 67,
+      "scope_id": "scope_1032"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_455",
+      "detail": "Ad ad_61 in scope scope_1032 is allocated 67.00 USD with a binding max spend limit of 67 USD due to approved local backup capacity."
+     },
+     {
+      "source_id": "ad-limit_453",
+      "detail": "Ad ad_58 in scope scope_1031 is blocked because of ad_limit_zero max spend limit."
+     }
+    ],
+    "comparisons": [],
+    "rationale": "We fund ad_61 in scope_1032 with 67.00 USD, which is the exact amount permitted by its binding ad limit of 67 USD (Approved local backup capacity). Alternative ad_58 in scope_1031 is blocked with a zero max spend limit. This leaves 68.00 USD unallocated out of the 135.00 USD budget."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_576",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": "68",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1031\"},\"spend_usd\":465.85,\"qualifying_outcomes\":95,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":8.75,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":400}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"spend_usd\":465.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":9.21,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":380}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_576\",\"detail\":\"Budget $135; objective cost_per_outcome; two_channel_publication_failure_rate <= 12%; evidence cutoff 2026-04-08.\"},{\"source_id\":\"scope_1031\",\"detail\":\"Eligible scope in US Eastern (Workspace admins preparing to publish the same update in two channels); spend cap $135.\"},{\"source_id\":\"scope_1032\",\"detail\":\"Eligible scope in US Pacific (Workspace admins preparing to publish the same update in two channels); spend cap $135.\"},{\"source_id\":\"outcome-report_3953\",\"detail\":\"ad_58 in US Eastern: 95 first_confirmed_two_channel_cross_post (reported 2025-08-12).\"},{\"source_id\":\"secondary-report_1949\",\"detail\":\"ad_58 in US Eastern: two_channel_publication_failure_rate 35 of 400 over 3 days.\"},{\"source_id\":\"ad-limit_453\",\"detail\":\"ad_58 in US Eastern limited to $0 from 2026-04-07: Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3955\",\"detail\":\"ad_61 in US Pacific: 65 first_confirmed_two_channel_cross_post (reported 2025-08-12).\"},{\"source_id\":\"secondary-report_1950\",\"detail\":\"ad_61 in US Pacific: two_channel_publication_failure_rate 35 of 380 over 3 days.\"},{\"source_id\":\"ad-limit_455\",\"detail\":\"ad_61 in US Pacific limited to $67 from 2026-04-07: Approved local backup capacity.\"},{\"source_id\":\"delivery_1881\",\"detail\":\"ad_61 ran in US Pacific on 2025-08-09: $465.85 spent, 41,480 impressions, 860 clicks.\"}]",
+  "rationale": "We fund ad_61 in scope_1032 with 67.00 USD, which is the exact amount permitted by its binding ad limit of 67 USD (Approved local backup capacity). Alternative ad_58 in scope_1031 is blocked with a zero max spend limit. This leaves 68.00 USD unallocated out of the 135.00 USD budget."
+ }
+}

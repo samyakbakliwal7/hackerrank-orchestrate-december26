@@ -1,0 +1,567 @@
+{
+ "case_id": "case_219",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 30763,
+   "cached_input": 12068,
+   "output": 2052,
+   "thinking": 4508
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 6,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 30763,
+  "cached_input": 12068,
+  "output": 2052,
+  "thinking": 4508,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.02563,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3200,
+    "output": 35,
+    "thinking": 63,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_137\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_146\", \"scope_id\": \"scope_137\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_137\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.73, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 88, \"denominator\": 1008}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_539\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1134\"], \"secondary\": [\"secondary-report_629\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_137\"}, \"spend_usd\": 528.08, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 11.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 32, \"denominator\": 400}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_219\", \"arms\": {\"arm_01\": [\"delivery_539\"], \"arm_02\": [\"delivery_540\", \"delivery_541\"]}, \"reported_on\": \"2026-06-05\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4395,
+    "output": 26,
+    "thinking": 127,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_219"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_219"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_219\", \"reported_on\": \"2026-06-05\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_539\"], \"pooled\": false, \"ad_id\": \"ad_13\", \"scope_ids\": [\"scope_137\"], \"assignment_method\": \"Main control delivery. After the first treatment block, automatic audience expansion replenished the edit from the general Seattle install pool. The late delivery never used the first-install assignment roster. The retained part of the treatment was also paced to the high-intent pickup audience after assignment.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\", \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.73, \"status\": \"confirmed\", \"numerator\": 88, \"denominator\": 1008, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1134\"], \"secondary\": [\"secondary-report_629\"]}, \"ad\": {\"ad_copy\": \"On a tight break? Order in the Sta"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5418,
+    "output": 43,
+    "thinking": 937,
+    "cached_input": 2000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_146"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A vertical video advertisement showcasing Starbucks Rewards. A smiling woman receives a green iced beverage, followed by shots of a person holding a smartphone and car keys to order ahead in the app, a close-up of coffee with milk swirling, and app interface screens showing pickup times.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks Rewards app ordering and iced beverage\", \"call_to_action_shown\": \"Order ahead in the app / "
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_146\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"Choose a pickup time in the Starbucks app before you leave.\\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A vertical video advertisement showcasing Starbucks Rewards. A smiling woman receives a green iced beverage, followed by shots of a person holding a smartphone and car keys to order ahead in the app, a close-up of coffee with milk swirling, and app interface screens showing pickup times.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks Rewards app ordering and iced"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7278,
+    "output": 979,
+    "thinking": 2142,
+    "cached_input": 4015
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Funded ad_13 in scope_137 with $130.00 (the entire budget) as proposed by the engine because it is the top-ranked fundable option under strict Seattle assignment. Ad_146 was skipped due to no room in the budget. The completed A/B test (ab-test_219) showed a caption lift for ad_146 ($4.58 cost per outcome across pooled deliveries vs $8.46 for ad_13), but delivery blocks used automatic audience expansion from the general install pool rather than the first-install roster, preventing clean attribution. A new test with proper assignment is proposed.",
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "detail": "Arm 01 outcome report: 104 outcomes, $880.16 spend, $8.46 cost per outcome",
+        "source_id": "outcome-report_1134"
+       },
+       {
+        "source_id": "secondary-report_629",
+        "detail": "Arm 01 secondary report: 88 uninstalls out of 1008 (8.73%)"
+       },
+       {
+        "source_id": "outcome-report_1136",
+        "detail": "Arm 02 outcome report 1: 48 outcomes, $528.08 spend, $11.00 cost per outcome"
+       },
+       {
+        "detail": "Arm 02 secondary report 1: 32 uninstalls out of 400 (8.0%)",
+        "source_id": "secondary-report_630"
+       },
+       {
+        "source_id": "outcome-report_1138",
+        "detail": "Arm 02 outcome report 2: 144 outcomes, $352.08 spend, $2.44 cost per outcome"
+       },
+       {
+        "detail": "Arm 02 secondary report 2: 32 uninstalls out of 320 (10.0%)",
+        "source_id": "secondary-report_631"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "scope_id": "scope_137",
+        "ad_variant_id": "ad_13"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "ad_146",
+        "ad_variant_id": "ad_146",
+        "proposed_change": "Add 'Choose a pickup time in the Starbucks app before you leave.' before the original opening.",
+        "reference": "Choose a pickup time in the Starbucks app before you leave.\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+        "reason": "Test the caption lift under a controlled, single-roster assignment without audience expansion contamination.",
+        "element": "ad_copy"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "varied": [
+         "ad_copy"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "comparison_id": "ab-test_219",
+        "finding": "Arm 01 (ad_13) spent $880.16 with 104 qualifying outcomes, cost per outcome $8.46, and 8.73% uninstall rate (88/1008). Arm 02 (ad_146, pooled deliveries 540 and 541) spent $880.16 with 192 qualifying outcomes, cost per outcome $4.58, and 8.89% uninstall rate (64/720). Both arms met the secondary limit (<=10%). However, the delivery blocks behind the lift used automatic audience expansion from the general install pool rather than the first-install assignment roster, so we cannot cleanly credit the new opening. The next test needs a stricter, single-roster assignment.",
+        "held_fixed": [
+         "offer and CTA",
+         "same media",
+         "same market, channel and delivery dates"
+        ]
+       },
+       {
+        "held_fixed": [
+         "offer and CTA",
+         "same media",
+         "same market"
+        ],
+        "comparison_id": null,
+        "arms": [
+         "ad_13",
+         "ad_146"
+        ],
+        "varied": [
+         "ad_copy"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost_per_outcome improves and seven_day_uninstall_rate stays <= 10% after both arms settle under strict first-install assignment."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_13, ad_146): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "rationale": "Funded ad_13 in scope_137 with $130.00 (the entire budget) as proposed by the engine because it is the top-ranked fundable option under strict Seattle assignment. Ad_146 was skipped due to no room in the budget. The completed A/B test (ab-test_219) showed a caption lift for ad_146 ($4.58 cost per outcome across pooled deliveries vs $8.46 for ad_13), but delivery blocks used automatic audience expansion from the general install pool rather than the first-install roster, preventing clean attribution. A new test with proper assignment is proposed.",
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "detail": "Arm 01 outcome report: 104 outcomes, $880.16 spend, $8.46 cost per outcome",
+      "source_id": "outcome-report_1134"
+     },
+     {
+      "source_id": "secondary-report_629",
+      "detail": "Arm 01 secondary report: 88 uninstalls out of 1008 (8.73%)"
+     },
+     {
+      "source_id": "outcome-report_1136",
+      "detail": "Arm 02 outcome report 1: 48 outcomes, $528.08 spend, $11.00 cost per outcome"
+     },
+     {
+      "detail": "Arm 02 secondary report 1: 32 uninstalls out of 400 (8.0%)",
+      "source_id": "secondary-report_630"
+     },
+     {
+      "source_id": "outcome-report_1138",
+      "detail": "Arm 02 outcome report 2: 144 outcomes, $352.08 spend, $2.44 cost per outcome"
+     },
+     {
+      "detail": "Arm 02 secondary report 2: 32 uninstalls out of 320 (10.0%)",
+      "source_id": "secondary-report_631"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "scope_id": "scope_137",
+      "ad_variant_id": "ad_13"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "ad_146",
+      "ad_variant_id": "ad_146",
+      "proposed_change": "Add 'Choose a pickup time in the Starbucks app before you leave.' before the original opening.",
+      "reference": "Choose a pickup time in the Starbucks app before you leave.\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "reason": "Test the caption lift under a controlled, single-roster assignment without audience expansion contamination.",
+      "element": "ad_copy"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "varied": [
+       "ad_copy"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "comparison_id": "ab-test_219",
+      "finding": "Arm 01 (ad_13) spent $880.16 with 104 qualifying outcomes, cost per outcome $8.46, and 8.73% uninstall rate (88/1008). Arm 02 (ad_146, pooled deliveries 540 and 541) spent $880.16 with 192 qualifying outcomes, cost per outcome $4.58, and 8.89% uninstall rate (64/720). Both arms met the secondary limit (<=10%). However, the delivery blocks behind the lift used automatic audience expansion from the general install pool rather than the first-install assignment roster, so we cannot cleanly credit the new opening. The next test needs a stricter, single-roster assignment.",
+      "held_fixed": [
+       "offer and CTA",
+       "same media",
+       "same market, channel and delivery dates"
+      ]
+     },
+     {
+      "held_fixed": [
+       "offer and CTA",
+       "same media",
+       "same market"
+      ],
+      "comparison_id": null,
+      "arms": [
+       "ad_13",
+       "ad_146"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost_per_outcome improves and seven_day_uninstall_rate stays <= 10% after both arms settle under strict first-install assignment."
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 10472,
+    "output": 969,
+    "thinking": 1239,
+    "cached_input": 6053
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "proposed_change": "Add 'Choose a pickup time in the Starbucks app before you leave.' to the beginning of the caption.",
+        "ad_variant_id": null,
+        "source_id": "ad_13",
+        "element": "ad_copy",
+        "reason": "Test the caption lift under a controlled, single-roster assignment without audience expansion contamination.",
+        "reference": "Choose a pickup time in the Starbucks app before you leave.\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store."
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_137"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Arm 01 outcome report: 104 outcomes, $880.16 spend, $8.46 cost per outcome",
+        "source_id": "outcome-report_1134"
+       },
+       {
+        "detail": "Arm 01 secondary report: 88 uninstalls out of 1008 (8.73%)",
+        "source_id": "secondary-report_629"
+       },
+       {
+        "source_id": "outcome-report_1136",
+        "detail": "Arm 02 outcome report 1: 48 outcomes, $528.08 spend, $11.00 cost per outcome"
+       },
+       {
+        "detail": "Arm 02 secondary report 1: 32 uninstalls out of 400 (8.0%)",
+        "source_id": "secondary-report_630"
+       },
+       {
+        "detail": "Arm 02 outcome report 2: 144 outcomes, $352.08 spend, $2.44 cost per outcome",
+        "source_id": "outcome-report_1138"
+       },
+       {
+        "detail": "Arm 02 secondary report 2: 32 uninstalls out of 320 (10.0%)",
+        "source_id": "secondary-report_631"
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "finding": "Arm 01 (ad_13) spent $880.16 with 104 qualifying outcomes, cost per outcome $8.46, and 8.73% uninstall rate (88/1008). Arm 02 (ad_146, pooled deliveries 540 and 541) spent $880.16 with 192 qualifying outcomes, cost per outcome $4.58, and 8.89% uninstall rate (64/720). Both arms met the secondary limit (<=10%). However, the delivery blocks behind the lift used automatic audience expansion from the general install pool rather than the first-install assignment roster, so we cannot cleanly credit the new opening. The next test needs a stricter, single-roster assignment.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "status": "analyzed",
+        "varied": [
+         "ad_copy"
+        ],
+        "held_fixed": [
+         "offer and CTA",
+         "same media",
+         "same market, channel and delivery dates"
+        ],
+        "comparison_id": "ab-test_219"
+       },
+       {
+        "varied": [
+         "ad_copy"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+         "offer and CTA",
+         "same media",
+         "same market"
+        ],
+        "arms": [
+         "ad_13 current",
+         "ad_13 modified"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and seven_day_uninstall_rate stays <= 10% after both arms settle under strict first-install assignment."
+       }
+      ],
+      "rationale": "Funded ad_13 in scope_137 with $130.00 (the entire budget) as proposed by the engine because it is the top-ranked fundable option under strict Seattle assignment. Ad_146 was skipped due to no room in the budget. The completed A/B test (ab-test_219) showed a caption lift for ad_146 ($4.58 cost per outcome across pooled deliveries vs $8.46 for ad_13), but delivery blocks used automatic audience expansion from the general install pool rather than the first-install roster, preventing clean attribution. A new test with proper assignment is proposed."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "proposed_change": "Add 'Choose a pickup time in the Starbucks app before you leave.' to the beginning of the caption.",
+      "ad_variant_id": null,
+      "source_id": "ad_13",
+      "element": "ad_copy",
+      "reason": "Test the caption lift under a controlled, single-roster assignment without audience expansion contamination.",
+      "reference": "Choose a pickup time in the Starbucks app before you leave.\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store."
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_137"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Arm 01 outcome report: 104 outcomes, $880.16 spend, $8.46 cost per outcome",
+      "source_id": "outcome-report_1134"
+     },
+     {
+      "detail": "Arm 01 secondary report: 88 uninstalls out of 1008 (8.73%)",
+      "source_id": "secondary-report_629"
+     },
+     {
+      "source_id": "outcome-report_1136",
+      "detail": "Arm 02 outcome report 1: 48 outcomes, $528.08 spend, $11.00 cost per outcome"
+     },
+     {
+      "detail": "Arm 02 secondary report 1: 32 uninstalls out of 400 (8.0%)",
+      "source_id": "secondary-report_630"
+     },
+     {
+      "detail": "Arm 02 outcome report 2: 144 outcomes, $352.08 spend, $2.44 cost per outcome",
+      "source_id": "outcome-report_1138"
+     },
+     {
+      "detail": "Arm 02 secondary report 2: 32 uninstalls out of 320 (10.0%)",
+      "source_id": "secondary-report_631"
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "finding": "Arm 01 (ad_13) spent $880.16 with 104 qualifying outcomes, cost per outcome $8.46, and 8.73% uninstall rate (88/1008). Arm 02 (ad_146, pooled deliveries 540 and 541) spent $880.16 with 192 qualifying outcomes, cost per outcome $4.58, and 8.89% uninstall rate (64/720). Both arms met the secondary limit (<=10%). However, the delivery blocks behind the lift used automatic audience expansion from the general install pool rather than the first-install assignment roster, so we cannot cleanly credit the new opening. The next test needs a stricter, single-roster assignment.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "status": "analyzed",
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "offer and CTA",
+       "same media",
+       "same market, channel and delivery dates"
+      ],
+      "comparison_id": "ab-test_219"
+     },
+     {
+      "varied": [
+       "ad_copy"
+      ],
+      "status": "proposed",
+      "held_fixed": [
+       "offer and CTA",
+       "same media",
+       "same market"
+      ],
+      "arms": [
+       "ad_13 current",
+       "ad_13 modified"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and seven_day_uninstall_rate stays <= 10% after both arms settle under strict first-install assignment."
+     }
+    ],
+    "rationale": "Funded ad_13 in scope_137 with $130.00 (the entire budget) as proposed by the engine because it is the top-ranked fundable option under strict Seattle assignment. Ad_146 was skipped due to no room in the budget. The completed A/B test (ab-test_219) showed a caption lift for ad_146 ($4.58 cost per outcome across pooled deliveries vs $8.46 for ad_13), but delivery blocks used automatic audience expansion from the general install pool rather than the first-install roster, preventing clean attribution. A new test with proper assignment is proposed."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_219",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.73,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":88,\"denominator\":1008}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":528.08,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":32,\"denominator\":400}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Add 'Choose a pickup time in the Starbucks app before you leave.' to the beginning of the caption.\",\"reference\":\"Choose a pickup time in the Starbucks app before you leave.\\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\"reason\":\"Test the caption lift under a controlled, single-roster assignment without audience expansion contamination.\",\"source_id\":\"ad_13\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_219\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"offer and CTA\",\"same media\",\"same market, channel and delivery dates\"],\"finding\":\"Arm 01 (ad_13) spent $880.16 with 104 qualifying outcomes, cost per outcome $8.46, and 8.73% uninstall rate (88/1008). Arm 02 (ad_146, pooled deliveries 540 and 541) spent $880.16 with 192 qualifying outcomes, cost per outcome $4.58, and 8.89% uninstall rate (64/720). Both arms met the secondary limit (<=10%). However, the delivery blocks behind the lift used automatic audience expansion from the general install pool rather than the first-install assignment roster, so we cannot cleanly credit the new opening. The next test needs a stricter, single-roster assignment.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_13 current\",\"ad_13 modified\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"offer and CTA\",\"same media\",\"same market\"],\"decision_rule\":\"Switch if cost_per_outcome improves and seven_day_uninstall_rate stays <= 10% after both arms settle under strict first-install assignment.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_219\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-05.\"},{\"source_id\":\"scope_137\",\"detail\":\"Eligible scope in Seattle (iPhone users browsing pickup at nearby Starbucks stores); spend cap $130.\"},{\"source_id\":\"outcome-report_1134\",\"detail\":\"ad_13 in Seattle: 104 first_fulfilled_attributed_app_order (reported 2025-12-08).\"},{\"source_id\":\"secondary-report_629\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 88 of 1008 over 7 days.\"},{\"source_id\":\"outcome-report_1136\",\"detail\":\"ad_146 in Seattle: 48 first_fulfilled_attributed_app_order (reported 2025-12-08).\"},{\"source_id\":\"secondary-report_630\",\"detail\":\"ad_146 in Seattle: seven_day_uninstall_rate 32 of 400 over 7 days.\"},{\"source_id\":\"delivery_539\",\"detail\":\"ad_13 ran in Seattle on 2025-12-04: $880.16 spent, 65,041 impressions, 3,190 clicks.\"},{\"source_id\":\"outcome-report_1138\",\"detail\":\"Arm 02 outcome report 2: 144 outcomes, $352.08 spend, $2.44 cost per outcome\"},{\"source_id\":\"secondary-report_631\",\"detail\":\"Arm 02 secondary report 2: 32 uninstalls out of 320 (10.0%)\"},{\"source_id\":\"ad_13\",\"detail\":\"Creative reference: Choose a pickup time in the Starbucks app before you leave.\\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"}]",
+  "rationale": "Funded ad_13 in scope_137 with $130.00 (the entire budget) as proposed by the engine because it is the top-ranked fundable option under strict Seattle assignment. Ad_146 was skipped due to no room in the budget. The completed A/B test (ab-test_219) showed a caption lift for ad_146 ($4.58 cost per outcome across pooled deliveries vs $8.46 for ad_13), but delivery blocks used automatic audience expansion from the general install pool rather than the first-install roster, preventing clean attribution. A new test with proper assignment is proposed."
+ }
+}

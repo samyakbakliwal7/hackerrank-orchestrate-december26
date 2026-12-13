@@ -1,0 +1,169 @@
+{
+ "case_id": "case_256",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7399,
+   "cached_input": 0,
+   "output": 243,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7399,
+  "cached_input": 0,
+  "output": 243,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00283,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3198,
+    "output": 24,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_800\", \"allocation_usd\": 60, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_801\", \"allocation_usd\": 35, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 25, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_800\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_800\"}, \"spend_usd\": 1027.56, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.71, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 7.65, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 156, \"denominator\": 2040}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1546\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_231\", \"max_spend_usd\": 60.0, \"effective_on\": \"2026-11-17\", \"reason\": \"Placement approval for this variant and segment.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3250\"], \"secondary\": [\"secondary-report_1615\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_800\"}, \"spend_usd\": 1027.56, \"qualifying_outcomes\": 252, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.08, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 7.14, \"status\": \""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4201,
+    "output": 219,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "rationale": "We fund ad_86 with $60 in scope_800 and $35 in scope_801 based on the engine proposal, using available room where delivery results support it. Alternative ad_85 has no room due to scope cap. There is $25 unallocated budget remaining.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_3248",
+        "detail": "ad_86 achieves cost per outcome of 4.08 in scope_800 and 7.58 in scope_801, meeting secondary limit"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_86",
+        "allocation_usd": 60,
+        "scope_id": "scope_800"
+       },
+       {
+        "allocation_usd": 35,
+        "scope_id": "scope_801",
+        "ad_variant_id": "ad_86"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "rationale": "We fund ad_86 with $60 in scope_800 and $35 in scope_801 based on the engine proposal, using available room where delivery results support it. Alternative ad_85 has no room due to scope cap. There is $25 unallocated budget remaining.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3248",
+      "detail": "ad_86 achieves cost per outcome of 4.08 in scope_800 and 7.58 in scope_801, meeting secondary limit"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_86",
+      "allocation_usd": 60,
+      "scope_id": "scope_800"
+     },
+     {
+      "allocation_usd": 35,
+      "scope_id": "scope_801",
+      "ad_variant_id": "ad_86"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_256",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_800\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_801\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": "25",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_800\"},\"spend_usd\":1027.56,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.71,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.65,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":156,\"denominator\":2040}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_800\"},\"spend_usd\":1027.56,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":120,\"denominator\":1680}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":1091.88,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":72,\"denominator\":972}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_256\",\"detail\":\"Budget $120; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-18.\"},{\"source_id\":\"scope_800\",\"detail\":\"Eligible scope in Hyderabad (New app shoppers who saved an eligible clothing item); spend cap $60.\"},{\"source_id\":\"scope_801\",\"detail\":\"Eligible scope in Pune (New app shoppers who saved an eligible clothing item); spend cap $35.\"},{\"source_id\":\"outcome-report_3250\",\"detail\":\"ad_85 in Hyderabad: 180 first_paid_delivered_eligible_app_order (reported 2026-02-12).\"},{\"source_id\":\"secondary-report_1615\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 156 of 2040 over 3 days.\"},{\"source_id\":\"ad-limit_231\",\"detail\":\"ad_85 in Hyderabad limited to $60 from 2026-11-17: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3248\",\"detail\":\"ad_86 in Hyderabad: 252 first_paid_delivered_eligible_app_order (reported 2026-02-12).\"},{\"source_id\":\"secondary-report_1614\",\"detail\":\"ad_86 in Hyderabad: first_order_delivery_failure_rate 120 of 1680 over 3 days.\"},{\"source_id\":\"ad-limit_230\",\"detail\":\"ad_86 in Hyderabad limited to $60 from 2026-11-17: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3252\",\"detail\":\"ad_86 in Pune: 144 first_paid_delivered_eligible_app_order (reported 2026-02-12).\"},{\"source_id\":\"secondary-report_1616\",\"detail\":\"ad_86 in Pune: first_order_delivery_failure_rate 72 of 972 over 3 days.\"},{\"source_id\":\"delivery_1545\",\"detail\":\"ad_86 ran in Hyderabad on 2026-02-07: $1,027.56 spent, 192,842 impressions, 6,311 clicks.\"},{\"source_id\":\"delivery_1547\",\"detail\":\"ad_86 ran in Pune on 2026-02-07: $1,091.88 spent, 220,503 impressions, 7,644 clicks.\"}]",
+  "rationale": "We fund ad_86 with $60 in scope_800 and $35 in scope_801 based on the engine proposal, using available room where delivery results support it. Alternative ad_85 has no room due to scope cap. There is $25 unallocated budget remaining."
+ }
+}

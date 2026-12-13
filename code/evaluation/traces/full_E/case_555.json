@@ -1,0 +1,212 @@
+{
+ "case_id": "case_555",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11449,
+   "cached_input": 1169,
+   "output": 298,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11449,
+  "cached_input": 1169,
+  "output": 298,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00418,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 10,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 10 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3195,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_619\", \"allocation_usd\": 70, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 70, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_619\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"10\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_619\"}, \"spend_usd\": 110.92, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.31, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 130}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1257\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2639\"], \"secondary\": [\"secondary-report_1326\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_619\"}, \"spend_usd\": 110.92, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.24, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.0, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 2, \"denominator\": 100}, \"eli"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3865,
+    "output": 58,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1258"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_64",
+      "scope_id": "scope_619"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1258"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1258\", \"ad_id\": \"ad_64\", \"scope_id\": \"scope_619\", \"delivery_date\": \"2026-09-04\", \"impressions\": 8355, \"clicks\": 310, \"interactions\": 419, \"video_starts\": null, \"spend_usd\": 110.92}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2637\", \"event\": \"eligible_app_install\", \"stage\": \"funnel\", \"count\": 100, \"reported_on\": \"2026-09-05\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2638\", \"event\": \"eligible_attributed_first_app_open\", \"stage\": \"outcome\", \"count\": 12, \"reported_on\": \"2026-09-07\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1327\", \"metric\": \"install_eligibility_rejection_rate\", \"numerator\": 2, \"denominator\": 100, \"window_days\": 3, \"reported_on\": \"2026-09-08\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_64",
+    "scope_id": "scope_619"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_120\", \"ad_id\": \"ad_64\", \"scope_id\": \"scope_619\", \"max_spend_usd\": 70.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-14\", \"reported_on\": \"2026-09-14\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4389,
+    "output": 217,
+    "thinking": 0,
+    "cached_input": 1169
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_64",
+        "allocation_usd": 70,
+        "scope_id": "scope_619"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2638",
+        "detail": "ad_64 has 12 qualifying outcomes and met the limit with $70 max spend under ad-limit_120"
+       },
+       {
+        "source_id": "delivery_1257",
+        "detail": "ad_63 is blocked because primary is pending and it has below min outcomes (10)"
+       }
+      ],
+      "rationale": "We fund ad_64 with $70 (the max spend under ad-limit_120), achieving 12 qualifying outcomes and meeting the secondary limit. ad_63 is blocked due to a pending primary status and being below the 10 confirmed outcomes requirement. The remaining $70 is unallocated because the engine cap prevents further funding."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_64",
+      "allocation_usd": 70,
+      "scope_id": "scope_619"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2638",
+      "detail": "ad_64 has 12 qualifying outcomes and met the limit with $70 max spend under ad-limit_120"
+     },
+     {
+      "source_id": "delivery_1257",
+      "detail": "ad_63 is blocked because primary is pending and it has below min outcomes (10)"
+     }
+    ],
+    "rationale": "We fund ad_64 with $70 (the max spend under ad-limit_120), achieving 12 qualifying outcomes and meeting the secondary limit. ad_63 is blocked due to a pending primary status and being below the 10 confirmed outcomes requirement. The remaining $70 is unallocated because the engine cap prevents further funding."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_555",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_619\"},\"allocation_usd\":70}]",
+  "unallocated_budget_usd": "70",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_619\"},\"spend_usd\":110.92,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.31,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":130}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_619\"},\"spend_usd\":110.92,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.0,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":2,\"denominator\":100}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_555\",\"detail\":\"Budget $140; objective cost_per_outcome; install_eligibility_rejection_rate <= 5%; evidence cutoff 2026-09-15.\"},{\"source_id\":\"scope_619\",\"detail\":\"Eligible scope in designated area A (Eligible first-time app users following football); spend cap $140.\"},{\"source_id\":\"outcome-report_2639\",\"detail\":\"ad_63 in designated area A: eligible_attributed_first_app_open pending; settles 2026-09-18.\"},{\"source_id\":\"secondary-report_1326\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 3 of 130 over 3 days.\"},{\"source_id\":\"outcome-report_2638\",\"detail\":\"ad_64 in designated area A: 12 eligible_attributed_first_app_open (reported 2026-09-07).\"},{\"source_id\":\"secondary-report_1327\",\"detail\":\"ad_64 in designated area A: install_eligibility_rejection_rate 2 of 100 over 3 days.\"},{\"source_id\":\"ad-limit_120\",\"detail\":\"ad_64 in designated area A limited to $70 from 2026-09-14: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1258\",\"detail\":\"ad_64 ran in designated area A on 2026-09-04: $110.92 spent, 8,355 impressions, 310 clicks.\"},{\"source_id\":\"delivery_1257\",\"detail\":\"ad_63 is blocked because primary is pending and it has below min outcomes (10)\"}]",
+  "rationale": "We fund ad_64 with $70 (the max spend under ad-limit_120), achieving 12 qualifying outcomes and meeting the secondary limit. ad_63 is blocked due to a pending primary status and being below the 10 confirmed outcomes requirement. The remaining $70 is unallocated because the engine cap prevents further funding."
+ }
+}

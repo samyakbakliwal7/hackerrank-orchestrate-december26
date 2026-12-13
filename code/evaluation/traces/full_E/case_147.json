@@ -1,0 +1,189 @@
+{
+ "case_id": "case_147",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11515,
+   "cached_input": 3985,
+   "output": 227,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11515,
+  "cached_input": 3985,
+  "output": 227,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00402,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3172,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_391\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_54\", \"scope_id\": \"scope_391\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_391\"}, \"spend_usd\": 307.44, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.05, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"unit\": \"percent\", \"value\": 21.0, \"status\": \"confirmed\", \"limit\": 20.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 42, \"denominator\": 200}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_909\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1848\"], \"secondary\": [\"secondary-report_978\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_391\"}, \"spend_usd\": 307.44, \"qualifying_outcomes\": 56, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.49, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"unit\": \"percent\", \"value\": 18.0, \"status\": \"confirmed\", \"limit\": 20.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 100}, \"eligible_scope\": true, \"funda"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3997,
+    "output": 22,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_910"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_910"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_910\", \"ad_id\": \"ad_55\", \"scope_id\": \"scope_391\", \"delivery_date\": \"2025-12-28\", \"impressions\": 16396, \"clicks\": 476, \"interactions\": 647, \"video_starts\": null, \"spend_usd\": 307.44}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1849\", \"event\": \"demo_booked\", \"stage\": \"funnel\", \"count\": 100, \"reported_on\": \"2025-12-31\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1850\", \"event\": \"attended_qualified_token_spend_demo\", \"stage\": \"outcome\", \"count\": 56, \"reported_on\": \"2026-01-02\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_979\", \"metric\": \"qualified_demo_no_show_rate\", \"numerator\": 18, \"denominator\": 100, \"window_days\": 3, \"reported_on\": \"2026-01-01\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4346,
+    "output": 182,
+    "thinking": 0,
+    "cached_input": 1992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "rationale": "Ad ad_55 is funded with $130.00 because it meets the secondary no-show rate limit of 18% (<=20%), whereas ad ad_54 fails the secondary limit with a 21% no-show rate.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1850",
+        "detail": "ad_55 achieved 56 qualifying outcomes at 5.49 USD per outcome with an 18% qualified demo no-show rate meeting the <=20% limit"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_55",
+        "scope_id": "scope_391",
+        "allocation_usd": 130
+       }
+      ],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "rationale": "Ad ad_55 is funded with $130.00 because it meets the secondary no-show rate limit of 18% (<=20%), whereas ad ad_54 fails the secondary limit with a 21% no-show rate.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1850",
+      "detail": "ad_55 achieved 56 qualifying outcomes at 5.49 USD per outcome with an 18% qualified demo no-show rate meeting the <=20% limit"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_391",
+      "allocation_usd": 130
+     }
+    ],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_147",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_391\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_391\"},\"spend_usd\":307.44,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.05,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":21.0,\"status\":\"confirmed\",\"limit\":20.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":42,\"denominator\":200}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_391\"},\"spend_usd\":307.44,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.49,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":18.0,\"status\":\"confirmed\",\"limit\":20.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":100}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_147\",\"detail\":\"Budget $130; objective cost_per_outcome; qualified_demo_no_show_rate <= 20%; evidence cutoff 2026-01-17.\"},{\"source_id\":\"scope_391\",\"detail\":\"Eligible scope in Northeast (Finance leads trying to trace AI charges to teams); spend cap $130.\"},{\"source_id\":\"outcome-report_1848\",\"detail\":\"ad_54 in Northeast: 76 attended_qualified_token_spend_demo (reported 2026-01-02).\"},{\"source_id\":\"secondary-report_978\",\"detail\":\"ad_54 in Northeast: qualified_demo_no_show_rate 42 of 200 over 3 days.\"},{\"source_id\":\"outcome-report_1850\",\"detail\":\"ad_55 in Northeast: 56 attended_qualified_token_spend_demo (reported 2026-01-02).\"},{\"source_id\":\"secondary-report_979\",\"detail\":\"ad_55 in Northeast: qualified_demo_no_show_rate 18 of 100 over 3 days.\"},{\"source_id\":\"delivery_910\",\"detail\":\"ad_55 ran in Northeast on 2025-12-28: $307.44 spent, 16,396 impressions, 476 clicks.\"}]",
+  "rationale": "Ad ad_55 is funded with $130.00 because it meets the secondary no-show rate limit of 18% (<=20%), whereas ad ad_54 fails the secondary limit with a 21% no-show rate."
+ }
+}

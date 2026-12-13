@@ -1,0 +1,187 @@
+{
+ "case_id": "case_510",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11553,
+   "cached_input": 1993,
+   "output": 240,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11553,
+  "cached_input": 1993,
+  "output": 240,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00407,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3179,
+    "output": 24,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_590\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_590\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_590\"}, \"spend_usd\": 272.1, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 11.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 11, \"denominator\": 100}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_1212\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2536\"], \"secondary\": [\"secondary-report_1281\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_590\"}, \"spend_usd\": 272.1, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.05, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 20, \"denominator\": 250}, \"eligible_scope"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4009,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1213"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1213"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1213\", \"ad_id\": \"ad_132\", \"scope_id\": \"scope_590\", \"delivery_date\": \"2026-08-14\", \"impressions\": 17858, \"clicks\": 485, \"interactions\": 609, \"video_starts\": null, \"spend_usd\": 272.1}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2537\", \"event\": \"sandbox_campaign_draft_created\", \"stage\": \"funnel\", \"count\": 256, \"reported_on\": \"2026-08-15\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2538\", \"event\": \"verified_first_sandbox_campaign_published\", \"stage\": \"outcome\", \"count\": 45, \"reported_on\": \"2026-08-18\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1282\", \"metric\": \"first_sandbox_publish_failure_rate\", \"numerator\": 20, \"denominator\": 250, \"window_days\": 3, \"reported_on\": \"2026-08-17\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4365,
+    "output": 193,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 120,
+        "scope_id": "scope_590",
+        "ad_variant_id": "ad_132"
+       }
+      ],
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "secondary-report_1281",
+        "detail": "ad_132 is funded with $120 on scope_590 because ad_131 fails the secondary limit (first_sandbox_publish_failure_rate is 11%, exceeding the 10% limit)"
+       }
+      ],
+      "rationale": "Ad variant ad_132 is funded with the next $120 on scope_590 because it meets the 10% first sandbox publish failure rate limit (at 8%), whereas ad_131 is blocked due to exceeding the limit at 11%."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 120,
+      "scope_id": "scope_590",
+      "ad_variant_id": "ad_132"
+     }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_1281",
+      "detail": "ad_132 is funded with $120 on scope_590 because ad_131 fails the secondary limit (first_sandbox_publish_failure_rate is 11%, exceeding the 10% limit)"
+     }
+    ],
+    "rationale": "Ad variant ad_132 is funded with the next $120 on scope_590 because it meets the 10% first sandbox publish failure rate limit (at 8%), whereas ad_131 is blocked due to exceeding the limit at 11%."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_510",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_590\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_590\"},\"spend_usd\":272.1,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":11.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":11,\"denominator\":100}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_590\"},\"spend_usd\":272.1,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.05,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":250}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_510\",\"detail\":\"Budget $120; objective cost_per_outcome; first_sandbox_publish_failure_rate <= 10%; evidence cutoff 2026-08-29.\"},{\"source_id\":\"scope_590\",\"detail\":\"Eligible scope in Texas (New advertiser teams who opened the setup checklist); spend cap $120.\"},{\"source_id\":\"outcome-report_2536\",\"detail\":\"ad_131 in Texas: 60 verified_first_sandbox_campaign_published (reported 2026-08-18).\"},{\"source_id\":\"secondary-report_1281\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 11 of 100 over 3 days.\"},{\"source_id\":\"outcome-report_2538\",\"detail\":\"ad_132 in Texas: 45 verified_first_sandbox_campaign_published (reported 2026-08-18).\"},{\"source_id\":\"secondary-report_1282\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 20 of 250 over 3 days.\"},{\"source_id\":\"delivery_1213\",\"detail\":\"ad_132 ran in Texas on 2026-08-14: $272.1 spent, 17,858 impressions, 485 clicks.\"}]",
+  "rationale": "Ad variant ad_132 is funded with the next $120 on scope_590 because it meets the 10% first sandbox publish failure rate limit (at 8%), whereas ad_131 is blocked due to exceeding the limit at 11%."
+ }
+}

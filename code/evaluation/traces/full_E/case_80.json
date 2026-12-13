@@ -1,0 +1,842 @@
+{
+ "case_id": "case_80",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 6,
+   "tool_calls": 7,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the question asks for a test: add a proposed comparison"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "the proposed test compares different ads (ad_107, ad_178): test one change to one ad (its current version against the changed version), holding everything else fixed"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 34821,
+   "cached_input": 16980,
+   "output": 1419,
+   "thinking": 2367
+  },
+  "gemini-4-hydrogen": {
+   "input": 14112,
+   "cached_input": 5433,
+   "output": 1023,
+   "thinking": 832
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 6,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 48933,
+  "cached_input": 22413,
+  "output": 2442,
+  "thinking": 3199,
+  "calls": 0,
+  "cache_hits": 9
+ },
+ "cost_usd": 0.04725,
+ "seconds": 0.1,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3183,
+    "output": 35,
+    "thinking": 55,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_178\", \"scope_id\": \"scope_221\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_107\", \"scope_id\": \"scope_221\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_221\"}, \"spend_usd\": 369.9, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.81, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.99, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 303}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_666\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1388\"], \"secondary\": [\"secondary-report_761\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_178\", \"scope\": {\"scope_id\": \"scope_221\"}, \"spend_usd\": 369.9, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.4, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.95, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 315}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"deliv"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_80\", \"arms\": {\"arm_01\": [\"delivery_666\"], \"arm_02\": [\"delivery_667\"]}, \"reported_on\": \"2026-01-03\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4137,
+    "output": 25,
+    "thinking": 53,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_80"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_80"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_80\", \"reported_on\": \"2026-01-03\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_666\"], \"pooled\": false, \"ad_id\": \"ad_107\", \"scope_ids\": [\"scope_221\"], \"assignment_method\": \"Arm A drew its control group at random from “Small merchants working through their assigned Payment Link exercise”. Stripe ran this ad in US Eastern on 2025-12-25.\", \"changed_element\": \"This is the Stripe control in US Eastern. The caption opens with “Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your…” The button reads “Sign Up”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Sign Up” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Stripe control ran on LinkedIn feed in US Eastern on 2025-12-25.\", \"spend_usd\": 369.9, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.81, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0.99, \"status\": \"confirmed\", \"numerator\": 3, \"denominator\": 303, \"ope"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5177,
+    "output": 46,
+    "thinking": 36,
+    "cached_input": 2996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_178"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_667"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_178\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Open the assigned Payment Link in test mode before starting checkout.\\nTry the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"media\": [{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"scene\": \"A man wearing glasses and a cap speaks directly to the camera in a room setting, interspersed with screen recordings of the Stripe dashboard, payment links, and checkout configuration screens.\", \"on_screen_text\": [\"TESTING\", \"SYSTEMS\", \"CONSULTING\", \"AND I\", \"SOMETHING\", \"HOW I\", \"STRIPE'S\", \"LINKS\", \"LIKE\", \"SECONDS.\", \"CREATE\", \"THE CLIENT\", \"PAID\", \"HERE'S\", \"EMBED\", \"ANYWHERE\", \"WEBSITE,\", \"SIGNATURE,\", \"BIOS.\", \"WHATEVER\", \"PREFER\", \"WALLETS,\", \"LOCAL\", \"METHODS.\", \"SHOWS\", \"IN\", \"REAL\", \"PAID\", \"FROM\", \"WHERE?\", \"COMPLIANCE\", \"STUFF\", \"IN.\", \"CHASING\", \"JUST\", \"THEM.\", \"PROCESSED\", \"12\", \"DIFFERENT\", \"COUNTRIES.\", \"SIMPLE\", \"WORKFLOW\", \"EACH\", \"ONE.\", \"STILL\", \"JUGGLING\", \"PAYMENT\", \"TOOLS,\", \"MAKING "
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_667"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_667\", \"ad_id\": \"ad_178\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6085,
+    "output": 22,
+    "thinking": 20,
+    "cached_input": 2999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_107"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_107\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"media\": [{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"scene\": \"A man wearing glasses and a cap speaks directly to the camera in a room setting, interspersed with screen recordings of the Stripe dashboard, payment links, and checkout configuration screens.\", \"on_screen_text\": [\"TESTING\", \"SYSTEMS\", \"CONSULTING\", \"AND I\", \"SOMETHING\", \"HOW I\", \"STRIPE'S\", \"LINKS\", \"LIKE\", \"SECONDS.\", \"CREATE\", \"THE CLIENT\", \"PAID\", \"HERE'S\", \"EMBED\", \"ANYWHERE\", \"WEBSITE,\", \"SIGNATURE,\", \"BIOS.\", \"WHATEVER\", \"PREFER\", \"WALLETS,\", \"LOCAL\", \"METHODS.\", \"SHOWS\", \"IN\", \"REAL\", \"PAID\", \"FROM\", \"WHERE?\", \"COMPLIANCE\", \"STUFF\", \"IN.\", \"CHASING\", \"JUST\", \"THEM.\", \"PROCESSED\", \"12\", \"DIFFERENT\", \"COUNTRIES.\", \"SIMPLE\", \"WORKFLOW\", \"EACH\", \"ONE.\", \"STILL\", \"JUGGLING\", \"PAYMENT\", \"TOOLS,\", \"MAKING IT\", \"HARDER\", \"NEEDS\", \"BE.\"], \"spoken_or_audio\": \"I was testing countles"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6864,
+    "output": 602,
+    "thinking": 1862,
+    "cached_input": 4088
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Funded ad_178 on scope_221 with $140.00 per engine allocation because it achieved a superior cost per outcome ($4.40 vs $8.81) while meeting the 2% misrouting limit. Alternative ad_107 had no room in budget. We cannot claim a single creative edit for ab-test_80 because two elements varied.",
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "held_fixed": [
+         "Audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "total arm spend"
+        ],
+        "decision_rule": null,
+        "finding": "Arm 02 (ad_178) achieved 84 outcomes at $4.40 cost per outcome ($369.9 spend) with a 0.95% misrouting rate (3/315), meeting the 2% limit. Arm 01 (ad_107) achieved 42 outcomes at $8.81 cost per outcome ($369.9 spend) with a 0.99% misrouting rate (3/303), meeting the limit. Because both copy and CTA varied between arms, we cannot credit a single creative edit.",
+        "comparison_id": "ab-test_80",
+        "varied": [
+         "Opening copy line",
+         "CTA"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Arm 02 achieved 84 outcomes at $4.40 cost per outcome and 0.95% misrouting rate (3/315)",
+        "source_id": "delivery_667"
+       },
+       {
+        "source_id": "delivery_666",
+        "detail": "Arm 01 achieved 42 outcomes at $8.81 cost per outcome and 0.99% misrouting rate (3/303)"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 140,
+        "scope_id": "scope_221",
+        "ad_variant_id": "ad_178"
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "reason": "Ab-test_80 varied two elements simultaneously, preventing single-edit attribution.",
+        "proposed_change": "Isolate the CTA change ('Learn More' vs 'Sign Up') against ad_178 to verify single-element attribution.",
+        "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+        "ad_variant_id": "ad_178",
+        "source_id": "delivery_667",
+        "element": "CTA"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the question asks for a test: add a proposed comparison"
+   ],
+   "submission": {
+    "rationale": "Funded ad_178 on scope_221 with $140.00 per engine allocation because it achieved a superior cost per outcome ($4.40 vs $8.81) while meeting the 2% misrouting limit. Alternative ad_107 had no room in budget. We cannot claim a single creative edit for ab-test_80 because two elements varied.",
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "held_fixed": [
+       "Audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend"
+      ],
+      "decision_rule": null,
+      "finding": "Arm 02 (ad_178) achieved 84 outcomes at $4.40 cost per outcome ($369.9 spend) with a 0.95% misrouting rate (3/315), meeting the 2% limit. Arm 01 (ad_107) achieved 42 outcomes at $8.81 cost per outcome ($369.9 spend) with a 0.99% misrouting rate (3/303), meeting the limit. Because both copy and CTA varied between arms, we cannot credit a single creative edit.",
+      "comparison_id": "ab-test_80",
+      "varied": [
+       "Opening copy line",
+       "CTA"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Arm 02 achieved 84 outcomes at $4.40 cost per outcome and 0.95% misrouting rate (3/315)",
+      "source_id": "delivery_667"
+     },
+     {
+      "source_id": "delivery_666",
+      "detail": "Arm 01 achieved 42 outcomes at $8.81 cost per outcome and 0.99% misrouting rate (3/303)"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 140,
+      "scope_id": "scope_221",
+      "ad_variant_id": "ad_178"
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "reason": "Ab-test_80 varied two elements simultaneously, preventing single-edit attribution.",
+      "proposed_change": "Isolate the CTA change ('Learn More' vs 'Sign Up') against ad_178 to verify single-element attribution.",
+      "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+      "ad_variant_id": "ad_178",
+      "source_id": "delivery_667",
+      "element": "CTA"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 9375,
+    "output": 689,
+    "thinking": 341,
+    "cached_input": 6897
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "element": "CTA",
+        "ad_variant_id": "ad_178",
+        "reason": "Ab-test_80 varied two elements simultaneously, preventing single-edit attribution.",
+        "proposed_change": "Isolate the CTA change ('Learn More' vs 'Sign Up') against ad_178 to verify single-element attribution.",
+        "source_id": "delivery_667",
+        "reference": "Open the assigned Payment Link in test mode before starting checkout."
+       }
+      ],
+      "rationale": "Funded ad_178 on scope_221 with $140.00 per engine allocation because it achieved a superior cost per outcome ($4.40 vs $8.81) while meeting the 2% misrouting limit. Alternative ad_107 had no room in budget. We cannot claim a single creative edit for ab-test_80 because two elements varied.",
+      "evidence_refs": [
+       {
+        "detail": "Arm 02 achieved 84 outcomes at $4.40 cost per outcome and 0.95% misrouting rate (3/315)",
+        "source_id": "delivery_667"
+       },
+       {
+        "source_id": "delivery_666",
+        "detail": "Arm 01 achieved 42 outcomes at $8.81 cost per outcome and 0.99% misrouting rate (3/303)"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_178",
+        "allocation_usd": 140,
+        "scope_id": "scope_221"
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "Opening copy line",
+         "CTA"
+        ],
+        "status": "analyzed",
+        "finding": "Arm 02 (ad_178) achieved 84 outcomes at $4.40 cost per outcome ($369.9 spend) with a 0.95% misrouting rate (3/315), meeting the 2% limit. Arm 01 (ad_107) achieved 42 outcomes at $8.81 cost per outcome ($369.9 spend) with a 0.99% misrouting rate (3/303), meeting the limit. Because both copy and CTA varied between arms, we cannot credit a single creative edit.",
+        "held_fixed": [
+         "Audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "total arm spend"
+        ],
+        "comparison_id": "ab-test_80"
+       },
+       {
+        "status": "proposed",
+        "comparison_id": null,
+        "held_fixed": [
+         "Video media",
+         "audience",
+         "ad copy",
+         "platform",
+         "placement"
+        ],
+        "arms": [
+         "ad_178",
+         "ad_107"
+        ],
+        "varied": [
+         "CTA"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and live mode misrouting rate stays within 2% after both arms settle."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_107, ad_178): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "element": "CTA",
+      "ad_variant_id": "ad_178",
+      "reason": "Ab-test_80 varied two elements simultaneously, preventing single-edit attribution.",
+      "proposed_change": "Isolate the CTA change ('Learn More' vs 'Sign Up') against ad_178 to verify single-element attribution.",
+      "source_id": "delivery_667",
+      "reference": "Open the assigned Payment Link in test mode before starting checkout."
+     }
+    ],
+    "rationale": "Funded ad_178 on scope_221 with $140.00 per engine allocation because it achieved a superior cost per outcome ($4.40 vs $8.81) while meeting the 2% misrouting limit. Alternative ad_107 had no room in budget. We cannot claim a single creative edit for ab-test_80 because two elements varied.",
+    "evidence_refs": [
+     {
+      "detail": "Arm 02 achieved 84 outcomes at $4.40 cost per outcome and 0.95% misrouting rate (3/315)",
+      "source_id": "delivery_667"
+     },
+     {
+      "source_id": "delivery_666",
+      "detail": "Arm 01 achieved 42 outcomes at $8.81 cost per outcome and 0.99% misrouting rate (3/303)"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_178",
+      "allocation_usd": 140,
+      "scope_id": "scope_221"
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Opening copy line",
+       "CTA"
+      ],
+      "status": "analyzed",
+      "finding": "Arm 02 (ad_178) achieved 84 outcomes at $4.40 cost per outcome ($369.9 spend) with a 0.95% misrouting rate (3/315), meeting the 2% limit. Arm 01 (ad_107) achieved 42 outcomes at $8.81 cost per outcome ($369.9 spend) with a 0.99% misrouting rate (3/303), meeting the limit. Because both copy and CTA varied between arms, we cannot credit a single creative edit.",
+      "held_fixed": [
+       "Audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend"
+      ],
+      "comparison_id": "ab-test_80"
+     },
+     {
+      "status": "proposed",
+      "comparison_id": null,
+      "held_fixed": [
+       "Video media",
+       "audience",
+       "ad copy",
+       "platform",
+       "placement"
+      ],
+      "arms": [
+       "ad_178",
+       "ad_107"
+      ],
+      "varied": [
+       "CTA"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and live mode misrouting rate stays within 2% after both arms settle."
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3266,
+    "output": 42,
+    "thinking": 40,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_178\", \"scope_id\": \"scope_221\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_107\", \"scope_id\": \"scope_221\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_221\"}, \"spend_usd\": 369.9, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.81, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.99, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 303}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_666\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1388\"], \"secondary\": [\"secondary-report_761\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_178\", \"scope\": {\"scope_id\": \"scope_221\"}, \"spend_usd\": 369.9, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.4, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.95, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 315}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"deliv"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_80\", \"arms\": {\"arm_01\": [\"delivery_666\"], \"arm_02\": [\"delivery_667\"]}, \"reported_on\": \"2026-01-03\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 4218,
+    "output": 76,
+    "thinking": 100,
+    "cached_input": 1217
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_80"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_178"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_107"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_80"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_80\", \"reported_on\": \"2026-01-03\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_666\"], \"pooled\": false, \"ad_id\": \"ad_107\", \"scope_ids\": [\"scope_221\"], \"assignment_method\": \"Arm A drew its control group at random from “Small merchants working through their assigned Payment Link exercise”. Stripe ran this ad in US Eastern on 2025-12-25.\", \"changed_element\": \"This is the Stripe control in US Eastern. The caption opens with “Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your…” The button reads “Sign Up”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Sign Up” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Stripe control ran on LinkedIn feed in US Eastern on 2025-12-25.\", \"spend_usd\": 369.9, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.81, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"value\": 0.99, \"status\": \"confirmed\", \"numerator\": 3, \"denominator\": 303, \"ope"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_178"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_178\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Open the assigned Payment Link in test mode before starting checkout.\\nTry the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"media\": [{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"scene\": \"A man wearing glasses, a black shirt, and a dark cap with 'ORIGINAL' on it speaks to the camera in an indoor studio setting. Screen recordings of Stripe's dashboard, payment link creation, embeddable buy button code, website and social media bio integration, checkout pages, and real-time analytics are shown. The video ends with the purple Stripe logo on a white background.\", \"on_screen_text\": [\"Payment Links\", \"Create a checkout page in a few clicks\", \"Consulting Session - 60 Minutes\", \"A$299.00\", \"Book a Consultation\", \"Helping Businesses Leverage AI & Automation to Scale Winning Ad Campaigns\", \"Pay with link\", \"stripe\"], \"spoken_or_audio\": \"I was testing countless payment systems for my consulting busines"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_107\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"media\": [{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"scene\": \"A man wearing glasses, a black shirt, and a dark cap with 'ORIGINAL' on it speaks to the camera in an indoor studio setting. Screen recordings of Stripe's dashboard, payment link creation, embeddable buy button code, website and social media bio integration, checkout pages, and real-time analytics are shown. The video ends with the purple Stripe logo on a white background.\", \"on_screen_text\": [\"Payment Links\", \"Create a checkout page in a few clicks\", \"Consulting Session - 60 Minutes\", \"A$299.00\", \"Book a Consultation\", \"Helping Businesses Leverage AI & Automation to Scale Winning Ad Campaigns\", \"Pay with link\", \"stripe\"], \"spoken_or_audio\": \"I was testing countless payment systems for my consulting business, and I finally found something that actually changed how I work. I use S"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 6628,
+    "output": 905,
+    "thinking": 692,
+    "cached_input": 4216
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ab-test_80: arm_02 (ad_178) $4.40 CPO (84 outcomes, $369.90 spend) and 0.95% misrouting (3/315) vs arm_01 (ad_107) $8.81 CPO (42 outcomes, $369.90 spend) and 0.99% misrouting (3/303); both opening line and CTA varied.",
+        "source_id": "ab-test_80"
+       },
+       {
+        "detail": "ad_178 CTA is 'Learn More' with opening line 'Open the assigned Payment Link in test mode before starting checkout.'",
+        "source_id": "ad_178"
+       }
+      ],
+      "rationale": "Fund ad_178 in scope_221 for the full $140.00 budget ($0 unallocated), as it achieved $4.40 cost_per_outcome (84 outcomes, $369.90 spend) and 0.95% live_mode_misrouting_rate (3/315, within the <= 2% limit). ad_107 in scope_221 was skipped due to no remaining budget ($8.81 CPO), and ad_108 in scope_222 is ineligible. In ab-test_80, both the opening line and CTA changed, so we cannot credit a single edit.",
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_178",
+        "reason": "Isolates the single CTA edit that was confounded with the opening line in ab-test_80.",
+        "reference": "Learn More",
+        "source_id": "ad_178",
+        "proposed_change": "Test 'Sign Up' against the current 'Learn More' CTA while holding the opening line, body copy, and video fixed to isolate the CTA's effect.",
+        "element": "cta"
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "In ab-test_80, arm_02 (ad_178, delivery_667) achieved $4.40 cost_per_outcome ($369.90 spend, 84 outcomes) and 0.95% live_mode_misrouting_rate (3/315), beating arm_01 (ad_107, delivery_666) at $8.81 cost_per_outcome ($369.90 spend, 42 outcomes) and 0.99% live_mode_misrouting_rate (3/303). Both arms met the <= 2% limit with no pending reports. Because both the opening copy line and CTA changed, we cannot credit a single edit; we can only compare the full ads, which supports funding ad_178.",
+        "decision_rule": null,
+        "varied": [
+         "opening ad copy line",
+         "CTA"
+        ],
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "comparison_id": "ab-test_80",
+        "held_fixed": [
+         "audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "total arm spend"
+        ]
+       },
+       {
+        "arms": [
+         "ad_178_current",
+         "ad_178_cta_sign_up"
+        ],
+        "held_fixed": [
+         "opening ad copy line",
+         "body copy",
+         "video media asset",
+         "scope_221"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and live_mode_misrouting_rate stays within <= 2% after both arms settle.",
+        "varied": [
+         "CTA ('Learn More' vs 'Sign Up')"
+        ],
+        "finding": null,
+        "comparison_id": null,
+        "status": "proposed"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 140,
+        "scope_id": "scope_221",
+        "ad_variant_id": "ad_178"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ab-test_80: arm_02 (ad_178) $4.40 CPO (84 outcomes, $369.90 spend) and 0.95% misrouting (3/315) vs arm_01 (ad_107) $8.81 CPO (42 outcomes, $369.90 spend) and 0.99% misrouting (3/303); both opening line and CTA varied.",
+      "source_id": "ab-test_80"
+     },
+     {
+      "detail": "ad_178 CTA is 'Learn More' with opening line 'Open the assigned Payment Link in test mode before starting checkout.'",
+      "source_id": "ad_178"
+     }
+    ],
+    "rationale": "Fund ad_178 in scope_221 for the full $140.00 budget ($0 unallocated), as it achieved $4.40 cost_per_outcome (84 outcomes, $369.90 spend) and 0.95% live_mode_misrouting_rate (3/315, within the <= 2% limit). ad_107 in scope_221 was skipped due to no remaining budget ($8.81 CPO), and ad_108 in scope_222 is ineligible. In ab-test_80, both the opening line and CTA changed, so we cannot credit a single edit.",
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_178",
+      "reason": "Isolates the single CTA edit that was confounded with the opening line in ab-test_80.",
+      "reference": "Learn More",
+      "source_id": "ad_178",
+      "proposed_change": "Test 'Sign Up' against the current 'Learn More' CTA while holding the opening line, body copy, and video fixed to isolate the CTA's effect.",
+      "element": "cta"
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "In ab-test_80, arm_02 (ad_178, delivery_667) achieved $4.40 cost_per_outcome ($369.90 spend, 84 outcomes) and 0.95% live_mode_misrouting_rate (3/315), beating arm_01 (ad_107, delivery_666) at $8.81 cost_per_outcome ($369.90 spend, 42 outcomes) and 0.99% live_mode_misrouting_rate (3/303). Both arms met the <= 2% limit with no pending reports. Because both the opening copy line and CTA changed, we cannot credit a single edit; we can only compare the full ads, which supports funding ad_178.",
+      "decision_rule": null,
+      "varied": [
+       "opening ad copy line",
+       "CTA"
+      ],
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "comparison_id": "ab-test_80",
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend"
+      ]
+     },
+     {
+      "arms": [
+       "ad_178_current",
+       "ad_178_cta_sign_up"
+      ],
+      "held_fixed": [
+       "opening ad copy line",
+       "body copy",
+       "video media asset",
+       "scope_221"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and live_mode_misrouting_rate stays within <= 2% after both arms settle.",
+      "varied": [
+       "CTA ('Learn More' vs 'Sign Up')"
+      ],
+      "finding": null,
+      "comparison_id": null,
+      "status": "proposed"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 140,
+      "scope_id": "scope_221",
+      "ad_variant_id": "ad_178"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_80",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_178\",\"scope\":{\"scope_id\":\"scope_221\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_221\"},\"spend_usd\":369.9,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.81,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.99,\"status\":\"confirmed\",\"limit\":2.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":303}},{\"ad_variant_id\":\"ad_178\",\"scope\":{\"scope_id\":\"scope_221\"},\"spend_usd\":369.9,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.95,\"status\":\"confirmed\",\"limit\":2.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":315}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_178\",\"element\":\"cta\",\"proposed_change\":\"Test 'Sign Up' against the current 'Learn More' CTA while holding the opening line, body copy, and video fixed to isolate the CTA's effect.\",\"reference\":\"Learn More\",\"reason\":\"Isolates the single CTA edit that was confounded with the opening line in ab-test_80.\",\"source_id\":\"ad_178\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_80\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening ad copy line\",\"CTA\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"In ab-test_80, arm_02 (ad_178, delivery_667) achieved $4.40 cost_per_outcome ($369.90 spend, 84 outcomes) and 0.95% live_mode_misrouting_rate (3/315), beating arm_01 (ad_107, delivery_666) at $8.81 cost_per_outcome ($369.90 spend, 42 outcomes) and 0.99% live_mode_misrouting_rate (3/303). Both arms met the <= 2% limit with no pending reports. Because both the opening copy line and CTA changed, we cannot credit a single edit; we can only compare the full ads, which supports funding ad_178.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_178_current\",\"ad_178_cta_sign_up\"],\"varied\":[\"CTA ('Learn More' vs 'Sign Up')\"],\"held_fixed\":[\"opening ad copy line\",\"body copy\",\"video media asset\",\"scope_221\"],\"decision_rule\":\"Switch if cost_per_outcome improves and live_mode_misrouting_rate stays within <= 2% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_80\",\"detail\":\"Budget $140; objective cost_per_outcome; live_mode_misrouting_rate <= 2%; evidence cutoff 2026-10-24.\"},{\"source_id\":\"scope_221\",\"detail\":\"Eligible scope in US Eastern (Small merchants working through their assigned Payment Link exercise); spend cap $140.\"},{\"source_id\":\"outcome-report_1388\",\"detail\":\"ad_107 in US Eastern: 42 first_completed_assigned_test_mode_checkout (reported 2025-12-28).\"},{\"source_id\":\"secondary-report_761\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 3 of 303 over 3 days.\"},{\"source_id\":\"outcome-report_1390\",\"detail\":\"ad_178 in US Eastern: 84 first_completed_assigned_test_mode_checkout (reported 2025-12-28).\"},{\"source_id\":\"secondary-report_762\",\"detail\":\"ad_178 in US Eastern: live_mode_misrouting_rate 3 of 315 over 3 days.\"},{\"source_id\":\"delivery_667\",\"detail\":\"ad_178 ran in US Eastern on 2025-12-25: $369.9 spent, 20,005 impressions, 864 clicks.\"},{\"source_id\":\"ab-test_80\",\"detail\":\"ab-test_80: arm_02 (ad_178) $4.40 CPO (84 outcomes, $369.90 spend) and 0.95% misrouting (3/315) vs arm_01 (ad_107) $8.81 CPO (42 outcomes, $369.90 spend) and 0.99% misrouting (3/303); both opening line and CTA varied.\"},{\"source_id\":\"ad_178\",\"detail\":\"ad_178 CTA is 'Learn More' with opening line 'Open the assigned Payment Link in test mode before starting checkout.'\"}]",
+  "rationale": "Fund ad_178 in scope_221 for the full $140.00 budget ($0 unallocated), as it achieved $4.40 cost_per_outcome (84 outcomes, $369.90 spend) and 0.95% live_mode_misrouting_rate (3/315, within the <= 2% limit). ad_107 in scope_221 was skipped due to no remaining budget ($8.81 CPO), and ad_108 in scope_222 is ineligible. In ab-test_80, both the opening line and CTA changed, so we cannot credit a single edit."
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "case_id": "case_35",
+ "setup": "B",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "easy",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7005,
+  "cached_input": 1084,
+  "output": 337,
+  "thinking": 387,
+  "calls": 2,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01439,
+ "seconds": 5.3,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3133,
+    "output": 28,
+    "thinking": 22,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_126\", \"allocation_usd\": 50, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 20, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_126\", \"blockers\": [\"ad_limit_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_126\"}, \"spend_usd\": 45, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 2, \"denominator\": 20}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"ad_limit_zero\"], \"delivery_ids\": [\"delivery_521\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_07\", \"max_spend_usd\": 0.0, \"effective_on\": \"2026-04-15\", \"reason\": \"The dealer on this route has no remaining eligible appointments.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1042\"], \"secondary\": [\"secondary-report_582\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_126\"}, \"spend_usd\": 60, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3872,
+    "output": 309,
+    "thinking": 365,
+    "cached_input": 1084
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_76 in scope_126: $60 spend, 12 outcomes, $5.00 cost per outcome, capped at $50 by ad-limit_08",
+        "source_id": "outcome-report_1044"
+       },
+       {
+        "detail": "ad_75 in scope_126: $45 spend, 15 outcomes, $3.00 cost per outcome, blocked at $0 by ad-limit_07",
+        "source_id": "outcome-report_1042"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 50,
+        "scope_id": "scope_126",
+        "ad_variant_id": "ad_76"
+       }
+      ],
+      "rationale": "Allocate $50 to ad_76 in scope_126, which is the maximum allowed under ad-limit_08 ($5.00 cost per attended drive; 10% no-show rate, 2/20 <= 18%). ad_75 is blocked by ad-limit_07 ($0 cap), leaving $20 unallocated. Ask the dealer to reopen ad_75 to absorb the unused $20, as it has a lower historical cost per attended drive ($3.00 vs. $5.00 for ad_76)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_76 in scope_126: $60 spend, 12 outcomes, $5.00 cost per outcome, capped at $50 by ad-limit_08",
+      "source_id": "outcome-report_1044"
+     },
+     {
+      "detail": "ad_75 in scope_126: $45 spend, 15 outcomes, $3.00 cost per outcome, blocked at $0 by ad-limit_07",
+      "source_id": "outcome-report_1042"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 50,
+      "scope_id": "scope_126",
+      "ad_variant_id": "ad_76"
+     }
+    ],
+    "rationale": "Allocate $50 to ad_76 in scope_126, which is the maximum allowed under ad-limit_08 ($5.00 cost per attended drive; 10% no-show rate, 2/20 <= 18%). ad_75 is blocked by ad-limit_07 ($0 cap), leaving $20 unallocated. Ask the dealer to reopen ad_75 to absorb the unused $20, as it has a lower historical cost per attended drive ($3.00 vs. $5.00 for ad_76)."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_35",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_126\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": "20",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_126\"},\"spend_usd\":45,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":2,\"denominator\":20}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_126\"},\"spend_usd\":60,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":2,\"denominator\":20}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_35\",\"detail\":\"Budget $70; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-15.\"},{\"source_id\":\"scope_126\",\"detail\":\"Eligible scope in West Midlands (eligible owner-operators and small fleets); spend cap $70.\"},{\"source_id\":\"outcome-report_1042\",\"detail\":\"ad_75 in West Midlands: 15 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-13).\"},{\"source_id\":\"secondary-report_582\",\"detail\":\"ad_75 in West Midlands: dealer_no_show_rate 2 of 20 over 4 days.\"},{\"source_id\":\"ad-limit_07\",\"detail\":\"ad_75 in West Midlands limited to $0 from 2026-04-15: The dealer on this route has no remaining eligible appointments.\"},{\"source_id\":\"outcome-report_1044\",\"detail\":\"ad_76 in West Midlands: 12 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-13).\"},{\"source_id\":\"secondary-report_583\",\"detail\":\"ad_76 in West Midlands: dealer_no_show_rate 2 of 20 over 4 days.\"},{\"source_id\":\"ad-limit_08\",\"detail\":\"ad_76 in West Midlands limited to $50 from 2026-04-15: The dealer can support $50 of additional spend in this window.\"},{\"source_id\":\"delivery_522\",\"detail\":\"ad_76 ran in West Midlands on 2026-04-05: $60 spent, 6,000 impressions, 150 clicks.\"}]",
+  "rationale": "Allocate $50 to ad_76 in scope_126, which is the maximum allowed under ad-limit_08 ($5.00 cost per attended drive; 10% no-show rate, 2/20 <= 18%). ad_75 is blocked by ad-limit_07 ($0 cap), leaving $20 unallocated. Ask the dealer to reopen ad_75 to absorb the unused $20, as it has a lower historical cost per attended drive ($3.00 vs. $5.00 for ad_76)."
+ }
+}

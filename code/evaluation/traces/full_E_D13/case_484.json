@@ -1,0 +1,269 @@
+{
+ "case_id": "case_484",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 27674,
+   "cached_input": 12891,
+   "output": 418,
+   "thinking": 1519
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 27674,
+  "cached_input": 12891,
+  "output": 418,
+  "thinking": 1519,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01314,
+ "seconds": 6.8,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3664,
+    "output": 22,
+    "thinking": 101,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_484\", \"campaign_id\": \"campaign_14\", \"question\": \"Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters. Count one eligible first app open following a new install attributed to the ad.\", \"as_of\": \"2026-09-18\", \"decision_deadline\": \"2026-09-20\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"eligible_attributed_first_app_open\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"install_eligibility_rejection_rate\", \"operator\": \"<=\", \"limit_pct\": 5.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/draftkings.md\", \"text\": \"# DraftKings · Get football fans through their first app session\\n\\n- **Campaign ID** `campaign_14`\\n\\n## What the campaign is about\\n\\nGet eligible adult football fans in the exercise’s designated US areas to ins"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_957\"}, \"spend_usd\": 796.86, \"qualifying_outcomes\": 153, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.21, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.67, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 36, \"denominator\": 1350}, \"option_id\": \"ad_63@scope_957\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1775\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3730\"], \"secondary\": [\"secondary-report_1844\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_958\"}, \"spend_usd\": 796.86, \"qualifying_outcomes\": 81, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.84, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.38, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 756}, \"option"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5168,
+    "output": 38,
+    "thinking": 351,
+    "cached_input": 1665
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_63@scope_957",
+       "ad_64@scope_959"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_63@scope_957",
+     "ad_64@scope_959"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_63@scope_957\", \"ad_64@scope_959\"], \"not_funded\": [{\"option_id\": \"ad_64@scope_959\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_957\", \"allocation_usd\": 140, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5681,
+    "output": 10,
+    "thinking": 122,
+    "cached_input": 3494
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_957\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"Eligible first-time app users following football\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_63\"]}, {\"scope_id\": \"scope_958\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"Eligible first-time app users following football\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_63\"]}, {\"scope_id\": \"scope_959\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"US\", \"region\": \"designated area B\", \"audience\": \"Eligible first-time app users following football\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_64\"]}, {\"scope_id\": \"scope_960\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"designated area B\", \"audience\": \"Eligible first-time app users following football\", \""
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6243,
+    "output": 23,
+    "thinking": 316,
+    "cached_input": 3495
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1775"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1775"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1775\", \"ad_id\": \"ad_63\", \"scope_id\": \"scope_957\", \"delivery_date\": \"2026-08-31\", \"impressions\": 79465, \"clicks\": 3284, \"interactions\": 4033, \"video_starts\": null, \"spend_usd\": 796.86}, \"outcome_reports\": [{\"report_id\": \"outcome-report_3729\", \"event\": \"eligible_app_install\", \"stage\": \"funnel\", \"count\": 1350, \"reported_on\": \"2026-09-02\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_3730\", \"event\": \"eligible_attributed_first_app_open\", \"stage\": \"outcome\", \"count\": 153, \"reported_on\": \"2026-09-03\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1844\", \"metric\": \"install_eligibility_rejection_rate\", \"numerator\": 36, \"denominator\": 1350, \"window_days\": 3, \"reported_on\": \"2026-09-05\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6918,
+    "output": 325,
+    "thinking": 629,
+    "cached_input": 4237
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "allocation_usd": 140,
+        "scope_id": "scope_957",
+        "ad_variant_id": "ad_63"
+       }
+      ],
+      "rationale": "The $140 budget is fully allocated to ad_63 on scope_957 (mobile iOS in designated area A) because it yields the lowest cost per eligible attributed first app open at $5.21, well within the 5% rejection rate limit (2.67%). Alternative scope_959 has a higher cost per outcome ($7.38), while desktop scopes are ineligible. Device, OS, and region breakdown matters for eligibility and efficiency.",
+      "peer_comparability": [],
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_3730",
+        "detail": "ad_63 on scope_957 achieves the lowest cost per eligible attributed first app open at $5.21 with 153 qualifying outcomes"
+       },
+       {
+        "source_id": "secondary-report_1844",
+        "detail": "install eligibility rejection rate for scope_957 is 2.67% (36/1350), meeting the <= 5% limit"
+       },
+       {
+        "detail": "scope_957 (mobile iOS in designated area A) is eligible, whereas scope_958 (desktop web) is not eligible",
+        "source_id": "scope_957"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "allocation_usd": 140,
+      "scope_id": "scope_957",
+      "ad_variant_id": "ad_63"
+     }
+    ],
+    "rationale": "The $140 budget is fully allocated to ad_63 on scope_957 (mobile iOS in designated area A) because it yields the lowest cost per eligible attributed first app open at $5.21, well within the 5% rejection rate limit (2.67%). Alternative scope_959 has a higher cost per outcome ($7.38), while desktop scopes are ineligible. Device, OS, and region breakdown matters for eligibility and efficiency.",
+    "peer_comparability": [],
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3730",
+      "detail": "ad_63 on scope_957 achieves the lowest cost per eligible attributed first app open at $5.21 with 153 qualifying outcomes"
+     },
+     {
+      "source_id": "secondary-report_1844",
+      "detail": "install eligibility rejection rate for scope_957 is 2.67% (36/1350), meeting the <= 5% limit"
+     },
+     {
+      "detail": "scope_957 (mobile iOS in designated area A) is eligible, whereas scope_958 (desktop web) is not eligible",
+      "source_id": "scope_957"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_484",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_957\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_957\"},\"spend_usd\":796.86,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.67,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":36,\"denominator\":1350}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_959\"},\"spend_usd\":796.86,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":3.07,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":1141}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_484\",\"detail\":\"Budget $140; objective cost_per_outcome; install_eligibility_rejection_rate <= 5%; evidence cutoff 2026-09-18.\"},{\"source_id\":\"scope_957\",\"detail\":\"Eligible scope in designated area A (Eligible first-time app users following football); spend cap $140.\"},{\"source_id\":\"scope_959\",\"detail\":\"Eligible scope in designated area B (Eligible first-time app users following football); spend cap $140.\"},{\"source_id\":\"outcome-report_3730\",\"detail\":\"ad_63 in designated area A: 153 eligible_attributed_first_app_open (reported 2026-09-03).\"},{\"source_id\":\"secondary-report_1844\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 36 of 1350 over 3 days.\"},{\"source_id\":\"outcome-report_3734\",\"detail\":\"ad_64 in designated area B: 108 eligible_attributed_first_app_open (reported 2026-09-03).\"},{\"source_id\":\"secondary-report_1846\",\"detail\":\"ad_64 in designated area B: install_eligibility_rejection_rate 35 of 1141 over 3 days.\"},{\"source_id\":\"delivery_1775\",\"detail\":\"ad_63 ran in designated area A on 2026-08-31: $796.86 spent, 79,465 impressions, 3,284 clicks.\"}]",
+  "rationale": "The $140 budget is fully allocated to ad_63 on scope_957 (mobile iOS in designated area A) because it yields the lowest cost per eligible attributed first app open at $5.21, well within the 5% rejection rate limit (2.67%). Alternative scope_959 has a higher cost per outcome ($7.38), while desktop scopes are ineligible. Device, OS, and region breakdown matters for eligibility and efficiency."
+ }
+}

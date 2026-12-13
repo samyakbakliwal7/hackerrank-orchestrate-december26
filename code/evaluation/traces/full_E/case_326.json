@@ -1,0 +1,307 @@
+{
+ "case_id": "case_326",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 19728,
+   "cached_input": 7984,
+   "output": 563,
+   "thinking": 2162
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19728,
+  "cached_input": 7984,
+  "output": 563,
+  "thinking": 2162,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01273,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3203,
+    "output": 33,
+    "thinking": 73,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_326\", \"campaign_id\": \"campaign_13\", \"question\": \"Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use scheduled-post preview wording with checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.\", \"as_of\": \"2026-04-09\", \"decision_deadline\": \"2026-04-12\", \"budget_usd\": 135, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_confirmed_two_channel_cross_post\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"two_channel_publication_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/fanout.md\", \"text\": \"# Fanout · Publish the first c"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_58\", \"scope_id\": \"scope_1240\", \"allocation_usd\": 135, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_61\", \"scope_id\": \"scope_1240\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1240\"}, \"spend_usd\": 216.54, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.81, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent\", \"value\": 9.68, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 186}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2181\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4582\"], \"secondary\": [\"secondary-report_2218\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_1240\"}, \"spend_usd\": 216.54, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.81, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent\", \"value\": 8.2, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 15, \"denominator\": 183}, \"eligible_scope\": true, \"fundable\""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4555,
+    "output": 88,
+    "thinking": 72,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_58"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_61"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2181"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2182"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_58\", \"brand\": \"Fanout\", \"ad_source\": \"campaign\", \"ad_copy\": \"Schedule a test post\\nOpen on the calendar\", \"cta\": \"Schedule a test post\", \"media_paths\": [], \"media\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_61"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_61\", \"brand\": \"Fanout\", \"ad_source\": \"campaign\", \"ad_copy\": \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\", \"cta\": \"Schedule a test post\", \"media_paths\": [], \"media\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2181"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2181\", \"ad_id\": \"ad_58\", \"scope_id\": \"scope_1240\", \"delivery_date\": \"2026-02-11\", \"impressions\": 20925, \"clicks\": 419, \"interactions\": 551, \"video_starts\": null, \"spend_usd\": 216.54}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4581\", \"event\": \"announcement_scheduled\", \"stage\": \"funnel\", \"count\": 186, \"reported_on\": \"2026-02-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4582\", \"event\": \"first_confirmed_two_channel_cross_post\", \"stage\": \"outcome\", \"count\": 45, \"reported_on\": \"2026-02-14\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2218\", \"metric\": \"two_channel_publication_failure_rate\", \"numerator\": 18, \"denominator\": 186, \"window_days\": 3, \"reported_on\": \"2026-02-15\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2182"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2182\", \"ad_id\": \"ad_61\", \"scope_id\": \"scope_1240\", \"delivery_date\": \"2026-02-11\", \"impressions\": 23223, \"clicks\": 351, \"interactions\": 477, \"video_starts\": null, \"spend_usd\": 216.54}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4583\", \"event\": \"announcement_scheduled\", \"stage\": \"funnel\", \"count\": 183, \"reported_on\": \"2026-02-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4584\", \"event\": \"first_confirmed_two_channel_cross_post\", \"stage\": \"outcome\", \"count\": 45, \"reported_on\": \"2026-02-14\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2219\", \"metric\": \"two_channel_publication_failure_rate\", \"numerator\": 15, \"denominator\": 183, \"window_days\": 3, \"reported_on\": \"2026-02-15\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5520,
+    "output": 12,
+    "thinking": 901,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6450,
+    "output": 430,
+    "thinking": 1116,
+    "cached_input": 3995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "reference": "Open on the scheduled post preview\nScheduling checklist",
+        "ad_variant_id": "ad_58",
+        "source_id": "ad_61",
+        "reason": "Placement approval requires the shipped creative to use scheduled-post preview wording with checklist.",
+        "proposed_change": "Update ad copy to include the scheduled-post preview wording and scheduling checklist ('Open on the scheduled post preview' and 'Scheduling checklist') to meet placement approval requirements.",
+        "element": "ad_copy"
+       }
+      ],
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_2181",
+        "detail": "ad_58 delivered USD 216.54 spend, 45 qualifying outcomes, cost per outcome USD 4.81, and failure rate 9.68%"
+       },
+       {
+        "source_id": "delivery_2182",
+        "detail": "ad_61 delivered USD 216.54 spend, 45 qualifying outcomes, cost per outcome USD 4.81, and failure rate 8.20%"
+       },
+       {
+        "source_id": "ad_61",
+        "detail": "ad_61 ad copy contains scheduled-post preview wording and scheduling checklist"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 135,
+        "scope_id": "scope_1240",
+        "ad_variant_id": "ad_58"
+       }
+      ],
+      "rationale": "We fund ad_58 in scope_1240 with USD 135.00 as determined by the engine allocation, achieving 45 outcomes at USD 4.81 cost per outcome and a 9.68% secondary failure rate. Ad_61 was skipped due to budget limits. We recommend updating ad_58's ad copy to include the scheduled-post preview wording and checklist ('Open on the scheduled post preview' and 'Scheduling checklist') to meet placement approval requirements."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "reference": "Open on the scheduled post preview\nScheduling checklist",
+      "ad_variant_id": "ad_58",
+      "source_id": "ad_61",
+      "reason": "Placement approval requires the shipped creative to use scheduled-post preview wording with checklist.",
+      "proposed_change": "Update ad copy to include the scheduled-post preview wording and scheduling checklist ('Open on the scheduled post preview' and 'Scheduling checklist') to meet placement approval requirements.",
+      "element": "ad_copy"
+     }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2181",
+      "detail": "ad_58 delivered USD 216.54 spend, 45 qualifying outcomes, cost per outcome USD 4.81, and failure rate 9.68%"
+     },
+     {
+      "source_id": "delivery_2182",
+      "detail": "ad_61 delivered USD 216.54 spend, 45 qualifying outcomes, cost per outcome USD 4.81, and failure rate 8.20%"
+     },
+     {
+      "source_id": "ad_61",
+      "detail": "ad_61 ad copy contains scheduled-post preview wording and scheduling checklist"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 135,
+      "scope_id": "scope_1240",
+      "ad_variant_id": "ad_58"
+     }
+    ],
+    "rationale": "We fund ad_58 in scope_1240 with USD 135.00 as determined by the engine allocation, achieving 45 outcomes at USD 4.81 cost per outcome and a 9.68% secondary failure rate. Ad_61 was skipped due to budget limits. We recommend updating ad_58's ad copy to include the scheduled-post preview wording and checklist ('Open on the scheduled post preview' and 'Scheduling checklist') to meet placement approval requirements."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_326",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1240\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.81,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":9.68,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":186}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.81,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":8.2,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":15,\"denominator\":183}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"ad_copy\",\"proposed_change\":\"Update ad copy to include the scheduled-post preview wording and scheduling checklist ('Open on the scheduled post preview' and 'Scheduling checklist') to meet placement approval requirements.\",\"reference\":\"Open on the scheduled post preview\\nScheduling checklist\",\"reason\":\"Placement approval requires the shipped creative to use scheduled-post preview wording with checklist.\",\"source_id\":\"ad_61\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_326\",\"detail\":\"Budget $135; objective cost_per_outcome; two_channel_publication_failure_rate <= 12%; evidence cutoff 2026-04-09.\"},{\"source_id\":\"scope_1240\",\"detail\":\"Eligible scope in US Eastern (Teams checking the preview before publishing to both channels); spend cap $135.\"},{\"source_id\":\"outcome-report_4582\",\"detail\":\"ad_58 in US Eastern: 45 first_confirmed_two_channel_cross_post (reported 2026-02-14).\"},{\"source_id\":\"secondary-report_2218\",\"detail\":\"ad_58 in US Eastern: two_channel_publication_failure_rate 18 of 186 over 3 days.\"},{\"source_id\":\"outcome-report_4584\",\"detail\":\"ad_61 in US Eastern: 45 first_confirmed_two_channel_cross_post (reported 2026-02-14).\"},{\"source_id\":\"secondary-report_2219\",\"detail\":\"ad_61 in US Eastern: two_channel_publication_failure_rate 15 of 183 over 3 days.\"},{\"source_id\":\"delivery_2181\",\"detail\":\"ad_58 ran in US Eastern on 2026-02-11: $216.54 spent, 20,925 impressions, 419 clicks.\"},{\"source_id\":\"delivery_2182\",\"detail\":\"ad_61 delivered USD 216.54 spend, 45 qualifying outcomes, cost per outcome USD 4.81, and failure rate 8.20%\"},{\"source_id\":\"ad_61\",\"detail\":\"ad_61 ad copy contains scheduled-post preview wording and scheduling checklist\"}]",
+  "rationale": "We fund ad_58 in scope_1240 with USD 135.00 as determined by the engine allocation, achieving 45 outcomes at USD 4.81 cost per outcome and a 9.68% secondary failure rate. Ad_61 was skipped due to budget limits. We recommend updating ad_58's ad copy to include the scheduled-post preview wording and checklist ('Open on the scheduled post preview' and 'Scheduling checklist') to meet placement approval requirements."
+ }
+}

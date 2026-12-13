@@ -1,0 +1,366 @@
+{
+ "case_id": "case_601",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 35885,
+   "cached_input": 16076,
+   "output": 731,
+   "thinking": 3952
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 10,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 35885,
+  "cached_input": 16076,
+  "output": 731,
+  "thinking": 3952,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.02247,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "creative_recommendation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3218,
+    "output": 58,
+    "thinking": 150,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_1361\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_1361\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1361\"}, \"spend_usd\": 732.72, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.72, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.69, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 31, \"denominator\": 403}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2346\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4926\"], \"secondary\": [\"secondary-report_2360\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_1361\"}, \"spend_usd\": 732.72, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 6.52, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 24, \"denominator\": 368}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": ["
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_601\", \"campaign_id\": \"campaign_03\", \"question\": \"Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2348 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.\", \"as_of\": \"2026-06-06\", \"decision_deadline\": \"2026-06-08\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_fulfilled_attributed_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"creative_recommendation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/starbucks.md\", \"text\": \"# Starbuck"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"first_fulfilled_attributed_app_order\", \"secondary_metric\": \"seven_day_uninstall_rate\"}, \"peers\": [{\"ad_id\": \"ad_17\", \"brand\": \"Dunkin’\", \"ad_copy\": \"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\", \"cta\": null, \"media_paths\": [\"media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg\"], \"deliveries\": [{\"delivery_id\": \"delivery_724\", \"scope\": {\"scope_id\": \"scope_261\", \"country\": \"US\", \"region\": \"Boston\", \"audience\": \"new eligible iPhone customers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\"}, \"delivery_date\": \"2026-05-26\", \"spend_usd\": 840.19, \"impressions\": 73965, \"clicks\": 2054, \"reports\": {\"delivery\": {\"delivery_id\": \"delivery_724\", \"ad_id\": \"ad_17\", \"scope_id\": \"scope_261\", \"delivery_date\": \"2026-05-26\", \"impressions\": 73965, \"clicks\": 2054, \"interactions\": 2925, \"video_starts\": null, \"spend_usd\": 840.19}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1049\", \"event\": \"next_step_started\", \"stage\": \"funnel\", \"count\": 572, \"reported_on\": \"2026-05-29\", \"settles_on\": null, \"measurement_definition\": \"Tracked starts of the next step in the peer exer"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6769,
+    "output": 31,
+    "thinking": 393,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_17"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1361\", \"eligible\": true, \"max_spend_usd\": 130.0, \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"New iPhone customers checking the Starbucks Rewards offer\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_12\", \"ad_13\"]}, {\"scope_id\": \"scope_1362\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Boston\", \"audience\": \"New iPhone customers checking the Starbucks Rewards offer\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_12\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_17"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_17\", \"brand\": \"Dunkin’\", \"ad_source\": \"peer\", \"ad_copy\": \"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\", \"cta\": null, \"media_paths\": [\"media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg\"], \"media\": [{\"media_path\": \"media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg\", \"media_type\": \"image\", \"scene\": \"A young man with dark hair and a beard is standing outside, holding a Dunkin' breakfast sandwich in a wrapper and an iced coffee with a straw, about to take a bite.\", \"on_screen_text\": [\"trying Dunkin's\", \"$6 Meal Deal\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Dunkin' $6 Meal Deal including a breakfast sandwich and iced coffee\", \"call_to_action_shown\": null, \"notable_details\": [\"Dunkin' logo on the coffee cup and sandwich wrapper\", \"Man wearing a blue shirt and silver necklace\", \"Orange and pink straw in the iced coffee\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7717,
+    "output": 32,
+    "thinking": 1216,
+    "cached_input": 4016
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 486.43,
+      "op": "cost_per_outcome",
+      "b": 70
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 486.43,
+    "op": "cost_per_outcome",
+    "b": 70
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 6.95, \"exact\": \"6949/1000\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 9004,
+    "output": 58,
+    "thinking": 30,
+    "cached_input": 6035
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate",
+      "b": 32242,
+      "a": 1554
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate",
+      "a": 1134,
+      "b": 32242
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate",
+    "b": 32242,
+    "a": 1554
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 4.82, \"exact\": \"11100/2303\", \"meets_request_limit\": true}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate",
+    "a": 1134,
+    "b": 32242
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 3.52, \"exact\": \"8100/2303\", \"meets_request_limit\": true}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 9177,
+    "output": 552,
+    "thinking": 2163,
+    "cached_input": 6025
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [
+       {
+        "peer_ad_id": "ad_17",
+        "same_goal": true,
+        "same_measurement_window": true,
+        "reason": "Both campaigns target new iPhone customers checking the Starbucks Rewards offer in Seattle on Facebook Feed with the exact 48-hour attribution and fulfillment window.",
+        "same_audience": true
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1361",
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_13"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Dunkin delivery 2348 in Seattle (scope_1360) had USD 486.43 spend, 32,242 impressions, 1,134 clicks, 1,554 interactions (4.82% interaction rate), and 70 first fulfilled attributed app orders at USD 6.95 cost per outcome.",
+        "source_id": "delivery_2348"
+       },
+       {
+        "source_id": "delivery_2345",
+        "detail": "Funded ad_13 on scope_1361 has 160 qualifying outcomes at USD 4.58 cost per outcome and 6.52% seven-day uninstall rate (spend USD 732.72)."
+       }
+      ],
+      "comparisons": [],
+      "rationale": "Funded ad_13 on scope_1361 with USD 130.00 as proposed by the engine, achieving USD 4.58 cost per outcome and a 6.52% 7-day uninstall rate (within the 10% limit). Dunkin' delivery_2348 shares identical audience, channel, and 48-hour attribution windows but cannot directly set brand engagement targets due to product and offer differences. Ad_12 was skipped due to budget caps.",
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_13",
+        "element": "Ad copy and offer structure",
+        "source_id": "delivery_2348",
+        "proposed_change": "Introduce a prominent bundle or meal deal value proposition in copy and visuals to increase engagement and conversion.",
+        "reason": "Inspired by peer delivery_2348 ($6 Meal Deal), featuring clear combo positioning that resonated with the shared Seattle audience.",
+        "reference": "Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [
+     {
+      "peer_ad_id": "ad_17",
+      "same_goal": true,
+      "same_measurement_window": true,
+      "reason": "Both campaigns target new iPhone customers checking the Starbucks Rewards offer in Seattle on Facebook Feed with the exact 48-hour attribution and fulfillment window.",
+      "same_audience": true
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1361",
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_13"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Dunkin delivery 2348 in Seattle (scope_1360) had USD 486.43 spend, 32,242 impressions, 1,134 clicks, 1,554 interactions (4.82% interaction rate), and 70 first fulfilled attributed app orders at USD 6.95 cost per outcome.",
+      "source_id": "delivery_2348"
+     },
+     {
+      "source_id": "delivery_2345",
+      "detail": "Funded ad_13 on scope_1361 has 160 qualifying outcomes at USD 4.58 cost per outcome and 6.52% seven-day uninstall rate (spend USD 732.72)."
+     }
+    ],
+    "comparisons": [],
+    "rationale": "Funded ad_13 on scope_1361 with USD 130.00 as proposed by the engine, achieving USD 4.58 cost per outcome and a 6.52% 7-day uninstall rate (within the 10% limit). Dunkin' delivery_2348 shares identical audience, channel, and 48-hour attribution windows but cannot directly set brand engagement targets due to product and offer differences. Ad_12 was skipped due to budget caps.",
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_13",
+      "element": "Ad copy and offer structure",
+      "source_id": "delivery_2348",
+      "proposed_change": "Introduce a prominent bundle or meal deal value proposition in copy and visuals to increase engagement and conversion.",
+      "reason": "Inspired by peer delivery_2348 ($6 Meal Deal), featuring clear combo positioning that resonated with the shared Seattle audience.",
+      "reference": "Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_601",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1361\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1361\"},\"spend_usd\":732.72,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":31,\"denominator\":403}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1361\"},\"spend_usd\":732.72,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.52,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":368}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"Ad copy and offer structure\",\"proposed_change\":\"Introduce a prominent bundle or meal deal value proposition in copy and visuals to increase engagement and conversion.\",\"reference\":\"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\",\"reason\":\"Inspired by peer delivery_2348 ($6 Meal Deal), featuring clear combo positioning that resonated with the shared Seattle audience.\",\"source_id\":\"delivery_2348\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_601\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-06.\"},{\"source_id\":\"scope_1361\",\"detail\":\"Eligible scope in Seattle (New iPhone customers checking the Starbucks Rewards offer); spend cap $130.\"},{\"source_id\":\"outcome-report_4926\",\"detail\":\"ad_12 in Seattle: 128 first_fulfilled_attributed_app_order (reported 2026-05-30).\"},{\"source_id\":\"secondary-report_2360\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 31 of 403 over 7 days.\"},{\"source_id\":\"outcome-report_4924\",\"detail\":\"ad_13 in Seattle: 160 first_fulfilled_attributed_app_order (reported 2026-05-30).\"},{\"source_id\":\"secondary-report_2359\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 24 of 368 over 7 days.\"},{\"source_id\":\"delivery_2345\",\"detail\":\"ad_13 ran in Seattle on 2026-05-26: $732.72 spent, 57,496 impressions, 944 clicks.\"},{\"source_id\":\"delivery_2348\",\"detail\":\"Dunkin delivery 2348 in Seattle (scope_1360) had USD 486.43 spend, 32,242 impressions, 1,134 clicks, 1,554 interactions (4.82% interaction rate), and 70 first fulfilled attributed app orders at USD 6.95 cost per outcome.\"},{\"source_id\":\"ad_13\",\"detail\":\"Creative reference: Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.\"}]",
+  "rationale": "Funded ad_13 on scope_1361 with USD 130.00 as proposed by the engine, achieving USD 4.58 cost per outcome and a 6.52% 7-day uninstall rate (within the 10% limit). Dunkin' delivery_2348 shares identical audience, channel, and 48-hour attribution windows but cannot directly set brand engagement targets due to product and offer differences. Ad_12 was skipped due to budget caps."
+ }
+}

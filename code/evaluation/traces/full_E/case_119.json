@@ -1,0 +1,330 @@
+{
+ "case_id": "case_119",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20271,
+   "cached_input": 8004,
+   "output": 574,
+   "thinking": 2493
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 20271,
+  "cached_input": 8004,
+  "output": 574,
+  "thinking": 2493,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01375,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3209,
+    "output": 35,
+    "thinking": 153,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_377\", \"allocation_usd\": 65, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 65, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_54\", \"scope_id\": \"scope_377\", \"blockers\": [\"primary_unavailable\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_377\"}, \"spend_usd\": 268.44, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"unit\": \"percent\", \"value\": 17.65, \"status\": \"confirmed\", \"limit\": 20.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 27, \"denominator\": 153}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_unavailable\"], \"delivery_ids\": [\"delivery_887\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1799\"], \"secondary\": [\"secondary-report_956\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_377\"}, \"spend_usd\": 318.78, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.63, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"unit\": \"percent\", \"value\": 18.06, \"status\": \"confirmed\", \"limit\": 20.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 39, \"denominator\": 216}, \"eligible_scope\": true, \"fund"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4273,
+    "output": 53,
+    "thinking": 345,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_887"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_54"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_119\", \"campaign_id\": \"campaign_12\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.\", \"as_of\": \"2026-01-13\", \"decision_deadline\": \"2026-01-17\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"attended_qualified_token_spend_demo\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"qualified_demo_no_show_rate\", \"operator\": \"<=\", \"limit_pct\": 20.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/ramp.md\", \"text\": \"# Ramp · Get finance teams to attend a Ramp AI-spend d"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_887"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_887\", \"ad_id\": \"ad_54\", \"scope_id\": \"scope_377\", \"delivery_date\": \"2025-12-29\", \"impressions\": 24566, \"clicks\": 586, \"interactions\": 904, \"video_starts\": null, \"spend_usd\": 268.44}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1795\", \"event\": \"demo_booked\", \"stage\": \"funnel\", \"count\": 153, \"reported_on\": \"2026-01-03\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1798\", \"event\": \"attended_qualified_token_spend_demo\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-01-10\", \"settles_on\": \"2026-01-12\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1799\", \"event\": \"attended_qualified_token_spend_demo\", \"stage\": \"outcome\", \"count\": 0, \"reported_on\": \"2026-01-12\", \"settles_on\": null, \"measurement_definition\": \"Final unique qualifying outcomes after reconciliation.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_1802\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"count\": 0, \"reported_o"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_54\", \"brand\": \"Ramp\", \"ad_source\": \"campaign\", \"ad_copy\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ramp/ai-cost-ownership-2699190287187759.jpg\"], \"media\": [{\"media_path\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for Ramp featuring a blurred green gradient background overlaid with white UI cards displaying financial data related to AI costs, such as weekly spend, token consumption, and specific model breakdown.\", \"on_screen_text\": [\"ramp\", \"AI costs.\", \"Clearer ownership.\", \"See spend by team, project or key where available.\", \"$884K spent this week\", \"Claude Opus 4.6\", \"$598,400\", \"984M\", \"Total tokens consumed\", \"Opus 4.6\", \"Highest spend\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Ramp AI cost tracking and expense management feature\", \"call_to_action_shown\": null, \"notable_details\": [\"Ramp logo in top left corner\", \"UI element showing $884K spent this week\", \"UI element showing Claude Opus 4.6 spend of $598,400\", \"UI element showing 984M total t"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6042,
+    "output": 21,
+    "thinking": 287,
+    "cached_input": 4000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_55"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_55\", \"brand\": \"Ramp\", \"ad_source\": \"campaign\", \"ad_copy\": \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\", \"cta\": \"Request a demo\", \"media_paths\": [\"media/ramp/ai-spend-visibility-29895819873336825.jpg\"], \"media\": [{\"media_path\": \"media/ramp/ai-spend-visibility-29895819873336825.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for Ramp featuring a software dashboard interface displaying AI spend analytics over a blurred green gradient background.\", \"on_screen_text\": [\"ramp\", \"AI spend changed. Know why.\", \"Trace changes by provider and model.\", \"Insights\", \"AI token spend\", \"Overview\", \"Briefing\", \"API keys\", \"People\", \"Total spend\", \"$106K ->\", \"+ 32%\", \"Price per million tokens\", \"$9.51 ->\", \"- 1.1%\", \"Cursor\", \"$1,090\", \"2.46B\", \"Output tokens\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Ramp AI spend analytics dashboard\", \"call_to_action_shown\": null, \"notable_details\": [\"Ramp logo in top left\", \"UI elements showing AI token spend metrics\", \"Breakdown by Total spend and Price per million tokens\", \"Tooltip showing Cursor and $1,090\", \"Callout box showing 2.46B Ou"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6747,
+    "output": 465,
+    "thinking": 1708,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We commit USD 65 to ad_55 in scope_377, which achieved a cost per outcome of USD 10.63 and 30 qualifying outcomes. Ad_54 is blocked because its settled count is zero qualifying outcomes (spend USD 268.44), meeting the condition for a follow-up creative test. USD 65 remains unallocated due to ad limits.",
+      "evidence_refs": [
+       {
+        "detail": "Ad 54 settled with 0 qualifying outcomes for attended qualified token spend demos.",
+        "source_id": "outcome-report_1799"
+       },
+       {
+        "detail": "Ad 54 spent USD 268.44 with 586 clicks.",
+        "source_id": "delivery_887"
+       },
+       {
+        "source_id": "ad_55",
+        "detail": "Ad 55 achieved cost per outcome of USD 10.63 with 30 qualifying outcomes and spent USD 318.78."
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_377",
+        "ad_variant_id": "ad_55",
+        "allocation_usd": 65
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_54",
+        "element": "CTA",
+        "reference": "'Learn More'",
+        "source_id": "ad_54",
+        "reason": "Ad 54 had a settled count of zero qualifying outcomes, and updating the CTA aligns it with the higher-performing ad_55.",
+        "proposed_change": "Change CTA from 'Learn More' to 'Request a demo'."
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost per outcome improves and qualified demo no_show_rate <= 20% after both arms settle.",
+        "arms": [
+         "ad_54",
+         "ad_54_revised"
+        ],
+        "held_fixed": [
+         "Audience",
+         "Placement",
+         "Core visual media"
+        ],
+        "comparison_id": null,
+        "varied": [
+         "CTA"
+        ],
+        "status": "proposed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We commit USD 65 to ad_55 in scope_377, which achieved a cost per outcome of USD 10.63 and 30 qualifying outcomes. Ad_54 is blocked because its settled count is zero qualifying outcomes (spend USD 268.44), meeting the condition for a follow-up creative test. USD 65 remains unallocated due to ad limits.",
+    "evidence_refs": [
+     {
+      "detail": "Ad 54 settled with 0 qualifying outcomes for attended qualified token spend demos.",
+      "source_id": "outcome-report_1799"
+     },
+     {
+      "detail": "Ad 54 spent USD 268.44 with 586 clicks.",
+      "source_id": "delivery_887"
+     },
+     {
+      "source_id": "ad_55",
+      "detail": "Ad 55 achieved cost per outcome of USD 10.63 with 30 qualifying outcomes and spent USD 318.78."
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_377",
+      "ad_variant_id": "ad_55",
+      "allocation_usd": 65
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_54",
+      "element": "CTA",
+      "reference": "'Learn More'",
+      "source_id": "ad_54",
+      "reason": "Ad 54 had a settled count of zero qualifying outcomes, and updating the CTA aligns it with the higher-performing ad_55.",
+      "proposed_change": "Change CTA from 'Learn More' to 'Request a demo'."
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost per outcome improves and qualified demo no_show_rate <= 20% after both arms settle.",
+      "arms": [
+       "ad_54",
+       "ad_54_revised"
+      ],
+      "held_fixed": [
+       "Audience",
+       "Placement",
+       "Core visual media"
+      ],
+      "comparison_id": null,
+      "varied": [
+       "CTA"
+      ],
+      "status": "proposed"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_119",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": "65",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":268.44,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":17.65,\"status\":\"confirmed\",\"limit\":20.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":27,\"denominator\":153}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":318.78,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":18.06,\"status\":\"confirmed\",\"limit\":20.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":39,\"denominator\":216}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"CTA\",\"proposed_change\":\"Change CTA from 'Learn More' to 'Request a demo'.\",\"reference\":\"'Learn More'\",\"reason\":\"Ad 54 had a settled count of zero qualifying outcomes, and updating the CTA aligns it with the higher-performing ad_55.\",\"source_id\":\"ad_54\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_54\",\"ad_54_revised\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Core visual media\"],\"decision_rule\":\"Switch if cost per outcome improves and qualified demo no_show_rate <= 20% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_119\",\"detail\":\"Budget $130; objective cost_per_outcome; qualified_demo_no_show_rate <= 20%; evidence cutoff 2026-01-13.\"},{\"source_id\":\"scope_377\",\"detail\":\"Eligible scope in Northeast (Finance teams reviewing AI vendor bills this month); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_1799\",\"detail\":\"ad_54 in Northeast: 0 attended_qualified_token_spend_demo (reported 2026-01-12).\"},{\"source_id\":\"secondary-report_956\",\"detail\":\"ad_54 in Northeast: qualified_demo_no_show_rate 27 of 153 over 3 days.\"},{\"source_id\":\"outcome-report_1797\",\"detail\":\"ad_55 in Northeast: 30 attended_qualified_token_spend_demo (reported 2026-01-07).\"},{\"source_id\":\"secondary-report_957\",\"detail\":\"ad_55 in Northeast: qualified_demo_no_show_rate 39 of 216 over 3 days.\"},{\"source_id\":\"ad-limit_82\",\"detail\":\"ad_55 in Northeast limited to $65 from 2026-01-12: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_888\",\"detail\":\"ad_55 ran in Northeast on 2025-12-29: $318.78 spent, 23,631 impressions, 812 clicks.\"},{\"source_id\":\"delivery_887\",\"detail\":\"Ad 54 spent USD 268.44 with 586 clicks.\"},{\"source_id\":\"ad_55\",\"detail\":\"Ad 55 achieved cost per outcome of USD 10.63 with 30 qualifying outcomes and spent USD 318.78.\"},{\"source_id\":\"ad_54\",\"detail\":\"Creative reference: 'Learn More'\"}]",
+  "rationale": "We commit USD 65 to ad_55 in scope_377, which achieved a cost per outcome of USD 10.63 and 30 qualifying outcomes. Ad_54 is blocked because its settled count is zero qualifying outcomes (spend USD 268.44), meeting the condition for a follow-up creative test. USD 65 remains unallocated due to ad limits."
+ }
+}

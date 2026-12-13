@@ -1,0 +1,189 @@
+{
+ "case_id": "case_102",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11380,
+   "cached_input": 0,
+   "output": 257,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11380,
+  "cached_input": 0,
+  "output": 257,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00406,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 11,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 11 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3200,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_361\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_361\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {\"min_outcomes\": \"11\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_361\"}, \"spend_usd\": 73.99, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.69, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.84, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 51}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_864\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_78\", \"max_spend_usd\": 65.0, \"effective_on\": \"2026-06-01\", \"reason\": \"Current approved ceiling for this delivery line.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1742\"], \"secondary\": [\"secondary-report_933\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_361\"}, \"spend_usd\": 73.99, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.36, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.38, \"status\": \"confirmed\", \"limit\": 10.0, \"ope"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3855,
+    "output": 22,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_863"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_863"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_863\", \"ad_id\": \"ad_13\", \"scope_id\": \"scope_361\", \"delivery_date\": \"2026-05-22\", \"impressions\": 5241, \"clicks\": 164, \"interactions\": 234, \"video_starts\": 1018, \"spend_usd\": 73.99}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1740\", \"event\": \"attributed_new_install\", \"stage\": \"funnel\", \"count\": 122, \"reported_on\": \"2026-05-24\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1743\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-05-30\", \"settles_on\": \"2026-06-01\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1744\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": 22, \"reported_on\": \"2026-06-01\", \"settles_on\": null, \"measurement_definition\": \"Final unique qualifying outcomes after reconciliation.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_932\", \"metric\": \"seven_day_uninstall_rate\", \"num"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4325,
+    "output": 212,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1744",
+        "detail": "ad_13 achieved 22 confirmed outcomes with a cost per outcome of $3.36 and a 7.38% seven-day uninstall rate (below the 10% limit) in delivery_863."
+       }
+      ],
+      "rationale": "We fund ad_13 with $130 in scope_361 because it met the min confirmed outcomes rule with 22 confirmed outcomes (exceeding the requirement of 11) and maintained a strong cost per outcome of $3.36 and a 7.38% seven-day uninstall rate. Ad_12 was skipped due to budget limits.",
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_361"
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1744",
+      "detail": "ad_13 achieved 22 confirmed outcomes with a cost per outcome of $3.36 and a 7.38% seven-day uninstall rate (below the 10% limit) in delivery_863."
+     }
+    ],
+    "rationale": "We fund ad_13 with $130 in scope_361 because it met the min confirmed outcomes rule with 22 confirmed outcomes (exceeding the requirement of 11) and maintained a strong cost per outcome of $3.36 and a 7.38% seven-day uninstall rate. Ad_12 was skipped due to budget limits.",
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_361"
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_102",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_361\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_361\"},\"spend_usd\":73.99,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.69,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.84,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":51}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_361\"},\"spend_usd\":73.99,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.38,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":122}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_102\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-02.\"},{\"source_id\":\"scope_361\",\"detail\":\"Eligible scope in Seattle (iPhone users who viewed the pickup menu near work); spend cap $130.\"},{\"source_id\":\"outcome-report_1742\",\"detail\":\"ad_12 in Seattle: 13 first_fulfilled_attributed_app_order (reported 2026-05-26).\"},{\"source_id\":\"secondary-report_933\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 4 of 51 over 7 days.\"},{\"source_id\":\"ad-limit_78\",\"detail\":\"ad_12 in Seattle limited to $65 from 2026-06-01: Current approved ceiling for this delivery line.\"},{\"source_id\":\"outcome-report_1744\",\"detail\":\"ad_13 in Seattle: 22 first_fulfilled_attributed_app_order (reported 2026-06-01).\"},{\"source_id\":\"secondary-report_932\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 9 of 122 over 7 days.\"},{\"source_id\":\"delivery_863\",\"detail\":\"ad_13 ran in Seattle on 2026-05-22: $73.99 spent, 5,241 impressions, 164 clicks.\"}]",
+  "rationale": "We fund ad_13 with $130 in scope_361 because it met the min confirmed outcomes rule with 22 confirmed outcomes (exceeding the requirement of 11) and maintained a strong cost per outcome of $3.36 and a 7.38% seven-day uninstall rate. Ad_12 was skipped due to budget limits."
+ }
+}

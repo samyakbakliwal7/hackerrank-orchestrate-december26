@@ -1,0 +1,356 @@
+{
+ "case_id": "case_153",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 14254,
+   "cached_input": 3990,
+   "output": 710,
+   "thinking": 2424
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 14254,
+  "cached_input": 3990,
+  "output": 710,
+  "thinking": 2424,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01211,
+ "seconds": 11.5,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": {
+   "media_per_arm_usd": 24.0,
+   "arm_count": null,
+   "one_time_fees_usd": 12.0,
+   "result_needed_by": null,
+   "test_scope_id": "scope_309"
+  },
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Assess a separate test slot in Northeast using the balance after those rollout allocations.",
+   "A useful comparison requires at least $24 of media per arm plus a one-time $12 setup fee."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3317,
+    "output": 45,
+    "thinking": 33,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_54\", \"scope_id\": \"scope_309\", \"allocation_usd\": 80, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_310\", \"allocation_usd\": 73, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 43, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_309\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_309\"}, \"spend_usd\": 102, \"qualifying_outcomes\": 25, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.08, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"unit\": \"percent\", \"value\": 17.31, \"status\": \"confirmed\", \"limit\": 20.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 9, \"denominator\": 52}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_783\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_43\", \"max_spend_usd\": 80.0, \"effective_on\": \"2026-01-12\", \"reason\": \"Signed placement clearance for the current rollout.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1565\"], \"secondary\": [\"secondary-report_852\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_309\"}, \"spend_usd\": 102, \"qualifying_outcomes\": 32, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.19, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"unit\": \"percent\", \"value\": 23.33, \"status\": \"confirmed\", \"limit\": 20."
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_153\", \"campaign_id\": \"campaign_12\", \"question\": \"Ramp wants more qualified demo attendees from finance teams. Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer. Use the mature evidence to fund the approved rollout placements in Northeast and West Coast up to their applicable caps. Assess a separate test slot in Northeast using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm plus a one-time $12 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Token Spend Management demo per qualifying company.\", \"as_of\": \"2026-01-13\", \"decision_deadline\": \"2026-01-17\", \"budget_usd\": 196, \"objective\": \"cost_per_outcome\", \"success_event\": \"attended_qualified_token_spend_demo\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"qualified_demo_no_show_rate\", \"operator\": \"<=\", \"limit_pct\": 20.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"proj"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4879,
+    "output": 132,
+    "thinking": 85,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_54"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_55"
+     }
+    },
+    {
+     "name": "estimate_test",
+     "args": {
+      "arm_count": 2,
+      "media_per_arm_usd": 24,
+      "one_time_fees_usd": 12,
+      "result_needed_by": "2026-01-17"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 24,
+      "b": 2,
+      "op": "projected_outcomes"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_54\", \"brand\": \"Ramp\", \"ad_source\": \"campaign\", \"ad_copy\": \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ramp/ai-cost-ownership-2699190287187759.jpg\"], \"media\": [{\"media_path\": \"media/ramp/ai-cost-ownership-2699190287187759.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement featuring a blurred green gradient background with white UI cards displaying financial data related to AI spending.\", \"on_screen_text\": [\"ramp\", \"AI costs.\", \"Clearer ownership.\", \"See spend by team, project or key where available.\", \"$884K spent this week\", \"Claude Opus 4.6\", \"$598,400\", \"Opus 4.6\", \"Highest spend\", \"984M\", \"Total tokens consumed\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Ramp AI cost tracking and ownership features\", \"call_to_action_shown\": null, \"notable_details\": [\"Ramp logo at the top left\", \"Main card shows '$884K spent this week'\", \"Breakdown for Claude Opus 4.6 with '$598,400'\", \"Floating card indicating 'Highest spend' for Opus 4.6\", \"Floating card indicating '984M Total tokens consumed'\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_55\", \"brand\": \"Ramp\", \"ad_source\": \"campaign\", \"ad_copy\": \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\", \"cta\": \"Request a demo\", \"media_paths\": [\"media/ramp/ai-spend-visibility-29895819873336825.jpg\"], \"media\": [{\"media_path\": \"media/ramp/ai-spend-visibility-29895819873336825.jpg\", \"media_type\": \"image\", \"scene\": \"A digital advertisement for Ramp featuring a software dashboard overlay on a blurred green background, displaying analytics related to AI token spend and provider tracking.\", \"on_screen_text\": [\"ramp\", \"AI spend changed.\", \"Know why.\", \"Trace changes by provider and model.\", \"Insights\", \"AI token spend\", \"Overview\", \"Briefing\", \"API keys\", \"People\", \"Total spend\", \"$106K ->\", \"+32%\", \"Price per million tokens\", \"$9.51 ->\", \"-1.1%\", \"Cursor\", \"$1,090\", \"2.46B\", \"Output tokens\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Ramp AI spend tracking software\", \"call_to_action_shown\": null, \"notable_details\": [\"Ramp logo in top left\", \"Dashboard UI showing token metrics and provider data\", \"Muted green gradient background\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {
+    "arm_count": 2,
+    "media_per_arm_usd": 24,
+    "one_time_fees_usd": 12,
+    "result_needed_by": "2026-01-17"
+   },
+   "ok": true,
+   "result_preview": "{\"estimated_cost_usd\": 60, \"available_for_test_usd\": 43, \"fits_budget\": false, \"arms\": 2, \"inputs\": {\"media_per_arm_usd\": 24, \"arm_count\": 2, \"one_time_fees_usd\": 12}, \"basis\": \"2 arms x $24 media + $12 one-time fees; available = budget left after the recommended rollout\", \"result_needed_by\": \"2026-01-17\", \"earliest_result_date\": \"2026-01-19\", \"fits_deadline\": false, \"timing_basis\": \"start the day after as_of; delivery plus reporting takes 5 days, the slowest settled result among this case's eligible deliveries (delivery date to settled outcome and secondary reports)\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 24,
+    "b": 2,
+    "op": "projected_outcomes"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"TypeError: unsupported operand type(s) for *: 'Fraction' and 'NoneType'\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6058,
+    "output": 533,
+    "thinking": 2306,
+    "cached_input": 3990
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 80,
+        "scope_id": "scope_309",
+        "ad_variant_id": "ad_54"
+       },
+       {
+        "allocation_usd": 73,
+        "scope_id": "scope_310",
+        "ad_variant_id": "ad_55"
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "detail": "Campaign case and decision deadline 2026-01-17.",
+        "source_id": "case_153"
+       },
+       {
+        "detail": "Funded $80 in scope_309 with cost per outcome 4.08 USD.",
+        "source_id": "ad_54"
+       },
+       {
+        "source_id": "ad_55",
+        "detail": "Funded $73 in scope_310 with cost per outcome 5.10 USD."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Incorporate a concrete cost-ownership breakdown (e.g., specific model spend like Claude Opus 4.6) to make the offer clearer.",
+        "ad_variant_id": "ad_55",
+        "source_id": "ad_55",
+        "element": "media and headline",
+        "reference": "AI spend changed.",
+        "reason": "Testing whether a concrete cost-ownership example improves conversion efficiency for finance teams."
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "Current Ad 55",
+         "Ad 55 with concrete cost-ownership example"
+        ],
+        "decision_rule": "Switch to the concrete cost-ownership variant if cost per attended qualified demo improves and qualified demo no_show_rate <= 20% after both arms settle.",
+        "comparison_id": null,
+        "held_fixed": [
+         "scope_309 Northeast audience",
+         "media spend per arm"
+        ],
+        "varied": [
+         "media, headline and copy"
+        ],
+        "status": "proposed"
+       }
+      ],
+      "rationale": "Funded approved rollout placements in Northeast (ad_54, $80) and West Coast (ad_55, $73) using mature evidence within applicable caps. The separate test slot in Northeast requires $60 (2 arms at $24 media plus $12 setup), but only $43 remains unallocated, and the earliest result date (2026-01-19) misses the 2026-01-17 deadline. Thus, neither budget nor schedule supports the test."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 80,
+      "scope_id": "scope_309",
+      "ad_variant_id": "ad_54"
+     },
+     {
+      "allocation_usd": 73,
+      "scope_id": "scope_310",
+      "ad_variant_id": "ad_55"
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "detail": "Campaign case and decision deadline 2026-01-17.",
+      "source_id": "case_153"
+     },
+     {
+      "detail": "Funded $80 in scope_309 with cost per outcome 4.08 USD.",
+      "source_id": "ad_54"
+     },
+     {
+      "source_id": "ad_55",
+      "detail": "Funded $73 in scope_310 with cost per outcome 5.10 USD."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Incorporate a concrete cost-ownership breakdown (e.g., specific model spend like Claude Opus 4.6) to make the offer clearer.",
+      "ad_variant_id": "ad_55",
+      "source_id": "ad_55",
+      "element": "media and headline",
+      "reference": "AI spend changed.",
+      "reason": "Testing whether a concrete cost-ownership example improves conversion efficiency for finance teams."
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "Current Ad 55",
+       "Ad 55 with concrete cost-ownership example"
+      ],
+      "decision_rule": "Switch to the concrete cost-ownership variant if cost per attended qualified demo improves and qualified demo no_show_rate <= 20% after both arms settle.",
+      "comparison_id": null,
+      "held_fixed": [
+       "scope_309 Northeast audience",
+       "media spend per arm"
+      ],
+      "varied": [
+       "media, headline and copy"
+      ],
+      "status": "proposed"
+     }
+    ],
+    "rationale": "Funded approved rollout placements in Northeast (ad_54, $80) and West Coast (ad_55, $73) using mature evidence within applicable caps. The separate test slot in Northeast requires $60 (2 arms at $24 media plus $12 setup), but only $43 remains unallocated, and the earliest result date (2026-01-19) misses the 2026-01-17 deadline. Thus, neither budget nor schedule supports the test."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_153",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_309\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_310\"},\"allocation_usd\":73}]",
+  "unallocated_budget_usd": "43",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_309\"},\"spend_usd\":102,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":17.31,\"status\":\"confirmed\",\"limit\":20.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":52}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_309\"},\"spend_usd\":102,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":23.33,\"status\":\"confirmed\",\"limit\":20.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":14,\"denominator\":60}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_310\"},\"spend_usd\":102,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"unit\":\"percent\",\"value\":18.0,\"status\":\"confirmed\",\"limit\":20.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":50}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_55\",\"element\":\"media and headline\",\"proposed_change\":\"Incorporate a concrete cost-ownership breakdown (e.g., specific model spend like Claude Opus 4.6) to make the offer clearer.\",\"reference\":\"AI spend changed.\",\"reason\":\"Testing whether a concrete cost-ownership example improves conversion efficiency for finance teams.\",\"source_id\":\"ad_55\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current Ad 55\",\"Ad 55 with concrete cost-ownership example\"],\"varied\":[\"media, headline and copy\"],\"held_fixed\":[\"scope_309 Northeast audience\",\"media spend per arm\"],\"decision_rule\":\"Switch to the concrete cost-ownership variant if cost per attended qualified demo improves and qualified demo no_show_rate <= 20% after both arms settle.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":43,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_153\",\"detail\":\"Budget $196; objective cost_per_outcome; qualified_demo_no_show_rate <= 20%; evidence cutoff 2026-01-13.\"},{\"source_id\":\"scope_309\",\"detail\":\"Eligible scope in Northeast (qualified finance and operations teams); spend cap $98.\"},{\"source_id\":\"scope_310\",\"detail\":\"Eligible scope in West Coast (qualified finance and operations teams); spend cap $73.\"},{\"source_id\":\"outcome-report_1565\",\"detail\":\"ad_54 in Northeast: 25 attended_qualified_token_spend_demo (reported 2026-01-07).\"},{\"source_id\":\"secondary-report_852\",\"detail\":\"ad_54 in Northeast: qualified_demo_no_show_rate 9 of 52 over 5 days.\"},{\"source_id\":\"ad-limit_43\",\"detail\":\"ad_54 in Northeast limited to $80 from 2026-01-12: Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1569\",\"detail\":\"ad_55 in Northeast: 32 attended_qualified_token_spend_demo (reported 2026-01-07).\"},{\"source_id\":\"secondary-report_854\",\"detail\":\"ad_55 in Northeast: qualified_demo_no_show_rate 14 of 60 over 5 days.\"},{\"source_id\":\"outcome-report_1567\",\"detail\":\"ad_55 in West Coast: 20 attended_qualified_token_spend_demo (reported 2026-01-07).\"},{\"source_id\":\"secondary-report_853\",\"detail\":\"ad_55 in West Coast: qualified_demo_no_show_rate 9 of 50 over 5 days.\"},{\"source_id\":\"delivery_783\",\"detail\":\"ad_54 ran in Northeast on 2026-01-02: $102 spent, 7,730 impressions, 218 clicks.\"},{\"source_id\":\"delivery_784\",\"detail\":\"ad_55 ran in West Coast on 2026-01-02: $102 spent, 8,140 impressions, 257 clicks.\"},{\"source_id\":\"ad_54\",\"detail\":\"Funded $80 in scope_309 with cost per outcome 4.08 USD.\"},{\"source_id\":\"ad_55\",\"detail\":\"Funded $73 in scope_310 with cost per outcome 5.10 USD.\"}]",
+  "rationale": "Funded approved rollout placements in Northeast (ad_54, $80) and West Coast (ad_55, $73) using mature evidence within applicable caps. The separate test slot in Northeast requires $60 (2 arms at $24 media plus $12 setup), but only $43 remains unallocated, and the earliest result date (2026-01-19) misses the 2026-01-17 deadline. Thus, neither budget nor schedule supports the test."
+ }
+}

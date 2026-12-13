@@ -1,0 +1,283 @@
+{
+ "case_id": "case_423",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20278,
+   "cached_input": 3971,
+   "output": 379,
+   "thinking": 473
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 20278,
+  "cached_input": 3971,
+  "output": 379,
+  "thinking": 473,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.00821,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3161,
+    "output": 31,
+    "thinking": 27,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "all"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_909\", \"allocation_usd\": 70, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 70, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_908\", \"blockers\": [\"ad_limit_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "all"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: all is not a scope of this case\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3366,
+    "output": 20,
+    "thinking": 36,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_908\", \"eligible\": true, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"Eligible adults viewing the lineup guide for a first contest\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_63\"]}, {\"scope_id\": \"scope_909\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"US\", \"region\": \"designated area B\", \"audience\": \"Eligible adults viewing the lineup guide for a first contest\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_64\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_423\", \"campaign_id\": \"campaign_14\", \"question\": \"Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff? Count one eligible first app open following a new install attributed to the ad.\", \"as_of\": \"2026-09-16\", \"decision_deadline\": \"2026-09-18\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"eligible_attributed_first_app_open\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"install_eligibility_rejection_rate\", \"operator\": \"<=\", \"limit_pct\": 5.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/draftkings.md\", \"text\": \"# DraftKings · Get football fans through their first app session\\n\\n- **Campaign ID** `campaign_14`\\n\\n## What the campaign is about\\n\\nGet eligible adult football fans in the exercise’s designated US areas to install and open the DraftKings fantas"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4038,
+    "output": 48,
+    "thinking": 27,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_909"
+     }
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_908"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_909"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_909\"}, \"spend_usd\": 486, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.4, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 1.92, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 624}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1706\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_337\", \"max_spend_usd\": 70.0, \"effective_on\": \"2026-09-15\", \"reason\": \"Approved local backup capacity.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3586\"], \"secondary\": [\"secondary-report_1775\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_908"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_908\"}, \"spend_usd\": 486, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.86, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.54, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 708}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"ad_limit_zero\"], \"delivery_ids\": [\"delivery_1705\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_335\", \"max_spend_usd\": 0.0, \"effective_on\": \"2026-09-15\", \"reason\": \"Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3584\"], \"secondary\": [\"secondary-report_1774\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4716,
+    "output": 24,
+    "thinking": 121,
+    "cached_input": 1986
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_909"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_909"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_337\", \"ad_id\": \"ad_64\", \"scope_id\": \"scope_909\", \"max_spend_usd\": 70.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-15\", \"reported_on\": \"2026-09-15\", \"in_force\": true, \"reason\": \"Approved local backup capacity.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4997,
+    "output": 256,
+    "thinking": 262,
+    "cached_input": 1985
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We fund USD 70 to ad_64 in scope_909 up to its active ad limit (ad-limit_337). Ad_63 in scope_908 has an ad limit of USD 0 (ad-limit_335), so no additional spend can be used for eligible attributed first app opens. The remaining USD 70 of the budget is unallocated due to these limits.",
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_337",
+        "detail": "Ad ad_64 has an ad limit max spend of USD 70 under ad-limit_337 in scope_909."
+       },
+       {
+        "detail": "Ad ad_63 has an ad limit max spend of USD 0 under ad-limit_335 in scope_908.",
+        "source_id": "ad-limit_335"
+       }
+      ],
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "allocation_usd": 70,
+        "ad_variant_id": "ad_64",
+        "scope_id": "scope_909"
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We fund USD 70 to ad_64 in scope_909 up to its active ad limit (ad-limit_337). Ad_63 in scope_908 has an ad limit of USD 0 (ad-limit_335), so no additional spend can be used for eligible attributed first app opens. The remaining USD 70 of the budget is unallocated due to these limits.",
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_337",
+      "detail": "Ad ad_64 has an ad limit max spend of USD 70 under ad-limit_337 in scope_909."
+     },
+     {
+      "detail": "Ad ad_63 has an ad limit max spend of USD 0 under ad-limit_335 in scope_908.",
+      "source_id": "ad-limit_335"
+     }
+    ],
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "allocation_usd": 70,
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_909"
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_423",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_909\"},\"allocation_usd\":70}]",
+  "unallocated_budget_usd": "70",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_908\"},\"spend_usd\":486,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.86,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.54,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":708}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_909\"},\"spend_usd\":486,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":1.92,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":624}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_423\",\"detail\":\"Budget $140; objective cost_per_outcome; install_eligibility_rejection_rate <= 5%; evidence cutoff 2026-09-16.\"},{\"source_id\":\"scope_908\",\"detail\":\"Eligible scope in designated area A (Eligible adults viewing the lineup guide for a first contest); no scope-level spend cap.\"},{\"source_id\":\"scope_909\",\"detail\":\"Eligible scope in designated area B (Eligible adults viewing the lineup guide for a first contest); spend cap $140.\"},{\"source_id\":\"outcome-report_3584\",\"detail\":\"ad_63 in designated area A: 126 eligible_attributed_first_app_open (reported 2026-09-06).\"},{\"source_id\":\"secondary-report_1774\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 18 of 708 over 3 days.\"},{\"source_id\":\"ad-limit_335\",\"detail\":\"ad_63 in designated area A limited to $0 from 2026-09-15: Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3586\",\"detail\":\"ad_64 in designated area B: 90 eligible_attributed_first_app_open (reported 2026-09-06).\"},{\"source_id\":\"secondary-report_1775\",\"detail\":\"ad_64 in designated area B: install_eligibility_rejection_rate 12 of 624 over 3 days.\"},{\"source_id\":\"ad-limit_337\",\"detail\":\"ad_64 in designated area B limited to $70 from 2026-09-15: Approved local backup capacity.\"},{\"source_id\":\"delivery_1706\",\"detail\":\"ad_64 ran in designated area B on 2026-09-03: $486 spent, 44,432 impressions, 2,290 clicks.\"}]",
+  "rationale": "We fund USD 70 to ad_64 in scope_909 up to its active ad limit (ad-limit_337). Ad_63 in scope_908 has an ad limit of USD 0 (ad-limit_335), so no additional spend can be used for eligible attributed first app opens. The remaining USD 70 of the budget is unallocated due to these limits."
+ }
+}

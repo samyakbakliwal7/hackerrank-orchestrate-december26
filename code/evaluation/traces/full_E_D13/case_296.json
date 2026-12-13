@@ -1,0 +1,442 @@
+{
+ "case_id": "case_296",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 41294,
+   "cached_input": 20212,
+   "output": 670,
+   "thinking": 2166
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 7,
+ "tool_calls": 11,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 41294,
+  "cached_input": 20212,
+  "output": 670,
+  "thinking": 2166,
+  "calls": 7,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01948,
+ "seconds": 8.5,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [
+   {
+    "ad_id": "ad_123",
+    "value_usd": 18.0,
+    "effective_on": "2026-06-16"
+   },
+   {
+    "ad_id": "ad_124",
+    "value_usd": 25.0,
+    "effective_on": "2026-06-16"
+   }
+  ],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3824,
+    "output": 42,
+    "thinking": 56,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_1"
+     }
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_296\", \"campaign_id\": \"campaign_26\", \"question\": \"We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\", \"as_of\": \"2026-06-17\", \"decision_deadline\": \"2026-06-20\", \"budget_usd\": 155, \"objective\": \"net_value\", \"success_event\": \"retained_eligible_coastal_collection_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"coastal_collection_return_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [{\"ad_id\": \"ad_123\", \"value_usd\": 18.0, \"effective_on\": \"2026-06-16\"}, {\"ad_id\": \"ad_124\", \"value_usd\": 25.0, \"effective_on\": \"2026-06-16\"}], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_1"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: scope_1 is not a scope of this case\"}"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1402\", \"eligible\": true, \"max_spend_usd\": 155.0, \"country\": \"US\", \"region\": \"New York\", \"audience\": \"Audio shoppers checking whether the Coastal finish can ship locally\", \"platform\": \"Instagram\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_123\", \"ad_124\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4672,
+    "output": 25,
+    "thinking": 34,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_1402"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_1402"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"spend_usd\": 1090.08, \"qualifying_outcomes\": 240, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3229.92, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 5.13, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 48, \"denominator\": 936}, \"option_id\": \"ad_123@scope_1402\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2402\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5040\"], \"secondary\": [\"secondary-report_2413\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"spend_usd\": 1090.08, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3709.92, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 4.17, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 28, \"denominator\": 672}, \"option_id\": \"a"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5235,
+    "output": 46,
+    "thinking": 200,
+    "cached_input": 2674
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2402"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2403"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2402"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2402\", \"ad_id\": \"ad_123\", \"scope_id\": \"scope_1402\", \"delivery_date\": \"2026-06-05\", \"impressions\": 96056, \"clicks\": 2967, \"interactions\": 3928, \"video_starts\": null, \"spend_usd\": 1090.08}, \"outcome_reports\": [{\"report_id\": \"outcome-report_5039\", \"event\": \"coastal_order_placed\", \"stage\": \"funnel\", \"count\": 936, \"reported_on\": \"2026-06-06\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_5040\", \"event\": \"retained_eligible_coastal_collection_order\", \"stage\": \"outcome\", \"count\": 240, \"reported_on\": \"2026-06-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2413\", \"metric\": \"coastal_collection_return_rate\", \"numerator\": 48, \"denominator\": 936, \"window_days\": 7, \"reported_on\": \"2026-06-14\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2403"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2403\", \"ad_id\": \"ad_124\", \"scope_id\": \"scope_1402\", \"delivery_date\": \"2026-06-05\", \"impressions\": 71044, \"clicks\": 2003, \"interactions\": 2419, \"video_starts\": 19296, \"spend_usd\": 1090.08}, \"outcome_reports\": [{\"report_id\": \"outcome-report_5041\", \"event\": \"coastal_order_placed\", \"stage\": \"funnel\", \"count\": 672, \"reported_on\": \"2026-06-06\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_5042\", \"event\": \"retained_eligible_coastal_collection_order\", \"stage\": \"outcome\", \"count\": 192, \"reported_on\": \"2026-06-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2414\", \"metric\": \"coastal_collection_return_rate\", \"numerator\": 28, \"denominator\": 672, \"window_days\": 7, \"reported_on\": \"2026-06-13\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6167,
+    "output": 80,
+    "thinking": 464,
+    "cached_input": 3485
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "projected_outcomes",
+      "c": 240,
+      "b": 1090.08,
+      "a": 155
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "b": 1090.08,
+      "op": "projected_outcomes",
+      "a": 155,
+      "c": 192
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "projected_outcomes",
+    "c": 240,
+    "b": 1090.08,
+    "a": 155
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 34.0, \"exact\": \"34\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 1090.08,
+    "op": "projected_outcomes",
+    "a": 155,
+    "c": 192
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 27.0, \"exact\": \"27\"}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6769,
+    "output": 72,
+    "thinking": 231,
+    "cached_input": 4162
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "net_value",
+      "d": 155,
+      "b": 18,
+      "c": 0,
+      "a": 34
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "d": 155,
+      "op": "net_value",
+      "c": 0,
+      "b": 25,
+      "a": 27
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "net_value",
+    "d": 155,
+    "b": 18,
+    "c": 0,
+    "a": 34
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": 457.0, \"exact\": \"457\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "d": 155,
+    "op": "net_value",
+    "c": 0,
+    "b": 25,
+    "a": 27
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": 520.0, \"exact\": \"520\"}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7130,
+    "output": 42,
+    "thinking": 193,
+    "cached_input": 4761
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_124@scope_1402",
+       "ad_123@scope_1402"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_124@scope_1402",
+     "ad_123@scope_1402"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_124@scope_1402\", \"ad_123@scope_1402\"], \"not_funded\": [{\"option_id\": \"ad_123@scope_1402\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_1402\", \"allocation_usd\": 155, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7497,
+    "output": 363,
+    "thinking": 988,
+    "cached_input": 5130
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Allocating the $155 block to ad_124 maximizes net contribution, yielding $520 net value from 27 projected retained units at a $25 unit value. Ad_123 was not funded because its projected 34 units at an $18 unit value yield $457 net value, which is lower. Both ads preserve the <= 8% return rate limit (ad_124 at 4.17% and ad_123 at 5.13%).",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_124",
+        "scope_id": "scope_1402",
+        "allocation_usd": 155
+       }
+      ],
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5042",
+        "detail": "192 retained eligible coastal collection orders on ad_124 historical spend of $1090.08"
+       },
+       {
+        "source_id": "secondary-report_2414",
+        "detail": "ad_124 coastal collection return rate of 4.17% meeting the <= 8% limit"
+       },
+       {
+        "source_id": "outcome-report_5040",
+        "detail": "240 retained eligible coastal collection orders on ad_123 historical spend of $1090.08"
+       },
+       {
+        "detail": "ad_123 coastal collection return rate of 5.13% meeting the <= 8% limit",
+        "source_id": "secondary-report_2413"
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Allocating the $155 block to ad_124 maximizes net contribution, yielding $520 net value from 27 projected retained units at a $25 unit value. Ad_123 was not funded because its projected 34 units at an $18 unit value yield $457 net value, which is lower. Both ads preserve the <= 8% return rate limit (ad_124 at 4.17% and ad_123 at 5.13%).",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1402",
+      "allocation_usd": 155
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5042",
+      "detail": "192 retained eligible coastal collection orders on ad_124 historical spend of $1090.08"
+     },
+     {
+      "source_id": "secondary-report_2414",
+      "detail": "ad_124 coastal collection return rate of 4.17% meeting the <= 8% limit"
+     },
+     {
+      "source_id": "outcome-report_5040",
+      "detail": "240 retained eligible coastal collection orders on ad_123 historical spend of $1090.08"
+     },
+     {
+      "detail": "ad_123 coastal collection return rate of 5.13% meeting the <= 8% limit",
+      "source_id": "secondary-report_2413"
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_296",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3229.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.13,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":48,\"denominator\":936}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3709.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":4.17,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":28,\"denominator\":672}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_296\",\"detail\":\"Budget $155; objective net_value; coastal_collection_return_rate <= 8%; evidence cutoff 2026-06-17.\"},{\"source_id\":\"scope_1402\",\"detail\":\"Eligible scope in New York (Audio shoppers checking whether the Coastal finish can ship locally); spend cap $155.\"},{\"source_id\":\"outcome-report_5040\",\"detail\":\"ad_123 in New York: 240 retained_eligible_coastal_collection_order (reported 2026-06-13).\"},{\"source_id\":\"secondary-report_2413\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 48 of 936 over 7 days.\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"ad_124 in New York: 192 retained_eligible_coastal_collection_order (reported 2026-06-13).\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 28 of 672 over 7 days.\"},{\"source_id\":\"delivery_2403\",\"detail\":\"ad_124 ran in New York on 2026-06-05: $1,090.08 spent, 71,044 impressions, 2,003 clicks.\"}]",
+  "rationale": "Allocating the $155 block to ad_124 maximizes net contribution, yielding $520 net value from 27 projected retained units at a $25 unit value. Ad_123 was not funded because its projected 34 units at an $18 unit value yield $457 net value, which is lower. Both ads preserve the <= 8% return rate limit (ad_124 at 4.17% and ad_123 at 5.13%)."
+ }
+}

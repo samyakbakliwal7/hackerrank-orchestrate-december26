@@ -1,0 +1,696 @@
+{
+ "case_id": "case_143",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 4,
+   "tool_calls": 7,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the proposed test compares different ads (ad_113, ad_114): test one change to one ad (its current version against the changed version), holding everything else fixed"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20199,
+   "cached_input": 7276,
+   "output": 1187,
+   "thinking": 1378
+  },
+  "gemini-4-hydrogen": {
+   "input": 12651,
+   "cached_input": 3455,
+   "output": 696,
+   "thinking": 1019
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 32850,
+  "cached_input": 10731,
+  "output": 1883,
+  "thinking": 2397,
+  "calls": 0,
+  "cache_hits": 7
+ },
+ "cost_usd": 0.03939,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3289,
+    "output": 35,
+    "thinking": 29,
+    "cached_input": 1277
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_1385\", \"allocation_usd\": 82, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_1386\", \"allocation_usd\": 63, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1385\"}, \"spend_usd\": 516.95, \"qualifying_outcomes\": 85, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.08, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.69, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 34, \"denominator\": 442}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2381\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_498\", \"max_spend_usd\": 82.0, \"effective_on\": \"2026-02-03\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4998\"], \"secondary\": [\"secondary-report_2392\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_1386\"}, \"spend_usd\": 516.95, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.4, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.45, \"s"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4083,
+    "output": 94,
+    "thinking": 92,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2381"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2382"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_113"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_114"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2381"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2381\", \"ad_id\": \"ad_113\", \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2382"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2382\", \"ad_id\": \"ad_114\", \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_113"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_113\", \"brand\": \"Lovable\", \"ad_source\": \"campaign\", \"ad_copy\": \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\", \"cta\": null, \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"media\": [{\"media_path\": \"media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"media_type\": \"video\", \"scene\": \"A video demonstrating a software tool that creates shared shift schedules, showing a transition from a group chat interface to a calendar scheduling app for a team named Damson & Rye.\", \"on_screen_text\": [\"Still sorting shifts in the group chat?\", \"Damson & Rye crew 10\", \"Maya\", \"Anyone take my Thu close?\", \"Sam\", \"Running 10 late\", \"Priya\", \"Off Fri-Mon?\", \"Create a shared shift schedule with attendance and leave\", \"Damson & Rye Shifts\", \"Shared with 10\", \"This week\", \"Thu, Nov 12 to Sun, Nov 15\", \"Today\", \"Thu 12 Today\", \"Fri 13\", \"Sat 14\", \"Sun 15\", \"Maya Chen\", \"Shift lead\", \"6a-1p Open\", \"10a-4p Mid\", \"Leo Ramos\", \"Barista\", \"3-10p Close\", \"3-10p Close\", \"6a-1p Open\", \"3-10p Close\", \"Sam Whitfield\", \"Barista\", \"9a-3p Mid\", \"10a-4p Open\", \"7a-2p Open\", \"Priya Nair\", \"Front of house\", \""
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_114\", \"brand\": \"Lovable\", \"ad_source\": \"campaign\", \"ad_copy\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\", \"cta\": null, \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"media\": [{\"media_path\": \"media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"media_type\": \"video\", \"scene\": \"A video demonstrating a software tool that creates shared shift schedules, showing a transition from a group chat interface to a calendar scheduling app for a team named Damson & Rye.\", \"on_screen_text\": [\"Still sorting shifts in the group chat?\", \"Damson & Rye crew 10\", \"Maya\", \"Anyone take my Thu close?\", \"Sam\", \"Running 10 late\", \"Priya\", \"Off Fri-Mon?\", \"Create a shared shift schedule with attendance and leave\", \"Damson & Rye Shifts\", \"Shared with 10\", \"This week\", \"Thu, Nov 12 to Sun, Nov 15\", \"Today\", \"Thu 12 Today\", \"Fri 13\", \"Sat 14\", \"Sun 15\", \"Maya Chen\", \"Shift lead\", \"6a-1p Open\", \"10a-4p Mid\", \"Leo Ramos\", \"Barista\", \"3-10p Close\", \"3-10p Close\", \"6a-1p Open\", \"3-10p Close\", \"Sam Whitfield\", \"Barista\", \"9a-3p Mid\", \"10a-4p Open\", \"7a-2p Open\", \"Priya Nair\", \"Front of house\", \"6a-"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5769,
+    "output": 540,
+    "thinking": 675,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "The client's remaining budget of $145 is fully allocated across ad_113 ($82 on scope_1385) and ad_114 ($63 on scope_1386) to support verified first published working projects. Both ads meet the secondary failure rate limit of <= 10% (ad_113 at 7.69%, ad_114 at 7.45%). A future A/B test is proposed between ad_113 and ad_114 varying the workflow check timing to address the draft creative question.",
+      "comparisons": [
+       {
+        "comparison_id": null,
+        "arms": [
+         "ad_113",
+         "ad_114"
+        ],
+        "held_fixed": [
+         "audience",
+         "budget",
+         "objective",
+         "media"
+        ],
+        "varied": [
+         "workflow check timing in creative"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost_per_outcome improves and post_publish_verification_failure_rate stays within its limit after both arms settle."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_4998",
+        "detail": "ad_113 allocation is $82 on scope_1385 with cost_per_outcome $6.08 and failure rate 7.69%"
+       },
+       {
+        "source_id": "outcome-report_5000",
+        "detail": "ad_114 allocation is $63 on scope_1386 with cost_per_outcome $9.40 and failure rate 7.45%"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1385",
+        "allocation_usd": 82,
+        "ad_variant_id": "ad_113"
+       },
+       {
+        "ad_variant_id": "ad_114",
+        "scope_id": "scope_1386",
+        "allocation_usd": 63
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Test when the workflow check appears in the ad to address the draft creative question.",
+        "ad_variant_id": "ad_114",
+        "element": "workflow check timing",
+        "reason": "Addresses the draft creative question about when the workflow check should appear in the ad.",
+        "source_id": "outcome-report_5000",
+        "reference": "Check the starter workflow before you publish."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_113, ad_114): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "rationale": "The client's remaining budget of $145 is fully allocated across ad_113 ($82 on scope_1385) and ad_114 ($63 on scope_1386) to support verified first published working projects. Both ads meet the secondary failure rate limit of <= 10% (ad_113 at 7.69%, ad_114 at 7.45%). A future A/B test is proposed between ad_113 and ad_114 varying the workflow check timing to address the draft creative question.",
+    "comparisons": [
+     {
+      "comparison_id": null,
+      "arms": [
+       "ad_113",
+       "ad_114"
+      ],
+      "held_fixed": [
+       "audience",
+       "budget",
+       "objective",
+       "media"
+      ],
+      "varied": [
+       "workflow check timing in creative"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost_per_outcome improves and post_publish_verification_failure_rate stays within its limit after both arms settle."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_4998",
+      "detail": "ad_113 allocation is $82 on scope_1385 with cost_per_outcome $6.08 and failure rate 7.69%"
+     },
+     {
+      "source_id": "outcome-report_5000",
+      "detail": "ad_114 allocation is $63 on scope_1386 with cost_per_outcome $9.40 and failure rate 7.45%"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1385",
+      "allocation_usd": 82,
+      "ad_variant_id": "ad_113"
+     },
+     {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_1386",
+      "allocation_usd": 63
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Test when the workflow check appears in the ad to address the draft creative question.",
+      "ad_variant_id": "ad_114",
+      "element": "workflow check timing",
+      "reason": "Addresses the draft creative question about when the workflow check should appear in the ad.",
+      "source_id": "outcome-report_5000",
+      "reference": "Check the starter workflow before you publish."
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7058,
+    "output": 518,
+    "thinking": 582,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_4998",
+        "detail": "ad_113 allocation is $82 on scope_1385 with cost_per_outcome $6.08 and failure rate 7.69%"
+       },
+       {
+        "source_id": "outcome-report_5000",
+        "detail": "ad_114 allocation is $63 on scope_1386 with cost_per_outcome $9.40 and failure rate 7.45%"
+       }
+      ],
+      "rationale": "The client's remaining budget of $145 is fully allocated across ad_113 ($82 on scope_1385) and ad_114 ($63 on scope_1386) to support verified first published working projects. Both ads meet the secondary failure rate limit of <= 10% (ad_113 at 7.69%, ad_114 at 7.45%). A future A/B test is proposed for ad_114 varying the workflow check timing to address the draft creative question.",
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost_per_outcome improves and post_publish_verification_failure_rate stays within its limit after both arms settle.",
+        "arms": [
+         "ad_114",
+         "ad_114_variant"
+        ],
+        "status": "proposed",
+        "varied": [
+         "workflow check timing in creative"
+        ],
+        "held_fixed": [
+         "audience",
+         "budget",
+         "objective",
+         "media"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 82,
+        "scope_id": "scope_1385",
+        "ad_variant_id": "ad_113"
+       },
+       {
+        "scope_id": "scope_1386",
+        "allocation_usd": 63,
+        "ad_variant_id": "ad_114"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "Check the starter workflow before you publish.",
+        "source_id": "outcome-report_5000",
+        "element": "workflow check timing",
+        "ad_variant_id": null,
+        "proposed_change": "Test when the workflow check appears in the ad to address the draft creative question.",
+        "reason": "Addresses the draft creative question about when the workflow check should appear in the ad."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_4998",
+      "detail": "ad_113 allocation is $82 on scope_1385 with cost_per_outcome $6.08 and failure rate 7.69%"
+     },
+     {
+      "source_id": "outcome-report_5000",
+      "detail": "ad_114 allocation is $63 on scope_1386 with cost_per_outcome $9.40 and failure rate 7.45%"
+     }
+    ],
+    "rationale": "The client's remaining budget of $145 is fully allocated across ad_113 ($82 on scope_1385) and ad_114 ($63 on scope_1386) to support verified first published working projects. Both ads meet the secondary failure rate limit of <= 10% (ad_113 at 7.69%, ad_114 at 7.45%). A future A/B test is proposed for ad_114 varying the workflow check timing to address the draft creative question.",
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost_per_outcome improves and post_publish_verification_failure_rate stays within its limit after both arms settle.",
+      "arms": [
+       "ad_114",
+       "ad_114_variant"
+      ],
+      "status": "proposed",
+      "varied": [
+       "workflow check timing in creative"
+      ],
+      "held_fixed": [
+       "audience",
+       "budget",
+       "objective",
+       "media"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 82,
+      "scope_id": "scope_1385",
+      "ad_variant_id": "ad_113"
+     },
+     {
+      "scope_id": "scope_1386",
+      "allocation_usd": 63,
+      "ad_variant_id": "ad_114"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "Check the starter workflow before you publish.",
+      "source_id": "outcome-report_5000",
+      "element": "workflow check timing",
+      "ad_variant_id": null,
+      "proposed_change": "Test when the workflow check appears in the ad to address the draft creative question.",
+      "reason": "Addresses the draft creative question about when the workflow check should appear in the ad."
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3372,
+    "output": 28,
+    "thinking": 63,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_1385\", \"allocation_usd\": 82, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_1386\", \"allocation_usd\": 63, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1385\"}, \"spend_usd\": 516.95, \"qualifying_outcomes\": 85, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.08, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.69, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 34, \"denominator\": 442}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2381\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_498\", \"max_spend_usd\": 82.0, \"effective_on\": \"2026-02-03\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4998\"], \"secondary\": [\"secondary-report_2392\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_1386\"}, \"spend_usd\": 516.95, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.4, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.45, \"s"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 4181,
+    "output": 52,
+    "thinking": 225,
+    "cached_input": 1323
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2382"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_114"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2382"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2382\", \"ad_id\": \"ad_114\", \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_114"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_114\", \"brand\": \"Lovable\", \"ad_source\": \"campaign\", \"ad_copy\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\", \"cta\": null, \"media_paths\": [\"media/lovable/tools-that-fit-15s-2671352843267916.mp4\"], \"media\": [{\"media_path\": \"media/lovable/tools-that-fit-15s-2671352843267916.mp4\", \"media_type\": \"video\", \"scene\": \"A screen-recorded style animation over a dark and purple-blue gradient background. It opens with a group chat card showing coworkers discussing shifts, then transitions to a dark prompt input box where a user types a request and clicks submit. A clean white shift-scheduling web app interface appears, and a cursor clicks 'Check in' and 'Approve' on a time-off request, updating the schedule. The video ends on a black screen with a gradient heart icon and the Lovable logo.\", \"on_screen_text\": [\"Still sorting shifts in the group chat?\", \"Damson & Rye crew • 10\", \"Anyone take my Thu close?\", \"Running 10 late\", \"Off Fri–Mon?\", \"Create a shared shift schedule with attendance and leave\", \"Damson & Rye\", \"Shifts\", \"Shared with 10\", \"This week\", \"Thu, Nov 12 to Sun, Nov 15\", \"One schedule the whole tea"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 5098,
+    "output": 616,
+    "thinking": 731,
+    "cached_input": 2132
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_113",
+        "scope_id": "scope_1385",
+        "allocation_usd": 82
+       },
+       {
+        "scope_id": "scope_1386",
+        "allocation_usd": 63,
+        "ad_variant_id": "ad_114"
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "timing of the workflow check in ad_114"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and post_publish_verification_failure_rate <= 10% after both arms settle.",
+        "comparison_id": null,
+        "status": "proposed",
+        "finding": null,
+        "held_fixed": [
+         "ad_114 video, CTA, audience, platform, and budget"
+        ],
+        "arms": [
+         "ad_114_control",
+         "ad_114_early_workflow_check"
+        ]
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_114",
+        "proposed_change": "Move the workflow check instruction earlier in the ad rather than only in the closing copy.",
+        "element": "workflow check timing",
+        "reason": "Addresses when the workflow check should appear in ad_114 to improve cost_per_outcome ($9.40) while keeping post_publish_verification_failure_rate (7.45%) within the 10% limit.",
+        "source_id": "ad_114",
+        "reference": "Check the starter workflow before you publish."
+       }
+      ],
+      "rationale": "Fund ad_113 ($82 in scope_1385, capped by ad-limit_498) and ad_114 ($63 in scope_1386, remaining budget) for $145 total and $0 unallocated. Both meet the 10% failure-rate limit: ad_113 has $6.08 cost per outcome (85 outcomes, $516.95 spend, 7.69% failure rate, 34/442) and ad_114 has $9.40 cost per outcome (55 outcomes, $516.95 spend, 7.45% failure rate, 35/470). Propose an A/B test on ad_114 varying when the workflow check appears while holding the rest of the creative and targeting fixed.",
+      "evidence_refs": [
+       {
+        "detail": "ad_114 creative copy 'Check the starter workflow before you publish.' and performance: $9.40 cost_per_outcome (55 outcomes, $516.95 spend), 7.45% failure rate (35/470).",
+        "source_id": "ad_114"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_1385",
+      "allocation_usd": 82
+     },
+     {
+      "scope_id": "scope_1386",
+      "allocation_usd": 63,
+      "ad_variant_id": "ad_114"
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "timing of the workflow check in ad_114"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and post_publish_verification_failure_rate <= 10% after both arms settle.",
+      "comparison_id": null,
+      "status": "proposed",
+      "finding": null,
+      "held_fixed": [
+       "ad_114 video, CTA, audience, platform, and budget"
+      ],
+      "arms": [
+       "ad_114_control",
+       "ad_114_early_workflow_check"
+      ]
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_114",
+      "proposed_change": "Move the workflow check instruction earlier in the ad rather than only in the closing copy.",
+      "element": "workflow check timing",
+      "reason": "Addresses when the workflow check should appear in ad_114 to improve cost_per_outcome ($9.40) while keeping post_publish_verification_failure_rate (7.45%) within the 10% limit.",
+      "source_id": "ad_114",
+      "reference": "Check the starter workflow before you publish."
+     }
+    ],
+    "rationale": "Fund ad_113 ($82 in scope_1385, capped by ad-limit_498) and ad_114 ($63 in scope_1386, remaining budget) for $145 total and $0 unallocated. Both meet the 10% failure-rate limit: ad_113 has $6.08 cost per outcome (85 outcomes, $516.95 spend, 7.69% failure rate, 34/442) and ad_114 has $9.40 cost per outcome (55 outcomes, $516.95 spend, 7.45% failure rate, 35/470). Propose an A/B test on ad_114 varying when the workflow check appears while holding the rest of the creative and targeting fixed.",
+    "evidence_refs": [
+     {
+      "detail": "ad_114 creative copy 'Check the starter workflow before you publish.' and performance: $9.40 cost_per_outcome (55 outcomes, $516.95 spend), 7.45% failure rate (35/470).",
+      "source_id": "ad_114"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_143",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1385\"},\"allocation_usd\":82},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1386\"},\"allocation_usd\":63}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1385\"},\"spend_usd\":516.95,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":34,\"denominator\":442}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1386\"},\"spend_usd\":516.95,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.45,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":470}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_114\",\"element\":\"workflow check timing\",\"proposed_change\":\"Move the workflow check instruction earlier in the ad rather than only in the closing copy.\",\"reference\":\"Check the starter workflow before you publish.\",\"reason\":\"Addresses when the workflow check should appear in ad_114 to improve cost_per_outcome ($9.40) while keeping post_publish_verification_failure_rate (7.45%) within the 10% limit.\",\"source_id\":\"ad_114\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_114_control\",\"ad_114_early_workflow_check\"],\"varied\":[\"timing of the workflow check in ad_114\"],\"held_fixed\":[\"ad_114 video, CTA, audience, platform, and budget\"],\"decision_rule\":\"Switch if cost_per_outcome improves and post_publish_verification_failure_rate <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_143\",\"detail\":\"Budget $145; objective cost_per_outcome; post_publish_verification_failure_rate <= 10%; evidence cutoff 2026-02-04.\"},{\"source_id\":\"scope_1385\",\"detail\":\"Eligible scope in Northeast (New Lovable users with a draft they have yet to publish); spend cap $110.\"},{\"source_id\":\"scope_1386\",\"detail\":\"Eligible scope in West Coast (New Lovable users with a draft they have yet to publish); spend cap $90.\"},{\"source_id\":\"outcome-report_4998\",\"detail\":\"ad_113 in Northeast: 85 verified_first_published_working_project (reported 2025-10-02).\"},{\"source_id\":\"secondary-report_2392\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 34 of 442 over 3 days.\"},{\"source_id\":\"ad-limit_498\",\"detail\":\"ad_113 in Northeast limited to $82 from 2026-02-03: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5000\",\"detail\":\"ad_114 in West Coast: 55 verified_first_published_working_project (reported 2025-10-02).\"},{\"source_id\":\"secondary-report_2393\",\"detail\":\"ad_114 in West Coast: post_publish_verification_failure_rate 35 of 470 over 3 days.\"},{\"source_id\":\"ad-limit_499\",\"detail\":\"ad_114 in West Coast limited to $63 from 2026-02-03: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2381\",\"detail\":\"ad_113 ran in Northeast on 2025-09-28: $516.95 spent, 43,970 impressions, 990 clicks.\"},{\"source_id\":\"delivery_2382\",\"detail\":\"ad_114 ran in West Coast on 2025-09-28: $516.95 spent, 45,110 impressions, 1,996 clicks.\"},{\"source_id\":\"ad_114\",\"detail\":\"ad_114 creative copy 'Check the starter workflow before you publish.' and performance: $9.40 cost_per_outcome (55 outcomes, $516.95 spend), 7.45% failure rate (35/470).\"}]",
+  "rationale": "Fund ad_113 ($82 in scope_1385, capped by ad-limit_498) and ad_114 ($63 in scope_1386, remaining budget) for $145 total and $0 unallocated. Both meet the 10% failure-rate limit: ad_113 has $6.08 cost per outcome (85 outcomes, $516.95 spend, 7.69% failure rate, 34/442) and ad_114 has $9.40 cost per outcome (55 outcomes, $516.95 spend, 7.45% failure rate, 35/470). Propose an A/B test on ad_114 varying when the workflow check appears while holding the rest of the creative and targeting fixed."
+ }
+}

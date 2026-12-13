@@ -1,0 +1,219 @@
+{
+ "case_id": "case_389",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 14374,
+   "cached_input": 3294,
+   "output": 298,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 14374,
+  "cached_input": 3294,
+  "output": 298,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00506,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3219,
+    "output": 31,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "all"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_54\", \"scope_id\": \"scope_527\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_55\", \"scope_id\": \"scope_527\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "all"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: all is not a scope of this case\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3395,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 1160
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_527\", \"eligible\": true, \"max_spend_usd\": 130.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Controllers looking for a way to assign AI spend by team\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_54\", \"ad_55\"]}, {\"scope_id\": \"scope_528\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"SG\", \"region\": \"Singapore\", \"audience\": \"Controllers looking for a way to assign AI spend by team\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_54\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3635,
+    "output": 24,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_527"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_527"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_527\"}, \"spend_usd\": 187.77, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.17, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"target_company_share_of_booked_demos\", \"unit\": \"percent\", \"value\": 75.0, \"status\": \"confirmed\", \"limit\": 75.0, \"operator\": \">=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 80}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1116\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2327\"], \"secondary\": [\"secondary-report_2509\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_527\"}, \"spend_usd\": 187.77, \"qualifying_outcomes\": 57, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.29, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"target_company_share_of_booked_demos\", \"unit\": \"percent\", \"value\": 72.0, \"status\": \"confirmed\", \"limit\": 75.0, \"operator\": \">=\", \"meets_limit\": false, \"numerator\": 72, \"denominator\": 100}, \"eligible_scope\": true, \"fundable\":"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4125,
+    "output": 233,
+    "thinking": 0,
+    "cached_input": 2134
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_527",
+        "ad_variant_id": "ad_54",
+        "allocation_usd": 130
+       }
+      ],
+      "rationale": "Ad 54 is funded because it is the only eligible option in the Northeast Ramp scope (scope_527) that meets the secondary target company share limit of 75% (achieving exactly 75%, whereas ad_55 fails at 72%). The engine allocates the full available budget of $130.0 to ad_54 at a cost of $4.17 per outcome.",
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "secondary-report_2509",
+        "detail": "ad_54 meets the target company share limit of 75% with a value of 75% (numerator 60, denominator 80), while ad_55 fails with 72% (numerator 72, denominator 100)."
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_527",
+      "ad_variant_id": "ad_54",
+      "allocation_usd": 130
+     }
+    ],
+    "rationale": "Ad 54 is funded because it is the only eligible option in the Northeast Ramp scope (scope_527) that meets the secondary target company share limit of 75% (achieving exactly 75%, whereas ad_55 fails at 72%). The engine allocates the full available budget of $130.0 to ad_54 at a cost of $4.17 per outcome.",
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_2509",
+      "detail": "ad_54 meets the target company share limit of 75% with a value of 75% (numerator 60, denominator 80), while ad_55 fails with 72% (numerator 72, denominator 100)."
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_389",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"unit\":\"percent\",\"value\":75.0,\"status\":\"confirmed\",\"limit\":75.0,\"operator\":\">=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":80}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"unit\":\"percent\",\"value\":72.0,\"status\":\"confirmed\",\"limit\":75.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":72,\"denominator\":100}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_389\",\"detail\":\"Budget $130; objective cost_per_outcome; target_company_share_of_booked_demos >= 75%; evidence cutoff 2026-01-15.\"},{\"source_id\":\"scope_527\",\"detail\":\"Eligible scope in Northeast (Controllers looking for a way to assign AI spend by team); spend cap $130.\"},{\"source_id\":\"outcome-report_2327\",\"detail\":\"ad_54 in Northeast: 45 attended_qualified_token_spend_demo (reported 2026-01-11).\"},{\"source_id\":\"secondary-report_2509\",\"detail\":\"ad_54 in Northeast: target_company_share_of_booked_demos 60 of 80 over 7 days.\"},{\"source_id\":\"outcome-report_2326\",\"detail\":\"ad_55 in Northeast: 57 attended_qualified_token_spend_demo (reported 2026-01-06).\"},{\"source_id\":\"secondary-report_2510\",\"detail\":\"ad_55 in Northeast: target_company_share_of_booked_demos 72 of 100 over 7 days.\"},{\"source_id\":\"delivery_1116\",\"detail\":\"ad_54 ran in Northeast on 2026-01-01: $187.77 spent, 13,352 impressions, 381 clicks.\"}]",
+  "rationale": "Ad 54 is funded because it is the only eligible option in the Northeast Ramp scope (scope_527) that meets the secondary target company share limit of 75% (achieving exactly 75%, whereas ad_55 fails at 72%). The engine allocates the full available budget of $130.0 to ad_54 at a cost of $4.17 per outcome."
+ }
+}

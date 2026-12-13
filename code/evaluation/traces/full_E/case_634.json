@@ -1,0 +1,185 @@
+{
+ "case_id": "case_634",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11343,
+   "cached_input": 1992,
+   "output": 225,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11343,
+  "cached_input": 1992,
+  "output": 225,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00397,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 8,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 8 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3193,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_37\", \"scope_id\": \"scope_653\", \"allocation_usd\": 155, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_38\", \"scope_id\": \"scope_653\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {\"min_outcomes\": \"8\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_653\"}, \"spend_usd\": 94.36, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.97, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"unit\": \"percent\", \"value\": 6.19, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 6, \"denominator\": 97}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1310\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2761\"], \"secondary\": [\"secondary-report_1379\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_653\"}, \"spend_usd\": 94.36, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"unit\": \"percent\", \"value\": 5.49, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 5, \"denominator\": 91}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\":"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3845,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_634\", \"campaign_id\": \"campaign_08\", \"question\": \"Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.\", \"as_of\": \"2026-11-04\", \"decision_deadline\": \"2026-11-08\", \"budget_usd\": 155, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_eligible_trade_in_estimate\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"invalid_estimate_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 8, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 8 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/apple.md\", \"text\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4305,
+    "output": 192,
+    "thinking": 0,
+    "cached_input": 1992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_37",
+        "scope_id": "scope_653",
+        "allocation_usd": 155
+       }
+      ],
+      "rationale": "We commit the remaining $155 to ad_37 in scope_653 because it has 19 confirmed qualifying outcomes, exceeding the minimum requirement of 8, and meets the invalid estimate rate limit (6.19% <= 8%). Ad_38 is skipped due to budget limits. There is zero unallocated budget.",
+      "evidence_refs": [
+       {
+        "detail": "ad_37 has 19 confirmed qualifying outcomes (exceeding the min 8 requirement) and meets the invalid estimate rate limit (6.19% <= 8%)",
+        "source_id": "outcome-report_2761"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_653",
+      "allocation_usd": 155
+     }
+    ],
+    "rationale": "We commit the remaining $155 to ad_37 in scope_653 because it has 19 confirmed qualifying outcomes, exceeding the minimum requirement of 8, and meets the invalid estimate rate limit (6.19% <= 8%). Ad_38 is skipped due to budget limits. There is zero unallocated budget.",
+    "evidence_refs": [
+     {
+      "detail": "ad_37 has 19 confirmed qualifying outcomes (exceeding the min 8 requirement) and meets the invalid estimate rate limit (6.19% <= 8%)",
+      "source_id": "outcome-report_2761"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_634",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_653\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_653\"},\"spend_usd\":94.36,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":6.19,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":6,\"denominator\":97}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_653\"},\"spend_usd\":94.36,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.49,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":5,\"denominator\":91}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_634\",\"detail\":\"Budget $155; objective cost_per_outcome; invalid_estimate_rate <= 8%; evidence cutoff 2026-11-04.\"},{\"source_id\":\"scope_653\",\"detail\":\"Eligible scope in California (iPhone shoppers who opened a trade-in quote); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2761\",\"detail\":\"ad_37 in California: 19 first_completed_eligible_trade_in_estimate (reported 2026-11-04).\"},{\"source_id\":\"secondary-report_1379\",\"detail\":\"ad_37 in California: invalid_estimate_rate 6 of 97 over 3 days.\"},{\"source_id\":\"outcome-report_2759\",\"detail\":\"ad_38 in California: 10 first_completed_eligible_trade_in_estimate (reported 2026-10-27).\"},{\"source_id\":\"secondary-report_1380\",\"detail\":\"ad_38 in California: invalid_estimate_rate 5 of 91 over 3 days.\"},{\"source_id\":\"ad-limit_129\",\"detail\":\"ad_38 in California limited to $77 from 2026-11-03: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1310\",\"detail\":\"ad_37 ran in California on 2026-10-24: $94.36 spent, 10,900 impressions, 381 clicks.\"}]",
+  "rationale": "We commit the remaining $155 to ad_37 in scope_653 because it has 19 confirmed qualifying outcomes, exceeding the minimum requirement of 8, and meets the invalid estimate rate limit (6.19% <= 8%). Ad_38 is skipped due to budget limits. There is zero unallocated budget."
+ }
+}

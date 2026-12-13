@@ -1,0 +1,221 @@
+{
+ "case_id": "case_559",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 13827,
+   "cached_input": 1973,
+   "output": 258,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 13827,
+  "cached_input": 1973,
+  "output": 258,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00479,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 11,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 11 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3195,
+    "output": 33,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "market_1"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_622\", \"allocation_usd\": 62, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 63, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_622\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"11\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "market_1"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: market_1 is not a scope of this case\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3393,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_622\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Adults comparing Cozy Cottage and Country Home as gifts\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_50\", \"ad_51\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3538,
+    "output": 24,
+    "thinking": 0,
+    "cached_input": 987
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_622"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_622"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_121\", \"ad_id\": \"ad_51\", \"scope_id\": \"scope_622\", \"max_spend_usd\": 62.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-15\", \"reported_on\": \"2026-12-15\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3701,
+    "output": 191,
+    "thinking": 0,
+    "cached_input": 986
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "detail": "Ad ad_51 is funded for $62 under scope_622, reaching the ad limit of $62.",
+        "source_id": "ad-limit_121"
+       }
+      ],
+      "comparisons": [],
+      "rationale": "We fund ad_51 for $62 in scope_622, which is the maximum allowed by the ad limit. Ad_50 is blocked due to primary_pending and below_min_outcomes (requiring at least 11 confirmed outcomes). This leaves $63 unallocated out of the $125 budget because of the ad spending cap.",
+      "allocations": [
+       {
+        "scope_id": "scope_622",
+        "allocation_usd": 62,
+        "ad_variant_id": "ad_51"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "detail": "Ad ad_51 is funded for $62 under scope_622, reaching the ad limit of $62.",
+      "source_id": "ad-limit_121"
+     }
+    ],
+    "comparisons": [],
+    "rationale": "We fund ad_51 for $62 in scope_622, which is the maximum allowed by the ad limit. Ad_50 is blocked due to primary_pending and below_min_outcomes (requiring at least 11 confirmed outcomes). This leaves $63 unallocated out of the $125 budget because of the ad spending cap.",
+    "allocations": [
+     {
+      "scope_id": "scope_622",
+      "allocation_usd": 62,
+      "ad_variant_id": "ad_51"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_559",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_622\"},\"allocation_usd\":62}]",
+  "unallocated_budget_usd": "63",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_622\"},\"spend_usd\":115.06,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":6.06,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":6,\"denominator\":99}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_622\"},\"spend_usd\":115.06,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":222.94,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.68,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":5,\"denominator\":88}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_559\",\"detail\":\"Budget $125; objective net_value; late_gift_delivery_rate <= 8%; evidence cutoff 2026-12-16.\"},{\"source_id\":\"scope_622\",\"detail\":\"Eligible scope in Northeast (Adults comparing Cozy Cottage and Country Home as gifts); spend cap $125.\"},{\"source_id\":\"outcome-report_2651\",\"detail\":\"ad_50 in Northeast: retained_eligible_playset_order pending; settles 2026-12-20.\"},{\"source_id\":\"secondary-report_1331\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 6 of 99 over 3 days.\"},{\"source_id\":\"outcome-report_2650\",\"detail\":\"ad_51 in Northeast: 13 retained_eligible_playset_order (reported 2026-12-12).\"},{\"source_id\":\"secondary-report_1332\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 5 of 88 over 3 days.\"},{\"source_id\":\"ad-limit_121\",\"detail\":\"ad_51 in Northeast limited to $62 from 2026-12-15: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1263\",\"detail\":\"ad_51 ran in Northeast on 2026-12-05: $115.06 spent, 7,337 impressions, 360 clicks.\"}]",
+  "rationale": "We fund ad_51 for $62 in scope_622, which is the maximum allowed by the ad limit. Ad_50 is blocked due to primary_pending and below_min_outcomes (requiring at least 11 confirmed outcomes). This leaves $63 unallocated out of the $125 budget because of the ad spending cap."
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "case_id": "case_296",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7299,
+   "cached_input": 0,
+   "output": 246,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7299,
+  "cached_input": 0,
+  "output": 246,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.0028,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [
+   {
+    "ad_id": "ad_123",
+    "value_usd": 18.0,
+    "effective_on": "2026-06-16"
+   },
+   {
+    "ad_id": "ad_124",
+    "value_usd": 25.0,
+    "effective_on": "2026-06-16"
+   }
+  ],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "The signed contribution terms published and effective on 2026-06-16 are $18 per qualifying unit for ad_123 and $25 for ad_124."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3327,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_1402\", \"allocation_usd\": 155, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_1402\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {\"unit_value_by_ad\": \"{'ad_123': 18.0, 'ad_124': 25.0}\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"spend_usd\": 1090.08, \"qualifying_outcomes\": 240, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3229.92, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 5.13, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 48, \"denominator\": 936}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2402\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5040\"], \"secondary\": [\"secondary-report_2413\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"spend_usd\": 1090.08, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3709.92, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 4.17, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 28, \"denominator\": 672}, \"eligible_scope\": true, \"fundable\": true, \"blocke"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3972,
+    "output": 223,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5042",
+        "detail": "ad_124 net value 3709.92 USD, qualifying outcomes 192, spend 1090.08 USD"
+       },
+       {
+        "detail": "ad_123 net value 3229.92 USD, qualifying outcomes 240, spend 1090.08 USD",
+        "source_id": "outcome-report_5040"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_124",
+        "scope_id": "scope_1402",
+        "allocation_usd": 155
+       }
+      ],
+      "rationale": "Allocating the $155 block to ad_124 maximizes the net value contribution from retained eligible units while preserving the service limit, as proposed by the engine. ad_123 was skipped due to no room/budget/rank."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5042",
+      "detail": "ad_124 net value 3709.92 USD, qualifying outcomes 192, spend 1090.08 USD"
+     },
+     {
+      "detail": "ad_123 net value 3229.92 USD, qualifying outcomes 240, spend 1090.08 USD",
+      "source_id": "outcome-report_5040"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1402",
+      "allocation_usd": 155
+     }
+    ],
+    "rationale": "Allocating the $155 block to ad_124 maximizes the net value contribution from retained eligible units while preserving the service limit, as proposed by the engine. ad_123 was skipped due to no room/budget/rank."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_296",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3229.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.13,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":48,\"denominator\":936}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3709.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":4.17,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":28,\"denominator\":672}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_296\",\"detail\":\"Budget $155; objective net_value; coastal_collection_return_rate <= 8%; evidence cutoff 2026-06-17.\"},{\"source_id\":\"scope_1402\",\"detail\":\"Eligible scope in New York (Audio shoppers checking whether the Coastal finish can ship locally); spend cap $155.\"},{\"source_id\":\"outcome-report_5040\",\"detail\":\"ad_123 in New York: 240 retained_eligible_coastal_collection_order (reported 2026-06-13).\"},{\"source_id\":\"secondary-report_2413\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 48 of 936 over 7 days.\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"ad_124 in New York: 192 retained_eligible_coastal_collection_order (reported 2026-06-13).\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 28 of 672 over 7 days.\"},{\"source_id\":\"delivery_2403\",\"detail\":\"ad_124 ran in New York on 2026-06-05: $1,090.08 spent, 71,044 impressions, 2,003 clicks.\"}]",
+  "rationale": "Allocating the $155 block to ad_124 maximizes the net value contribution from retained eligible units while preserving the service limit, as proposed by the engine. ad_123 was skipped due to no room/budget/rank."
+ }
+}

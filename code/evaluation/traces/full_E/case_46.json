@@ -1,0 +1,264 @@
+{
+ "case_id": "case_46",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 14256,
+   "cached_input": 1995,
+   "output": 521,
+   "thinking": 2116
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 14256,
+  "cached_input": 1995,
+  "output": 521,
+  "thinking": 2116,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.01087,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "peer_benchmark",
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3197,
+    "output": 56,
+    "thinking": 149,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_58\", \"scope_id\": \"scope_1082\", \"allocation_usd\": 135, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_61\", \"scope_id\": \"scope_1082\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1081\"}, \"spend_usd\": 292.9, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"unavailable\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": null}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"primary_unavailable\", \"secondary_unavailable\"], \"delivery_ids\": [\"delivery_1963\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [], \"secondary\": [], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1082\"}, \"spend_usd\": 310.15, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.14, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent\", \"value\": 10.42, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 25, \"denominator\": 240}"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"first_confirmed_two_channel_cross_post\", \"secondary_metric\": \"two_channel_publication_failure_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_46\", \"campaign_id\": \"campaign_13\", \"question\": \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.\", \"as_of\": \"2026-04-11\", \"decision_deadline\": \"2026-04-14\", \"budget_usd\": 135, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_confirmed_two_channel_cross_post\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"two_channel_publication_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"peer_benchmark\", \"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/fanout.md\", \"text\": \"# Fanout · Publish the first cross-post\\n\\n- **Campaign ID** `campaign_13`\\n\\n## What the campaign is about\\n\\nH"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1081\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"New workspaces preparing a first announcement for two channels\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_58\"]}, {\"scope_id\": \"scope_1082\", \"eligible\": true, \"max_spend_usd\": 135.0, \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"New workspaces preparing a first announcement for two channels\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_58\", \"ad_61\"]}, {\"scope_id\": \"scope_1083\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"US Pacific\", \"audience\": \"New workspaces preparing a first announcement for two channels\", \"platform\": \"Fanout\", \"channel\": \"workspace_prompt\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_61\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5249,
+    "output": 44,
+    "thinking": 230,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1963"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_58"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1963"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1963\", \"ad_id\": \"ad_58\", \"scope_id\": \"scope_1081\", \"delivery_date\": \"2026-03-10\", \"impressions\": 28315, \"clicks\": 1415, \"interactions\": 1765, \"video_starts\": null, \"spend_usd\": 292.9}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4126\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 1415, \"reported_on\": \"2026-03-11\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reporting window 2026-03-04 through 2026-03-10.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_58"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_58\", \"brand\": \"Fanout\", \"ad_source\": \"campaign\", \"ad_copy\": \"Schedule a test post\\nOpen on the calendar\", \"cta\": \"Schedule a test post\", \"media_paths\": [], \"media\": []}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5810,
+    "output": 421,
+    "thinking": 1737,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_1082",
+        "ad_variant_id": "ad_58",
+        "allocation_usd": 135
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "Delivery_1963 is not a usable benchmark because it measures outbound clicks rather than the client's success event (first confirmed two-channel cross-post) and secondary metric (two-channel publication failure rate). We spend the USD 135 budget on ad_58 in eligible scope scope_1082, which delivered a lower cost per outcome ($4.14 vs $5.64 for ad_61) while satisfying the secondary failure rate limit (10.42% <= 12%). Ad_61 was skipped due to budget limits.",
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "detail": "delivery_1963 measured outbound clicks (1415 clicks, outcome-report_4126) with spend USD 292.9 rather than the campaign success event and secondary metric.",
+        "source_id": "delivery_1963"
+       },
+       {
+        "source_id": "delivery_1960",
+        "detail": "delivery_1960 achieved cost per outcome USD 4.14 and failure rate 10.42% (outcome-report_4120, secondary-report_2029)."
+       },
+       {
+        "source_id": "delivery_1961",
+        "detail": "delivery_1961 achieved cost per outcome USD 5.64 and failure rate 9.8% (outcome-report_4122, secondary-report_2030)."
+       },
+       {
+        "detail": "scope_1082 is an eligible scope with max spend USD 135.",
+        "source_id": "scope_1082"
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_1082",
+      "ad_variant_id": "ad_58",
+      "allocation_usd": 135
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "Delivery_1963 is not a usable benchmark because it measures outbound clicks rather than the client's success event (first confirmed two-channel cross-post) and secondary metric (two-channel publication failure rate). We spend the USD 135 budget on ad_58 in eligible scope scope_1082, which delivered a lower cost per outcome ($4.14 vs $5.64 for ad_61) while satisfying the secondary failure rate limit (10.42% <= 12%). Ad_61 was skipped due to budget limits.",
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "detail": "delivery_1963 measured outbound clicks (1415 clicks, outcome-report_4126) with spend USD 292.9 rather than the campaign success event and secondary metric.",
+      "source_id": "delivery_1963"
+     },
+     {
+      "source_id": "delivery_1960",
+      "detail": "delivery_1960 achieved cost per outcome USD 4.14 and failure rate 10.42% (outcome-report_4120, secondary-report_2029)."
+     },
+     {
+      "source_id": "delivery_1961",
+      "detail": "delivery_1961 achieved cost per outcome USD 5.64 and failure rate 9.8% (outcome-report_4122, secondary-report_2030)."
+     },
+     {
+      "detail": "scope_1082 is an eligible scope with max spend USD 135.",
+      "source_id": "scope_1082"
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_46",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1082\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1082\"},\"spend_usd\":310.15,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.14,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":10.42,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":25,\"denominator\":240}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1082\"},\"spend_usd\":310.15,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"percent\",\"value\":9.8,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":25,\"denominator\":255}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_46\",\"detail\":\"Budget $135; objective cost_per_outcome; two_channel_publication_failure_rate <= 12%; evidence cutoff 2026-04-11.\"},{\"source_id\":\"scope_1082\",\"detail\":\"Eligible scope in US Eastern (New workspaces preparing a first announcement for two channels); spend cap $135.\"},{\"source_id\":\"outcome-report_4120\",\"detail\":\"ad_58 in US Eastern: 75 first_confirmed_two_channel_cross_post (reported 2026-04-03).\"},{\"source_id\":\"secondary-report_2029\",\"detail\":\"ad_58 in US Eastern: two_channel_publication_failure_rate 25 of 240 over 3 days.\"},{\"source_id\":\"outcome-report_4122\",\"detail\":\"ad_61 in US Eastern: 55 first_confirmed_two_channel_cross_post (reported 2026-04-03).\"},{\"source_id\":\"secondary-report_2030\",\"detail\":\"ad_61 in US Eastern: two_channel_publication_failure_rate 25 of 255 over 3 days.\"},{\"source_id\":\"delivery_1960\",\"detail\":\"ad_58 ran in US Eastern on 2026-03-31: $310.15 spent, 27,235 impressions, 835 clicks.\"},{\"source_id\":\"delivery_1963\",\"detail\":\"delivery_1963 measured outbound clicks (1415 clicks, outcome-report_4126) with spend USD 292.9 rather than the campaign success event and secondary metric.\"},{\"source_id\":\"delivery_1961\",\"detail\":\"delivery_1961 achieved cost per outcome USD 5.64 and failure rate 9.8% (outcome-report_4122, secondary-report_2030).\"}]",
+  "rationale": "Delivery_1963 is not a usable benchmark because it measures outbound clicks rather than the client's success event (first confirmed two-channel cross-post) and secondary metric (two-channel publication failure rate). We spend the USD 135 budget on ad_58 in eligible scope scope_1082, which delivered a lower cost per outcome ($4.14 vs $5.64 for ad_61) while satisfying the secondary failure rate limit (10.42% <= 12%). Ad_61 was skipped due to budget limits."
+ }
+}

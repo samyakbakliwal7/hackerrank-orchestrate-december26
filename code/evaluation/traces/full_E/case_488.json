@@ -1,0 +1,189 @@
+{
+ "case_id": "case_488",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11045,
+   "cached_input": 0,
+   "output": 245,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11045,
+  "cached_input": 0,
+  "output": 245,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00393,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3172,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_961\", \"allocation_usd\": 155, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_962\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_961\"}, \"spend_usd\": 283.92, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.23, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 15.62, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 55, \"denominator\": 352}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1779\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_383\", \"max_spend_usd\": 155.0, \"effective_on\": \"2026-04-22\", \"reason\": \"Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3738\"], \"secondary\": [\"secondary-report_1848\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_962\"}, \"spend_usd\": 283.92, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rat"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3901,
+    "output": 31,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "cost_per_outcome",
+      "a": 155,
+      "b": 3.23
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "cost_per_outcome",
+    "a": 155,
+    "b": 3.23
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 47.99, \"exact\": \"15500/323\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3972,
+    "output": 191,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_383",
+        "detail": "ad_75 has a confirmed cost per outcome of 3.23 USD and max spend limit of 155.0 USD"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_75",
+        "scope_id": "scope_961",
+        "allocation_usd": 155
+       }
+      ],
+      "rationale": "We fund ad_75 with the requested 155.0 USD budget on scope_961, as it is fully confirmed with 88 outcomes, a 3.23 USD cost per outcome, and a meeting dealer no-show rate of 15.62% against the 18% limit. Alternative ad_76 is skipped due to no room in the budget."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_383",
+      "detail": "ad_75 has a confirmed cost per outcome of 3.23 USD and max spend limit of 155.0 USD"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_961",
+      "allocation_usd": 155
+     }
+    ],
+    "rationale": "We fund ad_75 with the requested 155.0 USD budget on scope_961, as it is fully confirmed with 88 outcomes, a 3.23 USD cost per outcome, and a meeting dealer no-show rate of 15.62% against the 18% limit. Alternative ad_76 is skipped due to no room in the budget."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_488",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_961\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_961\"},\"spend_usd\":283.92,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.62,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":55,\"denominator\":352}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_962\"},\"spend_usd\":283.92,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.07,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":44,\"denominator\":292}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_488\",\"detail\":\"Budget $155; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-23.\"},{\"source_id\":\"scope_961\",\"detail\":\"Eligible scope in Greater London (Owner-operators looking up a participating Renault dealer); spend cap $155.\"},{\"source_id\":\"scope_962\",\"detail\":\"Eligible scope in West Midlands (Owner-operators looking up a participating Renault dealer); spend cap $130.\"},{\"source_id\":\"outcome-report_3738\",\"detail\":\"ad_75 in Greater London: 88 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-13).\"},{\"source_id\":\"secondary-report_1848\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 55 of 352 over 3 days.\"},{\"source_id\":\"ad-limit_383\",\"detail\":\"ad_75 in Greater London limited to $155 from 2026-04-22: Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3740\",\"detail\":\"ad_76 in West Midlands: 64 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-13).\"},{\"source_id\":\"secondary-report_1849\",\"detail\":\"ad_76 in West Midlands: dealer_no_show_rate 44 of 292 over 3 days.\"},{\"source_id\":\"ad-limit_385\",\"detail\":\"ad_76 in West Midlands limited to $77 from 2026-04-22: Approved local backup capacity.\"},{\"source_id\":\"delivery_1779\",\"detail\":\"ad_75 ran in Greater London on 2026-04-07: $283.92 spent, 37,628 impressions, 1,040 clicks.\"}]",
+  "rationale": "We fund ad_75 with the requested 155.0 USD budget on scope_961, as it is fully confirmed with 88 outcomes, a 3.23 USD cost per outcome, and a meeting dealer no-show rate of 15.62% against the 18% limit. Alternative ad_76 is skipped due to no room in the budget."
+ }
+}

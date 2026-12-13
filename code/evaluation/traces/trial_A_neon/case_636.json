@@ -1,0 +1,451 @@
+{
+ "case_id": "case_636",
+ "model": "gemini-4-neon",
+ "effort": "MEDIUM",
+ "route": "escalated: test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 12,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 22155,
+  "cached_input": 7968,
+  "output": 1404,
+  "thinking": 6167,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.15732,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": {
+   "media_per_arm_usd": 25.0,
+   "arm_count": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "test_scope_id": null
+  },
+  "booking_menu": null,
+  "supporting_quotes": [
+   "The release-notes team can reserve an experiment at $25 of media for each arm."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 3204,
+    "output": 52,
+    "thinking": 390,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_327\", \"allocation_usd\": 90, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 60, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_142\", \"scope_id\": \"scope_327\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_327\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.21, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 5.0, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 20}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_810\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_69\", \"max_spend_usd\": 90.0, \"effective_on\": \"2026-11-22\", \"reason\": \"Signed Northeast rollout clearance for the workflow-led ad.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1620\"], \"secondary\": [\"secondary-report_879\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_142\", \"scope\": {\"scope_id\": \"scope_327\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.64, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 8.33, \"status\": \"confir"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_636\", \"campaign_id\": \"campaign_30\", \"question\": \"The release-notes team can reserve an experiment at $25 of media for each arm. First book the current Copilot ad with mature results up to the Northeast rollout cap. Draft a controlled test of the sentence about verification and tell the buyer how much room remains above the experiment's minimum. A rollout success is an attributed new install followed by a first assigned workflow whose output is verified.\", \"as_of\": \"2026-11-22\", \"decision_deadline\": \"2026-11-25\", \"budget_usd\": 150, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_verified_assigned_workflow_after_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 6.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"what_if_calculation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": {\"media_per_arm_usd\": 25.0, \"arm_count\": null, \"one_time_fees_usd\": null, \"result_needed_by\": null, "
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_327\", \"eligible\": true, \"max_spend_usd\": 150.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"eligible new Copilot app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_139\", \"ad_142\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 4904,
+    "output": 116,
+    "thinking": 91,
+    "cached_input": 861
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_139"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_142"
+     }
+    },
+    {
+     "name": "estimate_test",
+     "args": {
+      "media_per_arm_usd": 25,
+      "arm_count": 2
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_139",
+      "scope_id": "scope_327"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_139\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen recording of the GitHub Copilot App interface on a light background with a green-tinted gradient at the top right. A cursor clicks 'New automation', fills out a form to create a 'Changelog Draft' automation scheduled weekly on Fridays at 10:00 AM, clicks 'Create', and then displays the automation running and generating a 'Release notes draft — August 17–21, 2026'.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Automations\", \"New automation\", \"Set up automations\", \"Start automating\", \"Changelog Draft\", \"Weekly\", \"10:00 AM\", \"Friday\", \"Run in the Cloud\", \"Summarize key merged PRs this week into a release-note draft\", \"Create\", \"Run automation\", \"Release notes draft — August 17–21, 2026\", \"Highlights\"], \"spoken_or_audio\": \""
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_142"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_142\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Turn merged PRs into release notes automatically. Schedule the GitHub Copilot app to summarize the week’s key changes and draft an update.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen recording of the GitHub Copilot App interface on a light background with a green-tinted gradient at the top right. A cursor clicks 'New automation', fills out a form to create a 'Changelog Draft' automation scheduled weekly on Fridays at 10:00 AM, clicks 'Create', and then displays the automation running and generating a 'Release notes draft — August 17–21, 2026'.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Automations\", \"New automation\", \"Set up automations\", \"Start automating\", \"Changelog Draft\", \"Weekly\", \"10:00 AM\", \"Friday\", \"Run in the Cloud\", \"Summarize key merged PRs this week into a release-note draft\", \"Create\", \"Run automation\", \"Release notes draft — August 17–21, 2026\", \"Highlights\"], \"spoken_or_aud"
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {
+    "media_per_arm_usd": 25,
+    "arm_count": 2
+   },
+   "ok": true,
+   "result_preview": "{\"estimated_cost_usd\": 50, \"available_for_test_usd\": 60, \"fits_budget\": true, \"arms\": 2, \"basis\": \"2 arms x $25 media + $0 one-time fees; available = budget left after the recommended rollout\"}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_139",
+    "scope_id": "scope_327"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_69\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_327\", \"max_spend_usd\": 90.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-22\", \"reported_on\": \"2026-11-22\", \"in_force\": true, \"reason\": \"Signed Northeast rollout clearance for the workflow-led ad.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 6301,
+    "output": 111,
+    "thinking": 520,
+    "cached_input": 2855
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_810"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_811"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 90,
+      "b": 80,
+      "c": 19,
+      "op": "projected_outcomes"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 8.33,
+      "b": 6,
+      "op": "pp_gap"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_810"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_810\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_327\", \"delivery_date\": \"2026-11-13\", \"impressions\": 6200, \"clicks\": 176, \"interactions\": 207, \"video_starts\": 860, \"spend_usd\": 80.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1619\", \"event\": \"copilot_app_installed\", \"stage\": \"funnel\", \"count\": 41, \"reported_on\": \"2026-11-14\", \"settles_on\": null, \"measurement_definition\": \"Attributed new Copilot app installations.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1620\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 19, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"measurement_definition\": \"A first assigned workflow completed after an attributed new install and verified against the exercise output.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_879\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 1, \"denominator\": 20, \"window_days\": 6, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_811"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_811\", \"ad_id\": \"ad_142\", \"scope_id\": \"scope_327\", \"delivery_date\": \"2026-11-13\", \"impressions\": 6600, \"clicks\": 246, \"interactions\": 277, \"video_starts\": 860, \"spend_usd\": 80.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1621\", \"event\": \"copilot_app_installed\", \"stage\": \"funnel\", \"count\": 57, \"reported_on\": \"2026-11-14\", \"settles_on\": null, \"measurement_definition\": \"Attributed new Copilot app installations.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1622\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 22, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"measurement_definition\": \"A first assigned workflow completed after an attributed new install and verified against the exercise output.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_880\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 2, \"denominator\": 24, \"window_days\": 6, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 90,
+    "b": 80,
+    "c": 19,
+    "op": "projected_outcomes"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 21.0, \"exact\": \"21\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 8.33,
+    "b": 6,
+    "op": "pp_gap"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"pp_gap\", \"value\": 2.33, \"exact\": \"233/100\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 7746,
+    "output": 1125,
+    "thinking": 5166,
+    "cached_input": 4252
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost_per_outcome improves below $4.21 and workflow_verification_failure_rate stays <= 6% after both arms settle.",
+        "status": "proposed",
+        "held_fixed": [
+         "opening copy line",
+         "video creative (automate-release-notes-1123269653856922.mp4)",
+         "CTA (Download)",
+         "scope_327 (US Northeast iOS Facebook feed)",
+         "media spend ($25 per arm)",
+         "6-day workflow verification window"
+        ],
+        "comparison_id": null,
+        "varied": [
+         "verification sentence in ad copy"
+        ],
+        "arms": [
+         "ad_142_control",
+         "ad_142_with_verification_sentence"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Copy includes the verification sentence ('Run the assigned steps and check the result in your practice organization.') with the same video and Download CTA as ad_142; $4.21 CPO (19 outcomes / $80, 21 projected at $90) and 5.0% failure rate (1/20).",
+        "source_id": "ad_139"
+       },
+       {
+        "detail": "Copy omits the verification sentence; achieved $3.64 CPO (22 outcomes / $80) but blocked for 8.33% workflow_verification_failure_rate (2/24, 2.33 pp above the 6% limit).",
+        "source_id": "ad_142"
+       },
+       {
+        "detail": "Caps ad_139 in scope_327 at $90 effective 2026-11-22, leaving $60 unallocated of the $150 budget ($10 above the $50 2-arm test minimum at $25/arm).",
+        "source_id": "ad-limit_69"
+       },
+       {
+        "detail": "Official outcome report for delivery_810 (ad_139): 19 verified workflows on $80 spend ($4.21 CPO).",
+        "source_id": "outcome-report_1620"
+       },
+       {
+        "source_id": "secondary-report_879",
+        "detail": "Secondary report for delivery_810 (ad_139): 1/20 (5.0%) workflow_verification_failure_rate, within the <=6% limit."
+       },
+       {
+        "detail": "Official outcome report for delivery_811 (ad_142): 22 verified workflows on $80 spend ($3.64 CPO).",
+        "source_id": "outcome-report_1622"
+       },
+       {
+        "source_id": "secondary-report_880",
+        "detail": "Secondary report for delivery_811 (ad_142): 2/24 (8.33%) workflow_verification_failure_rate, exceeding the <=6% limit by 2.33 pp."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_142",
+        "element": "ad_copy (verification sentence)",
+        "reference": "Run the assigned steps and check the result in your practice organization.",
+        "reason": "ad_142 had a lower cost per outcome ($3.64 vs $4.21) with the same video and Download CTA as ad_139, but failed the <=6% verification limit (8.33%, 2/24 vs 5.0%, 1/20 for ad_139); testing the verification sentence isolates whether it brings failure rate within limit while keeping ad_142's efficiency.",
+        "proposed_change": "Replace the second sentence of ad_142 with ad_139's verification sentence ('Run the assigned steps and check the result in your practice organization.') in a 2-arm controlled test.",
+        "source_id": "ad_139"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_139",
+        "scope_id": "scope_327",
+        "allocation_usd": 90
+       }
+      ],
+      "rationale": "Fund ad_139 in scope_327 at its $90 cap (ad-limit_69); it delivered $4.21 cost per verified workflow (19 outcomes on $80, outcome-report_1620; 21 projected at $90) and passed the <=6% failure limit at 5.0% (1/20, secondary-report_879). ad_142 is blocked despite a $3.64 CPO (22 on $80, outcome-report_1622) because its 8.33% failure rate (2/24, secondary-report_880) exceeds 6% by 2.33 pp. This leaves $60 unallocated—$10 of room above the $50 minimum for a 2-arm ($25/arm) controlled test of the verification sentence."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost_per_outcome improves below $4.21 and workflow_verification_failure_rate stays <= 6% after both arms settle.",
+      "status": "proposed",
+      "held_fixed": [
+       "opening copy line",
+       "video creative (automate-release-notes-1123269653856922.mp4)",
+       "CTA (Download)",
+       "scope_327 (US Northeast iOS Facebook feed)",
+       "media spend ($25 per arm)",
+       "6-day workflow verification window"
+      ],
+      "comparison_id": null,
+      "varied": [
+       "verification sentence in ad copy"
+      ],
+      "arms": [
+       "ad_142_control",
+       "ad_142_with_verification_sentence"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Copy includes the verification sentence ('Run the assigned steps and check the result in your practice organization.') with the same video and Download CTA as ad_142; $4.21 CPO (19 outcomes / $80, 21 projected at $90) and 5.0% failure rate (1/20).",
+      "source_id": "ad_139"
+     },
+     {
+      "detail": "Copy omits the verification sentence; achieved $3.64 CPO (22 outcomes / $80) but blocked for 8.33% workflow_verification_failure_rate (2/24, 2.33 pp above the 6% limit).",
+      "source_id": "ad_142"
+     },
+     {
+      "detail": "Caps ad_139 in scope_327 at $90 effective 2026-11-22, leaving $60 unallocated of the $150 budget ($10 above the $50 2-arm test minimum at $25/arm).",
+      "source_id": "ad-limit_69"
+     },
+     {
+      "detail": "Official outcome report for delivery_810 (ad_139): 19 verified workflows on $80 spend ($4.21 CPO).",
+      "source_id": "outcome-report_1620"
+     },
+     {
+      "source_id": "secondary-report_879",
+      "detail": "Secondary report for delivery_810 (ad_139): 1/20 (5.0%) workflow_verification_failure_rate, within the <=6% limit."
+     },
+     {
+      "detail": "Official outcome report for delivery_811 (ad_142): 22 verified workflows on $80 spend ($3.64 CPO).",
+      "source_id": "outcome-report_1622"
+     },
+     {
+      "source_id": "secondary-report_880",
+      "detail": "Secondary report for delivery_811 (ad_142): 2/24 (8.33%) workflow_verification_failure_rate, exceeding the <=6% limit by 2.33 pp."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_142",
+      "element": "ad_copy (verification sentence)",
+      "reference": "Run the assigned steps and check the result in your practice organization.",
+      "reason": "ad_142 had a lower cost per outcome ($3.64 vs $4.21) with the same video and Download CTA as ad_139, but failed the <=6% verification limit (8.33%, 2/24 vs 5.0%, 1/20 for ad_139); testing the verification sentence isolates whether it brings failure rate within limit while keeping ad_142's efficiency.",
+      "proposed_change": "Replace the second sentence of ad_142 with ad_139's verification sentence ('Run the assigned steps and check the result in your practice organization.') in a 2-arm controlled test.",
+      "source_id": "ad_139"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_327",
+      "allocation_usd": 90
+     }
+    ],
+    "rationale": "Fund ad_139 in scope_327 at its $90 cap (ad-limit_69); it delivered $4.21 cost per verified workflow (19 outcomes on $80, outcome-report_1620; 21 projected at $90) and passed the <=6% failure limit at 5.0% (1/20, secondary-report_879). ad_142 is blocked despite a $3.64 CPO (22 on $80, outcome-report_1622) because its 8.33% failure rate (2/24, secondary-report_880) exceeds 6% by 2.33 pp. This leaves $60 unallocated—$10 of room above the $50 minimum for a 2-arm ($25/arm) controlled test of the verification sentence."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_636",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_327\"},\"allocation_usd\":90}]",
+  "unallocated_budget_usd": "60",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_327\"},\"spend_usd\":80,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":20}},{\"ad_variant_id\":\"ad_142\",\"scope\":{\"scope_id\":\"scope_327\"},\"spend_usd\":80,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":2,\"denominator\":24}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_142\",\"element\":\"ad_copy (verification sentence)\",\"proposed_change\":\"Replace the second sentence of ad_142 with ad_139's verification sentence ('Run the assigned steps and check the result in your practice organization.') in a 2-arm controlled test.\",\"reference\":\"Run the assigned steps and check the result in your practice organization.\",\"reason\":\"ad_142 had a lower cost per outcome ($3.64 vs $4.21) with the same video and Download CTA as ad_139, but failed the <=6% verification limit (8.33%, 2/24 vs 5.0%, 1/20 for ad_139); testing the verification sentence isolates whether it brings failure rate within limit while keeping ad_142's efficiency.\",\"source_id\":\"ad_139\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_142_control\",\"ad_142_with_verification_sentence\"],\"varied\":[\"verification sentence in ad copy\"],\"held_fixed\":[\"opening copy line\",\"video creative (automate-release-notes-1123269653856922.mp4)\",\"CTA (Download)\",\"scope_327 (US Northeast iOS Facebook feed)\",\"media spend ($25 per arm)\",\"6-day workflow verification window\"],\"decision_rule\":\"Switch if cost_per_outcome improves below $4.21 and workflow_verification_failure_rate stays <= 6% after both arms settle.\",\"estimated_cost_usd\":50,\"available_for_test_usd\":60,\"fits_budget\":true}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_636\",\"detail\":\"Budget $150; objective cost_per_outcome; workflow_verification_failure_rate <= 6%; evidence cutoff 2026-11-22.\"},{\"source_id\":\"scope_327\",\"detail\":\"Eligible scope in Northeast (eligible new Copilot app users); spend cap $150.\"},{\"source_id\":\"outcome-report_1620\",\"detail\":\"ad_139 in Northeast: 19 first_verified_assigned_workflow_after_install (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_879\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 1 of 20 over 6 days.\"},{\"source_id\":\"ad-limit_69\",\"detail\":\"ad_139 in Northeast limited to $90 from 2026-11-22: Signed Northeast rollout clearance for the workflow-led ad.\"},{\"source_id\":\"outcome-report_1622\",\"detail\":\"ad_142 in Northeast: 22 first_verified_assigned_workflow_after_install (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_880\",\"detail\":\"ad_142 in Northeast: workflow_verification_failure_rate 2 of 24 over 6 days.\"},{\"source_id\":\"delivery_810\",\"detail\":\"ad_139 ran in Northeast on 2026-11-13: $80 spent, 6,200 impressions, 176 clicks.\"},{\"source_id\":\"ad_139\",\"detail\":\"Copy includes the verification sentence ('Run the assigned steps and check the result in your practice organization.') with the same video and Download CTA as ad_142; $4.21 CPO (19 outcomes / $80, 21 projected at $90) and 5.0% failure rate (1/20).\"},{\"source_id\":\"ad_142\",\"detail\":\"Copy omits the verification sentence; achieved $3.64 CPO (22 outcomes / $80) but blocked for 8.33% workflow_verification_failure_rate (2/24, 2.33 pp above the 6% limit).\"}]",
+  "rationale": "Fund ad_139 in scope_327 at its $90 cap (ad-limit_69); it delivered $4.21 cost per verified workflow (19 outcomes on $80, outcome-report_1620; 21 projected at $90) and passed the <=6% failure limit at 5.0% (1/20, secondary-report_879). ad_142 is blocked despite a $3.64 CPO (22 on $80, outcome-report_1622) because its 8.33% failure rate (2/24, secondary-report_880) exceeds 6% by 2.33 pp. This leaves $60 unallocated—$10 of room above the $50 minimum for a 2-arm ($25/arm) controlled test of the verification sentence."
+ }
+}

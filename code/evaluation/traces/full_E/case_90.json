@@ -1,0 +1,238 @@
+{
+ "case_id": "case_90",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 17771,
+   "cached_input": 3988,
+   "output": 307,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 17771,
+  "cached_input": 3988,
+  "output": 307,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.0061,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3169,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_683\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_683\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_683\"}, \"spend_usd\": 188.62, \"qualifying_outcomes\": 38, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 38, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 3.28, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 8, \"denominator\": 244}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1358\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2861\"], \"secondary\": [\"secondary-report_1427\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_683\"}, \"spend_usd\": 188.62, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 22, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 3.36, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 8, \"denominator\": 238}, \"eligible_scope\": true, \"fundable\": true, \"bloc"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4655,
+    "output": 64,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 38,
+      "a": 188.62,
+      "op": "cost_per_outcome"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "b": 22,
+      "a": 188.62,
+      "op": "cost_per_outcome"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 38,
+    "a": 188.62,
+    "op": "cost_per_outcome"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 4.96, \"exact\": \"9431/1900\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 22,
+    "a": 188.62,
+    "op": "cost_per_outcome"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 8.57, \"exact\": \"9431/1100\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4795,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_683\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"Target Circle members who saved an Apple item for later\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_09\", \"ad_11\"]}, {\"scope_id\": \"scope_684\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Twin Cities\", \"audience\": \"Target Circle members who saved an Apple item for later\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_09\", \"ad_11\"]}, {\"scope_id\": \"scope_685\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"Target Circle members who saved an Apple item for later\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_09\", \"ad_11\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5152,
+    "output": 210,
+    "thinking": 0,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "creative_recommendations": [],
+      "rationale": "The next spend is backed by ad_09 on scope_683, achieving 38 confirmed net fulfilled featured Apple units at 4.96 USD per outcome while meeting the secondary limit of 3.28% <= 6%. Scope breakdown matters because only scope_683 is eligible and fundable within the budget cap.",
+      "evidence_refs": [
+       {
+        "detail": "ad_09 on scope_683 delivered 38 outcomes for 188.62 USD spend (cost per outcome 4.96 USD) and met secondary limit 3.28% <= 6%",
+        "source_id": "outcome-report_2861"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_09",
+        "allocation_usd": 125,
+        "scope_id": "scope_683"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "creative_recommendations": [],
+    "rationale": "The next spend is backed by ad_09 on scope_683, achieving 38 confirmed net fulfilled featured Apple units at 4.96 USD per outcome while meeting the secondary limit of 3.28% <= 6%. Scope breakdown matters because only scope_683 is eligible and fundable within the budget cap.",
+    "evidence_refs": [
+     {
+      "detail": "ad_09 on scope_683 delivered 38 outcomes for 188.62 USD spend (cost per outcome 4.96 USD) and met secondary limit 3.28% <= 6%",
+      "source_id": "outcome-report_2861"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "allocation_usd": 125,
+      "scope_id": "scope_683"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_90",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_683\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_683\"},\"spend_usd\":188.62,\"qualifying_outcomes\":38,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.28,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":8,\"denominator\":244}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_683\"},\"spend_usd\":188.62,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":22,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.36,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":8,\"denominator\":238}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_90\",\"detail\":\"Budget $125; objective max_confirmed_outcomes; late_gift_fulfillment_rate <= 6%; evidence cutoff 2026-12-19.\"},{\"source_id\":\"scope_683\",\"detail\":\"Eligible scope in Twin Cities (Target Circle members who saved an Apple item for later); spend cap $125.\"},{\"source_id\":\"outcome-report_2861\",\"detail\":\"ad_09 in Twin Cities: 38 net_fulfilled_featured_apple_unit (reported 2026-12-09).\"},{\"source_id\":\"secondary-report_1427\",\"detail\":\"ad_09 in Twin Cities: late_gift_fulfillment_rate 8 of 244 over 3 days.\"},{\"source_id\":\"outcome-report_2863\",\"detail\":\"ad_11 in Twin Cities: 22 net_fulfilled_featured_apple_unit (reported 2026-12-09).\"},{\"source_id\":\"secondary-report_1428\",\"detail\":\"ad_11 in Twin Cities: late_gift_fulfillment_rate 8 of 238 over 3 days.\"},{\"source_id\":\"delivery_1358\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-04: $188.62 spent, 19,183 impressions, 622 clicks.\"}]",
+  "rationale": "The next spend is backed by ad_09 on scope_683, achieving 38 confirmed net fulfilled featured Apple units at 4.96 USD per outcome while meeting the secondary limit of 3.28% <= 6%. Scope breakdown matters because only scope_683 is eligible and fundable within the budget cap."
+ }
+}

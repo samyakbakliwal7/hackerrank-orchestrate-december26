@@ -1,0 +1,199 @@
+{
+ "case_id": "case_487",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11267,
+   "cached_input": 1991,
+   "output": 312,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11267,
+  "cached_input": 1991,
+  "output": 312,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00416,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 9,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 9 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3192,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_576\", \"allocation_usd\": 60, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 60, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_576\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"9\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_576\"}, \"spend_usd\": 89.35, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 9.52, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 10, \"denominator\": 105}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1190\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2491\"], \"secondary\": [\"secondary-report_1259\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_576\"}, \"spend_usd\": 89.35, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.12, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 9.88, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 8, \"denominator\": 81}, \"eligible_s"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3864,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1191"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1191"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1191\", \"ad_id\": \"ad_05\", \"scope_id\": \"scope_576\", \"delivery_date\": \"2026-01-16\", \"impressions\": 9420, \"clicks\": 303, \"interactions\": 397, \"video_starts\": null, \"spend_usd\": 89.35}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2489\", \"event\": \"kit_request_started\", \"stage\": \"funnel\", \"count\": 81, \"reported_on\": \"2026-01-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2490\", \"event\": \"confirmed_eligible_kit_request\", \"stage\": \"outcome\", \"count\": 11, \"reported_on\": \"2026-01-19\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1260\", \"metric\": \"kit_eligibility_rejection_rate\", \"numerator\": 8, \"denominator\": 81, \"window_days\": 3, \"reported_on\": \"2026-01-21\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4211,
+    "output": 266,
+    "thinking": 0,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "allocations": [
+       {
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_05",
+        "scope_id": "scope_576"
+       }
+      ],
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2490",
+        "detail": "ad_05 has 11 confirmed qualifying outcomes and meets the secondary limit with 9.88% rejection rate (source_id: outcome-report_2490, secondary-report_1260)"
+       },
+       {
+        "detail": "ad_01 is blocked due to pending primary outcomes and failing the minimum 9 confirmed outcomes requirement (source_id: outcome-report_2491)",
+        "source_id": "outcome-report_2491"
+       }
+      ],
+      "rationale": "We fund ad_05 with $60 up to its ad limit, yielding 11 confirmed outcomes (meeting the 9-outcome minimum) and a 9.88% kit eligibility rejection rate. Ad_01 is blocked due to pending primary outcomes and insufficient confirmed outcomes. $60 remains unallocated because ad_05 is capped by its limit."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "allocations": [
+     {
+      "allocation_usd": 60,
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_576"
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2490",
+      "detail": "ad_05 has 11 confirmed qualifying outcomes and meets the secondary limit with 9.88% rejection rate (source_id: outcome-report_2490, secondary-report_1260)"
+     },
+     {
+      "detail": "ad_01 is blocked due to pending primary outcomes and failing the minimum 9 confirmed outcomes requirement (source_id: outcome-report_2491)",
+      "source_id": "outcome-report_2491"
+     }
+    ],
+    "rationale": "We fund ad_05 with $60 up to its ad limit, yielding 11 confirmed outcomes (meeting the 9-outcome minimum) and a 9.88% kit eligibility rejection rate. Ad_01 is blocked due to pending primary outcomes and insufficient confirmed outcomes. $60 remains unallocated because ad_05 is capped by its limit."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_487",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_576\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": "60",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_576\"},\"spend_usd\":89.35,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.52,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":10,\"denominator\":105}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_576\"},\"spend_usd\":89.35,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.88,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":8,\"denominator\":81}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_487\",\"detail\":\"Budget $120; objective cost_per_outcome; kit_eligibility_rejection_rate <= 12%; evidence cutoff 2026-01-27.\"},{\"source_id\":\"scope_576\",\"detail\":\"Eligible scope in New York City (Dresser owners who opened the model checker); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2491\",\"detail\":\"ad_01 in New York City: confirmed_eligible_kit_request pending; settles 2026-01-31.\"},{\"source_id\":\"secondary-report_1259\",\"detail\":\"ad_01 in New York City: kit_eligibility_rejection_rate 10 of 105 over 3 days.\"},{\"source_id\":\"outcome-report_2490\",\"detail\":\"ad_05 in New York City: 11 confirmed_eligible_kit_request (reported 2026-01-19).\"},{\"source_id\":\"secondary-report_1260\",\"detail\":\"ad_05 in New York City: kit_eligibility_rejection_rate 8 of 81 over 3 days.\"},{\"source_id\":\"ad-limit_114\",\"detail\":\"ad_05 in New York City limited to $60 from 2026-01-26: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1191\",\"detail\":\"ad_05 ran in New York City on 2026-01-16: $89.35 spent, 9,420 impressions, 303 clicks.\"}]",
+  "rationale": "We fund ad_05 with $60 up to its ad limit, yielding 11 confirmed outcomes (meeting the 9-outcome minimum) and a 9.88% kit eligibility rejection rate. Ad_01 is blocked due to pending primary outcomes and insufficient confirmed outcomes. $60 remains unallocated because ad_05 is capped by its limit."
+ }
+}

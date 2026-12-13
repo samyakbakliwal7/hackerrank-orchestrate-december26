@@ -1,0 +1,410 @@
+{
+ "case_id": "case_249",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 25102,
+   "cached_input": 10041,
+   "output": 1088,
+   "thinking": 1820
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 25102,
+  "cached_input": 10041,
+  "output": 1088,
+  "thinking": 1820,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.0148,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3265,
+    "output": 35,
+    "thinking": 44,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_193\", \"scope_id\": \"scope_792\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_192\", \"scope_id\": \"scope_792\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_192\", \"scope\": {\"scope_id\": \"scope_792\"}, \"spend_usd\": 593.44, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 21.19, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 5.13, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 16, \"denominator\": 312}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1531\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_771\", \"max_spend_usd\": 130.0, \"effective_on\": \"2026-06-04\", \"reason\": \"Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5218\"], \"secondary\": [\"secondary-report_1600\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\":"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_249\", \"arms\": {\"arm_01\": [\"delivery_1531\"], \"arm_02\": [\"delivery_1532\"]}, \"reported_on\": \"2026-06-04\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5157,
+    "output": 120,
+    "thinking": 131,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_249"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1531"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1532"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_192"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_193"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_249"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_249\", \"reported_on\": \"2026-06-04\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_1531\"], \"pooled\": false, \"ad_id\": \"ad_192\", \"scope_ids\": [\"scope_792\"], \"assignment_method\": \"Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1531 and its ad ID.\", \"changed_element\": \"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"spend_usd\": 593.44, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 21.19, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 5.13, \"status\": \"confirmed\", \"numerator\": 16, \"denominator\": 312, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_5218\"], \"secondary\": [\"secondary-repor"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1531"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1531\", \"ad_id\": \"ad_192\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_507\", \"start_ms\": 0, \"end_ms\": 1247, \"window\": \"00:00–00:01.247\", \"playbacks_at_start\": 9931, \"playbacks_at_end\": 7845, \"retention_pct\": 79.0, \"cta_clicks\": 34, \"cta_clicks_per_100_playbacks_at_start\": 0.34, \"reported_on\": \"2026-06-04\"}, {\"segment_report_id\": \"video-segment_508\", \"start_ms\": 1247, \"end_ms\": 2768, \"window\": \"00:01.247–00:02.768\", \"playbacks_at_start\": 7845, \"playbacks_at_end\": 6157, \"retention_pct\": 78.48, \"cta_clicks\": 57, \"cta_clicks_per_100_playbacks_at_start\": 0.73, \"reported_on\": \"2026-06-04\"}, {\"segment_report_id\": \"video-segment_509\", \"start_ms\": 2768, \"end_ms\": 3900, \"window\": \"00:02.768–00:03.9\", \"playbacks_at_start\": 6157, \"playbacks_at_end\": 5462, \"retention_pct\": 88.71, \"cta_clicks\": 45, \"cta_clicks_per_100_playbacks_at_start\": 0.73, \"reported_on\": \"2026-06-04\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1532"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1532\", \"ad_id\": \"ad_193\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_510\", \"start_ms\": 0, \"end_ms\": 3201, \"window\": \"00:00–00:03.201\", \"playbacks_at_start\": 10505, \"playbacks_at_end\": 8298, \"retention_pct\": 78.99, \"cta_clicks\": 46, \"cta_clicks_per_100_playbacks_at_start\": 0.44, \"reported_on\": \"2026-06-04\"}, {\"segment_report_id\": \"video-segment_511\", \"start_ms\": 3201, \"end_ms\": 7102, \"window\": \"00:03.201–00:07.102\", \"playbacks_at_start\": 8298, \"playbacks_at_end\": 6513, \"retention_pct\": 78.49, \"cta_clicks\": 78, \"cta_clicks_per_100_playbacks_at_start\": 0.94, \"reported_on\": \"2026-06-04\"}, {\"segment_report_id\": \"video-segment_512\", \"start_ms\": 7102, \"end_ms\": 10005, \"window\": \"00:07.102–00:10.005\", \"playbacks_at_start\": 6513, \"playbacks_at_end\": 5777, \"retention_pct\": 88.7, \"cta_clicks\": 62, \"cta_clicks_per_100_playbacks_at_start\": 0.95, \"reported_on\": \"2026-06-04\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_192"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_192\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A vertical video advertisement showcasing Starbucks Rewards. A smiling woman receives a green iced beverage, followed by shots of a person holding a smartphone and car keys to order ahead in the app, a close-up of coffee with milk swirling, and app interface screens showing pickup times.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks Rewards app ordering and iced beverage\", \"call_to_action_shown\": \"Order ahead in the app / Download the app a"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_193\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A vertical video advertisement showcasing Starbucks Rewards. A smiling woman receives a green iced beverage, followed by shots of a person holding a smartphone and car keys to order ahead in the app, a close-up of coffee with milk swirling, and app interface screens showing pickup times.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks Rewards app ordering and iced beverage\", \"call_to_action_shown\": \"Order ahead in the app / Download the app "
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8044,
+    "output": 37,
+    "thinking": 247,
+    "cached_input": 4016
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "end_ms": 3201,
+      "ad_id": "ad_193",
+      "start_ms": 0
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "end_ms": 3201,
+    "ad_id": "ad_193",
+    "start_ms": 0
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_193\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A smiling woman holding up a Starbucks iced green drink, followed by a shot of hands holding a smartphone and car keys.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks iced green drink and Starbucks app\", \"call_to_action_shown\": \"Order ahead in the app\", \"notable_details\": [\"Starbucks Rewards logo at the top\", \"Green manicured nails\", \"Car keys held with phone\"], \"window\": \"00:00–00:03.201\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8636,
+    "output": 896,
+    "thinking": 1398,
+    "cached_input": 6025
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "element": "Call to Action and On-screen Text",
+        "ad_variant_id": "ad_193",
+        "source_id": "video-segment_510",
+        "reference": "00:00–00:03.201: 'Order ahead in the app'",
+        "proposed_change": "Run ad_193 with 'Install Now' CTA and headline 'Order ahead in the app'.",
+        "reason": "ad_193 achieved a lower cost per outcome ($15.62) while meeting the 7-day uninstall rate limit (6.54% <= 10%)."
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_792",
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_193"
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "CTA (Learn More vs Install Now)"
+        ],
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+        "finding": "Arm_01 (ad_192 with 'Learn More' CTA) spent $593.44 with 28 outcomes at $21.19 per outcome and a 5.13% uninstall rate (16/312). Arm_02 (ad_193 with 'Install Now' CTA) spent $593.44 with 38 outcomes at $15.62 per outcome and a 6.54% uninstall rate (35/535). Both arms met the <= 10% secondary uninstall rate limit. Arm_02 established superior performance with a lower cost per outcome, making it the winner for rollout.",
+        "comparison_id": "ab-test_249",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "decision_rule": null,
+        "status": "analyzed"
+       },
+       {
+        "decision_rule": "Switch if cost per outcome improves and seven-day uninstall rate stays within its <= 10% limit after both arms settle.",
+        "status": "proposed",
+        "arms": [
+         "ad_193",
+         "ad_193_variant"
+        ],
+        "held_fixed": [
+         "Currently approved cue, audience, placement, offer, destination, and CTA ('Install Now') fixed."
+        ],
+        "comparison_id": null,
+        "finding": null,
+        "varied": [
+         "On-screen text headline ('Order ahead in the app' vs 'Order & pickup ahead')"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5219",
+        "detail": "ad_193 achieved cost per outcome of $15.62 with 38 outcomes and 6.54% secondary uninstall rate."
+       },
+       {
+        "detail": "ad_192 achieved cost per outcome of $21.19 with 28 outcomes and 5.13% secondary uninstall rate.",
+        "source_id": "outcome-report_5218"
+       },
+       {
+        "detail": "Completed A/B comparison established ad_193 (Install Now CTA) outperforming ad_192 (Learn More CTA).",
+        "source_id": "ab-test_249"
+       },
+       {
+        "detail": "Video segment playback window 00:00–00:03.201 showing Order ahead in the app.",
+        "source_id": "video-segment_510"
+       },
+       {
+        "source_id": "ad-limit_772",
+        "detail": "Ad limit in force for ad_193 allowing maximum spend of $130."
+       }
+      ],
+      "rationale": "Allocate $130 to ad_193 in scope_792 because it achieved a lower cost per outcome ($15.62) than ad_192 ($21.19) while meeting the <= 10% secondary uninstall rate limit (6.54%). Ad_192 was skipped due to budget limits and inferior performance. Unallocated budget is $0.",
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "element": "Call to Action and On-screen Text",
+      "ad_variant_id": "ad_193",
+      "source_id": "video-segment_510",
+      "reference": "00:00–00:03.201: 'Order ahead in the app'",
+      "proposed_change": "Run ad_193 with 'Install Now' CTA and headline 'Order ahead in the app'.",
+      "reason": "ad_193 achieved a lower cost per outcome ($15.62) while meeting the 7-day uninstall rate limit (6.54% <= 10%)."
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_792",
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_193"
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "CTA (Learn More vs Install Now)"
+      ],
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.",
+      "finding": "Arm_01 (ad_192 with 'Learn More' CTA) spent $593.44 with 28 outcomes at $21.19 per outcome and a 5.13% uninstall rate (16/312). Arm_02 (ad_193 with 'Install Now' CTA) spent $593.44 with 38 outcomes at $15.62 per outcome and a 6.54% uninstall rate (35/535). Both arms met the <= 10% secondary uninstall rate limit. Arm_02 established superior performance with a lower cost per outcome, making it the winner for rollout.",
+      "comparison_id": "ab-test_249",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "decision_rule": null,
+      "status": "analyzed"
+     },
+     {
+      "decision_rule": "Switch if cost per outcome improves and seven-day uninstall rate stays within its <= 10% limit after both arms settle.",
+      "status": "proposed",
+      "arms": [
+       "ad_193",
+       "ad_193_variant"
+      ],
+      "held_fixed": [
+       "Currently approved cue, audience, placement, offer, destination, and CTA ('Install Now') fixed."
+      ],
+      "comparison_id": null,
+      "finding": null,
+      "varied": [
+       "On-screen text headline ('Order ahead in the app' vs 'Order & pickup ahead')"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5219",
+      "detail": "ad_193 achieved cost per outcome of $15.62 with 38 outcomes and 6.54% secondary uninstall rate."
+     },
+     {
+      "detail": "ad_192 achieved cost per outcome of $21.19 with 28 outcomes and 5.13% secondary uninstall rate.",
+      "source_id": "outcome-report_5218"
+     },
+     {
+      "detail": "Completed A/B comparison established ad_193 (Install Now CTA) outperforming ad_192 (Learn More CTA).",
+      "source_id": "ab-test_249"
+     },
+     {
+      "detail": "Video segment playback window 00:00–00:03.201 showing Order ahead in the app.",
+      "source_id": "video-segment_510"
+     },
+     {
+      "source_id": "ad-limit_772",
+      "detail": "Ad limit in force for ad_193 allowing maximum spend of $130."
+     }
+    ],
+    "rationale": "Allocate $130 to ad_193 in scope_792 because it achieved a lower cost per outcome ($15.62) than ad_192 ($21.19) while meeting the <= 10% secondary uninstall rate limit (6.54%). Ad_192 was skipped due to budget limits and inferior performance. Unallocated budget is $0.",
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_249",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_792\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_192\",\"scope\":{\"scope_id\":\"scope_792\"},\"spend_usd\":593.44,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":21.19,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":5.13,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":16,\"denominator\":312}},{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_792\"},\"spend_usd\":593.44,\"qualifying_outcomes\":38,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":15.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.54,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":535}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_193\",\"element\":\"Call to Action and On-screen Text\",\"proposed_change\":\"Run ad_193 with 'Install Now' CTA and headline 'Order ahead in the app'.\",\"reference\":\"00:00–00:03.201: 'Order ahead in the app'\",\"reason\":\"ad_193 achieved a lower cost per outcome ($15.62) while meeting the 7-day uninstall rate limit (6.54% <= 10%).\",\"source_id\":\"video-segment_510\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_249\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"CTA (Learn More vs Install Now)\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"Arm_01 (ad_192 with 'Learn More' CTA) spent $593.44 with 28 outcomes at $21.19 per outcome and a 5.13% uninstall rate (16/312). Arm_02 (ad_193 with 'Install Now' CTA) spent $593.44 with 38 outcomes at $15.62 per outcome and a 6.54% uninstall rate (35/535). Both arms met the <= 10% secondary uninstall rate limit. Arm_02 established superior performance with a lower cost per outcome, making it the winner for rollout.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_193\",\"ad_193_variant\"],\"varied\":[\"On-screen text headline ('Order ahead in the app' vs 'Order & pickup ahead')\"],\"held_fixed\":[\"Currently approved cue, audience, placement, offer, destination, and CTA ('Install Now') fixed.\"],\"decision_rule\":\"Switch if cost per outcome improves and seven-day uninstall rate stays within its <= 10% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_249\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-05.\"},{\"source_id\":\"scope_792\",\"detail\":\"Eligible scope in Seattle (iPhone users who viewed the pickup menu near work); spend cap $130.\"},{\"source_id\":\"outcome-report_5218\",\"detail\":\"ad_192 in Seattle: 28 first_fulfilled_attributed_app_order (reported 2026-06-05).\"},{\"source_id\":\"secondary-report_1600\",\"detail\":\"ad_192 in Seattle: seven_day_uninstall_rate 16 of 312 over 7 days.\"},{\"source_id\":\"ad-limit_771\",\"detail\":\"ad_192 in Seattle limited to $130 from 2026-06-04: Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5219\",\"detail\":\"ad_193 in Seattle: 38 first_fulfilled_attributed_app_order (reported 2026-06-05).\"},{\"source_id\":\"secondary-report_1601\",\"detail\":\"ad_193 in Seattle: seven_day_uninstall_rate 35 of 535 over 7 days.\"},{\"source_id\":\"ad-limit_772\",\"detail\":\"ad_193 in Seattle limited to $130 from 2026-06-04: Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_1532\",\"detail\":\"ad_193 ran in Seattle on 2026-05-18: $593.44 spent, 45,672 impressions, 1,561 clicks.\"},{\"source_id\":\"ab-test_249\",\"detail\":\"Completed A/B comparison established ad_193 (Install Now CTA) outperforming ad_192 (Learn More CTA).\"},{\"source_id\":\"video-segment_510\",\"detail\":\"Video segment playback window 00:00–00:03.201 showing Order ahead in the app.\"}]",
+  "rationale": "Allocate $130 to ad_193 in scope_792 because it achieved a lower cost per outcome ($15.62) than ad_192 ($21.19) while meeting the <= 10% secondary uninstall rate limit (6.54%). Ad_192 was skipped due to budget limits and inferior performance. Unallocated budget is $0."
+ }
+}

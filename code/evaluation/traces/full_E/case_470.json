@@ -1,0 +1,176 @@
+{
+ "case_id": "case_470",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 8645,
+   "cached_input": 0,
+   "output": 207,
+   "thinking": 97
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 8645,
+  "cached_input": 0,
+  "output": 207,
+  "thinking": 97,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00335,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": false,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Use at most one",
+   "rounding down"
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3282,
+    "output": 43,
+    "thinking": 51,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_470\", \"campaign_id\": \"campaign_22\", \"question\": \"The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-07-24\", \"decision_deadline\": \"2026-07-26\", \"budget_usd\": 135, \"objective\": \"net_value\", \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": 0.6, \"secondary\": {\"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 135, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_564\", \"blockers\": [\"projected_net_value_not_positive\"]}, {\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_564\", \"blockers\": [\"projected_net_value_not_positive\"]}], \"rules_applied\": {\"max_allocations\": \"1\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_564\"}, \"spend_usd\": 988.47, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": -232.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 6.19, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 54, \"denominator\": 873}, \"projection\": {\"block_usd\": 135, \"projected_outcomes\": 19, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"135 / 988.47 x 144 = 19.667, rounded down to 19\", \"projected_net_value_usd\": -35.25}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"projected_net_value_not_positive\"], \"delivery_ids\": [\"delivery_1173\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_740\", \"max_spend_usd\": 135.0, \"effective_on\": \"2026-07-23\", \"reason\": \"Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2451\"], \"secondary\": [\""
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_564\", \"eligible\": true, \"max_spend_usd\": 135.0, \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"ads_delivered\": [\"ad_101\", \"ad_102\"]}, {\"scope_id\": \"scope_565\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"VN\", \"region\": \"Ho Chi Minh City\", \"audience\": \"Customers choosing between the oolong and matcha pickup drinks\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"25-44\", \"ads_delivered\": [\"ad_102\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5363,
+    "output": 164,
+    "thinking": 46,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2451",
+        "detail": "ad_101 projected net value is -35.25 USD"
+       },
+       {
+        "source_id": "outcome-report_2452",
+        "detail": "ad_102 projected net value is -44.00 USD"
+       }
+      ],
+      "rationale": "Neither ad_101 nor ad_102 offers a positive projected net value under their respective reservation terms (-35.25 USD and -44.00 USD). Therefore, both options are blocked, and the entire $135.00 budget is left unallocated as specified by the rules."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2451",
+      "detail": "ad_101 projected net value is -35.25 USD"
+     },
+     {
+      "source_id": "outcome-report_2452",
+      "detail": "ad_102 projected net value is -44.00 USD"
+     }
+    ],
+    "rationale": "Neither ad_101 nor ad_102 offers a positive projected net value under their respective reservation terms (-35.25 USD and -44.00 USD). Therefore, both options are blocked, and the entire $135.00 budget is left unallocated as specified by the rules."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_470",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": "135",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":-232.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":6.19,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":54,\"denominator\":873},\"projection\":{\"block_usd\":135,\"projected_outcomes\":19,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"135 / 988.47 x 144 = 19.667, rounded down to 19\",\"projected_net_value_usd\":-35.25}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":-286.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":595},\"projection\":{\"block_usd\":135,\"projected_outcomes\":14,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"135 / 988.47 x 108 = 14.750, rounded down to 14\",\"projected_net_value_usd\":-44}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_470\",\"detail\":\"Budget $135; objective net_value; paid_pickup_cancellation_rate <= 8%; evidence cutoff 2026-07-24.\"},{\"source_id\":\"scope_564\",\"detail\":\"Eligible scope in Los Angeles (Customers choosing between the oolong and matcha pickup drinks); spend cap $135.\"},{\"source_id\":\"outcome-report_2451\",\"detail\":\"ad_101 in Los Angeles: 144 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-11).\"},{\"source_id\":\"secondary-report_1242\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 54 of 873 over 3 days.\"},{\"source_id\":\"ad-limit_740\",\"detail\":\"ad_101 in Los Angeles limited to $135 from 2026-07-23: Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_2452\",\"detail\":\"ad_102 in Los Angeles: 108 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-18).\"},{\"source_id\":\"secondary-report_1241\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 35 of 595 over 3 days.\"},{\"source_id\":\"ad-limit_742\",\"detail\":\"ad_102 in Los Angeles limited to $135 from 2026-07-23: Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}]",
+  "rationale": "Neither ad_101 nor ad_102 offers a positive projected net value under their respective reservation terms (-35.25 USD and -44.00 USD). Therefore, both options are blocked, and the entire $135.00 budget is left unallocated as specified by the rules."
+ }
+}

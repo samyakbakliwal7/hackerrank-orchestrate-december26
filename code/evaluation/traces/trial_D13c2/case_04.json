@@ -1,0 +1,350 @@
+{
+ "case_id": "case_04",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 47837,
+   "cached_input": 23161,
+   "output": 591,
+   "thinking": 2547
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 47837,
+  "cached_input": 23161,
+  "output": 591,
+  "thinking": 2547,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.0222,
+ "seconds": 9.2,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3708,
+    "output": 44,
+    "thinking": 238,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_04\", \"campaign_id\": \"campaign_03\", \"question\": \"Store ops needs a Seattle Starbucks booking today. One uninstall report will arrive tomorrow. Using only today's evidence, choose the pickup ad and check whether tomorrow's pending variant would beat it on cost per fulfilled order if that variant cleared the uninstall limit. Boston is closed for this buy. For this buy, a new customer counts once their first paid app order from an attributed install is fulfilled.\", \"as_of\": \"2026-05-26\", \"decision_deadline\": \"2026-05-28\", \"budget_usd\": 165, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_fulfilled_attributed_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 14.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"what_if_calculation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/starbucks.md\", \"text\": \"# Starbucks · F"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_04\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Boston\", \"audience\": \"commuters who have already placed an app order\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_12\", \"ad_13\", \"ad_14\", \"ad_15\", \"ad_16\"]}, {\"scope_id\": \"scope_32\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"existing app users browsing afternoon pickup offers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_12\", \"ad_13\", \"ad_14\", \"ad_15\", \"ad_16\"]}, {\"scope_id\": \"scope_69\", \"eligible\": true, \"max_spend_usd\": 81.0, \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"new eligible iPhone customers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_12\", \"ad_13\", \"ad_14\", \"ad_15\", \"ad_16\"]}, {\"scope_id\": \"scope_103\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"Boston\", \"audience\": \"new eligible iP"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_04\"}, \"spend_usd\": 75, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.75, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 2.38, \"status\": \"confirmed\", \"limit\": 14.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 42}, \"option_id\": \"ad_12@scope_04\", \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\"], \"delivery_ids\": [\"delivery_63\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_126\"], \"secondary\": [\"secondary-report_70\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_04\"}, \"spend_usd\": 54, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.45, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 1.92, \"status\": \"confirmed\", \"limit\": 14.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 52}, \"option_id\": \"ad_13@scope"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9544,
+    "output": 48,
+    "thinking": 751,
+    "cached_input": 3521
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_16@scope_69",
+       "ad_13@scope_69",
+       "ad_12@scope_69"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_16@scope_69",
+     "ad_13@scope_69",
+     "ad_12@scope_69"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_16@scope_69\", \"ad_13@scope_69\", \"ad_12@scope_69\"], \"not_funded\": [{\"option_id\": \"ad_13@scope_69\", \"reason\": \"no_room_scope_cap\"}, {\"option_id\": \"ad_12@scope_69\", \"reason\": \"no_room_scope_cap\"}], \"allocations\": [{\"ad_variant_id\": \"ad_16\", \"scope_id\": \"scope_69\", \"allocation_usd\": 81, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 84}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10507,
+    "output": 42,
+    "thinking": 697,
+    "cached_input": 7522
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_46"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_47"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_46"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_46\", \"ad_id\": \"ad_16\", \"scope_id\": \"scope_69\", \"delivery_date\": \"2026-05-13\", \"impressions\": 7490, \"clicks\": 133, \"interactions\": 162, \"video_starts\": 893, \"spend_usd\": 67.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_91\", \"event\": \"attributed_new_install\", \"stage\": \"funnel\", \"count\": 30, \"reported_on\": \"2026-05-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_92\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": 17, \"reported_on\": \"2026-05-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_51\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": 1, \"denominator\": 30, \"window_days\": 7, \"reported_on\": \"2026-05-21\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_47"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_47\", \"ad_id\": \"ad_15\", \"scope_id\": \"scope_69\", \"delivery_date\": \"2026-05-14\", \"impressions\": 4659, \"clicks\": 62, \"interactions\": 79, \"video_starts\": 738, \"spend_usd\": 76.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_93\", \"event\": \"attributed_new_install\", \"stage\": \"funnel\", \"count\": 48, \"reported_on\": \"2026-05-18\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_94\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": 13, \"reported_on\": \"2026-05-18\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_52\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": null, \"denominator\": 48, \"window_days\": 7, \"reported_on\": \"2026-05-26\", \"settles_on\": \"2026-05-27\", \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 11896,
+    "output": 56,
+    "thinking": 162,
+    "cached_input": 2021
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 17,
+      "a": 67,
+      "op": "cost_per_outcome"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 76,
+      "b": 13,
+      "op": "cost_per_outcome"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 17,
+    "a": 67,
+    "op": "cost_per_outcome"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 3.94, \"exact\": \"67/17\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 76,
+    "b": 13,
+    "op": "cost_per_outcome"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 5.85, \"exact\": \"76/13\"}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 12182,
+    "output": 401,
+    "thinking": 699,
+    "cached_input": 10097
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "comparisons": [],
+      "rationale": "For the Seattle Starbucks buy in scope_69, ad ad_16 is funded at $81 (reaching the scope cap) with a cost per outcome of $3.94 and a valid uninstall rate of 3.33%. Other fundable ads ad_13 and ad_12 have higher costs per outcome ($6.20 and $11.33). Pending variant ad_15 has a cost per outcome of $5.85, so it would not beat ad_16 ($3.94) on cost per fulfilled order even if it cleared the uninstall limit. Unallocated budget is $84 due to the scope cap.",
+      "allocations": [
+       {
+        "scope_id": "scope_69",
+        "allocation_usd": 81,
+        "ad_variant_id": "ad_16"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_92",
+        "detail": "ad_16 achieved 17 outcomes at $3.94 cost per outcome in scope_69"
+       },
+       {
+        "source_id": "secondary-report_51",
+        "detail": "ad_16 seven day uninstall rate is 3.33% meeting the 14% limit"
+       },
+       {
+        "detail": "ad_15 achieved 13 outcomes at $5.85 cost per outcome in scope_69",
+        "source_id": "outcome-report_94"
+       },
+       {
+        "detail": "ad_15 seven day uninstall report is pending settling on 2026-05-27",
+        "source_id": "secondary-report_52"
+       },
+       {
+        "detail": "Seattle eligible scope 69 has a maximum spend cap of $81",
+        "source_id": "scope_69"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "comparisons": [],
+    "rationale": "For the Seattle Starbucks buy in scope_69, ad ad_16 is funded at $81 (reaching the scope cap) with a cost per outcome of $3.94 and a valid uninstall rate of 3.33%. Other fundable ads ad_13 and ad_12 have higher costs per outcome ($6.20 and $11.33). Pending variant ad_15 has a cost per outcome of $5.85, so it would not beat ad_16 ($3.94) on cost per fulfilled order even if it cleared the uninstall limit. Unallocated budget is $84 due to the scope cap.",
+    "allocations": [
+     {
+      "scope_id": "scope_69",
+      "allocation_usd": 81,
+      "ad_variant_id": "ad_16"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_92",
+      "detail": "ad_16 achieved 17 outcomes at $3.94 cost per outcome in scope_69"
+     },
+     {
+      "source_id": "secondary-report_51",
+      "detail": "ad_16 seven day uninstall rate is 3.33% meeting the 14% limit"
+     },
+     {
+      "detail": "ad_15 achieved 13 outcomes at $5.85 cost per outcome in scope_69",
+      "source_id": "outcome-report_94"
+     },
+     {
+      "detail": "ad_15 seven day uninstall report is pending settling on 2026-05-27",
+      "source_id": "secondary-report_52"
+     },
+     {
+      "detail": "Seattle eligible scope 69 has a maximum spend cap of $81",
+      "source_id": "scope_69"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_04",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_16\",\"scope\":{\"scope_id\":\"scope_69\"},\"allocation_usd\":81}]",
+  "unallocated_budget_usd": "84",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_69\"},\"spend_usd\":68,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":2.56,\"status\":\"confirmed\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":39}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_69\"},\"spend_usd\":62,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":2.56,\"status\":\"confirmed\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":39}},{\"ad_variant_id\":\"ad_14\",\"scope\":{\"scope_id\":\"scope_69\"},\"spend_usd\":64,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":18.42,\"status\":\"confirmed\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":7,\"denominator\":38}},{\"ad_variant_id\":\"ad_15\",\"scope\":{\"scope_id\":\"scope_69\"},\"spend_usd\":76,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":48}},{\"ad_variant_id\":\"ad_16\",\"scope\":{\"scope_id\":\"scope_69\"},\"spend_usd\":67,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.94,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":3.33,\"status\":\"confirmed\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":30}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":73,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":2.5,\"status\":\"confirmed\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":40}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":80,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":17.24,\"status\":\"confirmed\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":29}},{\"ad_variant_id\":\"ad_14\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":72,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":2.78,\"status\":\"confirmed\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":36}},{\"ad_variant_id\":\"ad_15\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":78,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":30}},{\"ad_variant_id\":\"ad_16\",\"scope\":{\"scope_id\":\"scope_103\"},\"spend_usd\":55,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":2.13,\"status\":\"confirmed\",\"limit\":14.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":47}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_04\",\"detail\":\"Budget $165; objective cost_per_outcome; seven_day_uninstall_rate <= 14%; evidence cutoff 2026-05-26.\"},{\"source_id\":\"scope_69\",\"detail\":\"Eligible scope in Seattle (new eligible iPhone customers); spend cap $81.\"},{\"source_id\":\"scope_103\",\"detail\":\"Eligible scope in Boston (new eligible iPhone customers); spend cap $0.\"},{\"source_id\":\"outcome-report_98\",\"detail\":\"ad_12 in Seattle: 6 first_fulfilled_attributed_app_order (reported 2026-05-19).\"},{\"source_id\":\"secondary-report_55\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 1 of 39 over 7 days.\"},{\"source_id\":\"outcome-report_96\",\"detail\":\"ad_13 in Seattle: 10 first_fulfilled_attributed_app_order (reported 2026-05-19).\"},{\"source_id\":\"secondary-report_54\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 1 of 39 over 7 days.\"},{\"source_id\":\"outcome-report_90\",\"detail\":\"ad_14 in Seattle: 19 first_fulfilled_attributed_app_order (reported 2026-05-17).\"},{\"source_id\":\"secondary-report_50\",\"detail\":\"ad_14 in Seattle: seven_day_uninstall_rate 7 of 38 over 7 days.\"},{\"source_id\":\"outcome-report_94\",\"detail\":\"ad_15 in Seattle: 13 first_fulfilled_attributed_app_order (reported 2026-05-18).\"},{\"source_id\":\"secondary-report_52\",\"detail\":\"ad_15 in Seattle: seven_day_uninstall_rate pending; settles 2026-05-27.\"},{\"source_id\":\"outcome-report_92\",\"detail\":\"ad_16 in Seattle: 17 first_fulfilled_attributed_app_order (reported 2026-05-17).\"},{\"source_id\":\"secondary-report_51\",\"detail\":\"ad_16 in Seattle: seven_day_uninstall_rate 1 of 30 over 7 days.\"},{\"source_id\":\"outcome-report_112\",\"detail\":\"ad_12 in Boston: 17 first_fulfilled_attributed_app_order (reported 2026-05-17).\"},{\"source_id\":\"secondary-report_62\",\"detail\":\"ad_12 in Boston: seven_day_uninstall_rate 1 of 40 over 7 days.\"},{\"source_id\":\"outcome-report_110\",\"detail\":\"ad_13 in Boston: 18 first_fulfilled_attributed_app_order (reported 2026-05-18).\"},{\"source_id\":\"secondary-report_61\",\"detail\":\"ad_13 in Boston: seven_day_uninstall_rate 5 of 29 over 7 days.\"},{\"source_id\":\"outcome-report_118\",\"detail\":\"ad_14 in Boston: 7 first_fulfilled_attributed_app_order (reported 2026-05-17).\"},{\"source_id\":\"secondary-report_66\",\"detail\":\"ad_14 in Boston: seven_day_uninstall_rate 1 of 36 over 7 days.\"},{\"source_id\":\"outcome-report_114\",\"detail\":\"ad_15 in Boston: 12 first_fulfilled_attributed_app_order (reported 2026-05-17).\"},{\"source_id\":\"secondary-report_63\",\"detail\":\"ad_15 in Boston: seven_day_uninstall_rate pending; settles 2026-05-27.\"},{\"source_id\":\"outcome-report_116\",\"detail\":\"ad_16 in Boston: 11 first_fulfilled_attributed_app_order (reported 2026-05-18).\"},{\"source_id\":\"secondary-report_65\",\"detail\":\"ad_16 in Boston: seven_day_uninstall_rate 1 of 47 over 7 days.\"},{\"source_id\":\"delivery_46\",\"detail\":\"ad_16 ran in Seattle on 2026-05-13: $67 spent, 7,490 impressions, 133 clicks.\"}]",
+  "rationale": "For the Seattle Starbucks buy in scope_69, ad ad_16 is funded at $81 (reaching the scope cap) with a cost per outcome of $3.94 and a valid uninstall rate of 3.33%. Other fundable ads ad_13 and ad_12 have higher costs per outcome ($6.20 and $11.33). Pending variant ad_15 has a cost per outcome of $5.85, so it would not beat ad_16 ($3.94) on cost per fulfilled order even if it cleared the uninstall limit. Unallocated budget is $84 due to the scope cap."
+ }
+}

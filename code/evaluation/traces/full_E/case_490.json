@@ -1,0 +1,479 @@
+{
+ "case_id": "case_490",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 22001,
+   "cached_input": 12000,
+   "output": 1124,
+   "thinking": 2395
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 8,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 22001,
+  "cached_input": 12000,
+  "output": 1124,
+  "thinking": 2395,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.0154,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": {
+   "media_per_arm_usd": 28.0,
+   "arm_count": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "test_scope_id": "scope_317"
+  },
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Assess a separate test slot in Greater London using the balance after those rollout allocations.",
+   "A useful comparison requires at least $28 of media per arm."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3317,
+    "output": 57,
+    "thinking": 122,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_317"
+     }
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_317\", \"allocation_usd\": 85, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_318\", \"allocation_usd\": 78, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 41, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_317\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_317"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_317\"}, \"spend_usd\": 104, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.52, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 16.0, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 8, \"denominator\": 50}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_795\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_55\", \"max_spend_usd\": 85.0, \"effective_on\": \"2026-04-21\", \"reason\": \"Signed placement clearance for the current rollout.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1589\"], \"secondary\": [\"secondary-report_864\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_317\"}, \"spend_usd\": 104, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 20.69, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_317\", \"eligible\": true, \"max_spend_usd\": 103.0, \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_75\", \"ad_76\"]}, {\"scope_id\": \"scope_318\", \"eligible\": true, \"max_spend_usd\": 78.0, \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_76\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4415,
+    "output": 98,
+    "thinking": 284,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "estimate_test",
+     "args": {
+      "media_per_arm_usd": 28,
+      "arm_count": 2,
+      "result_needed_by": "2026-04-26"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_76"
+     }
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {
+    "media_per_arm_usd": 28,
+    "arm_count": 2,
+    "result_needed_by": "2026-04-26"
+   },
+   "ok": true,
+   "result_preview": "{\"estimated_cost_usd\": 56, \"available_for_test_usd\": 41, \"fits_budget\": false, \"arms\": 2, \"inputs\": {\"media_per_arm_usd\": 28, \"arm_count\": 2, \"one_time_fees_usd\": 0}, \"basis\": \"2 arms x $28 media + $0 one-time fees; available = budget left after the recommended rollout\", \"result_needed_by\": \"2026-04-26\", \"earliest_result_date\": \"2026-04-29\", \"fits_deadline\": false, \"timing_basis\": \"start the day after as_of; delivery plus reporting takes 6 days, the slowest settled result among this case's eligible deliveries (delivery date to settled outcome and secondary reports)\"}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_75\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/renault/discover-kangoo-28046608111677272.jpg\"], \"media\": [{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo Van is presented against a gradient grey studio background, angled slightly toward the viewer.\", \"on_screen_text\": [\"RENAULT\", \"KANGOO VAN\", \"KANGOO VAN\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo Van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault diamond logo on the front grille\", \"Renault outline logo in the lower right corner\", \"Studio lighting setting\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_76\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\"], \"media\": [{\"media_path\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo E-Tech Electric van parked on a paved street next to a blue brick building and a green wall under a clear blue sky.\", \"on_screen_text\": [\"RENAULT KANGOO\", \"E-TECH ELECTRIC\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo E-Tech Electric van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault logo displayed in white at the bottom right\", \"White van model Kangoo E-Tech Electric\", \"Outdoor daytime setting with architectural elements\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_490\", \"campaign_id\": \"campaign_17\", \"question\": \"Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer. Recommend an A/B test of a clearer booking cue. Use the mature evidence to fund the approved rollout placements in Greater London and West Midlands up to their applicable caps. Assess a separate test slot in Greater London using the balance after those rollout allocations. A useful comparison requires at least $28 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\", \"as_of\": \"2026-04-22\", \"decision_deadline\": \"2026-04-26\", \"budget_usd\": 204, \"objective\": \"cost_per_outcome\", \"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"dealer_no_show_rate\", \"operator\": \"<=\", \"limit_pct\": 18.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6068,
+    "output": 499,
+    "thinking": 1500,
+    "cached_input": 3990
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "rationale": "Funded approved rollout placements for ad_75 in Greater London ($85) and ad_76 in West Midlands ($78) up to their applicable caps, leaving $41 unallocated. A separate test slot in Greater London is not supported because the $56 estimated test cost exceeds the $41 balance, and the April 29 earliest result date misses the April 26 decision deadline.",
+      "comparisons": [
+       {
+        "status": "proposed",
+        "arms": [
+         "ad_75",
+         "ad_76"
+        ],
+        "decision_rule": "Switch if cost per attended eligible test drive improves and dealer no-show rate stays within its 18% limit after both arms settle.",
+        "varied": [
+         "CTA and booking copy"
+        ],
+        "held_fixed": [
+         "Target audience",
+         "Platform",
+         "Region"
+        ],
+        "comparison_id": null
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_795",
+        "detail": "ad_75 achieved 23 outcomes at $4.52 cost per outcome with 16% dealer no-show rate in scope_317"
+       },
+       {
+        "source_id": "delivery_797",
+        "detail": "ad_76 had 30 outcomes at $3.47 cost per outcome but failed secondary limit with 20.69% dealer no-show rate"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_75",
+        "scope_id": "scope_317",
+        "allocation_usd": 85
+       },
+       {
+        "allocation_usd": 78,
+        "scope_id": "scope_318",
+        "ad_variant_id": "ad_76"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "CTA and booking copy",
+        "reason": "Test whether a clearer booking cue improves conversion while keeping dealer no-show rate within limits.",
+        "ad_variant_id": "ad_75",
+        "reference": "Learn More, Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+        "source_id": "ad_75",
+        "proposed_change": "Change CTA to Book Now and update copy to directly prompt booking a test drive."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "creative reference text 'learn more, could the kangoo e-tech electric work for your next route? get a closer look at the van before you book a test drive' is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)",
+    "the proposed test compares different ads (ad_75, ad_76): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "peer_comparability": [],
+    "rationale": "Funded approved rollout placements for ad_75 in Greater London ($85) and ad_76 in West Midlands ($78) up to their applicable caps, leaving $41 unallocated. A separate test slot in Greater London is not supported because the $56 estimated test cost exceeds the $41 balance, and the April 29 earliest result date misses the April 26 decision deadline.",
+    "comparisons": [
+     {
+      "status": "proposed",
+      "arms": [
+       "ad_75",
+       "ad_76"
+      ],
+      "decision_rule": "Switch if cost per attended eligible test drive improves and dealer no-show rate stays within its 18% limit after both arms settle.",
+      "varied": [
+       "CTA and booking copy"
+      ],
+      "held_fixed": [
+       "Target audience",
+       "Platform",
+       "Region"
+      ],
+      "comparison_id": null
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_795",
+      "detail": "ad_75 achieved 23 outcomes at $4.52 cost per outcome with 16% dealer no-show rate in scope_317"
+     },
+     {
+      "source_id": "delivery_797",
+      "detail": "ad_76 had 30 outcomes at $3.47 cost per outcome but failed secondary limit with 20.69% dealer no-show rate"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_317",
+      "allocation_usd": 85
+     },
+     {
+      "allocation_usd": 78,
+      "scope_id": "scope_318",
+      "ad_variant_id": "ad_76"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "CTA and booking copy",
+      "reason": "Test whether a clearer booking cue improves conversion while keeping dealer no-show rate within limits.",
+      "ad_variant_id": "ad_75",
+      "reference": "Learn More, Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+      "source_id": "ad_75",
+      "proposed_change": "Change CTA to Book Now and update copy to directly prompt booking a test drive."
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8201,
+    "output": 470,
+    "thinking": 489,
+    "cached_input": 6019
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "proposed_change": "Change CTA from Learn More to Book Now and update copy to directly prompt booking a test drive.",
+        "reference": "Learn More",
+        "source_id": "ad_75",
+        "element": "CTA and booking copy",
+        "reason": "Test whether a clearer booking cue improves conversion while keeping dealer no-show rate within limits.",
+        "ad_variant_id": "ad_75"
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "detail": "ad_75 achieved 23 outcomes at $4.52 cost per outcome with 16% dealer no-show rate in scope_317",
+        "source_id": "delivery_795"
+       },
+       {
+        "source_id": "delivery_797",
+        "detail": "ad_76 had 30 outcomes at $3.47 cost per outcome but failed secondary limit with 20.69% dealer no-show rate"
+       }
+      ],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost per attended eligible test drive improves and dealer no-show rate stays within its 18% limit after both arms settle.",
+        "held_fixed": [
+         "Target audience",
+         "Visual media",
+         "Platform"
+        ],
+        "status": "proposed",
+        "varied": [
+         "CTA and booking copy"
+        ],
+        "arms": [
+         "ad_75",
+         "ad_75_modified"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 85,
+        "scope_id": "scope_317",
+        "ad_variant_id": "ad_75"
+       },
+       {
+        "allocation_usd": 78,
+        "ad_variant_id": "ad_76",
+        "scope_id": "scope_318"
+       }
+      ],
+      "rationale": "Funded approved rollout placements for ad_75 in Greater London ($85) and ad_76 in West Midlands ($78) up to their applicable caps, leaving $41 unallocated. A separate test slot in Greater London is not supported because the $56 estimated test cost exceeds the $41 balance, and the April 29 earliest result date misses the April 26 decision deadline."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "proposed_change": "Change CTA from Learn More to Book Now and update copy to directly prompt booking a test drive.",
+      "reference": "Learn More",
+      "source_id": "ad_75",
+      "element": "CTA and booking copy",
+      "reason": "Test whether a clearer booking cue improves conversion while keeping dealer no-show rate within limits.",
+      "ad_variant_id": "ad_75"
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "detail": "ad_75 achieved 23 outcomes at $4.52 cost per outcome with 16% dealer no-show rate in scope_317",
+      "source_id": "delivery_795"
+     },
+     {
+      "source_id": "delivery_797",
+      "detail": "ad_76 had 30 outcomes at $3.47 cost per outcome but failed secondary limit with 20.69% dealer no-show rate"
+     }
+    ],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost per attended eligible test drive improves and dealer no-show rate stays within its 18% limit after both arms settle.",
+      "held_fixed": [
+       "Target audience",
+       "Visual media",
+       "Platform"
+      ],
+      "status": "proposed",
+      "varied": [
+       "CTA and booking copy"
+      ],
+      "arms": [
+       "ad_75",
+       "ad_75_modified"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 85,
+      "scope_id": "scope_317",
+      "ad_variant_id": "ad_75"
+     },
+     {
+      "allocation_usd": 78,
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_318"
+     }
+    ],
+    "rationale": "Funded approved rollout placements for ad_75 in Greater London ($85) and ad_76 in West Midlands ($78) up to their applicable caps, leaving $41 unallocated. A separate test slot in Greater London is not supported because the $56 estimated test cost exceeds the $41 balance, and the April 29 earliest result date misses the April 26 decision deadline."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_490",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_317\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_318\"},\"allocation_usd\":78}]",
+  "unallocated_budget_usd": "41",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_317\"},\"spend_usd\":104,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.52,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":16.0,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":8,\"denominator\":50}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_317\"},\"spend_usd\":104,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":20.69,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":12,\"denominator\":58}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_318\"},\"spend_usd\":104,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.22,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":7,\"denominator\":46}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"CTA and booking copy\",\"proposed_change\":\"Change CTA from Learn More to Book Now and update copy to directly prompt booking a test drive.\",\"reference\":\"Learn More\",\"reason\":\"Test whether a clearer booking cue improves conversion while keeping dealer no-show rate within limits.\",\"source_id\":\"ad_75\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_75\",\"ad_75_modified\"],\"varied\":[\"CTA and booking copy\"],\"held_fixed\":[\"Target audience\",\"Visual media\",\"Platform\"],\"decision_rule\":\"Switch if cost per attended eligible test drive improves and dealer no-show rate stays within its 18% limit after both arms settle.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":41,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_490\",\"detail\":\"Budget $204; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-22.\"},{\"source_id\":\"scope_317\",\"detail\":\"Eligible scope in Greater London (eligible owner-operators and small fleets); spend cap $103.\"},{\"source_id\":\"scope_318\",\"detail\":\"Eligible scope in West Midlands (eligible owner-operators and small fleets); spend cap $78.\"},{\"source_id\":\"outcome-report_1589\",\"detail\":\"ad_75 in Greater London: 23 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-17).\"},{\"source_id\":\"secondary-report_864\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 8 of 50 over 6 days.\"},{\"source_id\":\"ad-limit_55\",\"detail\":\"ad_75 in Greater London limited to $85 from 2026-04-21: Signed placement clearance for the current rollout.\"},{\"source_id\":\"outcome-report_1593\",\"detail\":\"ad_76 in Greater London: 30 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-17).\"},{\"source_id\":\"secondary-report_866\",\"detail\":\"ad_76 in Greater London: dealer_no_show_rate 12 of 58 over 6 days.\"},{\"source_id\":\"outcome-report_1591\",\"detail\":\"ad_76 in West Midlands: 16 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-17).\"},{\"source_id\":\"secondary-report_865\",\"detail\":\"ad_76 in West Midlands: dealer_no_show_rate 7 of 46 over 6 days.\"},{\"source_id\":\"delivery_795\",\"detail\":\"ad_75 ran in Greater London on 2026-04-11: $104 spent, 8,805 impressions, 238 clicks.\"},{\"source_id\":\"delivery_796\",\"detail\":\"ad_76 ran in West Midlands on 2026-04-11: $104 spent, 9,215 impressions, 277 clicks.\"},{\"source_id\":\"delivery_797\",\"detail\":\"ad_76 had 30 outcomes at $3.47 cost per outcome but failed secondary limit with 20.69% dealer no-show rate\"},{\"source_id\":\"ad_75\",\"detail\":\"Creative reference: Learn More\"}]",
+  "rationale": "Funded approved rollout placements for ad_75 in Greater London ($85) and ad_76 in West Midlands ($78) up to their applicable caps, leaving $41 unallocated. A separate test slot in Greater London is not supported because the $56 estimated test cost exceeds the $41 balance, and the April 29 earliest result date misses the April 26 decision deadline."
+ }
+}

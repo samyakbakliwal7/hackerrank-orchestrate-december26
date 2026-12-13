@@ -1,0 +1,976 @@
+{
+ "case_id": "case_100",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 10,
+   "tool_calls": 16,
+   "gate": []
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 62295,
+   "cached_input": 34353,
+   "output": 366,
+   "thinking": 1009
+  },
+  "gemini-4-hydrogen": {
+   "input": 28977,
+   "cached_input": 13241,
+   "output": 2195,
+   "thinking": 1428
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 4,
+ "gate_attempts": 3,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 91272,
+  "cached_input": 47594,
+  "output": 2561,
+  "thinking": 2437,
+  "calls": 0,
+  "cache_hits": 15
+ },
+ "cost_usd": 0.0739,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3227,
+    "output": 35,
+    "thinking": 177,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"allocation_usd\": 95, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_1384\", \"allocation_usd\": 65, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_129\", \"scope_id\": \"scope_1383\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1383\"}, \"spend_usd\": 661.71, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.73, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 7.98, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 65, \"denominator\": 815}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2378\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_494\", \"max_spend_usd\": 95.0, \"effective_on\": \"2026-05-04\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4992\"], \"secondary\": [\"secondary-report_2389\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_129\", \"scope\": {\"scope_id\": \"scope_1383\"}, \"spend_usd\": 661.71, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.38, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 15.38, \"status\": \"con"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4436,
+    "output": 10,
+    "thinking": 17,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_100\", \"campaign_id\": \"campaign_27\", \"question\": \"How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\", \"as_of\": \"2026-05-05\", \"decision_deadline\": \"2026-05-09\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_order_with_featured_creme_bar\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"featured_bar_substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"suppo"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4930,
+    "output": 66,
+    "thinking": 49,
+    "cached_input": 2440
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_127"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_128"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_129"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_127\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A dynamic commercial set in a subway car and a subway platform where various people enjoy Hershey's chocolate bars and dance.\", \"on_screen_text\": [\"NEW\", \"HERSHEY'S\", \"Creme Bars\"], \"spoken_or_audio\": \"Upbeat background music with lyrics singing about how it goes.\", \"product_or_offer_shown\": \"HERSHEY'S Salted Caramel and Affogato Creme Bars\", \"call_to_action_shown\": null, \"notable_details\": [\"HERSHEY'S logo\", \"People dancing in a subway car\", \"Subway station setting\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_128\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-6s-1071196952278470.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"scene\": \"A hand holding Hershey's Salted Caramel Creme and Affogato creme candy bars in a moving subway train, followed by women dancing inside the train.\", \"on_screen_text\": [\"HERSHEY'S\", \"Salted Caramel Creme\", \"milk chocolate with salted caramel creme filling\", \"KING SIZE\", \"Affogato\", \"milk chocolate with espresso flavored caramel and vanilla creme filling\", \"NEW\", \"HERSHEY'S\", \"Creme Bars\", \"we we\"], \"spoken_or_audio\": \"New Hershey's Salted Caramel and Affogato Creme bars.\", \"product_or_offer_shown\": \"Hershey's Salted Caramel Creme and Affogato Creme bars\", \"call_to_action_shown\": null, \"notable_details\": [\"Hershey's logo\", \"King Size label\", \"Subway train setting\", \"Dance sequence\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_129"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_129\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Salted Caramel or Affogato? Take your pick. New HERSHEY’S Creme Bars, available now.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-6s-1071196952278470.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"scene\": \"A hand holding Hershey's Salted Caramel Creme and Affogato creme candy bars in a moving subway train, followed by women dancing inside the train.\", \"on_screen_text\": [\"HERSHEY'S\", \"Salted Caramel Creme\", \"milk chocolate with salted caramel creme filling\", \"KING SIZE\", \"Affogato\", \"milk chocolate with espresso flavored caramel and vanilla creme filling\", \"NEW\", \"HERSHEY'S\", \"Creme Bars\", \"we we\"], \"spoken_or_audio\": \"New Hershey's Salted Caramel and Affogato Creme bars.\", \"product_or_offer_shown\": \"Hershey's Salted Caramel Creme and Affogato Creme bars\", \"call_to_action_shown\": null, \"notable_details\": [\"Hershey's logo\", \"King Size label\", \"Subway train setting\", \"Dance sequence\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6056,
+    "output": 25,
+    "thinking": 22,
+    "cached_input": 2994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2378"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2378"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2378\", \"ad_id\": \"ad_127\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6185,
+    "output": 25,
+    "thinking": 106,
+    "cached_input": 4052
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2379"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2379"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2379\", \"ad_id\": \"ad_128\", \"media_paths\": [\"media/hersheys/creme-bars-6s-1071196952278470.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6397,
+    "output": 10,
+    "thinking": 17,
+    "cached_input": 4185
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1383\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_127\", \"ad_129\"]}, {\"scope_id\": \"scope_1384\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"Shoppers browsing both featured Creme Bar flavors\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"tablet\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_128\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6668,
+    "output": 38,
+    "thinking": 540,
+    "cached_input": 4399
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_127",
+      "end_ms": 15000,
+      "start_ms": 0
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127",
+    "end_ms": 15000,
+    "start_ms": 0
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_127\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A dynamic commercial set in a subway car and platform, featuring several people dancing, posing, and eating Hershey's chocolate creme bars.\", \"on_screen_text\": [\"NEW\", \"HERSHEY'S\", \"Creme Bars\"], \"spoken_or_audio\": \"Upbeat pop music playing throughout the video.\", \"product_or_offer_shown\": \"HERSHEY'S Salted Caramel and Affogato Creme Bars\", \"call_to_action_shown\": null, \"notable_details\": [\"Hershey's logo on chocolate bar packaging\", \"Subway setting with people dancing and holding candy bars\", \"Close-up of a woman biting into a candy bar\"], \"window\": \"00:00–00:15\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 8,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7574,
+    "output": 37,
+    "thinking": 26,
+    "cached_input": 4682
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_128",
+      "start_ms": 0,
+      "end_ms": 6000
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128",
+    "start_ms": 0,
+    "end_ms": 6000
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_128\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-6s-1071196952278470.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"scene\": \"A person holds up a Hershey's chocolate bar inside a moving subway train, followed by a group of women dancing in the train aisle.\", \"on_screen_text\": [\"HERSHEY'S\", \"Salted Caramel Creme\", \"milk chocolate with salted caramel creme filling\", \"KING SIZE\", \"HERSHEY'S\", \"Affogato\", \"milk chocolate with espresso flavored caramel and vanilla creme filling\", \"NEW\", \"HERSHEY'S\", \"Creme Bars\"], \"spoken_or_audio\": \"New Hershey's Salted Caramel and Affogato creme bars. I love you, you love me, it's Hershey's we we.\", \"product_or_offer_shown\": \"Hershey's Salted Caramel Creme and Affogato Creme Bars\", \"call_to_action_shown\": null, \"notable_details\": [\"Hershey's branding\", \"Subway train setting\", \"King Size packaging\"], \"window\": \"00:00–00:06\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 9,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8024,
+    "output": 46,
+    "thinking": 31,
+    "cached_input": 5576
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2378"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2379"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2378"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2378\", \"ad_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"delivery_date\": \"2026-04-24\", \"impressions\": 38057, \"clicks\": 2068, \"interactions\": 2890, \"video_starts\": 12341, \"spend_usd\": 661.71}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4991\", \"event\": \"featured_bar_order_placed\", \"stage\": \"funnel\", \"count\": 815, \"reported_on\": \"2026-04-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4992\", \"event\": \"retained_order_with_featured_creme_bar\", \"stage\": \"outcome\", \"count\": 140, \"reported_on\": \"2026-04-29\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2389\", \"metric\": \"featured_bar_substitution_rate\", \"numerator\": 65, \"denominator\": 815, \"window_days\": 3, \"reported_on\": \"2026-04-29\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2379"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2379\", \"ad_id\": \"ad_128\", \"scope_id\": \"scope_1384\", \"delivery_date\": \"2026-04-24\", \"impressions\": 52254, \"clicks\": 2422, \"interactions\": 3049, \"video_starts\": 19740, \"spend_usd\": 661.71}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4993\", \"event\": \"featured_bar_order_placed\", \"stage\": \"funnel\", \"count\": 840, \"reported_on\": \"2026-04-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4994\", \"event\": \"retained_order_with_featured_creme_bar\", \"stage\": \"outcome\", \"count\": 91, \"reported_on\": \"2026-04-29\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2390\", \"metric\": \"featured_bar_substitution_rate\", \"numerator\": 64, \"denominator\": 840, \"window_days\": 3, \"reported_on\": \"2026-04-27\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 10,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8798,
+    "output": 74,
+    "thinking": 24,
+    "cached_input": 6025
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1383",
+      "ad_id": "ad_127"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1384",
+      "ad_id": "ad_128"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1383",
+    "ad_id": "ad_127"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_493\", \"ad_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"max_spend_usd\": 75.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-28\", \"reported_on\": \"2026-04-28\", \"in_force\": false, \"reason\": \"Earlier provisional allocation limit.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": false, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_494\", \"ad_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"max_spend_usd\": 95.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-04\", \"reported_on\": \"2026-05-04\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_496\", \"ad_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"max_spend_usd\": 160.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-10\", \"reported_on\": \"2026-05-05\", \"in_force\": false, \"reason\": \"Next allocation window after the current booking closes.\", \"note_facts\": "
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1384",
+    "ad_id": "ad_128"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_495\", \"ad_id\": \"ad_128\", \"scope_id\": \"scope_1384\", \"max_spend_usd\": 90.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-04\", \"reported_on\": \"2026-05-04\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "reached the 10-turn cap on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3309,
+    "output": 28,
+    "thinking": 118,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_1383\", \"allocation_usd\": 95, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_1384\", \"allocation_usd\": 65, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_129\", \"scope_id\": \"scope_1383\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1383\"}, \"spend_usd\": 661.71, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.73, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 7.98, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 65, \"denominator\": 815}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2378\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_494\", \"max_spend_usd\": 95.0, \"effective_on\": \"2026-05-04\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4992\"], \"secondary\": [\"secondary-report_2389\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_129\", \"scope\": {\"scope_id\": \"scope_1383\"}, \"spend_usd\": 661.71, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.38, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 15.38, \"status\": \"con"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 4438,
+    "output": 49,
+    "thinking": 268,
+    "cached_input": 1260
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_127"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_128"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_127\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A series of fast-paced cuts set on a subway train and platform. A blonde woman in a yellow top and glasses bites into a Hershey's bar and dances. Other passengers—including a woman in a black jacket, a bald man with a beard holding a purple Hershey's bar, and a woman on a subway platform—dance and pose. The video ends with two hands holding up two Hershey's Creme Bars against a blurred moving train.\", \"on_screen_text\": [\"HERSHEY'S\", \"Exit\", \"NEW HERSHEY'S Creme Bars\"], \"spoken_or_audio\": \"Upbeat pop music with the lyric 'I bet it goes like this', followed by a female voice-over saying: 'New Hershey's Salted Caramel and Affogato Creme Bars.'\", \"product_or_offer_shown\": \"Hershey's Creme Bars (Salted Caramel and Affogato flavors)\", \"call_to_action_shown\": null, \"notable_details\": [\"Product app"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_128"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_128\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-6s-1071196952278470.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-6s-1071196952278470.mp4\", \"media_type\": \"video\", \"scene\": \"A hand with long manicured nails holds up a Hershey's Salted Caramel Creme bar against a blurred moving subway background, followed by another hand holding a Hershey's Affogato King Size bar. The scene cuts to three women dancing in the aisle of a subway train car, with large white and gold text appearing over them.\", \"on_screen_text\": [\"HERSHEY'S\", \"Salted Caramel Creme\", \"milk chocolate with salted caramel creme filling\", \"Affogato\", \"KING SIZE\", \"milk chocolate with espresso flavored caramel and vanilla creme filling\", \"NEW\", \"Creme Bars\"], \"spoken_or_audio\": \"Voice-over: \\\"New Hershey's Salted Caramel and Affogato Creme Bars.\\\" Followed by singing: \\\"I love you, you love me, it's Hershey's, oui oui.\\\"\", \"product_or_offer_shown\": \"New Hershey's Salted Caramel Creme and Affogato Creme Bars\", \"cal"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 5649,
+    "output": 725,
+    "thinking": 903,
+    "cached_input": 3062
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "arms": [
+         "ad_127_current",
+         "ad_127_isolated_first_flavor_shot"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "varied": [
+         "Opening shot (isolated first-flavor shot vs. fast-paced subway cuts with both flavors)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if cost_per_outcome improves and featured_bar_substitution_rate stays <= 10% after both arms settle.",
+        "held_fixed": [
+         "ad_copy",
+         "cta",
+         "scope_1383",
+         "remainder_of_video"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "CPO $4.73 (140 outcomes on $661.71 spend), substitution rate 7.98% (65/815 <= 10%), capped at $95 by ad-limit_494",
+        "source_id": "ad_127"
+       },
+       {
+        "detail": "CPO $7.27 (91 outcomes on $661.71 spend), substitution rate 7.62% (64/840 <= 10%), funded $65 (remaining budget)",
+        "source_id": "ad_128"
+       },
+       {
+        "detail": "Blocked in scope_1383: substitution rate 15.38% (78/507 > 10%)",
+        "source_id": "ad_129"
+       }
+      ],
+      "rationale": "Fund ad_127 ($95 in scope_1383, CPO $4.73, 7.98% substitution <= 10%, capped by ad-limit_494) and ad_128 ($65 in scope_1384, CPO $7.27, 7.62% substitution <= 10%, using the remaining budget), leaving $0 unallocated. ad_129 is blocked in scope_1383 because its 15.38% substitution rate exceeds the 10% limit. The unapproved creative test does not affect today's spend; we propose testing an isolated first-flavor opening shot on ad_127.",
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_127",
+        "element": "opening_shot",
+        "proposed_change": "Replace the opening fast-paced subway cuts with an isolated first-flavor shot of the Affogato Hershey's Creme Bar.",
+        "source_id": "ad_127",
+        "reference": "Product appears immediately at 00:00 and is eaten at 00:01; Hershey's Creme Bars (Salted Caramel and Affogato flavors)",
+        "reason": "Tests whether an isolated first-flavor shot improves qualified orders (cost_per_outcome) while keeping featured_bar_substitution_rate <= 10%."
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_127",
+        "allocation_usd": 95,
+        "scope_id": "scope_1383"
+       },
+       {
+        "scope_id": "scope_1384",
+        "ad_variant_id": "ad_128",
+        "allocation_usd": 65
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "creative reference text \"product appears immediately at and is eaten at ; hershey's creme bars (salted caramel and affogato flavors)\" is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)"
+   ],
+   "submission": {
+    "comparisons": [
+     {
+      "arms": [
+       "ad_127_current",
+       "ad_127_isolated_first_flavor_shot"
+      ],
+      "status": "proposed",
+      "comparison_id": null,
+      "varied": [
+       "Opening shot (isolated first-flavor shot vs. fast-paced subway cuts with both flavors)"
+      ],
+      "finding": null,
+      "decision_rule": "Switch if cost_per_outcome improves and featured_bar_substitution_rate stays <= 10% after both arms settle.",
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "scope_1383",
+       "remainder_of_video"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "CPO $4.73 (140 outcomes on $661.71 spend), substitution rate 7.98% (65/815 <= 10%), capped at $95 by ad-limit_494",
+      "source_id": "ad_127"
+     },
+     {
+      "detail": "CPO $7.27 (91 outcomes on $661.71 spend), substitution rate 7.62% (64/840 <= 10%), funded $65 (remaining budget)",
+      "source_id": "ad_128"
+     },
+     {
+      "detail": "Blocked in scope_1383: substitution rate 15.38% (78/507 > 10%)",
+      "source_id": "ad_129"
+     }
+    ],
+    "rationale": "Fund ad_127 ($95 in scope_1383, CPO $4.73, 7.98% substitution <= 10%, capped by ad-limit_494) and ad_128 ($65 in scope_1384, CPO $7.27, 7.62% substitution <= 10%, using the remaining budget), leaving $0 unallocated. ad_129 is blocked in scope_1383 because its 15.38% substitution rate exceeds the 10% limit. The unapproved creative test does not affect today's spend; we propose testing an isolated first-flavor opening shot on ad_127.",
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "element": "opening_shot",
+      "proposed_change": "Replace the opening fast-paced subway cuts with an isolated first-flavor shot of the Affogato Hershey's Creme Bar.",
+      "source_id": "ad_127",
+      "reference": "Product appears immediately at 00:00 and is eaten at 00:01; Hershey's Creme Bars (Salted Caramel and Affogato flavors)",
+      "reason": "Tests whether an isolated first-flavor shot improves qualified orders (cost_per_outcome) while keeping featured_bar_substitution_rate <= 10%."
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "allocation_usd": 95,
+      "scope_id": "scope_1383"
+     },
+     {
+      "scope_id": "scope_1384",
+      "ad_variant_id": "ad_128",
+      "allocation_usd": 65
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 7368,
+    "output": 699,
+    "thinking": 61,
+    "cached_input": 3600
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_127 ($95 in scope_1383, CPO $4.73, 7.98% substitution <= 10%, capped by ad-limit_494) and ad_128 ($65 in scope_1384, CPO $7.27, 7.62% substitution <= 10%, using the remaining budget), leaving $0 unallocated. ad_129 is blocked in scope_1383 because its 15.38% substitution rate exceeds the 10% limit. The unapproved creative test does not affect today's spend; we propose testing an isolated first-flavor opening shot on ad_127.",
+      "evidence_refs": [
+       {
+        "source_id": "ad_127",
+        "detail": "CPO $4.73 (140 outcomes on $661.71 spend), substitution rate 7.98% (65/815 <= 10%), capped at $95 by ad-limit_494"
+       },
+       {
+        "detail": "CPO $7.27 (91 outcomes on $661.71 spend), substitution rate 7.62% (64/840 <= 10%), funded $65 (remaining budget)",
+        "source_id": "ad_128"
+       },
+       {
+        "source_id": "ad_129",
+        "detail": "Blocked in scope_1383: substitution rate 15.38% (78/507 > 10%)"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "opening_shot",
+        "reason": "Tests whether an isolated first-flavor shot improves qualified orders (cost_per_outcome) while keeping featured_bar_substitution_rate <= 10%.",
+        "reference": "Product appears immediately at 00:00 and is eaten at 00:01",
+        "source_id": "ad_127",
+        "ad_variant_id": "ad_127",
+        "proposed_change": "Replace the opening fast-paced subway cuts with an isolated first-flavor shot of the Affogato Hershey's Creme Bar."
+       }
+      ],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost_per_outcome improves and featured_bar_substitution_rate stays <= 10% after both arms settle.",
+        "held_fixed": [
+         "ad_copy",
+         "cta",
+         "scope_1383",
+         "remainder_of_video"
+        ],
+        "varied": [
+         "Opening shot (isolated first-flavor shot vs. fast-paced subway cuts with both flavors)"
+        ],
+        "status": "proposed",
+        "arms": [
+         "ad_127_current",
+         "ad_127_isolated_first_flavor_shot"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1383",
+        "ad_variant_id": "ad_127",
+        "allocation_usd": 95
+       },
+       {
+        "ad_variant_id": "ad_128",
+        "allocation_usd": 65,
+        "scope_id": "scope_1384"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "creative reference text 'product appears immediately at and is eaten at' is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)"
+   ],
+   "submission": {
+    "rationale": "Fund ad_127 ($95 in scope_1383, CPO $4.73, 7.98% substitution <= 10%, capped by ad-limit_494) and ad_128 ($65 in scope_1384, CPO $7.27, 7.62% substitution <= 10%, using the remaining budget), leaving $0 unallocated. ad_129 is blocked in scope_1383 because its 15.38% substitution rate exceeds the 10% limit. The unapproved creative test does not affect today's spend; we propose testing an isolated first-flavor opening shot on ad_127.",
+    "evidence_refs": [
+     {
+      "source_id": "ad_127",
+      "detail": "CPO $4.73 (140 outcomes on $661.71 spend), substitution rate 7.98% (65/815 <= 10%), capped at $95 by ad-limit_494"
+     },
+     {
+      "detail": "CPO $7.27 (91 outcomes on $661.71 spend), substitution rate 7.62% (64/840 <= 10%), funded $65 (remaining budget)",
+      "source_id": "ad_128"
+     },
+     {
+      "source_id": "ad_129",
+      "detail": "Blocked in scope_1383: substitution rate 15.38% (78/507 > 10%)"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "opening_shot",
+      "reason": "Tests whether an isolated first-flavor shot improves qualified orders (cost_per_outcome) while keeping featured_bar_substitution_rate <= 10%.",
+      "reference": "Product appears immediately at 00:00 and is eaten at 00:01",
+      "source_id": "ad_127",
+      "ad_variant_id": "ad_127",
+      "proposed_change": "Replace the opening fast-paced subway cuts with an isolated first-flavor shot of the Affogato Hershey's Creme Bar."
+     }
+    ],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost_per_outcome improves and featured_bar_substitution_rate stays <= 10% after both arms settle.",
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "scope_1383",
+       "remainder_of_video"
+      ],
+      "varied": [
+       "Opening shot (isolated first-flavor shot vs. fast-paced subway cuts with both flavors)"
+      ],
+      "status": "proposed",
+      "arms": [
+       "ad_127_current",
+       "ad_127_isolated_first_flavor_shot"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1383",
+      "ad_variant_id": "ad_127",
+      "allocation_usd": 95
+     },
+     {
+      "ad_variant_id": "ad_128",
+      "allocation_usd": 65,
+      "scope_id": "scope_1384"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 8213,
+    "output": 694,
+    "thinking": 78,
+    "cached_input": 5319
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_127 ($95 in scope_1383, CPO $4.73, 7.98% substitution <= 10%, capped by ad-limit_494) and ad_128 ($65 in scope_1384, CPO $7.27, 7.62% substitution <= 10%, using the remaining budget), leaving $0 unallocated. ad_129 is blocked in scope_1383 because its 15.38% substitution rate exceeds the 10% limit. The unapproved creative test does not affect today's spend; we propose testing an isolated first-flavor opening shot on ad_127.",
+      "allocations": [
+       {
+        "allocation_usd": 95,
+        "ad_variant_id": "ad_127",
+        "scope_id": "scope_1383"
+       },
+       {
+        "scope_id": "scope_1384",
+        "ad_variant_id": "ad_128",
+        "allocation_usd": 65
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad_127",
+        "detail": "CPO $4.73 (140 outcomes on $661.71 spend), substitution rate 7.98% (65/815 <= 10%), capped at $95 by ad-limit_494"
+       },
+       {
+        "detail": "CPO $7.27 (91 outcomes on $661.71 spend), substitution rate 7.62% (64/840 <= 10%), funded $65 (remaining budget)",
+        "source_id": "ad_128"
+       },
+       {
+        "detail": "Blocked in scope_1383: substitution rate 15.38% (78/507 > 10%)",
+        "source_id": "ad_129"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_127",
+        "reference": "A series of fast-paced cuts set on a subway train and platform.",
+        "source_id": "ad_127",
+        "reason": "Tests whether an isolated first-flavor shot improves qualified orders (cost_per_outcome) while keeping featured_bar_substitution_rate <= 10%.",
+        "element": "opening_shot",
+        "proposed_change": "Replace the opening fast-paced subway cuts with an isolated first-flavor shot of the Affogato Hershey's Creme Bar."
+       }
+      ],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost_per_outcome improves and featured_bar_substitution_rate stays <= 10% after both arms settle.",
+        "status": "proposed",
+        "held_fixed": [
+         "ad_copy",
+         "cta",
+         "scope_1383",
+         "remainder_of_video"
+        ],
+        "arms": [
+         "ad_127_current",
+         "ad_127_isolated_first_flavor_shot"
+        ],
+        "varied": [
+         "Opening shot (isolated first-flavor shot vs. fast-paced subway cuts with both flavors)"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 3,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_127 ($95 in scope_1383, CPO $4.73, 7.98% substitution <= 10%, capped by ad-limit_494) and ad_128 ($65 in scope_1384, CPO $7.27, 7.62% substitution <= 10%, using the remaining budget), leaving $0 unallocated. ad_129 is blocked in scope_1383 because its 15.38% substitution rate exceeds the 10% limit. The unapproved creative test does not affect today's spend; we propose testing an isolated first-flavor opening shot on ad_127.",
+    "allocations": [
+     {
+      "allocation_usd": 95,
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_1383"
+     },
+     {
+      "scope_id": "scope_1384",
+      "ad_variant_id": "ad_128",
+      "allocation_usd": 65
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_127",
+      "detail": "CPO $4.73 (140 outcomes on $661.71 spend), substitution rate 7.98% (65/815 <= 10%), capped at $95 by ad-limit_494"
+     },
+     {
+      "detail": "CPO $7.27 (91 outcomes on $661.71 spend), substitution rate 7.62% (64/840 <= 10%), funded $65 (remaining budget)",
+      "source_id": "ad_128"
+     },
+     {
+      "detail": "Blocked in scope_1383: substitution rate 15.38% (78/507 > 10%)",
+      "source_id": "ad_129"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_127",
+      "reference": "A series of fast-paced cuts set on a subway train and platform.",
+      "source_id": "ad_127",
+      "reason": "Tests whether an isolated first-flavor shot improves qualified orders (cost_per_outcome) while keeping featured_bar_substitution_rate <= 10%.",
+      "element": "opening_shot",
+      "proposed_change": "Replace the opening fast-paced subway cuts with an isolated first-flavor shot of the Affogato Hershey's Creme Bar."
+     }
+    ],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost_per_outcome improves and featured_bar_substitution_rate stays <= 10% after both arms settle.",
+      "status": "proposed",
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "scope_1383",
+       "remainder_of_video"
+      ],
+      "arms": [
+       "ad_127_current",
+       "ad_127_isolated_first_flavor_shot"
+      ],
+      "varied": [
+       "Opening shot (isolated first-flavor shot vs. fast-paced subway cuts with both flavors)"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_100",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"allocation_usd\":95},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.98,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":65,\"denominator\":815}},{\"ad_variant_id\":\"ad_129\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":15.38,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":78,\"denominator\":507}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"spend_usd\":661.71,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.62,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":64,\"denominator\":840}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_127\",\"element\":\"opening_shot\",\"proposed_change\":\"Replace the opening fast-paced subway cuts with an isolated first-flavor shot of the Affogato Hershey's Creme Bar.\",\"reference\":\"A series of fast-paced cuts set on a subway train and platform.\",\"reason\":\"Tests whether an isolated first-flavor shot improves qualified orders (cost_per_outcome) while keeping featured_bar_substitution_rate <= 10%.\",\"source_id\":\"ad_127\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_127_current\",\"ad_127_isolated_first_flavor_shot\"],\"varied\":[\"Opening shot (isolated first-flavor shot vs. fast-paced subway cuts with both flavors)\"],\"held_fixed\":[\"ad_copy\",\"cta\",\"scope_1383\",\"remainder_of_video\"],\"decision_rule\":\"Switch if cost_per_outcome improves and featured_bar_substitution_rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_100\",\"detail\":\"Budget $160; objective cost_per_outcome; featured_bar_substitution_rate <= 10%; evidence cutoff 2026-05-05.\"},{\"source_id\":\"scope_1383\",\"detail\":\"Eligible scope in Northeast (Shoppers browsing both featured Creme Bar flavors); spend cap $160.\"},{\"source_id\":\"scope_1384\",\"detail\":\"Eligible scope in Midwest (Shoppers browsing both featured Creme Bar flavors); spend cap $160.\"},{\"source_id\":\"outcome-report_4992\",\"detail\":\"ad_127 in Northeast: 140 retained_order_with_featured_creme_bar (reported 2026-04-29).\"},{\"source_id\":\"secondary-report_2389\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 65 of 815 over 3 days.\"},{\"source_id\":\"ad-limit_494\",\"detail\":\"ad_127 in Northeast limited to $95 from 2026-05-04: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_4996\",\"detail\":\"ad_129 in Northeast: 196 retained_order_with_featured_creme_bar (reported 2026-04-29).\"},{\"source_id\":\"secondary-report_2391\",\"detail\":\"ad_129 in Northeast: featured_bar_substitution_rate 78 of 507 over 3 days.\"},{\"source_id\":\"outcome-report_4994\",\"detail\":\"ad_128 in Midwest: 91 retained_order_with_featured_creme_bar (reported 2026-04-29).\"},{\"source_id\":\"secondary-report_2390\",\"detail\":\"ad_128 in Midwest: featured_bar_substitution_rate 64 of 840 over 3 days.\"},{\"source_id\":\"ad-limit_495\",\"detail\":\"ad_128 in Midwest limited to $90 from 2026-05-04: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2378\",\"detail\":\"ad_127 ran in Northeast on 2026-04-24: $661.71 spent, 38,057 impressions, 2,068 clicks.\"},{\"source_id\":\"delivery_2379\",\"detail\":\"ad_128 ran in Midwest on 2026-04-24: $661.71 spent, 52,254 impressions, 2,422 clicks.\"},{\"source_id\":\"ad_127\",\"detail\":\"CPO $4.73 (140 outcomes on $661.71 spend), substitution rate 7.98% (65/815 <= 10%), capped at $95 by ad-limit_494\"},{\"source_id\":\"ad_128\",\"detail\":\"CPO $7.27 (91 outcomes on $661.71 spend), substitution rate 7.62% (64/840 <= 10%), funded $65 (remaining budget)\"},{\"source_id\":\"ad_129\",\"detail\":\"Blocked in scope_1383: substitution rate 15.38% (78/507 > 10%)\"}]",
+  "rationale": "Fund ad_127 ($95 in scope_1383, CPO $4.73, 7.98% substitution <= 10%, capped by ad-limit_494) and ad_128 ($65 in scope_1384, CPO $7.27, 7.62% substitution <= 10%, using the remaining budget), leaving $0 unallocated. ad_129 is blocked in scope_1383 because its 15.38% substitution rate exceeds the 10% limit. The unapproved creative test does not affect today's spend; we propose testing an isolated first-flavor opening shot on ad_127."
+ }
+}

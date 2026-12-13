@@ -1,0 +1,180 @@
+{
+ "case_id": "case_520",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 8313,
+   "cached_input": 0,
+   "output": 278,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 8313,
+  "cached_input": 0,
+  "output": 278,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00319,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": true,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Book at most one complete block at its signed amount.",
+   "No partial blocks.",
+   "Round the projected count down to a whole outcome."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3260,
+    "output": 33,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_520\", \"campaign_id\": \"campaign_03\", \"question\": \"Starbucks needs to turn one Seattle placement booking into as many fulfilled first orders as possible. Check the booked amounts and the seven-day uninstall rate before committing. Count one first paid, fulfilled app order at a participating store per attributed new install. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-06-04\", \"decision_deadline\": \"2026-06-06\", \"budget_usd\": 130, \"objective\": \"max_confirmed_outcomes\", \"success_event\": \"first_fulfilled_attributed_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": 1, \"whole_blocks_only\": true, \"projection_rounding\": \"down\", \"secondary_report_rule\": \"latest\", \""
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_596\", \"allocation_usd\": 123, \"rank\": 1, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 7, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_12\", \"scope_id\": \"scope_596\", \"reason\": \"max_bookings_1_reached\"}], \"blocked\": [], \"rules_applied\": {\"max_allocations\": \"1\", \"whole_blocks_only\": \"True\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_596\"}, \"spend_usd\": 811.3, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 119, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.14, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 35, \"denominator\": 490}, \"projection\": {\"block_usd\": 60, \"projected_outcomes\": 8, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"60 / 811.3 x 119 = 8.801, rounded down to 8\"}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1222\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_722\", \"max_spend_usd\": 60.0, \"effective_on\": \"2026-06-03\", \"reason\": \"Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2557\"], \"secondary\": [\"secondary-report_1291\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_varian"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5053,
+    "output": 245,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_596",
+        "ad_variant_id": "ad_13",
+        "allocation_usd": 123
+       }
+      ],
+      "rationale": "Funded ad_13 in scope_596 with USD 123, producing 13 projected outcomes based on USD 123 block budget, USD 811.3 historical spend, and 91 historical qualifying outcomes, with a 7.89% seven-day uninstall rate meeting the <=10% limit. ad_12 was skipped due to the maximum bookings limit of 1.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2558",
+        "detail": "ad_13 projected outcomes 13 with block USD 123, spend USD 811.3 and qualifying outcomes 91"
+       },
+       {
+        "detail": "ad_13 seven day uninstall rate 7.89% meeting the limit of 10%",
+        "source_id": "secondary-report_1290"
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_596",
+      "ad_variant_id": "ad_13",
+      "allocation_usd": 123
+     }
+    ],
+    "rationale": "Funded ad_13 in scope_596 with USD 123, producing 13 projected outcomes based on USD 123 block budget, USD 811.3 historical spend, and 91 historical qualifying outcomes, with a 7.89% seven-day uninstall rate meeting the <=10% limit. ad_12 was skipped due to the maximum bookings limit of 1.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2558",
+      "detail": "ad_13 projected outcomes 13 with block USD 123, spend USD 811.3 and qualifying outcomes 91"
+     },
+     {
+      "detail": "ad_13 seven day uninstall rate 7.89% meeting the limit of 10%",
+      "source_id": "secondary-report_1290"
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_520",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_596\"},\"allocation_usd\":123}]",
+  "unallocated_budget_usd": "7",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_596\"},\"spend_usd\":811.3,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":119,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":490},\"projection\":{\"block_usd\":60,\"projected_outcomes\":8,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"60 / 811.3 x 119 = 8.801, rounded down to 8\"}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_596\"},\"spend_usd\":811.3,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":91,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.89,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":63,\"denominator\":798},\"projection\":{\"block_usd\":123,\"projected_outcomes\":13,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"123 / 811.3 x 91 = 13.796, rounded down to 13\"}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_520\",\"detail\":\"Budget $130; objective max_confirmed_outcomes; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-04.\"},{\"source_id\":\"scope_596\",\"detail\":\"Eligible scope in Seattle (New iPhone customers checking the Starbucks Rewards offer); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2557\",\"detail\":\"ad_12 in Seattle: 119 first_fulfilled_attributed_app_order (reported 2026-04-06).\"},{\"source_id\":\"secondary-report_1291\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 35 of 490 over 7 days.\"},{\"source_id\":\"ad-limit_722\",\"detail\":\"ad_12 in Seattle limited to $60 from 2026-06-03: Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_2558\",\"detail\":\"ad_13 in Seattle: 91 first_fulfilled_attributed_app_order (reported 2026-04-12).\"},{\"source_id\":\"secondary-report_1290\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 63 of 798 over 7 days.\"},{\"source_id\":\"ad-limit_724\",\"detail\":\"ad_13 in Seattle limited to $123 from 2026-06-03: Signed indivisible booking for the next flight: $123 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"delivery_1221\",\"detail\":\"ad_13 ran in Seattle on 2026-04-02: $811.3 spent, 72,430 impressions, 2,107 clicks.\"}]",
+  "rationale": "Funded ad_13 in scope_596 with USD 123, producing 13 projected outcomes based on USD 123 block budget, USD 811.3 historical spend, and 91 historical qualifying outcomes, with a 7.89% seven-day uninstall rate meeting the <=10% limit. ad_12 was skipped due to the maximum bookings limit of 1."
+ }
+}

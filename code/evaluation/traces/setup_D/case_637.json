@@ -1,0 +1,546 @@
+{
+ "case_id": "case_637",
+ "setup": "D",
+ "model": "gemini-4-hydrogen",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 16,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 35629,
+  "cached_input": 19595,
+  "output": 1571,
+  "thinking": 3417,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.06293,
+ "seconds": 36.7,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": {
+   "media_per_arm_usd": 25.0,
+   "arm_count": 2,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "test_scope_id": null
+  },
+  "booking_menu": null,
+  "supporting_quotes": [
+   "two-arm verification-message test",
+   "$25-per-arm minimum"
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3213,
+    "output": 52,
+    "thinking": 431,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_328\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 30, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_142\", \"scope_id\": \"scope_328\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_328\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.21, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 5.0, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 20}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_812\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_70\", \"max_spend_usd\": 120.0, \"effective_on\": \"2026-11-22\", \"reason\": \"Signed Northeast rollout clearance for the workflow-led ad.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1624\"], \"secondary\": [\"secondary-report_881\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_142\", \"scope\": {\"scope_id\": \"scope_328\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.64, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 8.33, \"status\": \"confi"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_637\", \"campaign_id\": \"campaign_30\", \"question\": \"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Compare the mature workflow results and protect the verification limit. Then sketch the two-arm verification-message test, find what each arm could afford with the current balance, and calculate the shortfall against the $25-per-arm minimum. For the booked ad, count one first workflow with verified output after an attributed new installation.\", \"as_of\": \"2026-11-22\", \"decision_deadline\": \"2026-11-25\", \"budget_usd\": 150, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_verified_assigned_workflow_after_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 6.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"what_if_calculation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": {\"media_per_arm_usd\": 25.0, \"arm_count\": 2, \"on"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_328\", \"eligible\": true, \"max_spend_usd\": 150.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"eligible new Copilot app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_139\", \"ad_142\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4969,
+    "output": 150,
+    "thinking": 598,
+    "cached_input": 1164
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_139"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_142"
+     }
+    },
+    {
+     "name": "estimate_test",
+     "args": {
+      "media_per_arm_usd": 25,
+      "arm_count": 2
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_139",
+      "scope_id": "scope_328"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "projected_outcomes",
+      "c": 19,
+      "b": 80,
+      "a": 120
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_139\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen-recorded product demonstration of the GitHub Copilot App on a white and light-green gradient background. A mouse cursor clicks 'New automation', fills out a modal to create a weekly 'Changelog Draft' automation, clicks 'Create', and then displays the automated agent fetching pull requests and generating a formatted 'Release notes draft' with highlights.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Automations\", \"New automation\", \"Home\", \"My work\", \"Customize\", \"Search\", \"Sessions\", \"Chats\", \"github-app\", \"octocap\", \"ascii-motion\", \"Rod Botas\", \"Set up automations\", \"Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing agent skill into an auto"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_142"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_142\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Turn merged PRs into release notes automatically. Schedule the GitHub Copilot app to summarize the week’s key changes and draft an update.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen-recorded product demonstration of the GitHub Copilot App on a white and light-green gradient background. A mouse cursor clicks 'New automation', fills out a modal to create a weekly 'Changelog Draft' automation, clicks 'Create', and then displays the automated agent fetching pull requests and generating a formatted 'Release notes draft' with highlights.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Automations\", \"New automation\", \"Home\", \"My work\", \"Customize\", \"Search\", \"Sessions\", \"Chats\", \"github-app\", \"octocap\", \"ascii-motion\", \"Rod Botas\", \"Set up automations\", \"Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing agent skill into a"
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {
+    "media_per_arm_usd": 25,
+    "arm_count": 2
+   },
+   "ok": true,
+   "result_preview": "{\"estimated_cost_usd\": 50, \"available_for_test_usd\": 30, \"fits_budget\": false, \"arms\": 2, \"basis\": \"2 arms x $25 media + $0 one-time fees; available = budget left after the recommended rollout\"}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_139",
+    "scope_id": "scope_328"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_70\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_328\", \"max_spend_usd\": 120.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-22\", \"reported_on\": \"2026-11-22\", \"in_force\": true, \"reason\": \"Signed Northeast rollout clearance for the workflow-led ad.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "projected_outcomes",
+    "c": 19,
+    "b": 80,
+    "a": 120
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 28.0, \"exact\": \"28\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 8028,
+    "output": 159,
+    "thinking": 459,
+    "cached_input": 4967
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_812"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_813"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "b": 2,
+      "a": 30,
+      "op": "rate"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "pp_gap",
+      "b": 15,
+      "a": 25
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "pp_gap",
+      "a": 50,
+      "b": 30
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "pp_gap",
+      "b": 6,
+      "a": 8.33
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_812"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_812\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_328\", \"delivery_date\": \"2026-11-13\", \"impressions\": 6200, \"clicks\": 176, \"interactions\": 207, \"video_starts\": 860, \"spend_usd\": 80.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1623\", \"event\": \"copilot_app_installed\", \"stage\": \"funnel\", \"count\": 41, \"reported_on\": \"2026-11-14\", \"settles_on\": null, \"measurement_definition\": \"Attributed new Copilot app installations.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1624\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 19, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"measurement_definition\": \"A first assigned workflow completed after an attributed new install and verified against the exercise output.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_881\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 1, \"denominator\": 20, \"window_days\": 6, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_813"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_813\", \"ad_id\": \"ad_142\", \"scope_id\": \"scope_328\", \"delivery_date\": \"2026-11-13\", \"impressions\": 6600, \"clicks\": 246, \"interactions\": 277, \"video_starts\": 860, \"spend_usd\": 80.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1625\", \"event\": \"copilot_app_installed\", \"stage\": \"funnel\", \"count\": 57, \"reported_on\": \"2026-11-14\", \"settles_on\": null, \"measurement_definition\": \"Attributed new Copilot app installations.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1626\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 22, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"measurement_definition\": \"A first assigned workflow completed after an attributed new install and verified against the exercise output.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_882\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 2, \"denominator\": 24, \"window_days\": 6, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 2,
+    "a": 30,
+    "op": "rate"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 1500.0, \"exact\": \"1500\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "pp_gap",
+    "b": 15,
+    "a": 25
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"pp_gap\", \"value\": 10.0, \"exact\": \"10\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "pp_gap",
+    "a": 50,
+    "b": 30
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"pp_gap\", \"value\": 20.0, \"exact\": \"20\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "pp_gap",
+    "b": 6,
+    "a": 8.33
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"pp_gap\", \"value\": 2.33, \"exact\": \"233/100\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 9534,
+    "output": 30,
+    "thinking": 284,
+    "cached_input": 5979
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 2,
+      "op": "cost_per_outcome",
+      "a": 30
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 2,
+    "op": "cost_per_outcome",
+    "a": 30
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 15.0, \"exact\": \"15\"}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 9885,
+    "output": 1180,
+    "thinking": 1645,
+    "cached_input": 7485
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_328",
+        "ad_variant_id": "ad_139",
+        "allocation_usd": 120
+       }
+      ],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost_per_outcome (first_verified_assigned_workflow_after_install) improves and workflow_verification_failure_rate stays within its <= 6% limit after both arms settle.",
+        "held_fixed": [
+         "video (automate-release-notes-1123269653856922.mp4)",
+         "cta (Download)",
+         "scope_328 (US Northeast iOS Facebook feed, eligible new Copilot app users, en-US)"
+        ],
+        "varied": [
+         "ad_copy (verification-message guidance)"
+        ],
+        "status": "proposed",
+        "arms": [
+         "control_ad_139",
+         "verification_message_variant"
+        ],
+        "comparison_id": null
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_139",
+        "source_id": "ad_139",
+        "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+        "proposed_change": "Test a verification-message copy variant against ad_139 that clarifies workflow verification expectations while preserving step-by-step practice-organization guidance, keeping the video and Download CTA fixed.",
+        "reason": "ad_139 met the <= 6% workflow_verification_failure_rate limit (5%, 1/20) at $4.21/outcome (19 outcomes on $80), whereas ad_142 achieved $3.64/outcome (22 outcomes on $80) with identical video and CTA but failed the limit at 8.33% (2/24, 2.33 pp over). Isolating ad_copy tests whether verification messaging improves cost_per_outcome within the 6% limit.",
+        "element": "ad_copy"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad_139",
+        "detail": "ad_139 copy ('Try the release-notes workflow...'), Download CTA, and release-notes video; funded at $120 in scope_328 (projected 28 outcomes at $4.21/outcome)."
+       },
+       {
+        "source_id": "ad_142",
+        "detail": "ad_142 copy ('Turn merged PRs into release notes automatically...') with identical video and Download CTA; blocked in scope_328 for failing <= 6% limit (8.33%, 2/24, 2.33 pp over)."
+       },
+       {
+        "source_id": "ad-limit_70",
+        "detail": "Signed Northeast rollout clearance capping ad_139 in scope_328 at $120 max spend, leaving $30 unallocated from $150 budget."
+       },
+       {
+        "source_id": "outcome-report_1624",
+        "detail": "Confirmed outcome report for ad_139 (delivery_812): 19 first_verified_assigned_workflow_after_install outcomes on $80 spend ($4.21/outcome)."
+       },
+       {
+        "source_id": "secondary-report_881",
+        "detail": "Confirmed secondary report for ad_139 (delivery_812): 1/20 workflow_verification_failure_rate (5%, meets <= 6% limit)."
+       },
+       {
+        "detail": "Confirmed outcome report for ad_142 (delivery_813): 22 first_verified_assigned_workflow_after_install outcomes on $80 spend ($3.64/outcome).",
+        "source_id": "outcome-report_1626"
+       },
+       {
+        "source_id": "secondary-report_882",
+        "detail": "Confirmed secondary report for ad_142 (delivery_813): 2/24 workflow_verification_failure_rate (8.33%, fails <= 6% limit)."
+       },
+       {
+        "source_id": "case_637",
+        "detail": "$150 budget minus $120 allocation leaves $30; a 2-arm test at $25/arm costs $50 (fits_budget: false), so $30 affords $15/arm with a $10/arm ($20 total) shortfall."
+       }
+      ],
+      "rationale": "Fund ad_139 in scope_328 for $120 (projected 28 first_verified_assigned_workflow_after_install outcomes), the maximum allowed by ad-limit_70, at $4.21/outcome (19 on $80) and 5% verification failure rate (1/20, <= 6% limit). ad_142 is blocked despite $3.64/outcome (22 on $80) because its 8.33% failure rate (2/24) exceeds the 6% limit by 2.33 pp. The remaining $30 unallocated balance affords $15/arm for a 2-arm verification-message copy test, leaving a $10/arm ($20 total) shortfall against the $25/arm ($50 total) minimum."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_328",
+      "ad_variant_id": "ad_139",
+      "allocation_usd": 120
+     }
+    ],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost_per_outcome (first_verified_assigned_workflow_after_install) improves and workflow_verification_failure_rate stays within its <= 6% limit after both arms settle.",
+      "held_fixed": [
+       "video (automate-release-notes-1123269653856922.mp4)",
+       "cta (Download)",
+       "scope_328 (US Northeast iOS Facebook feed, eligible new Copilot app users, en-US)"
+      ],
+      "varied": [
+       "ad_copy (verification-message guidance)"
+      ],
+      "status": "proposed",
+      "arms": [
+       "control_ad_139",
+       "verification_message_variant"
+      ],
+      "comparison_id": null
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_139",
+      "source_id": "ad_139",
+      "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+      "proposed_change": "Test a verification-message copy variant against ad_139 that clarifies workflow verification expectations while preserving step-by-step practice-organization guidance, keeping the video and Download CTA fixed.",
+      "reason": "ad_139 met the <= 6% workflow_verification_failure_rate limit (5%, 1/20) at $4.21/outcome (19 outcomes on $80), whereas ad_142 achieved $3.64/outcome (22 outcomes on $80) with identical video and CTA but failed the limit at 8.33% (2/24, 2.33 pp over). Isolating ad_copy tests whether verification messaging improves cost_per_outcome within the 6% limit.",
+      "element": "ad_copy"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_139",
+      "detail": "ad_139 copy ('Try the release-notes workflow...'), Download CTA, and release-notes video; funded at $120 in scope_328 (projected 28 outcomes at $4.21/outcome)."
+     },
+     {
+      "source_id": "ad_142",
+      "detail": "ad_142 copy ('Turn merged PRs into release notes automatically...') with identical video and Download CTA; blocked in scope_328 for failing <= 6% limit (8.33%, 2/24, 2.33 pp over)."
+     },
+     {
+      "source_id": "ad-limit_70",
+      "detail": "Signed Northeast rollout clearance capping ad_139 in scope_328 at $120 max spend, leaving $30 unallocated from $150 budget."
+     },
+     {
+      "source_id": "outcome-report_1624",
+      "detail": "Confirmed outcome report for ad_139 (delivery_812): 19 first_verified_assigned_workflow_after_install outcomes on $80 spend ($4.21/outcome)."
+     },
+     {
+      "source_id": "secondary-report_881",
+      "detail": "Confirmed secondary report for ad_139 (delivery_812): 1/20 workflow_verification_failure_rate (5%, meets <= 6% limit)."
+     },
+     {
+      "detail": "Confirmed outcome report for ad_142 (delivery_813): 22 first_verified_assigned_workflow_after_install outcomes on $80 spend ($3.64/outcome).",
+      "source_id": "outcome-report_1626"
+     },
+     {
+      "source_id": "secondary-report_882",
+      "detail": "Confirmed secondary report for ad_142 (delivery_813): 2/24 workflow_verification_failure_rate (8.33%, fails <= 6% limit)."
+     },
+     {
+      "source_id": "case_637",
+      "detail": "$150 budget minus $120 allocation leaves $30; a 2-arm test at $25/arm costs $50 (fits_budget: false), so $30 affords $15/arm with a $10/arm ($20 total) shortfall."
+     }
+    ],
+    "rationale": "Fund ad_139 in scope_328 for $120 (projected 28 first_verified_assigned_workflow_after_install outcomes), the maximum allowed by ad-limit_70, at $4.21/outcome (19 on $80) and 5% verification failure rate (1/20, <= 6% limit). ad_142 is blocked despite $3.64/outcome (22 on $80) because its 8.33% failure rate (2/24) exceeds the 6% limit by 2.33 pp. The remaining $30 unallocated balance affords $15/arm for a 2-arm verification-message copy test, leaving a $10/arm ($20 total) shortfall against the $25/arm ($50 total) minimum."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_637",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_328\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "30",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_328\"},\"spend_usd\":80,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":20}},{\"ad_variant_id\":\"ad_142\",\"scope\":{\"scope_id\":\"scope_328\"},\"spend_usd\":80,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":2,\"denominator\":24}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_139\",\"element\":\"ad_copy\",\"proposed_change\":\"Test a verification-message copy variant against ad_139 that clarifies workflow verification expectations while preserving step-by-step practice-organization guidance, keeping the video and Download CTA fixed.\",\"reference\":\"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\"reason\":\"ad_139 met the <= 6% workflow_verification_failure_rate limit (5%, 1/20) at $4.21/outcome (19 outcomes on $80), whereas ad_142 achieved $3.64/outcome (22 outcomes on $80) with identical video and CTA but failed the limit at 8.33% (2/24, 2.33 pp over). Isolating ad_copy tests whether verification messaging improves cost_per_outcome within the 6% limit.\",\"source_id\":\"ad_139\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_ad_139\",\"verification_message_variant\"],\"varied\":[\"ad_copy (verification-message guidance)\"],\"held_fixed\":[\"video (automate-release-notes-1123269653856922.mp4)\",\"cta (Download)\",\"scope_328 (US Northeast iOS Facebook feed, eligible new Copilot app users, en-US)\"],\"decision_rule\":\"Switch if cost_per_outcome (first_verified_assigned_workflow_after_install) improves and workflow_verification_failure_rate stays within its <= 6% limit after both arms settle.\",\"estimated_cost_usd\":50,\"available_for_test_usd\":30,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_637\",\"detail\":\"Budget $150; objective cost_per_outcome; workflow_verification_failure_rate <= 6%; evidence cutoff 2026-11-22.\"},{\"source_id\":\"scope_328\",\"detail\":\"Eligible scope in Northeast (eligible new Copilot app users); spend cap $150.\"},{\"source_id\":\"outcome-report_1624\",\"detail\":\"ad_139 in Northeast: 19 first_verified_assigned_workflow_after_install (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_881\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 1 of 20 over 6 days.\"},{\"source_id\":\"ad-limit_70\",\"detail\":\"ad_139 in Northeast limited to $120 from 2026-11-22: Signed Northeast rollout clearance for the workflow-led ad.\"},{\"source_id\":\"outcome-report_1626\",\"detail\":\"ad_142 in Northeast: 22 first_verified_assigned_workflow_after_install (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_882\",\"detail\":\"ad_142 in Northeast: workflow_verification_failure_rate 2 of 24 over 6 days.\"},{\"source_id\":\"delivery_812\",\"detail\":\"ad_139 ran in Northeast on 2026-11-13: $80 spent, 6,200 impressions, 176 clicks.\"},{\"source_id\":\"ad_139\",\"detail\":\"ad_139 copy ('Try the release-notes workflow...'), Download CTA, and release-notes video; funded at $120 in scope_328 (projected 28 outcomes at $4.21/outcome).\"},{\"source_id\":\"ad_142\",\"detail\":\"ad_142 copy ('Turn merged PRs into release notes automatically...') with identical video and Download CTA; blocked in scope_328 for failing <= 6% limit (8.33%, 2/24, 2.33 pp over).\"}]",
+  "rationale": "Fund ad_139 in scope_328 for $120 (projected 28 first_verified_assigned_workflow_after_install outcomes), the maximum allowed by ad-limit_70, at $4.21/outcome (19 on $80) and 5% verification failure rate (1/20, <= 6% limit). ad_142 is blocked despite $3.64/outcome (22 on $80) because its 8.33% failure rate (2/24) exceeds the 6% limit by 2.33 pp. The remaining $30 unallocated balance affords $15/arm for a 2-arm verification-message copy test, leaving a $10/arm ($20 total) shortfall against the $25/arm ($50 total) minimum."
+ }
+}

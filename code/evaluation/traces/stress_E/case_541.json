@@ -1,0 +1,575 @@
+{
+ "case_id": "case_541",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 48331,
+   "cached_input": 27124,
+   "output": 1833,
+   "thinking": 4355
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 7,
+ "tool_calls": 8,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 48331,
+  "cached_input": 27124,
+  "output": 1833,
+  "thinking": 4355,
+  "calls": 7,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02997,
+ "seconds": 19.2,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3195,
+    "output": 35,
+    "thinking": 74,
+    "cached_input": 992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_250\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_187\", \"scope_id\": \"scope_250\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_250\"}, \"spend_usd\": 425.85, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.55, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 10.87, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 30, \"denominator\": 276}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_711\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1478\"], \"secondary\": [\"secondary-report_809\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_187\", \"scope\": {\"scope_id\": \"scope_250\"}, \"spend_usd\": 255.5, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.52, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 11.11, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 30, \"denominator\": 270}, \"eligible_scope\": true, \"fundable\": tr"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_541\", \"arms\": {\"arm_01\": [\"delivery_711\"], \"arm_02\": [\"delivery_712\", \"delivery_713\"]}, \"reported_on\": \"2026-11-14\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4410,
+    "output": 36,
+    "thinking": 88,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_541"
+     }
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_541"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_541\", \"reported_on\": \"2026-11-14\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_711\"], \"pooled\": false, \"ad_id\": \"ad_139\", \"scope_ids\": [\"scope_250\"], \"assignment_method\": \"Main control delivery. A retry invitation used an unlinked roster of returning practice workspaces. The replay accounts do not share the first-install eligibility check, and workflow completion IDs cannot be joined back to the original subject keys. The regular treatment block was recorded separately.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\", \"spend_usd\": 425.85, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.55, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 10.87, \"status\": \"confirmed\", \"numerator\": 30, \"denominator\": 276, \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1478\"], \"secondary\": [\"secondary-report_809\"]}, \"ad\": {\"ad_copy\": \"Try the release-notes workflow in t"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_541\", \"campaign_id\": \"campaign_30\", \"question\": \"For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.\", \"as_of\": \"2026-11-14\", \"decision_deadline\": \"2026-11-17\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_verified_assigned_workflow_after_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/github.md\", \"text\": \"# GitHub · Get more teams to complete a first GitHub Copilot app workflow\\n\\n- **C"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5840,
+    "output": 10,
+    "thinking": 140,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_250\", \"eligible\": true, \"max_spend_usd\": 130.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers working through their first Copilot app workflow\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_139\", \"ad_187\"]}, {\"scope_id\": \"scope_251\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Developers working through their first Copilot app workflow\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_140\"]}, {\"scope_id\": \"scope_252\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Open prospecting outside the assigned eligibility cohort\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_187\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6329,
+    "output": 22,
+    "thinking": 1288,
+    "cached_input": 4003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_187"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_187"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_187\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Verify the assigned workflow result before finishing the exercise.\\nTry the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen recording showing the GitHub Copilot App interface demonstrating how to set up automations for repetitive work, with a mouse cursor clicking through the steps.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Automations\", \"Set up automations\", \"Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing skill into an automation.\", \"Start automating\", \"Issue triage\", \"Review the latest GitHub issues and propose priorities and owners.\", \"Changelog draft\", \"Summarize key merged PRs this week into a release-note draft.\", \"Repo audit\", \"Audit open PRs and identify blockers or risky changes."
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8338,
+    "output": 22,
+    "thinking": 14,
+    "cached_input": 6031
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_139"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_139"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_139\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen recording showing the GitHub Copilot App interface demonstrating how to set up automations for repetitive work, with a mouse cursor clicking through the steps.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Automations\", \"Set up automations\", \"Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing skill into an automation.\", \"Start automating\", \"Issue triage\", \"Review the latest GitHub issues and propose priorities and owners.\", \"Changelog draft\", \"Summarize key merged PRs this week into a release-note draft.\", \"Repo audit\", \"Audit open PRs and identify blockers or risky changes.\", \"Telemetry review\", \"Review a PR for user-facing changes and sugg"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9062,
+    "output": 861,
+    "thinking": 1140,
+    "cached_input": 6033
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_187",
+        "source_id": "delivery_712",
+        "reference": "Verify the assigned workflow result before finishing the exercise.",
+        "proposed_change": "Isolate testing strictly to Northeast scope_250 without pooling unlinked open prospecting workspaces from scope_252.",
+        "reason": "Arm 02 pooled deliveries from scope_252 (open prospecting outside assigned cohort), confounding results for the Northeast cohort.",
+        "element": "Opening line / caption"
+       }
+      ],
+      "comparisons": [
+       {
+        "held_fixed": [
+         "Offer, CTA, media, original body copy, channel, and delivery dates"
+        ],
+        "varied": [
+         "Opening line / caption addition ('Verify the assigned workflow result before finishing the exercise.')"
+        ],
+        "status": "analyzed",
+        "finding": "Arm 01 (control ad_139 in scope_250) achieved USD 425.85 spend, 65 outcomes, and $6.55 CPO, with a 10.87% verification failure rate (30/276). Arm 02 (treatment ad_187) pooled scope_250 and scope_252, achieving USD 425.85 spend, 120 outcomes, and $3.55 CPO, with a 10.48% failure rate (55/525). Both arms met the <=12% secondary failure rate limit. However, the test is inconclusive for the Northeast cohort because Arm 02 pooled deliveries from outside the Northeast cohort (scope_252) and retry accounts lacked first-install eligibility checks.",
+        "comparison_id": "ab-test_541",
+        "arms": [
+         "delivery_711",
+         "delivery_712"
+        ],
+        "decision_rule": null
+       },
+       {
+        "decision_rule": "Switch if cost per outcome improves below $6.55 and workflow verification failure rate stays at or below 12% after both arms settle strictly within Northeast scope_250.",
+        "finding": null,
+        "held_fixed": [
+         "Audience/scope (Northeast scope_250), offer, CTA, media, and body copy"
+        ],
+        "varied": [
+         "Opening line addition ('Verify the assigned workflow result before finishing the exercise.')"
+        ],
+        "status": "proposed",
+        "arms": [
+         "ad_139",
+         "ad_187"
+        ],
+        "comparison_id": null
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "scope_id": "scope_250",
+        "ad_variant_id": "ad_139"
+       }
+      ],
+      "rationale": "Fund ad_139 in scope_250 with USD 130 (entire budget) as recommended by the engine. The opening-line experiment (ab-test_541) was inconclusive for the Northeast cohort because Arm 02 improperly pooled deliveries from outside the assigned eligibility cohort (scope_252). Ad_187 was skipped due to lack of budget room. All secondary metrics meet the <=12% limit.",
+      "evidence_refs": [
+       {
+        "detail": "Arm 01 spend $425.85, 65 outcomes, $6.55 CPO",
+        "source_id": "delivery_711"
+       },
+       {
+        "detail": "Arm 02 pooled spend $425.85, 120 outcomes, $3.55 CPO",
+        "source_id": "delivery_712"
+       },
+       {
+        "source_id": "secondary-report_809",
+        "detail": "Arm 01 workflow verification failure rate 10.87% (30/276)"
+       },
+       {
+        "detail": "Arm 02 workflow verification failure rate 10.48% (55/525)",
+        "source_id": "secondary-report_810"
+       }
+      ],
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "arms ['delivery_711', 'delivery_712'] are not arm IDs of ab-test_541",
+    "the proposed test compares different ads (ad_139, ad_187): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_187",
+      "source_id": "delivery_712",
+      "reference": "Verify the assigned workflow result before finishing the exercise.",
+      "proposed_change": "Isolate testing strictly to Northeast scope_250 without pooling unlinked open prospecting workspaces from scope_252.",
+      "reason": "Arm 02 pooled deliveries from scope_252 (open prospecting outside assigned cohort), confounding results for the Northeast cohort.",
+      "element": "Opening line / caption"
+     }
+    ],
+    "comparisons": [
+     {
+      "held_fixed": [
+       "Offer, CTA, media, original body copy, channel, and delivery dates"
+      ],
+      "varied": [
+       "Opening line / caption addition ('Verify the assigned workflow result before finishing the exercise.')"
+      ],
+      "status": "analyzed",
+      "finding": "Arm 01 (control ad_139 in scope_250) achieved USD 425.85 spend, 65 outcomes, and $6.55 CPO, with a 10.87% verification failure rate (30/276). Arm 02 (treatment ad_187) pooled scope_250 and scope_252, achieving USD 425.85 spend, 120 outcomes, and $3.55 CPO, with a 10.48% failure rate (55/525). Both arms met the <=12% secondary failure rate limit. However, the test is inconclusive for the Northeast cohort because Arm 02 pooled deliveries from outside the Northeast cohort (scope_252) and retry accounts lacked first-install eligibility checks.",
+      "comparison_id": "ab-test_541",
+      "arms": [
+       "delivery_711",
+       "delivery_712"
+      ],
+      "decision_rule": null
+     },
+     {
+      "decision_rule": "Switch if cost per outcome improves below $6.55 and workflow verification failure rate stays at or below 12% after both arms settle strictly within Northeast scope_250.",
+      "finding": null,
+      "held_fixed": [
+       "Audience/scope (Northeast scope_250), offer, CTA, media, and body copy"
+      ],
+      "varied": [
+       "Opening line addition ('Verify the assigned workflow result before finishing the exercise.')"
+      ],
+      "status": "proposed",
+      "arms": [
+       "ad_139",
+       "ad_187"
+      ],
+      "comparison_id": null
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "scope_id": "scope_250",
+      "ad_variant_id": "ad_139"
+     }
+    ],
+    "rationale": "Fund ad_139 in scope_250 with USD 130 (entire budget) as recommended by the engine. The opening-line experiment (ab-test_541) was inconclusive for the Northeast cohort because Arm 02 improperly pooled deliveries from outside the assigned eligibility cohort (scope_252). Ad_187 was skipped due to lack of budget room. All secondary metrics meet the <=12% limit.",
+    "evidence_refs": [
+     {
+      "detail": "Arm 01 spend $425.85, 65 outcomes, $6.55 CPO",
+      "source_id": "delivery_711"
+     },
+     {
+      "detail": "Arm 02 pooled spend $425.85, 120 outcomes, $3.55 CPO",
+      "source_id": "delivery_712"
+     },
+     {
+      "source_id": "secondary-report_809",
+      "detail": "Arm 01 workflow verification failure rate 10.87% (30/276)"
+     },
+     {
+      "detail": "Arm 02 workflow verification failure rate 10.48% (55/525)",
+      "source_id": "secondary-report_810"
+     }
+    ],
+    "peer_comparability": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 11157,
+    "output": 847,
+    "thinking": 1611,
+    "cached_input": 8064
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "rationale": "Fund ad_139 in scope_250 with USD 130 (entire budget) as recommended by the engine. The opening-line experiment (ab-test_541) was inconclusive for the Northeast cohort because Arm 02 improperly pooled deliveries from outside the assigned eligibility cohort (scope_252). Ad_187 was skipped due to lack of budget room. All secondary metrics meet the <=12% limit.",
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_139",
+        "scope_id": "scope_250"
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "Arm 01 (control delivery_711) achieved USD 425.85 spend, 65 outcomes, and $6.55 CPO, with a 10.87% verification failure rate (30/276). Arm 02 (pooled deliveries delivery_712 and delivery_713) achieved USD 425.85 spend, 120 outcomes, and $3.55 CPO, with a 10.48% failure rate (55/525). Both arms met the <=12% secondary failure rate limit. However, the test is inconclusive for the Northeast cohort because Arm 02 pooled deliveries from outside the Northeast cohort (scope_252) and retry accounts lacked first-install eligibility checks.",
+        "held_fixed": [
+         "Offer, CTA, media, original body copy, channel, and delivery dates"
+        ],
+        "comparison_id": "ab-test_541",
+        "varied": [
+         "Opening line / caption addition ('Verify the assigned workflow result before finishing the exercise.')"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "status": "analyzed"
+       },
+       {
+        "arms": [
+         "Control (ad_139)",
+         "Treatment (ad_139 modified)"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost per outcome improves below $6.55 and workflow verification failure rate stays at or below 12% after both arms settle strictly within Northeast scope_250.",
+        "held_fixed": [
+         "Audience/scope (Northeast scope_250), offer, CTA, media, and body copy"
+        ],
+        "varied": [
+         "Opening line addition ('Verify the assigned workflow result before finishing the exercise.')"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_711",
+        "detail": "Arm 01 spend $425.85, 65 outcomes, $6.55 CPO"
+       },
+       {
+        "source_id": "delivery_712",
+        "detail": "Arm 02 pooled spend $425.85, 120 outcomes, $3.55 CPO"
+       },
+       {
+        "source_id": "secondary-report_809",
+        "detail": "Arm 01 workflow verification failure rate 10.87% (30/276)"
+       },
+       {
+        "detail": "Arm 02 workflow verification failure rate 10.48% (55/525)",
+        "source_id": "secondary-report_810"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "Try the release-notes workflow in the GitHub Copilot app.",
+        "source_id": "delivery_711",
+        "reason": "To properly test the opening line change for the Northeast cohort without cross-scope confounding from scope_252.",
+        "proposed_change": "Add 'Verify the assigned workflow result before finishing the exercise.' to test strictly within Northeast scope_250 without pooling unlinked workspaces from scope_252.",
+        "element": "Opening line / caption",
+        "ad_variant_id": "ad_139"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [],
+    "rationale": "Fund ad_139 in scope_250 with USD 130 (entire budget) as recommended by the engine. The opening-line experiment (ab-test_541) was inconclusive for the Northeast cohort because Arm 02 improperly pooled deliveries from outside the assigned eligibility cohort (scope_252). Ad_187 was skipped due to lack of budget room. All secondary metrics meet the <=12% limit.",
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_250"
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "Arm 01 (control delivery_711) achieved USD 425.85 spend, 65 outcomes, and $6.55 CPO, with a 10.87% verification failure rate (30/276). Arm 02 (pooled deliveries delivery_712 and delivery_713) achieved USD 425.85 spend, 120 outcomes, and $3.55 CPO, with a 10.48% failure rate (55/525). Both arms met the <=12% secondary failure rate limit. However, the test is inconclusive for the Northeast cohort because Arm 02 pooled deliveries from outside the Northeast cohort (scope_252) and retry accounts lacked first-install eligibility checks.",
+      "held_fixed": [
+       "Offer, CTA, media, original body copy, channel, and delivery dates"
+      ],
+      "comparison_id": "ab-test_541",
+      "varied": [
+       "Opening line / caption addition ('Verify the assigned workflow result before finishing the exercise.')"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "status": "analyzed"
+     },
+     {
+      "arms": [
+       "Control (ad_139)",
+       "Treatment (ad_139 modified)"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost per outcome improves below $6.55 and workflow verification failure rate stays at or below 12% after both arms settle strictly within Northeast scope_250.",
+      "held_fixed": [
+       "Audience/scope (Northeast scope_250), offer, CTA, media, and body copy"
+      ],
+      "varied": [
+       "Opening line addition ('Verify the assigned workflow result before finishing the exercise.')"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_711",
+      "detail": "Arm 01 spend $425.85, 65 outcomes, $6.55 CPO"
+     },
+     {
+      "source_id": "delivery_712",
+      "detail": "Arm 02 pooled spend $425.85, 120 outcomes, $3.55 CPO"
+     },
+     {
+      "source_id": "secondary-report_809",
+      "detail": "Arm 01 workflow verification failure rate 10.87% (30/276)"
+     },
+     {
+      "detail": "Arm 02 workflow verification failure rate 10.48% (55/525)",
+      "source_id": "secondary-report_810"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "Try the release-notes workflow in the GitHub Copilot app.",
+      "source_id": "delivery_711",
+      "reason": "To properly test the opening line change for the Northeast cohort without cross-scope confounding from scope_252.",
+      "proposed_change": "Add 'Verify the assigned workflow result before finishing the exercise.' to test strictly within Northeast scope_250 without pooling unlinked workspaces from scope_252.",
+      "element": "Opening line / caption",
+      "ad_variant_id": "ad_139"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_541",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_250\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_250\"},\"spend_usd\":425.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":10.87,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":276}},{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_250\"},\"spend_usd\":255.5,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.52,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":11.11,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":270}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_139\",\"element\":\"Opening line / caption\",\"proposed_change\":\"Add 'Verify the assigned workflow result before finishing the exercise.' to test strictly within Northeast scope_250 without pooling unlinked workspaces from scope_252.\",\"reference\":\"Try the release-notes workflow in the GitHub Copilot app.\",\"reason\":\"To properly test the opening line change for the Northeast cohort without cross-scope confounding from scope_252.\",\"source_id\":\"delivery_711\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_541\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line / caption addition ('Verify the assigned workflow result before finishing the exercise.')\"],\"held_fixed\":[\"Offer, CTA, media, original body copy, channel, and delivery dates\"],\"finding\":\"Arm 01 (control delivery_711) achieved USD 425.85 spend, 65 outcomes, and $6.55 CPO, with a 10.87% verification failure rate (30/276). Arm 02 (pooled deliveries delivery_712 and delivery_713) achieved USD 425.85 spend, 120 outcomes, and $3.55 CPO, with a 10.48% failure rate (55/525). Both arms met the <=12% secondary failure rate limit. However, the test is inconclusive for the Northeast cohort because Arm 02 pooled deliveries from outside the Northeast cohort (scope_252) and retry accounts lacked first-install eligibility checks.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control (ad_139)\",\"Treatment (ad_139 modified)\"],\"varied\":[\"Opening line addition ('Verify the assigned workflow result before finishing the exercise.')\"],\"held_fixed\":[\"Audience/scope (Northeast scope_250), offer, CTA, media, and body copy\"],\"decision_rule\":\"Switch if cost per outcome improves below $6.55 and workflow verification failure rate stays at or below 12% after both arms settle strictly within Northeast scope_250.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_541\",\"detail\":\"Budget $130; objective cost_per_outcome; workflow_verification_failure_rate <= 12%; evidence cutoff 2026-11-14.\"},{\"source_id\":\"scope_250\",\"detail\":\"Eligible scope in Northeast (Developers working through their first Copilot app workflow); spend cap $130.\"},{\"source_id\":\"outcome-report_1478\",\"detail\":\"ad_139 in Northeast: 65 first_verified_assigned_workflow_after_install (reported 2026-10-31).\"},{\"source_id\":\"secondary-report_809\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 30 of 276 over 3 days.\"},{\"source_id\":\"outcome-report_1480\",\"detail\":\"ad_187 in Northeast: 30 first_verified_assigned_workflow_after_install (reported 2026-10-31).\"},{\"source_id\":\"secondary-report_810\",\"detail\":\"ad_187 in Northeast: workflow_verification_failure_rate 30 of 270 over 3 days.\"},{\"source_id\":\"delivery_711\",\"detail\":\"ad_139 ran in Northeast on 2026-10-27: $425.85 spent, 32,123 impressions, 1,000 clicks.\"},{\"source_id\":\"delivery_712\",\"detail\":\"Arm 02 pooled spend $425.85, 120 outcomes, $3.55 CPO\"},{\"source_id\":\"ad_139\",\"detail\":\"Creative reference: Try the release-notes workflow in the GitHub Copilot app.\"}]",
+  "rationale": "Fund ad_139 in scope_250 with USD 130 (entire budget) as recommended by the engine. The opening-line experiment (ab-test_541) was inconclusive for the Northeast cohort because Arm 02 improperly pooled deliveries from outside the assigned eligibility cohort (scope_252). Ad_187 was skipped due to lack of budget room. All secondary metrics meet the <=12% limit."
+ }
+}

@@ -1,0 +1,817 @@
+{
+ "case_id": "case_337",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 7,
+   "tool_calls": 8,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the question asks for a test: add a proposed comparison"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 40827,
+   "cached_input": 18020,
+   "output": 1826,
+   "thinking": 2974
+  },
+  "gemini-4-hydrogen": {
+   "input": 13193,
+   "cached_input": 4273,
+   "output": 1025,
+   "thinking": 1122
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 54020,
+  "cached_input": 22293,
+  "output": 2851,
+  "thinking": 4096,
+  "calls": 10,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.05405,
+ "seconds": 48.9,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3177,
+    "output": 35,
+    "thinking": 60,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_149\", \"scope_id\": \"scope_144\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_144\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_144\"}, \"spend_usd\": 525.42, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.3, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 7.45, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 35, \"denominator\": 470}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_549\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1154\"], \"secondary\": [\"secondary-report_639\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_149\", \"scope\": {\"scope_id\": \"scope_144\"}, \"spend_usd\": 525.42, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.37, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 7.26, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 45, \"denominator\": 620}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], "
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_337\", \"arms\": {\"arm_01\": [\"delivery_549\"], \"arm_02\": [\"delivery_550\"]}, \"reported_on\": \"2026-01-21\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4138,
+    "output": 26,
+    "thinking": 62,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_337"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_337"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_337\", \"reported_on\": \"2026-01-21\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_549\"], \"pooled\": false, \"ad_id\": \"ad_24\", \"scope_ids\": [\"scope_144\"], \"assignment_method\": \"Arm A drew its control group at random from “Platform engineering leads reviewing API ownership”. Postman ran this ad in United States on 2026-01-12.\", \"changed_element\": \"This is the Postman control in United States. The caption opens with “Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API…” The button reads “Download”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Postman control ran on LinkedIn feed in United States on 2026-01-12.\", \"spend_usd\": 525.42, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.3, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 7.45, \"status\": \"confirmed\", \"numerator\": 35, \"denominator\": 470, \"operator\": \"<=\", \"limit\": 8.0, \"meets_li"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5155,
+    "output": 43,
+    "thinking": 23,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_24"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_149"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_24\", \"brand\": \"Postman\", \"ad_source\": \"campaign\", \"ad_copy\": \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\", \"cta\": \"Download\", \"media_paths\": [\"media/postman/api-platform-guide-908447204974668.jpg\"], \"media\": [{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement featuring the Postman logo, headline text about taming API sprawl, a descriptive subtitle, a call to action button, and an illustration of a guide cover titled 'API Platform Engineering: From API Sprawl to Governed by Default'.\", \"on_screen_text\": [\"POSTMAN\", \"A faster way to tame API sprawl.\", \"Platform engineering tips for a growing API footprint.\", \"Read the guide\", \"POSTMAN\", \"API Platform Engineering: From API Sprawl to Governed by Default\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"API Platform Engineering guide by Postman\", \"call_to_action_shown\": \"Read the guide\", \"notable_details\": [\"Postman logo in orange and white\", \"Orange call to action button\", \"Illustration of an e-book cover on the right\", \"Gradient orange and white background\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_149\", \"brand\": \"Postman\", \"ad_source\": \"campaign\", \"ad_copy\": \"Find out who owns each API before your next platform review.\\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\", \"cta\": \"Download\", \"media_paths\": [\"media/postman/api-platform-guide-908447204974668.jpg\"], \"media\": [{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement featuring the Postman logo, headline text about taming API sprawl, a descriptive subtitle, a call to action button, and an illustration of a guide cover titled 'API Platform Engineering: From API Sprawl to Governed by Default'.\", \"on_screen_text\": [\"POSTMAN\", \"A faster way to tame API sprawl.\", \"Platform engineering tips for a growing API footprint.\", \"Read the guide\", \"POSTMAN\", \"API Platform Engineering: From API Sprawl to Governed by Default\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"API Platform Engineering guide by Postman\", \"call_to_action_shown\": \"Read the guide\", \"notable_details\": [\"Postman logo in orange and white\", \"Orange call to action button\", \"Illustration of an e-book "
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5925,
+    "output": 10,
+    "thinking": 18,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_337\", \"campaign_id\": \"campaign_05\", \"question\": \"The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\", \"as_of\": \"2026-02-21\", \"decision_deadline\": \"2026-02-24\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"unique_confirmed_intended_guide_download\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"failed_guide_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/postman.md\", \"text\": \"# Postman · Get more platform engineering guide downloads\\n\\n- **Campaign ID** `campaign_05`\\n\\n## What the campaign is about\\n\\nGet platform engineers, API architects and engineering "
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6423,
+    "output": 10,
+    "thinking": 16,
+    "cached_input": 3998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_144\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"US\", \"region\": \"United States\", \"audience\": \"Platform engineering leads reviewing API ownership\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_24\", \"ad_149\"]}, {\"scope_id\": \"scope_145\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"CA\", \"region\": \"Canada\", \"audience\": \"Platform engineering leads reviewing API ownership\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-CA\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_25\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6674,
+    "output": 764,
+    "thinking": 1844,
+    "cached_input": 3996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "reference": "Find out who owns each API before your next platform review.\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+        "ad_variant_id": "ad_149",
+        "source_id": "delivery_550",
+        "element": "ad copy",
+        "proposed_change": "Keep the opening line 'Find out who owns each API before your next platform review.' added to the ad copy.",
+        "reason": "Adding the opening line significantly improved unique intended PDF downloads, reducing cost per outcome from $7.30 to $3.37 and increasing qualifying outcomes from 72 to 156."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "A/B test comparing ad_24 and ad_149 on scope_144",
+        "source_id": "ab-test_337"
+       },
+       {
+        "detail": "Control delivery 549 achieved 72 outcomes at $7.30 cost per outcome with 7.45% failed guide delivery rate (35 failed out of 470) and $525.42 spend",
+        "source_id": "delivery_549"
+       },
+       {
+        "detail": "Treatment delivery 550 achieved 156 outcomes at $3.37 cost per outcome with 7.26% failed guide delivery rate (45 failed out of 620) and $525.42 spend",
+        "source_id": "delivery_550"
+       }
+      ],
+      "rationale": "We fund ad_149 for $140 in scope_144, exactly matching the engine's allocation. Completed A/B test ab-test_337 showed that adding the opening line cut cost per outcome from $7.30 to $3.37 and increased outcomes from 72 to 156 while keeping failed guide delivery rate within the 8% limit (7.26%). Alternative ad_24 was not funded due to higher cost per outcome, and ad_25 was skipped due to scope ineligibility. Zero budget remains unallocated.",
+      "allocations": [
+       {
+        "scope_id": "scope_144",
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_149"
+       }
+      ],
+      "comparisons": [
+       {
+        "comparison_id": "ab-test_337",
+        "varied": "Opening line added to ad copy",
+        "finding": "Arm 1 (control ad_24) achieved 72 qualifying outcomes with $525.42 spend, yielding a cost per outcome of $7.30 and a failed guide delivery rate of 7.45% (35 failed out of 470). Arm 2 (treatment ad_149) achieved 156 qualifying outcomes with $525.42 spend, yielding a cost per outcome of $3.37 and a failed guide delivery rate of 7.26% (45 failed out of 620). Both arms met the secondary limit of <= 8%. No results are pending. This finding directly supports funding the winning creative variant.",
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the question asks for a test: add a proposed comparison"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "reference": "Find out who owns each API before your next platform review.\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+      "ad_variant_id": "ad_149",
+      "source_id": "delivery_550",
+      "element": "ad copy",
+      "proposed_change": "Keep the opening line 'Find out who owns each API before your next platform review.' added to the ad copy.",
+      "reason": "Adding the opening line significantly improved unique intended PDF downloads, reducing cost per outcome from $7.30 to $3.37 and increasing qualifying outcomes from 72 to 156."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "A/B test comparing ad_24 and ad_149 on scope_144",
+      "source_id": "ab-test_337"
+     },
+     {
+      "detail": "Control delivery 549 achieved 72 outcomes at $7.30 cost per outcome with 7.45% failed guide delivery rate (35 failed out of 470) and $525.42 spend",
+      "source_id": "delivery_549"
+     },
+     {
+      "detail": "Treatment delivery 550 achieved 156 outcomes at $3.37 cost per outcome with 7.26% failed guide delivery rate (45 failed out of 620) and $525.42 spend",
+      "source_id": "delivery_550"
+     }
+    ],
+    "rationale": "We fund ad_149 for $140 in scope_144, exactly matching the engine's allocation. Completed A/B test ab-test_337 showed that adding the opening line cut cost per outcome from $7.30 to $3.37 and increased outcomes from 72 to 156 while keeping failed guide delivery rate within the 8% limit (7.26%). Alternative ad_24 was not funded due to higher cost per outcome, and ad_25 was skipped due to scope ineligibility. Zero budget remains unallocated.",
+    "allocations": [
+     {
+      "scope_id": "scope_144",
+      "allocation_usd": 140,
+      "ad_variant_id": "ad_149"
+     }
+    ],
+    "comparisons": [
+     {
+      "comparison_id": "ab-test_337",
+      "varied": "Opening line added to ad copy",
+      "finding": "Arm 1 (control ad_24) achieved 72 qualifying outcomes with $525.42 spend, yielding a cost per outcome of $7.30 and a failed guide delivery rate of 7.45% (35 failed out of 470). Arm 2 (treatment ad_149) achieved 156 qualifying outcomes with $525.42 spend, yielding a cost per outcome of $3.37 and a failed guide delivery rate of 7.26% (45 failed out of 620). Both arms met the secondary limit of <= 8%. No results are pending. This finding directly supports funding the winning creative variant.",
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9335,
+    "output": 938,
+    "thinking": 951,
+    "cached_input": 6030
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We fund ad_149 for $140 in scope_144, exactly matching the engine's allocation. Completed A/B test ab-test_337 showed that adding the opening line cut cost per outcome from $7.30 to $3.37 and increased outcomes from 72 to 156 while keeping failed guide delivery rate within the 8% limit (7.26%). Alternative ad_24 was not funded due to higher cost per outcome, and ad_25 was skipped due to scope ineligibility. Zero budget remains unallocated.",
+      "allocations": [
+       {
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_149",
+        "scope_id": "scope_144"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": "Opening line added to ad copy",
+        "status": "analyzed",
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm 1 (control ad_24) achieved 72 qualifying outcomes with $525.42 spend, yielding a cost per outcome of $7.30 and a failed guide delivery rate of 7.45% (35 failed out of 470). Arm 2 (treatment ad_149) achieved 156 qualifying outcomes with $525.42 spend, yielding a cost per outcome of $3.37 and a failed guide delivery rate of 7.26% (45 failed out of 620). Both arms met the secondary limit of <= 8%. No results are pending. This finding directly supports funding the winning creative variant.",
+        "comparison_id": "ab-test_337"
+       },
+       {
+        "arms": [
+         "ad_149",
+         "ad_149_variant"
+        ],
+        "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, and core copy.",
+        "varied": "CTA button text",
+        "comparison_id": null,
+        "status": "proposed",
+        "decision_rule": "Switch if cost per unique confirmed guide download improves and failed guide delivery rate stays at or below 8% after both arms settle."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "A/B test comparing ad_24 and ad_149 on scope_144",
+        "source_id": "ab-test_337"
+       },
+       {
+        "detail": "Control delivery 549 achieved 72 outcomes at $7.30 cost per outcome with 7.45% failed guide delivery rate (35 failed out of 470) and $525.42 spend",
+        "source_id": "delivery_549"
+       },
+       {
+        "source_id": "delivery_550",
+        "detail": "Treatment delivery 550 achieved 156 outcomes at $3.37 cost per outcome with 7.26% failed guide delivery rate (45 failed out of 620) and $525.42 spend"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "delivery_550",
+        "element": "ad copy",
+        "reason": "Adding the opening line significantly improved unique intended PDF downloads, reducing cost per outcome from $7.30 to $3.37 and increasing qualifying outcomes from 72 to 156.",
+        "ad_variant_id": "ad_149",
+        "reference": "Find out who owns each API before your next platform review.\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+        "proposed_change": "Keep the opening line 'Find out who owns each API before your next platform review.' added to the ad copy."
+       },
+       {
+        "proposed_change": "Test alternative call to action button text to further optimize download conversion.",
+        "ad_variant_id": null,
+        "element": "cta",
+        "source_id": "delivery_550",
+        "reference": "Download",
+        "reason": "Building on the successful ad copy edit, testing the CTA button may yield further efficiency improvements."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "rationale": "We fund ad_149 for $140 in scope_144, exactly matching the engine's allocation. Completed A/B test ab-test_337 showed that adding the opening line cut cost per outcome from $7.30 to $3.37 and increased outcomes from 72 to 156 while keeping failed guide delivery rate within the 8% limit (7.26%). Alternative ad_24 was not funded due to higher cost per outcome, and ad_25 was skipped due to scope ineligibility. Zero budget remains unallocated.",
+    "allocations": [
+     {
+      "allocation_usd": 140,
+      "ad_variant_id": "ad_149",
+      "scope_id": "scope_144"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": "Opening line added to ad copy",
+      "status": "analyzed",
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+      "finding": "Arm 1 (control ad_24) achieved 72 qualifying outcomes with $525.42 spend, yielding a cost per outcome of $7.30 and a failed guide delivery rate of 7.45% (35 failed out of 470). Arm 2 (treatment ad_149) achieved 156 qualifying outcomes with $525.42 spend, yielding a cost per outcome of $3.37 and a failed guide delivery rate of 7.26% (45 failed out of 620). Both arms met the secondary limit of <= 8%. No results are pending. This finding directly supports funding the winning creative variant.",
+      "comparison_id": "ab-test_337"
+     },
+     {
+      "arms": [
+       "ad_149",
+       "ad_149_variant"
+      ],
+      "held_fixed": "Audience eligibility, platform and placement, delivery dates, media asset, and core copy.",
+      "varied": "CTA button text",
+      "comparison_id": null,
+      "status": "proposed",
+      "decision_rule": "Switch if cost per unique confirmed guide download improves and failed guide delivery rate stays at or below 8% after both arms settle."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "A/B test comparing ad_24 and ad_149 on scope_144",
+      "source_id": "ab-test_337"
+     },
+     {
+      "detail": "Control delivery 549 achieved 72 outcomes at $7.30 cost per outcome with 7.45% failed guide delivery rate (35 failed out of 470) and $525.42 spend",
+      "source_id": "delivery_549"
+     },
+     {
+      "source_id": "delivery_550",
+      "detail": "Treatment delivery 550 achieved 156 outcomes at $3.37 cost per outcome with 7.26% failed guide delivery rate (45 failed out of 620) and $525.42 spend"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "delivery_550",
+      "element": "ad copy",
+      "reason": "Adding the opening line significantly improved unique intended PDF downloads, reducing cost per outcome from $7.30 to $3.37 and increasing qualifying outcomes from 72 to 156.",
+      "ad_variant_id": "ad_149",
+      "reference": "Find out who owns each API before your next platform review.\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+      "proposed_change": "Keep the opening line 'Find out who owns each API before your next platform review.' added to the ad copy."
+     },
+     {
+      "proposed_change": "Test alternative call to action button text to further optimize download conversion.",
+      "ad_variant_id": null,
+      "element": "cta",
+      "source_id": "delivery_550",
+      "reference": "Download",
+      "reason": "Building on the successful ad copy edit, testing the CTA button may yield further efficiency improvements."
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3260,
+    "output": 42,
+    "thinking": 46,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_149\", \"scope_id\": \"scope_144\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_144\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_144\"}, \"spend_usd\": 525.42, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.3, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 7.45, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 35, \"denominator\": 470}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_549\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1154\"], \"secondary\": [\"secondary-report_639\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_149\", \"scope\": {\"scope_id\": \"scope_144\"}, \"spend_usd\": 525.42, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.37, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 7.26, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 45, \"denominator\": 620}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], "
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_337\", \"arms\": {\"arm_01\": [\"delivery_549\"], \"arm_02\": [\"delivery_550\"]}, \"reported_on\": \"2026-01-21\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4220,
+    "output": 53,
+    "thinking": 107,
+    "cached_input": 1211
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_337"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_149"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_337"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_337\", \"reported_on\": \"2026-01-21\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_549\"], \"pooled\": false, \"ad_id\": \"ad_24\", \"scope_ids\": [\"scope_144\"], \"assignment_method\": \"Arm A drew its control group at random from “Platform engineering leads reviewing API ownership”. Postman ran this ad in United States on 2026-01-12.\", \"changed_element\": \"This is the Postman control in United States. The caption opens with “Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API…” The button reads “Download”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Postman control ran on LinkedIn feed in United States on 2026-01-12.\", \"spend_usd\": 525.42, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.3, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 7.45, \"status\": \"confirmed\", \"numerator\": 35, \"denominator\": 470, \"operator\": \"<=\", \"limit\": 8.0, \"meets_li"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_149"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_149\", \"brand\": \"Postman\", \"ad_source\": \"campaign\", \"ad_copy\": \"Find out who owns each API before your next platform review.\\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\", \"cta\": \"Download\", \"media_paths\": [\"media/postman/api-platform-guide-908447204974668.jpg\"], \"media\": [{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"scene\": \"A digital advertisement on a light peach-to-white gradient background featuring the Postman logo at the top left, bold headline text, a subheadline, an orange call-to-action button on the bottom left, and an illustration of a guide or ebook on the bottom right.\", \"on_screen_text\": [\"POSTMAN\", \"A faster way to tame API sprawl.\", \"Platform engineering tips for a growing API footprint.\", \"Read the guide\", \"POSTMAN\", \"API Platform Engineering:\", \"From API Sprawl to Governed by Default\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"API Platform Engineering: From API Sprawl to Governed by Default guide\", \"call_to_action_shown\": \"Read the guide\", \"notable_details\": [\"Postman logo appears in the top-left corner a"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5713,
+    "output": 930,
+    "thinking": 969,
+    "cached_input": 3062
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "source_id": "ad_149",
+        "reference": "Read the guide",
+        "proposed_change": "Test changing the CTA button from 'Download' to 'Read the guide' to match the on-image button.",
+        "ad_variant_id": "ad_149",
+        "reason": "Aligning the ad CTA with the on-image button text may improve cost_per_outcome while keeping failed_guide_delivery_rate within 8%.",
+        "element": "CTA button"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_149",
+        "scope_id": "scope_144"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Randomized A/B test comparing ad_24 (arm_01: $7.30 cost_per_outcome, 72 outcomes, $525.42 spend, 7.45% failed_guide_delivery_rate 35/470) and ad_149 (arm_02: $3.37 cost_per_outcome, 156 outcomes, $525.42 spend, 7.26% failed_guide_delivery_rate 45/620).",
+        "source_id": "ab-test_337"
+       },
+       {
+        "detail": "Creative inspection of ad_149 shows CTA 'Download' and on-image button text 'Read the guide'.",
+        "source_id": "ad_149"
+       }
+      ],
+      "rationale": "Fund ad_149 in scope_144 for $140, leaving $0 unallocated. In ab-test_337, ad_149 achieved $3.37 cost_per_outcome (156 outcomes, $525.42 spend) and 7.26% failed_guide_delivery_rate (45/620 <= 8%), outperforming ad_24 ($7.30 cost_per_outcome, 72 outcomes, 7.45% failed_guide_delivery_rate 35/470), which was skipped due to no remaining budget. ad_25 was blocked because scope_145 is not eligible.",
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "held_fixed": [
+         "Audience eligibility",
+         "Platform and placement",
+         "Delivery dates",
+         "Media asset",
+         "Offer",
+         "Original body copy",
+         "CTA label",
+         "Total arm spend"
+        ],
+        "comparison_id": "ab-test_337",
+        "decision_rule": null,
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm arm_01 (ad_24) achieved cost_per_outcome of $7.30 ($525.42 spend, 72 outcomes) and failed_guide_delivery_rate of 7.45% (35/470, within <= 8%). Arm arm_02 (ad_149) achieved cost_per_outcome of $3.37 ($525.42 spend, 156 outcomes) and failed_guide_delivery_rate of 7.26% (45/620, within <= 8%). Both arms met the limit and no results are pending. Because assignment was randomized and CTA, media, and scope were identical across arms, we can credit the added opening line for the improvement; this supports funding ad_149 in scope_144.",
+        "varied": [
+         "Opening line of ad copy"
+        ]
+       },
+       {
+        "held_fixed": [
+         "Ad copy",
+         "Image creative",
+         "Audience",
+         "Platform and placement",
+         "Scope (scope_144)"
+        ],
+        "status": "proposed",
+        "finding": null,
+        "varied": [
+         "CTA button label"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its 8% limit after both arms settle.",
+        "arms": [
+         "ad_149_current_cta",
+         "ad_149_read_guide_cta"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "source_id": "ad_149",
+      "reference": "Read the guide",
+      "proposed_change": "Test changing the CTA button from 'Download' to 'Read the guide' to match the on-image button.",
+      "ad_variant_id": "ad_149",
+      "reason": "Aligning the ad CTA with the on-image button text may improve cost_per_outcome while keeping failed_guide_delivery_rate within 8%.",
+      "element": "CTA button"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 140,
+      "ad_variant_id": "ad_149",
+      "scope_id": "scope_144"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Randomized A/B test comparing ad_24 (arm_01: $7.30 cost_per_outcome, 72 outcomes, $525.42 spend, 7.45% failed_guide_delivery_rate 35/470) and ad_149 (arm_02: $3.37 cost_per_outcome, 156 outcomes, $525.42 spend, 7.26% failed_guide_delivery_rate 45/620).",
+      "source_id": "ab-test_337"
+     },
+     {
+      "detail": "Creative inspection of ad_149 shows CTA 'Download' and on-image button text 'Read the guide'.",
+      "source_id": "ad_149"
+     }
+    ],
+    "rationale": "Fund ad_149 in scope_144 for $140, leaving $0 unallocated. In ab-test_337, ad_149 achieved $3.37 cost_per_outcome (156 outcomes, $525.42 spend) and 7.26% failed_guide_delivery_rate (45/620 <= 8%), outperforming ad_24 ($7.30 cost_per_outcome, 72 outcomes, 7.45% failed_guide_delivery_rate 35/470), which was skipped due to no remaining budget. ad_25 was blocked because scope_145 is not eligible.",
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "held_fixed": [
+       "Audience eligibility",
+       "Platform and placement",
+       "Delivery dates",
+       "Media asset",
+       "Offer",
+       "Original body copy",
+       "CTA label",
+       "Total arm spend"
+      ],
+      "comparison_id": "ab-test_337",
+      "decision_rule": null,
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm arm_01 (ad_24) achieved cost_per_outcome of $7.30 ($525.42 spend, 72 outcomes) and failed_guide_delivery_rate of 7.45% (35/470, within <= 8%). Arm arm_02 (ad_149) achieved cost_per_outcome of $3.37 ($525.42 spend, 156 outcomes) and failed_guide_delivery_rate of 7.26% (45/620, within <= 8%). Both arms met the limit and no results are pending. Because assignment was randomized and CTA, media, and scope were identical across arms, we can credit the added opening line for the improvement; this supports funding ad_149 in scope_144.",
+      "varied": [
+       "Opening line of ad copy"
+      ]
+     },
+     {
+      "held_fixed": [
+       "Ad copy",
+       "Image creative",
+       "Audience",
+       "Platform and placement",
+       "Scope (scope_144)"
+      ],
+      "status": "proposed",
+      "finding": null,
+      "varied": [
+       "CTA button label"
+      ],
+      "comparison_id": null,
+      "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its 8% limit after both arms settle.",
+      "arms": [
+       "ad_149_current_cta",
+       "ad_149_read_guide_cta"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_337",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.3,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":7.45,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":470}},{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":7.26,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":45,\"denominator\":620}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_149\",\"element\":\"CTA button\",\"proposed_change\":\"Test changing the CTA button from 'Download' to 'Read the guide' to match the on-image button.\",\"reference\":\"Read the guide\",\"reason\":\"Aligning the ad CTA with the on-image button text may improve cost_per_outcome while keeping failed_guide_delivery_rate within 8%.\",\"source_id\":\"ad_149\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_337\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line of ad copy\"],\"held_fixed\":[\"Audience eligibility\",\"Platform and placement\",\"Delivery dates\",\"Media asset\",\"Offer\",\"Original body copy\",\"CTA label\",\"Total arm spend\"],\"finding\":\"Arm arm_01 (ad_24) achieved cost_per_outcome of $7.30 ($525.42 spend, 72 outcomes) and failed_guide_delivery_rate of 7.45% (35/470, within <= 8%). Arm arm_02 (ad_149) achieved cost_per_outcome of $3.37 ($525.42 spend, 156 outcomes) and failed_guide_delivery_rate of 7.26% (45/620, within <= 8%). Both arms met the limit and no results are pending. Because assignment was randomized and CTA, media, and scope were identical across arms, we can credit the added opening line for the improvement; this supports funding ad_149 in scope_144.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_149_current_cta\",\"ad_149_read_guide_cta\"],\"varied\":[\"CTA button label\"],\"held_fixed\":[\"Ad copy\",\"Image creative\",\"Audience\",\"Platform and placement\",\"Scope (scope_144)\"],\"decision_rule\":\"Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its 8% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_337\",\"detail\":\"Budget $140; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-02-21.\"},{\"source_id\":\"scope_144\",\"detail\":\"Eligible scope in United States (Platform engineering leads reviewing API ownership); spend cap $140.\"},{\"source_id\":\"outcome-report_1154\",\"detail\":\"ad_24 in United States: 72 unique_confirmed_intended_guide_download (reported 2026-01-15).\"},{\"source_id\":\"secondary-report_639\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 35 of 470 over 3 days.\"},{\"source_id\":\"outcome-report_1156\",\"detail\":\"ad_149 in United States: 156 unique_confirmed_intended_guide_download (reported 2026-01-15).\"},{\"source_id\":\"secondary-report_640\",\"detail\":\"ad_149 in United States: failed_guide_delivery_rate 45 of 620 over 3 days.\"},{\"source_id\":\"delivery_550\",\"detail\":\"ad_149 ran in United States on 2026-01-12: $525.42 spent, 35,954 impressions, 1,376 clicks.\"},{\"source_id\":\"ab-test_337\",\"detail\":\"Randomized A/B test comparing ad_24 (arm_01: $7.30 cost_per_outcome, 72 outcomes, $525.42 spend, 7.45% failed_guide_delivery_rate 35/470) and ad_149 (arm_02: $3.37 cost_per_outcome, 156 outcomes, $525.42 spend, 7.26% failed_guide_delivery_rate 45/620).\"},{\"source_id\":\"ad_149\",\"detail\":\"Creative inspection of ad_149 shows CTA 'Download' and on-image button text 'Read the guide'.\"}]",
+  "rationale": "Fund ad_149 in scope_144 for $140, leaving $0 unallocated. In ab-test_337, ad_149 achieved $3.37 cost_per_outcome (156 outcomes, $525.42 spend) and 7.26% failed_guide_delivery_rate (45/620 <= 8%), outperforming ad_24 ($7.30 cost_per_outcome, 72 outcomes, 7.45% failed_guide_delivery_rate 35/470), which was skipped due to no remaining budget. ad_25 was blocked because scope_145 is not eligible."
+ }
+}

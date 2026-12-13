@@ -1,0 +1,273 @@
+{
+ "case_id": "case_36",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 16694,
+   "cached_input": 1990,
+   "output": 460,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 16694,
+  "cached_input": 1990,
+  "output": 460,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00616,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [
+   {
+    "ad_id": "ad_09",
+    "value_usd": 22.0,
+    "effective_on": "2026-12-15"
+   },
+   {
+    "ad_id": "ad_11",
+    "value_usd": 25.0,
+    "effective_on": "2026-12-15"
+   }
+  ],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3322,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_1379\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_1379\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {\"unit_value_by_ad\": \"{'ad_09': 22.0, 'ad_11': 25.0}\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1379\"}, \"spend_usd\": 1340.64, \"qualifying_outcomes\": 280, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 4819.36, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 3.61, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 42, \"denominator\": 1162}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2372\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4980\"], \"secondary\": [\"secondary-report_2383\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_1379\"}, \"spend_usd\": 1340.64, \"qualifying_outcomes\": 224, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 4259.36, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 3.85, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 28, \"denominator\": 728}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3960,
+    "output": 46,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2372"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2373"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2372"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2372\", \"ad_id\": \"ad_09\", \"scope_id\": \"scope_1379\", \"delivery_date\": \"2026-12-01\", \"impressions\": 103491, \"clicks\": 3537, \"interactions\": 4683, \"video_starts\": null, \"spend_usd\": 1340.64}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4979\", \"event\": \"featured_units_ordered\", \"stage\": \"funnel\", \"count\": 1162, \"reported_on\": \"2026-12-03\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4980\", \"event\": \"net_fulfilled_featured_apple_unit\", \"stage\": \"outcome\", \"count\": 280, \"reported_on\": \"2026-12-06\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2383\", \"metric\": \"late_gift_fulfillment_rate\", \"numerator\": 42, \"denominator\": 1162, \"window_days\": 3, \"reported_on\": \"2026-12-04\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2373"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2373\", \"ad_id\": \"ad_11\", \"scope_id\": \"scope_1379\", \"delivery_date\": \"2026-12-01\", \"impressions\": 82667, \"clicks\": 1967, \"interactions\": 2739, \"video_starts\": null, \"spend_usd\": 1340.64}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4981\", \"event\": \"featured_units_ordered\", \"stage\": \"funnel\", \"count\": 728, \"reported_on\": \"2026-12-02\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4982\", \"event\": \"net_fulfilled_featured_apple_unit\", \"stage\": \"outcome\", \"count\": 224, \"reported_on\": \"2026-12-06\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2384\", \"metric\": \"late_gift_fulfillment_rate\", \"numerator\": 28, \"denominator\": 728, \"window_days\": 3, \"reported_on\": \"2026-12-05\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4675,
+    "output": 26,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate",
+      "b": 224,
+      "a": 280
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate",
+    "b": 224,
+    "a": 280
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 125.0, \"exact\": \"125\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4737,
+    "output": 365,
+    "thinking": 0,
+    "cached_input": 1990
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "The engine funds $125 to ad_09 in scope_1379, while ad_11 is skipped due to no room in budget. Ad_09 delivered 280 qualifying units with a late gift fulfillment rate of 3.61% (meeting the <= 6% limit), compared to ad_11's 224 qualifying units and 3.85% late rate. There is $0 unallocated budget.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_1379",
+        "ad_variant_id": "ad_09",
+        "allocation_usd": 125
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_09 net value 4819.36 USD with 280 qualifying outcomes and 1340.64 USD spend",
+        "source_id": "outcome-report_4980"
+       },
+       {
+        "source_id": "outcome-report_4982",
+        "detail": "ad_11 net value 4259.36 USD with 224 qualifying outcomes and 1340.64 USD spend"
+       },
+       {
+        "source_id": "secondary-report_2383",
+        "detail": "ad_09 late gift fulfillment rate 3.61 percent (42/1162) meeting limit <= 6%"
+       },
+       {
+        "detail": "ad_11 late gift fulfillment rate 3.85 percent (28/728) meeting limit <= 6%",
+        "source_id": "secondary-report_2384"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "The engine funds $125 to ad_09 in scope_1379, while ad_11 is skipped due to no room in budget. Ad_09 delivered 280 qualifying units with a late gift fulfillment rate of 3.61% (meeting the <= 6% limit), compared to ad_11's 224 qualifying units and 3.85% late rate. There is $0 unallocated budget.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_1379",
+      "ad_variant_id": "ad_09",
+      "allocation_usd": 125
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_09 net value 4819.36 USD with 280 qualifying outcomes and 1340.64 USD spend",
+      "source_id": "outcome-report_4980"
+     },
+     {
+      "source_id": "outcome-report_4982",
+      "detail": "ad_11 net value 4259.36 USD with 224 qualifying outcomes and 1340.64 USD spend"
+     },
+     {
+      "source_id": "secondary-report_2383",
+      "detail": "ad_09 late gift fulfillment rate 3.61 percent (42/1162) meeting limit <= 6%"
+     },
+     {
+      "detail": "ad_11 late gift fulfillment rate 3.85 percent (28/728) meeting limit <= 6%",
+      "source_id": "secondary-report_2384"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_36",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4819.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.61,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":42,\"denominator\":1162}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4259.36,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.85,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":28,\"denominator\":728}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_36\",\"detail\":\"Budget $125; objective net_value; late_gift_fulfillment_rate <= 6%; evidence cutoff 2026-12-16.\"},{\"source_id\":\"scope_1379\",\"detail\":\"Eligible scope in Twin Cities (Holiday shoppers browsing Apple gifts at Target); spend cap $125.\"},{\"source_id\":\"outcome-report_4980\",\"detail\":\"ad_09 in Twin Cities: 280 net_fulfilled_featured_apple_unit (reported 2026-12-06).\"},{\"source_id\":\"secondary-report_2383\",\"detail\":\"ad_09 in Twin Cities: late_gift_fulfillment_rate 42 of 1162 over 3 days.\"},{\"source_id\":\"outcome-report_4982\",\"detail\":\"ad_11 in Twin Cities: 224 net_fulfilled_featured_apple_unit (reported 2026-12-06).\"},{\"source_id\":\"secondary-report_2384\",\"detail\":\"ad_11 in Twin Cities: late_gift_fulfillment_rate 28 of 728 over 3 days.\"},{\"source_id\":\"delivery_2372\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-01: $1,340.64 spent, 103,491 impressions, 3,537 clicks.\"}]",
+  "rationale": "The engine funds $125 to ad_09 in scope_1379, while ad_11 is skipped due to no room in budget. Ad_09 delivered 280 qualifying units with a late gift fulfillment rate of 3.61% (meeting the <= 6% limit), compared to ad_11's 224 qualifying units and 3.85% late rate. There is $0 unallocated budget."
+ }
+}

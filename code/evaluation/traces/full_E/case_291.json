@@ -1,0 +1,181 @@
+{
+ "case_id": "case_291",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 8396,
+   "cached_input": 0,
+   "output": 295,
+   "thinking": 252
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 8396,
+  "cached_input": 0,
+  "output": 295,
+  "thinking": 252,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00389,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": false,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Use at most one",
+   "rounding down"
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3287,
+    "output": 33,
+    "thinking": 50,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_291\", \"campaign_id\": \"campaign_27\", \"question\": \"A Hershey’s Northeast retail partner has approved one Creme Bar placement. Use the signed basket contribution, offer credit and media cost to choose which version to reserve, while protecting the featured bar substitution rate. Count one paid and fulfilled order if it retains a featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-05-07\", \"decision_deadline\": \"2026-05-11\", \"budget_usd\": 160, \"objective\": \"net_value\", \"success_event\": \"retained_order_with_featured_creme_bar\", \"outcome_value_usd\": null, \"incentive_cost_usd\": 0.65, \"secondary\": {\"metric\": \"featured_bar_substitution_rate\", "
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_475\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_475\", \"reason\": \"max_bookings_1_reached\"}], \"blocked\": [], \"rules_applied\": {\"max_allocations\": \"1\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_475\"}, \"spend_usd\": 1059.52, \"qualifying_outcomes\": 308, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 341.88, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 7.69, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 75, \"denominator\": 975}, \"projection\": {\"block_usd\": 160, \"projected_outcomes\": 46, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"160 / 1059.52 x 308 = 46.512, rounded down to 46\", \"projected_net_value_usd\": 49.3}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1037\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_761\", \"max_spend_usd\": 160.0, \"effective_on\": \"2026-05-06\", \"reason\": \"Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2143\"], \"secondary\": [\"secondary-report_1106\"], \"secondar"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5109,
+    "output": 262,
+    "thinking": 202,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_475",
+        "ad_variant_id": "ad_128",
+        "allocation_usd": 160
+       }
+      ],
+      "rationale": "Ad 128 is funded with USD 160 on scope_475 as it offers positive net value (USD 88.4 projected) and satisfies the secondary substitution rate limit of 7.46% <= 10% (secondary-report_1107, outcome-report_2145). Ad 127 was skipped due to the max bookings limit of 1 (ad-limit_761, ad-limit_763).",
+      "creative_recommendations": [],
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2145",
+        "detail": "ad_128 on scope_475 yields projected net value USD 88.4 with 36 projected outcomes"
+       },
+       {
+        "source_id": "secondary-report_1107",
+        "detail": "ad_128 substitution rate is 7.46%, meeting the 10% limit"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_475",
+      "ad_variant_id": "ad_128",
+      "allocation_usd": 160
+     }
+    ],
+    "rationale": "Ad 128 is funded with USD 160 on scope_475 as it offers positive net value (USD 88.4 projected) and satisfies the secondary substitution rate limit of 7.46% <= 10% (secondary-report_1107, outcome-report_2145). Ad 127 was skipped due to the max bookings limit of 1 (ad-limit_761, ad-limit_763).",
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2145",
+      "detail": "ad_128 on scope_475 yields projected net value USD 88.4 with 36 projected outcomes"
+     },
+     {
+      "source_id": "secondary-report_1107",
+      "detail": "ad_128 substitution rate is 7.46%, meeting the 10% limit"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_291",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":341.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":75,\"denominator\":975},\"projection\":{\"block_usd\":160,\"projected_outcomes\":46,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"160 / 1059.52 x 308 = 46.512, rounded down to 46\",\"projected_net_value_usd\":49.3}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":610.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.46,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":55,\"denominator\":737},\"projection\":{\"block_usd\":160,\"projected_outcomes\":36,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"160 / 1059.52 x 242 = 36.545, rounded down to 36\",\"projected_net_value_usd\":88.4}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_291\",\"detail\":\"Budget $160; objective net_value; featured_bar_substitution_rate <= 10%; evidence cutoff 2026-05-07.\"},{\"source_id\":\"scope_475\",\"detail\":\"Eligible scope in Northeast (Shoppers browsing both featured Creme Bar flavors); spend cap $160.\"},{\"source_id\":\"outcome-report_2143\",\"detail\":\"ad_127 in Northeast: 308 retained_order_with_featured_creme_bar (reported 2026-05-01).\"},{\"source_id\":\"secondary-report_1106\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 75 of 975 over 3 days.\"},{\"source_id\":\"ad-limit_761\",\"detail\":\"ad_127 in Northeast limited to $160 from 2026-05-06: Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_2145\",\"detail\":\"ad_128 in Northeast: 242 retained_order_with_featured_creme_bar (reported 2026-05-01).\"},{\"source_id\":\"secondary-report_1107\",\"detail\":\"ad_128 in Northeast: featured_bar_substitution_rate 55 of 737 over 3 days.\"},{\"source_id\":\"ad-limit_763\",\"detail\":\"ad_128 in Northeast limited to $160 from 2026-05-06: Signed account finance terms for this full $160 booking. Contribution is $7.55 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1038\",\"detail\":\"ad_128 ran in Northeast on 2026-04-23: $1,059.52 spent, 76,454 impressions, 3,257 clicks.\"}]",
+  "rationale": "Ad 128 is funded with USD 160 on scope_475 as it offers positive net value (USD 88.4 projected) and satisfies the secondary substitution rate limit of 7.46% <= 10% (secondary-report_1107, outcome-report_2145). Ad 127 was skipped due to the max bookings limit of 1 (ad-limit_761, ad-limit_763)."
+ }
+}

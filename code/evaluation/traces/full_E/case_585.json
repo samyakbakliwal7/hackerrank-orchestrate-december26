@@ -1,0 +1,183 @@
+{
+ "case_id": "case_585",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7396,
+   "cached_input": 0,
+   "output": 366,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7396,
+  "cached_input": 0,
+  "output": 366,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00313,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3193,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_1035\", \"allocation_usd\": 75, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_118\", \"scope_id\": \"scope_1036\", \"allocation_usd\": 35, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 40, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_117\", \"scope_id\": \"scope_1035\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1035\"}, \"spend_usd\": 838.11, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.37, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"unit\": \"percent\", \"value\": 7.59, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 55, \"denominator\": 725}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1886\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_459\", \"max_spend_usd\": 75.0, \"effective_on\": \"2026-07-14\", \"reason\": \"Placement approval for this variant and segment.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3966\"], \"secondary\": [\"secondary-report_1955\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_1035\"}, \"spend_usd\": 838.11, \"qualifying_outcomes\": 234, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"unit\": \"percent\", \"value\": 6.67, \"stat"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4203,
+    "output": 343,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We fund ad_118 in scope_1035 (75 USD) and scope_1036 (35 USD) as proposed by the engine, because it delivers the required retained Soundgear Clips orders efficiently while meeting the return rate limit. Variant ad_117 is skipped due to higher cost and scope cap limits, leaving 40 USD unallocated from the total budget of 150 USD.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_1035",
+        "ad_variant_id": "ad_118",
+        "allocation_usd": 75
+       },
+       {
+        "scope_id": "scope_1036",
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_118"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_118 achieves a lower cost per outcome of 3.58 USD in scope_1035 compared to ad_117's 5.37 USD",
+        "source_id": "delivery_1885"
+       },
+       {
+        "source_id": "secondary-report_1954",
+        "detail": "ad_118 meets secondary return rate limit of 6.67% <= 10% in scope_1035"
+       },
+       {
+        "source_id": "delivery_1887",
+        "detail": "ad_118 achieves 7.61 USD cost per outcome and 7.28% return rate in scope_1036"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We fund ad_118 in scope_1035 (75 USD) and scope_1036 (35 USD) as proposed by the engine, because it delivers the required retained Soundgear Clips orders efficiently while meeting the return rate limit. Variant ad_117 is skipped due to higher cost and scope cap limits, leaving 40 USD unallocated from the total budget of 150 USD.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_1035",
+      "ad_variant_id": "ad_118",
+      "allocation_usd": 75
+     },
+     {
+      "scope_id": "scope_1036",
+      "allocation_usd": 35,
+      "ad_variant_id": "ad_118"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_118 achieves a lower cost per outcome of 3.58 USD in scope_1035 compared to ad_117's 5.37 USD",
+      "source_id": "delivery_1885"
+     },
+     {
+      "source_id": "secondary-report_1954",
+      "detail": "ad_118 meets secondary return rate limit of 6.67% <= 10% in scope_1035"
+     },
+     {
+      "source_id": "delivery_1887",
+      "detail": "ad_118 achieves 7.61 USD cost per outcome and 7.28% return rate in scope_1036"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_585",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": "40",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.37,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":7.59,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":55,\"denominator\":725}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":22,\"denominator\":330}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"spend_usd\":890.5,\"qualifying_outcomes\":117,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.61,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":7.28,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":55,\"denominator\":755}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_585\",\"detail\":\"Budget $150; objective cost_per_outcome; eligible_soundgear_clips_return_rate <= 10%; evidence cutoff 2026-07-15.\"},{\"source_id\":\"scope_1035\",\"detail\":\"Eligible scope in California (JBL shoppers who opened the clips fit guide); spend cap $75.\"},{\"source_id\":\"scope_1036\",\"detail\":\"Eligible scope in Florida (JBL shoppers who opened the clips fit guide); spend cap $35.\"},{\"source_id\":\"outcome-report_3966\",\"detail\":\"ad_117 in California: 156 retained_eligible_soundgear_clips_order (reported 2026-07-05).\"},{\"source_id\":\"secondary-report_1955\",\"detail\":\"ad_117 in California: eligible_soundgear_clips_return_rate 55 of 725 over 7 days.\"},{\"source_id\":\"ad-limit_459\",\"detail\":\"ad_117 in California limited to $75 from 2026-07-14: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3964\",\"detail\":\"ad_118 in California: 234 retained_eligible_soundgear_clips_order (reported 2026-07-05).\"},{\"source_id\":\"secondary-report_1954\",\"detail\":\"ad_118 in California: eligible_soundgear_clips_return_rate 22 of 330 over 7 days.\"},{\"source_id\":\"ad-limit_458\",\"detail\":\"ad_118 in California limited to $75 from 2026-07-14: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3968\",\"detail\":\"ad_118 in Florida: 117 retained_eligible_soundgear_clips_order (reported 2026-07-05).\"},{\"source_id\":\"secondary-report_1956\",\"detail\":\"ad_118 in Florida: eligible_soundgear_clips_return_rate 55 of 755 over 7 days.\"},{\"source_id\":\"delivery_1885\",\"detail\":\"ad_118 ran in California on 2026-06-28: $838.11 spent, 63,589 impressions, 1,333 clicks.\"},{\"source_id\":\"delivery_1887\",\"detail\":\"ad_118 ran in Florida on 2026-06-28: $890.5 spent, 84,858 impressions, 3,031 clicks.\"}]",
+  "rationale": "We fund ad_118 in scope_1035 (75 USD) and scope_1036 (35 USD) as proposed by the engine, because it delivers the required retained Soundgear Clips orders efficiently while meeting the return rate limit. Variant ad_117 is skipped due to higher cost and scope cap limits, leaving 40 USD unallocated from the total budget of 150 USD."
+ }
+}

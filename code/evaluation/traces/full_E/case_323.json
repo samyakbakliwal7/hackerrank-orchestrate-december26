@@ -1,0 +1,358 @@
+{
+ "case_id": "case_323",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 31096,
+   "cached_input": 12110,
+   "output": 509,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 7,
+ "tool_calls": 10,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 31096,
+  "cached_input": 12110,
+  "output": 509,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 7
+ },
+ "cost_usd": 0.0106,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3235,
+    "output": 38,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_ny_anchoring_kit"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_490\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_490\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_ny_anchoring_kit"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: scope_ny_anchoring_kit is not a scope of this case\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3424,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 989
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_490\", \"eligible\": true, \"max_spend_usd\": 120.0, \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_01\", \"ad_05\"]}, {\"scope_id\": \"scope_491\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"CA\", \"region\": \"Toronto\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_01\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3649,
+    "output": 39,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_ad_05_scope_490"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_323\", \"campaign_id\": \"campaign_01\", \"question\": \"IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.\", \"as_of\": \"2026-01-29\", \"decision_deadline\": \"2026-02-01\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"confirmed_eligible_kit_request\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"kit_eligibility_rejection_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_ad_05_scope_490"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: delivery_ad_05_scope_490 is not a delivery of this case or its peer benchmarks\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4195,
+    "output": 24,
+    "thinking": 0,
+    "cached_input": 2129
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_490"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_490"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_490\"}, \"spend_usd\": 111.83, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.6, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 9.3, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 129}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1061\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2200\"], \"secondary\": [\"secondary-report_1130\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_490\"}, \"spend_usd\": 111.83, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 9.62, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 10, \"denominator\": 104}, \"eligible_scope\": true, \"fundable\": true, \"blocke"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4677,
+    "output": 46,
+    "thinking": 0,
+    "cached_input": 2351
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1062"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1061"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1062"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1062\", \"ad_id\": \"ad_05\", \"scope_id\": \"scope_490\", \"delivery_date\": \"2026-01-18\", \"impressions\": 7798, \"clicks\": 333, \"interactions\": 360, \"video_starts\": null, \"spend_usd\": 111.83}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2198\", \"event\": \"kit_request_started\", \"stage\": \"funnel\", \"count\": 104, \"reported_on\": \"2026-01-19\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2199\", \"event\": \"confirmed_eligible_kit_request\", \"stage\": \"outcome\", \"count\": 17, \"reported_on\": \"2026-01-26\", \"settles_on\": null, \"measurement_definition\": \"Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1131\", \"metric\": \"kit_eligibility_rejection_rate\", \"numerator\": 10, \"denominator\": 104, \"window_days\": 3, \"reported_on\": \"2026-01-21\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1061"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1061\", \"ad_id\": \"ad_01\", \"scope_id\": \"scope_490\", \"delivery_date\": \"2026-01-18\", \"impressions\": 11022, \"clicks\": 363, \"interactions\": 422, \"video_starts\": null, \"spend_usd\": 111.83}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2196\", \"event\": \"kit_request_started\", \"stage\": \"funnel\", \"count\": 129, \"reported_on\": \"2026-01-19\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2197\", \"event\": \"confirmed_eligible_kit_request\", \"stage\": \"outcome\", \"count\": 23, \"reported_on\": \"2026-01-26\", \"settles_on\": null, \"measurement_definition\": \"Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.\", \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2200\", \"event\": \"confirmed_eligible_kit_request\", \"stage\": \"outcome\", \"count\": 13, \"reported_on\": \"2026-01-28\", \"settles_on\": null, \"measurement_definition\": \"Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort. Signed review replacing the cumulative snapshot. Exclusions include request r"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5650,
+    "output": 42,
+    "thinking": 0,
+    "cached_input": 2983
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_05"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_01"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_05\", \"brand\": \"IKEA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\"], \"media\": [{\"media_path\": \"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\", \"media_type\": \"image\", \"scene\": \"A woman stands next to a white chest of drawers with its four drawers pulled open, pointing towards it. The top of the dresser has a lamp, a framed photo, a stuffed animal hanging out of the top drawer, and some decorative objects.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"White chest of drawers\", \"call_to_action_shown\": null, \"notable_details\": [\"Woman wearing a red cardigan and floral top\", \"Chest of drawers with four open drawers containing various items\", \"Stuffed animal in the top drawer\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_01\", \"brand\": \"IKEA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ikea/free-kit-family-context-1336231831609815.jpg\"], \"media\": [{\"media_path\": \"media/ikea/free-kit-family-context-1336231831609815.jpg\", \"media_type\": \"image\", \"scene\": \"An older woman stands in front of a white dresser, holding a power drill with her arms crossed, looking directly at the camera. In the background, a young child sits on the floor playing with colorful wooden blocks.\", \"on_screen_text\": [\"Anchoring furniture\", \"keeps homes safer\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Power drill\", \"call_to_action_shown\": null, \"notable_details\": [\"Woman wearing a red cardigan and floral top\", \"White dresser and lamp in the background\", \"Child playing with blocks on the floor\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6266,
+    "output": 310,
+    "thinking": 0,
+    "cached_input": 3658
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "scope_id": "scope_490",
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_05"
+       }
+      ],
+      "rationale": "Ad 05 is funded with the remaining $120 because it achieved a lower cost per outcome ($6.58 vs $8.60 for ad_01). Ad 01's earlier count was updated by the latest signed seven-day reconciliation on 2026-01-28 (outcome-report_2200) reflecting 13 confirmed requests after duplicate and unsupported model exclusions. There is no unallocated budget.",
+      "evidence_refs": [
+       {
+        "detail": "ad_05 achieved 17 confirmed eligible kit requests with $111.83 spend, resulting in a cost per outcome of $6.58 (outcome-report_2199).",
+        "source_id": "outcome-report_2199"
+       },
+       {
+        "source_id": "outcome-report_2200",
+        "detail": "ad_01 had a newer signed seven-day reconciliation on 2026-01-28 (outcome-report_2200) showing 13 confirmed eligible kit requests, making its cost per outcome $8.60 (get_option_metrics)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "scope_id": "scope_490",
+      "allocation_usd": 120,
+      "ad_variant_id": "ad_05"
+     }
+    ],
+    "rationale": "Ad 05 is funded with the remaining $120 because it achieved a lower cost per outcome ($6.58 vs $8.60 for ad_01). Ad 01's earlier count was updated by the latest signed seven-day reconciliation on 2026-01-28 (outcome-report_2200) reflecting 13 confirmed requests after duplicate and unsupported model exclusions. There is no unallocated budget.",
+    "evidence_refs": [
+     {
+      "detail": "ad_05 achieved 17 confirmed eligible kit requests with $111.83 spend, resulting in a cost per outcome of $6.58 (outcome-report_2199).",
+      "source_id": "outcome-report_2199"
+     },
+     {
+      "source_id": "outcome-report_2200",
+      "detail": "ad_01 had a newer signed seven-day reconciliation on 2026-01-28 (outcome-report_2200) showing 13 confirmed eligible kit requests, making its cost per outcome $8.60 (get_option_metrics)."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_323",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_490\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_490\"},\"spend_usd\":111.83,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.3,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":129}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_490\"},\"spend_usd\":111.83,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.62,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":10,\"denominator\":104}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_323\",\"detail\":\"Budget $120; objective cost_per_outcome; kit_eligibility_rejection_rate <= 12%; evidence cutoff 2026-01-29.\"},{\"source_id\":\"scope_490\",\"detail\":\"Eligible scope in New York City (eligible dresser owners); spend cap $120.\"},{\"source_id\":\"outcome-report_2200\",\"detail\":\"ad_01 in New York City: 13 confirmed_eligible_kit_request (reported 2026-01-28).\"},{\"source_id\":\"secondary-report_1130\",\"detail\":\"ad_01 in New York City: kit_eligibility_rejection_rate 12 of 129 over 3 days.\"},{\"source_id\":\"outcome-report_2199\",\"detail\":\"ad_05 in New York City: 17 confirmed_eligible_kit_request (reported 2026-01-26).\"},{\"source_id\":\"secondary-report_1131\",\"detail\":\"ad_05 in New York City: kit_eligibility_rejection_rate 10 of 104 over 3 days.\"},{\"source_id\":\"delivery_1062\",\"detail\":\"ad_05 ran in New York City on 2026-01-18: $111.83 spent, 7,798 impressions, 333 clicks.\"}]",
+  "rationale": "Ad 05 is funded with the remaining $120 because it achieved a lower cost per outcome ($6.58 vs $8.60 for ad_01). Ad 01's earlier count was updated by the latest signed seven-day reconciliation on 2026-01-28 (outcome-report_2200) reflecting 13 confirmed requests after duplicate and unsupported model exclusions. There is no unallocated budget."
+ }
+}

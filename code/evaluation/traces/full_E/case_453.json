@@ -1,0 +1,163 @@
+{
+ "case_id": "case_453",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7221,
+   "cached_input": 0,
+   "output": 251,
+   "thinking": 235
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7221,
+  "cached_input": 0,
+  "output": 251,
+  "thinking": 235,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00338,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3183,
+    "output": 23,
+    "thinking": 36,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_558\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_558\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_558\"}, \"spend_usd\": 652.8, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.89, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 11.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 66, \"denominator\": 600}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_1163\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2431\"], \"secondary\": [\"secondary-report_1232\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_558\"}, \"spend_usd\": 652.8, \"qualifying_outcomes\": 128, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.1, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 46, \"denominator\": 575}, \"eligible_scope\": true, \"fundable\": "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4038,
+    "output": 228,
+    "thinking": 199,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_558",
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_98"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "secondary-report_1233",
+        "detail": "ad_98 meets the seven-day uninstall rate limit at 8% (limit 10%) with a cost per outcome of $5.10 (outcome-report_2433, secondary-report_1233)."
+       },
+       {
+        "detail": "ad_97 fails the seven-day uninstall rate limit at 11% (secondary-report_1232).",
+        "source_id": "secondary-report_1232"
+       }
+      ],
+      "rationale": "Ad 98 is funded for the next $130 because it meets the seven-day uninstall rate limit of 10% with an 8% rate, whereas ad 97 is blocked for exceeding the limit at 11%."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_558",
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_98"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "secondary-report_1233",
+      "detail": "ad_98 meets the seven-day uninstall rate limit at 8% (limit 10%) with a cost per outcome of $5.10 (outcome-report_2433, secondary-report_1233)."
+     },
+     {
+      "detail": "ad_97 fails the seven-day uninstall rate limit at 11% (secondary-report_1232).",
+      "source_id": "secondary-report_1232"
+     }
+    ],
+    "rationale": "Ad 98 is funded for the next $130 because it meets the seven-day uninstall rate limit of 10% with an 8% rate, whereas ad 97 is blocked for exceeding the limit at 11%."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_453",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_558\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_558\"},\"spend_usd\":652.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.89,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":11.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":66,\"denominator\":600}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_558\"},\"spend_usd\":652.8,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":46,\"denominator\":575}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_453\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-10-18.\"},{\"source_id\":\"scope_558\",\"detail\":\"Eligible scope in Colorado (Mobile shoppers checking early access in the PUMA app); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2431\",\"detail\":\"ad_97 in Colorado: 168 fulfilled_first_app_order_from_new_install (reported 2026-06-19).\"},{\"source_id\":\"secondary-report_1232\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 66 of 600 over 7 days.\"},{\"source_id\":\"outcome-report_2433\",\"detail\":\"ad_98 in Colorado: 128 fulfilled_first_app_order_from_new_install (reported 2026-06-19).\"},{\"source_id\":\"secondary-report_1233\",\"detail\":\"ad_98 in Colorado: seven_day_uninstall_rate 46 of 575 over 7 days.\"},{\"source_id\":\"delivery_1164\",\"detail\":\"ad_98 ran in Colorado on 2026-06-15: $652.8 spent, 62,252 impressions, 1,809 clicks.\"}]",
+  "rationale": "Ad 98 is funded for the next $130 because it meets the seven-day uninstall rate limit of 10% with an 8% rate, whereas ad 97 is blocked for exceeding the limit at 11%."
+ }
+}

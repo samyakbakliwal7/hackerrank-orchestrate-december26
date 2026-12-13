@@ -1,0 +1,769 @@
+{
+ "case_id": "case_600",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 5,
+   "tool_calls": 7,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the proposed test compares different ads (ad_164, ad_63): test one change to one ad (its current version against the changed version), holding everything else fixed"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 29191,
+   "cached_input": 13209,
+   "output": 1297,
+   "thinking": 2287
+  },
+  "gemini-4-hydrogen": {
+   "input": 12972,
+   "cached_input": 4312,
+   "output": 786,
+   "thinking": 980
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 42163,
+  "cached_input": 17521,
+  "output": 2083,
+  "thinking": 3267,
+  "calls": 8,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.04428,
+ "seconds": 24.3,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3218,
+    "output": 45,
+    "thinking": 33,
+    "cached_input": 1177
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_600\", \"campaign_id\": \"campaign_14\", \"question\": \"How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would explaining the first session more plainly improve verified opens?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.\", \"as_of\": \"2026-09-15\", \"decision_deadline\": \"2026-09-17\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"eligible_attributed_first_app_open\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"install_eligibility_rejection_rate\", \"operator\": \"<=\", \"limit_pct\": 5.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": "
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_1445\", \"allocation_usd\": 50, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_1446\", \"allocation_usd\": 80, \"rank\": 2, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 10, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_164\", \"scope_id\": \"scope_1445\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1445\"}, \"spend_usd\": 983.58, \"qualifying_outcomes\": 325, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.03, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.8, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 21, \"denominator\": 749}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2456\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_610\", \"max_spend_usd\": 50.0, \"effective_on\": \"2026-09-14\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5148\"], \"secondary\": [\"secondary-report_2467\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_164\", \"scope\": {\"scope_id\": \"scope_1445\"}, \"spend_usd\": 983.58, \"qualifying_outcomes\": 429, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.29, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 9.57, \"status\": "
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4741,
+    "output": 43,
+    "thinking": 212,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_63"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_164"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_63\", \"brand\": \"DraftKings\", \"ad_source\": \"campaign\", \"ad_copy\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/draftkings/battle-royale-app-1697032385453118.jpg\"], \"media\": [{\"media_path\": \"media/draftkings/battle-royale-app-1697032385453118.jpg\", \"media_type\": \"image\", \"scene\": \"A vertical digital advertisement featuring a dark scaly background with orange and white accents, introducing \\\"Battle Royale\\\" by DraftKings.\", \"on_screen_text\": [\"INTRODUCING\", \"BATTLE ROYALE\", \"GAMBLING PROBLEM? CALL 1-800-GAMBLER\", \"or 877-8-HOPENY/text HOPENY (467369)\", \"(NY). Help is available for problem gambling.\", \"Call (888) 789-7777 or visit ccpg.org (CT).\", \"18+ in most eligible states, but age varies by jurisdiction.\", \"Eligibility restrictions apply. Void where prohibited. See\", \"terms at draftkings.com.\", \"DRAFT KINGS\", \"Official Daily Fantasy Partner of the NFL\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Battle Royale by DraftKings\", \"call_to_action_shown\": null, \"notable_details\": [\"DraftKings logo with a crown\", \"NFL official daily fantasy partner logo"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_164"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_164\", \"brand\": \"DraftKings\", \"ad_source\": \"campaign\", \"ad_copy\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/draftkings/battle-royale-app-1697032385453118.jpg\"], \"media\": [{\"media_path\": \"media/draftkings/battle-royale-app-1697032385453118.jpg\", \"media_type\": \"image\", \"scene\": \"A vertical digital advertisement featuring a dark scaly background with orange and white accents, introducing \\\"Battle Royale\\\" by DraftKings.\", \"on_screen_text\": [\"INTRODUCING\", \"BATTLE ROYALE\", \"GAMBLING PROBLEM? CALL 1-800-GAMBLER\", \"or 877-8-HOPENY/text HOPENY (467369)\", \"(NY). Help is available for problem gambling.\", \"Call (888) 789-7777 or visit ccpg.org (CT).\", \"18+ in most eligible states, but age varies by jurisdiction.\", \"Eligibility restrictions apply. Void where prohibited. See\", \"terms at draftkings.com.\", \"DRAFT KINGS\", \"Official Daily Fantasy Partner of the NFL\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Battle Royale by DraftKings\", \"call_to_action_shown\": null, \"notable_details"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5841,
+    "output": 21,
+    "thinking": 13,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_64"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_64\", \"brand\": \"DraftKings\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/draftkings/football-season-app-1321092556798997.jpg\"], \"media\": [{\"media_path\": \"media/draftkings/football-season-app-1321092556798997.jpg\", \"media_type\": \"image\", \"scene\": \"A DraftKings promotional ad featuring a football field background, the DraftKings and NFL logos, and a mobile phone displaying a winning fantasy football lineup with a $50,000 payout.\", \"on_screen_text\": [\"DRAFT KINGS\", \"NFL\", \"Official Daily Fantasy Partner of the NFL\", \"THIS PLAYER WON\", \"$50,000\", \"WITH ONE $3 LINEUP\", \"Could your lineup be next?\", \"Play for BIG weekly prizes.\", \"Winning lineup for NFL Play-Action contest\", \"WINNING LINEUP!\", \"NFL $700K Play-Action Contest\", \"RANK 1\", \"WINNING $50,000\", \"PLAYER\", \"FPTS\", \"J. Winston | 6.8%\", \"$4,300\", \"29.74\", \"A. Jones Sr. | 14.1%\", \"$6,500\", \"22.70\", \"D. Swift | 18.5%\", \"$6,200\", \"17.30\", \"C. Watson | 8.8%\", \"$6,400\", \"35.30\", \"M. Nabers | 10.4%\", \"$6,900\", \"32.10\", \"M. Golden | 8.1%\", \"$5,700\", \"23.30\", \"FANTASY POINTS 243."
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6711,
+    "output": 599,
+    "thinking": 1297,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_1445",
+        "ad_variant_id": "ad_63",
+        "allocation_usd": 50
+       },
+       {
+        "ad_variant_id": "ad_64",
+        "allocation_usd": 80,
+        "scope_id": "scope_1446"
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "comparison_id": null,
+        "held_fixed": [
+         "media",
+         "cta",
+         "scope"
+        ],
+        "varied": [
+         "ad_copy"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and install_eligibility_rejection_rate stays within its limit after both arms settle.",
+        "arms": [
+         "ad_63",
+         "ad_164"
+        ],
+        "status": "proposed"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.",
+        "reason": "Addresses whether explaining the first session more plainly improves verified opens.",
+        "proposed_change": "Revise ad copy to explain the first session more plainly",
+        "source_id": "outcome-report_5152",
+        "ad_variant_id": "ad_164",
+        "element": "ad_copy"
+       }
+      ],
+      "rationale": "We allocate $50 to ad_63 on scope_1445 and $80 to ad_64 on scope_1446, with $10 unallocated. The proposed creative test should not affect today's spend because the test is awaiting approval and ad_164 is blocked for failing the secondary install eligibility rejection rate limit (9.57% vs 5% limit).",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5148",
+        "detail": "ad_63 primary cost_per_outcome is 3.03 USD with 325 qualifying outcomes"
+       },
+       {
+        "detail": "ad_63 secondary install_eligibility_rejection_rate is 2.8 percent, meeting limit",
+        "source_id": "secondary-report_2467"
+       },
+       {
+        "source_id": "outcome-report_5150",
+        "detail": "ad_64 primary cost_per_outcome is 4.20 USD with 234 qualifying outcomes"
+       },
+       {
+        "detail": "ad_64 secondary install_eligibility_rejection_rate is 2.65 percent, meeting limit",
+        "source_id": "secondary-report_2468"
+       },
+       {
+        "detail": "ad_164 secondary install_eligibility_rejection_rate is 9.57 percent, failing the 5 percent limit",
+        "source_id": "outcome-report_5152"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_164, ad_63): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_1445",
+      "ad_variant_id": "ad_63",
+      "allocation_usd": 50
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "allocation_usd": 80,
+      "scope_id": "scope_1446"
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "comparison_id": null,
+      "held_fixed": [
+       "media",
+       "cta",
+       "scope"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and install_eligibility_rejection_rate stays within its limit after both arms settle.",
+      "arms": [
+       "ad_63",
+       "ad_164"
+      ],
+      "status": "proposed"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.",
+      "reason": "Addresses whether explaining the first session more plainly improves verified opens.",
+      "proposed_change": "Revise ad copy to explain the first session more plainly",
+      "source_id": "outcome-report_5152",
+      "ad_variant_id": "ad_164",
+      "element": "ad_copy"
+     }
+    ],
+    "rationale": "We allocate $50 to ad_63 on scope_1445 and $80 to ad_64 on scope_1446, with $10 unallocated. The proposed creative test should not affect today's spend because the test is awaiting approval and ad_164 is blocked for failing the secondary install eligibility rejection rate limit (9.57% vs 5% limit).",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5148",
+      "detail": "ad_63 primary cost_per_outcome is 3.03 USD with 325 qualifying outcomes"
+     },
+     {
+      "detail": "ad_63 secondary install_eligibility_rejection_rate is 2.8 percent, meeting limit",
+      "source_id": "secondary-report_2467"
+     },
+     {
+      "source_id": "outcome-report_5150",
+      "detail": "ad_64 primary cost_per_outcome is 4.20 USD with 234 qualifying outcomes"
+     },
+     {
+      "detail": "ad_64 secondary install_eligibility_rejection_rate is 2.65 percent, meeting limit",
+      "source_id": "secondary-report_2468"
+     },
+     {
+      "detail": "ad_164 secondary install_eligibility_rejection_rate is 9.57 percent, failing the 5 percent limit",
+      "source_id": "outcome-report_5152"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8680,
+    "output": 589,
+    "thinking": 732,
+    "cached_input": 6030
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "source_id": "outcome-report_5148",
+        "reason": "Addresses whether explaining the first session more plainly improves verified opens.",
+        "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+        "element": "ad_copy",
+        "ad_variant_id": null,
+        "proposed_change": "Revise ad copy to explain the first session more plainly"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_63",
+        "allocation_usd": 50,
+        "scope_id": "scope_1445"
+       },
+       {
+        "scope_id": "scope_1446",
+        "ad_variant_id": "ad_64",
+        "allocation_usd": 80
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_63 primary cost_per_outcome is 3.03 USD with 325 qualifying outcomes",
+        "source_id": "outcome-report_5148"
+       },
+       {
+        "source_id": "secondary-report_2467",
+        "detail": "ad_63 secondary install_eligibility_rejection_rate is 2.8 percent, meeting limit"
+       },
+       {
+        "source_id": "outcome-report_5150",
+        "detail": "ad_64 primary cost_per_outcome is 4.20 USD with 234 qualifying outcomes"
+       },
+       {
+        "source_id": "secondary-report_2468",
+        "detail": "ad_64 secondary install_eligibility_rejection_rate is 2.65 percent, meeting limit"
+       },
+       {
+        "source_id": "outcome-report_5152",
+        "detail": "ad_164 secondary install_eligibility_rejection_rate is 9.57 percent, failing the 5 percent limit"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "Control",
+         "Plain Copy Variant"
+        ],
+        "held_fixed": [
+         "media",
+         "cta",
+         "scope"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost_per_outcome improves and install_eligibility_rejection_rate stays within its limit after both arms settle.",
+        "varied": [
+         "ad_copy"
+        ]
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "We allocate $50 to ad_63 on scope_1445 and $80 to ad_64 on scope_1446, with $10 unallocated. The proposed creative test should not affect today's spend because the test is awaiting approval and ad_164 is blocked for failing the secondary install eligibility rejection rate limit (9.57% vs 5% limit)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "source_id": "outcome-report_5148",
+      "reason": "Addresses whether explaining the first session more plainly improves verified opens.",
+      "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+      "element": "ad_copy",
+      "ad_variant_id": null,
+      "proposed_change": "Revise ad copy to explain the first session more plainly"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_63",
+      "allocation_usd": 50,
+      "scope_id": "scope_1445"
+     },
+     {
+      "scope_id": "scope_1446",
+      "ad_variant_id": "ad_64",
+      "allocation_usd": 80
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_63 primary cost_per_outcome is 3.03 USD with 325 qualifying outcomes",
+      "source_id": "outcome-report_5148"
+     },
+     {
+      "source_id": "secondary-report_2467",
+      "detail": "ad_63 secondary install_eligibility_rejection_rate is 2.8 percent, meeting limit"
+     },
+     {
+      "source_id": "outcome-report_5150",
+      "detail": "ad_64 primary cost_per_outcome is 4.20 USD with 234 qualifying outcomes"
+     },
+     {
+      "source_id": "secondary-report_2468",
+      "detail": "ad_64 secondary install_eligibility_rejection_rate is 2.65 percent, meeting limit"
+     },
+     {
+      "source_id": "outcome-report_5152",
+      "detail": "ad_164 secondary install_eligibility_rejection_rate is 9.57 percent, failing the 5 percent limit"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "Control",
+       "Plain Copy Variant"
+      ],
+      "held_fixed": [
+       "media",
+       "cta",
+       "scope"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost_per_outcome improves and install_eligibility_rejection_rate stays within its limit after both arms settle.",
+      "varied": [
+       "ad_copy"
+      ]
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "We allocate $50 to ad_63 on scope_1445 and $80 to ad_64 on scope_1446, with $10 unallocated. The proposed creative test should not affect today's spend because the test is awaiting approval and ad_164 is blocked for failing the secondary install eligibility rejection rate limit (9.57% vs 5% limit)."
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3299,
+    "output": 28,
+    "thinking": 61,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_1445\", \"allocation_usd\": 50, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_1446\", \"allocation_usd\": 80, \"rank\": 2, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 10, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_164\", \"scope_id\": \"scope_1445\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1445\"}, \"spend_usd\": 983.58, \"qualifying_outcomes\": 325, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.03, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.8, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 21, \"denominator\": 749}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2456\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_610\", \"max_spend_usd\": 50.0, \"effective_on\": \"2026-09-14\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5148\"], \"secondary\": [\"secondary-report_2467\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_164\", \"scope\": {\"scope_id\": \"scope_1445\"}, \"spend_usd\": 983.58, \"qualifying_outcomes\": 429, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.29, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 9.57, \"status\": "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4365,
+    "output": 36,
+    "thinking": 353,
+    "cached_input": 1250
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_63"
+     }
+    },
+    {
+     "name": "estimate_test",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_63\", \"brand\": \"DraftKings\", \"ad_source\": \"campaign\", \"ad_copy\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/draftkings/battle-royale-app-1697032385453118.jpg\"], \"media\": [{\"media_path\": \"media/draftkings/battle-royale-app-1697032385453118.jpg\", \"media_type\": \"image\", \"scene\": \"A dark, textured background resembling scales or armor plates features an orange horizontal banner near the top, a large white title in the center with an orange crown and corner brackets, a block of legal and helpline text at the bottom left, and the DraftKings and NFL logos at the bottom right.\", \"on_screen_text\": [\"INTRODUCING\", \"BATTLE ROYALE\", \"GAMBLING PROBLEM? CALL 1-800-GAMBLER\", \"or 877-8-HOPENY/text HOPENY (467369)\", \"(NY). Help is available for problem gambling.\", \"Call (888) 789-7777 or visit ccpg.org (CT).\", \"18+ in most eligible states, but age varies by jurisdiction.\", \"Eligibility restrictions apply. Void where prohibited. See\", \"terms at draftkings.com.\", \"DRAFT KINGS\", \"NFL\", \"Official Daily Fantasy Partner of the NFL\"], \"spoken_or_audio\": null, \"product_or_offer"
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {},
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: no per-arm media price in the request; pass media_per_arm_usd\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5308,
+    "output": 722,
+    "thinking": 566,
+    "cached_input": 3062
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "proposed_change": "Rewrite the ad copy to explain the first session more plainly while keeping the eligibility note.",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_63",
+        "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+        "reason": "Tests whether a plainer explanation of the first session improves verified first app opens without raising install_eligibility_rejection_rate above 5%.",
+        "source_id": "ad_63"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad_63",
+        "detail": "ad_63 in scope_1445: $3.03 cost_per_outcome (325 outcomes, $983.58 spend), 2.8% rejection rate (21/749 <= 5%), capped at $50 by ad-limit_610."
+       },
+       {
+        "detail": "ad_64 in scope_1446: $4.20 cost_per_outcome (234 outcomes, $983.58 spend), 2.65% rejection rate (18/678 <= 5%), capped at $80 by ad-limit_611.",
+        "source_id": "ad_64"
+       },
+       {
+        "source_id": "ad_164",
+        "detail": "ad_164 in scope_1445: blocked by secondary_fails_limit with 9.57% rejection rate (45/470 > 5%) despite $2.29 cost_per_outcome."
+       }
+      ],
+      "comparisons": [
+       {
+        "comparison_id": null,
+        "status": "proposed",
+        "varied": [
+         "ad_copy"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and install_eligibility_rejection_rate stays within <= 5% after both arms settle.",
+        "held_fixed": [
+         "image",
+         "cta",
+         "scope_1445",
+         "measurement_window"
+        ],
+        "arms": [
+         "ad_63_current",
+         "ad_63_plain_first_session_copy"
+        ]
+       }
+      ],
+      "rationale": "Fund ad_63 in scope_1445 at $50 (rank 1, $3.03 cost_per_outcome, 2.8% rejection rate, capped by ad-limit_610) and ad_64 in scope_1446 at $80 (rank 2, $4.20 cost_per_outcome, 2.65% rejection rate, capped by ad-limit_611), leaving $10 unallocated. ad_164 in scope_1445 is blocked because its 9.57% rejection rate exceeds the 5% limit. The proposed creative comparison is awaiting approval and does not affect today's spend.",
+      "allocations": [
+       {
+        "allocation_usd": 50,
+        "ad_variant_id": "ad_63",
+        "scope_id": "scope_1445"
+       },
+       {
+        "ad_variant_id": "ad_64",
+        "scope_id": "scope_1446",
+        "allocation_usd": 80
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "proposed_change": "Rewrite the ad copy to explain the first session more plainly while keeping the eligibility note.",
+      "element": "ad_copy",
+      "ad_variant_id": "ad_63",
+      "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+      "reason": "Tests whether a plainer explanation of the first session improves verified first app opens without raising install_eligibility_rejection_rate above 5%.",
+      "source_id": "ad_63"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_63",
+      "detail": "ad_63 in scope_1445: $3.03 cost_per_outcome (325 outcomes, $983.58 spend), 2.8% rejection rate (21/749 <= 5%), capped at $50 by ad-limit_610."
+     },
+     {
+      "detail": "ad_64 in scope_1446: $4.20 cost_per_outcome (234 outcomes, $983.58 spend), 2.65% rejection rate (18/678 <= 5%), capped at $80 by ad-limit_611.",
+      "source_id": "ad_64"
+     },
+     {
+      "source_id": "ad_164",
+      "detail": "ad_164 in scope_1445: blocked by secondary_fails_limit with 9.57% rejection rate (45/470 > 5%) despite $2.29 cost_per_outcome."
+     }
+    ],
+    "comparisons": [
+     {
+      "comparison_id": null,
+      "status": "proposed",
+      "varied": [
+       "ad_copy"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and install_eligibility_rejection_rate stays within <= 5% after both arms settle.",
+      "held_fixed": [
+       "image",
+       "cta",
+       "scope_1445",
+       "measurement_window"
+      ],
+      "arms": [
+       "ad_63_current",
+       "ad_63_plain_first_session_copy"
+      ]
+     }
+    ],
+    "rationale": "Fund ad_63 in scope_1445 at $50 (rank 1, $3.03 cost_per_outcome, 2.8% rejection rate, capped by ad-limit_610) and ad_64 in scope_1446 at $80 (rank 2, $4.20 cost_per_outcome, 2.65% rejection rate, capped by ad-limit_611), leaving $10 unallocated. ad_164 in scope_1445 is blocked because its 9.57% rejection rate exceeds the 5% limit. The proposed creative comparison is awaiting approval and does not affect today's spend.",
+    "allocations": [
+     {
+      "allocation_usd": 50,
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1445"
+     },
+     {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1446",
+      "allocation_usd": 80
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_600",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1445\"},\"allocation_usd\":50},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1446\"},\"allocation_usd\":80}]",
+  "unallocated_budget_usd": "10",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1445\"},\"spend_usd\":983.58,\"qualifying_outcomes\":325,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.03,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.8,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":21,\"denominator\":749}},{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_1445\"},\"spend_usd\":983.58,\"qualifying_outcomes\":429,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":9.57,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":45,\"denominator\":470}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1446\"},\"spend_usd\":983.58,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.65,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":678}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_63\",\"element\":\"ad_copy\",\"proposed_change\":\"Rewrite the ad copy to explain the first session more plainly while keeping the eligibility note.\",\"reference\":\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\"reason\":\"Tests whether a plainer explanation of the first session improves verified first app opens without raising install_eligibility_rejection_rate above 5%.\",\"source_id\":\"ad_63\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_63_current\",\"ad_63_plain_first_session_copy\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"image\",\"cta\",\"scope_1445\",\"measurement_window\"],\"decision_rule\":\"Switch if cost_per_outcome improves and install_eligibility_rejection_rate stays within <= 5% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_600\",\"detail\":\"Budget $140; objective cost_per_outcome; install_eligibility_rejection_rate <= 5%; evidence cutoff 2026-09-15.\"},{\"source_id\":\"scope_1445\",\"detail\":\"Eligible scope in designated area A (Eligible adults viewing the lineup guide for a first contest); spend cap $140.\"},{\"source_id\":\"scope_1446\",\"detail\":\"Eligible scope in designated area B (Eligible adults viewing the lineup guide for a first contest); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_5148\",\"detail\":\"ad_63 in designated area A: 325 eligible_attributed_first_app_open (reported 2026-09-07).\"},{\"source_id\":\"secondary-report_2467\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 21 of 749 over 3 days.\"},{\"source_id\":\"ad-limit_610\",\"detail\":\"ad_63 in designated area A limited to $50 from 2026-09-14: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5152\",\"detail\":\"ad_164 in designated area A: 429 eligible_attributed_first_app_open (reported 2026-09-07).\"},{\"source_id\":\"secondary-report_2469\",\"detail\":\"ad_164 in designated area A: install_eligibility_rejection_rate 45 of 470 over 3 days.\"},{\"source_id\":\"outcome-report_5150\",\"detail\":\"ad_64 in designated area B: 234 eligible_attributed_first_app_open (reported 2026-09-07).\"},{\"source_id\":\"secondary-report_2468\",\"detail\":\"ad_64 in designated area B: install_eligibility_rejection_rate 18 of 678 over 3 days.\"},{\"source_id\":\"ad-limit_611\",\"detail\":\"ad_64 in designated area B limited to $80 from 2026-09-14: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2456\",\"detail\":\"ad_63 ran in designated area A on 2026-09-04: $983.58 spent, 85,020 impressions, 2,369 clicks.\"},{\"source_id\":\"delivery_2457\",\"detail\":\"ad_64 ran in designated area B on 2026-09-04: $983.58 spent, 93,910 impressions, 2,282 clicks.\"},{\"source_id\":\"ad_63\",\"detail\":\"ad_63 in scope_1445: $3.03 cost_per_outcome (325 outcomes, $983.58 spend), 2.8% rejection rate (21/749 <= 5%), capped at $50 by ad-limit_610.\"},{\"source_id\":\"ad_64\",\"detail\":\"ad_64 in scope_1446: $4.20 cost_per_outcome (234 outcomes, $983.58 spend), 2.65% rejection rate (18/678 <= 5%), capped at $80 by ad-limit_611.\"},{\"source_id\":\"ad_164\",\"detail\":\"ad_164 in scope_1445: blocked by secondary_fails_limit with 9.57% rejection rate (45/470 > 5%) despite $2.29 cost_per_outcome.\"}]",
+  "rationale": "Fund ad_63 in scope_1445 at $50 (rank 1, $3.03 cost_per_outcome, 2.8% rejection rate, capped by ad-limit_610) and ad_64 in scope_1446 at $80 (rank 2, $4.20 cost_per_outcome, 2.65% rejection rate, capped by ad-limit_611), leaving $10 unallocated. ad_164 in scope_1445 is blocked because its 9.57% rejection rate exceeds the 5% limit. The proposed creative comparison is awaiting approval and does not affect today's spend."
+ }
+}

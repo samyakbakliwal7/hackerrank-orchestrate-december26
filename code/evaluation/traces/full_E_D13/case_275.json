@@ -1,0 +1,796 @@
+{
+ "case_id": "case_275",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, peer_benchmark",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 5,
+   "tool_calls": 9,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 42098,
+   "cached_input": 20143,
+   "output": 1410,
+   "thinking": 1917
+  },
+  "gemini-4-hydrogen": {
+   "input": 20771,
+   "cached_input": 9411,
+   "output": 1219,
+   "thinking": 809
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 62869,
+  "cached_input": 29554,
+  "output": 2629,
+  "thinking": 2726,
+  "calls": 8,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.0539,
+ "seconds": 41.7,
+ "hidden_rules": {
+  "asks_for": [
+   "creative_recommendation",
+   "peer_benchmark",
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3743,
+    "output": 45,
+    "thinking": 58,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_275\", \"campaign_id\": \"campaign_17\", \"question\": \"The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\", \"as_of\": \"2026-04-26\", \"decision_deadline\": \"2026-04-30\", \"budget_usd\": 155, \"objective\": \"cost_per_outcome\", \"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"dealer_no_show_rate\", \"operator\": \"<=\", \"limit_pct\": 18.0}, \"hidden_rules\": {\"asks_for\": [\"creative_recommendation\", \"peer_benchmark\", \"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null,"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_257\", \"eligible\": true, \"max_spend_usd\": 130.0, \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_75\", \"ad_76\"]}, {\"scope_id\": \"scope_258\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_76\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_257\"}, \"spend_usd\": 120, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 33.33, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 6, \"denominator\": 18}, \"option_id\": \"ad_75@scope_257\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_719\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1494\"], \"secondary\": [\"secondary-report_816\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_257\"}, \"spend_usd\": 120, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.32, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 13.64, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 22}, \"option_id\": \"ad_76@sc"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"secondary_metric\": \"dealer_no_show_rate\"}, \"peers\": [{\"ad_id\": \"ad_77\", \"brand\": \"Ford Pro UK\", \"ad_copy\": \"Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\"], \"deliveries\": [{\"delivery_id\": \"delivery_730\", \"scope\": {\"scope_id\": \"scope_267\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\"}, \"delivery_date\": \"2026-04-16\", \"spend_usd\": 516.1, \"impressions\": 47616, \"clicks\": 1010, \"reports\": {\"delivery\": {\"delivery_id\": \"delivery_730\", \"ad_id\": \"ad_77\", \"scope_id\": \"scope_267\", \"delivery_date\": \"2026-04-16\", \"impressions\": 47616, \"clicks\": 1010, \"interactions\": 1460, \"video_starts\": null, \"spend_usd\": 516.1}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1061\", \"event\": \"next_step_started\", \"stage\": \"funnel\", \"count\": 360, \"reported_on\": \"2026-04-19\", \"settles_on\": null, \"measurement_definition\": \"Tracked starts of the next step in the peer exercise.\", \"trust"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7818,
+    "output": 84,
+    "thinking": 70,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_76"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_77"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_78"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_75\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/renault/discover-kangoo-28046608111677272.jpg\"], \"media\": [{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo Van is presented against a gradient grey studio background, angled slightly toward the viewer.\", \"on_screen_text\": [\"RENAULT\", \"KANGOO VAN\", \"KANGOO VAN\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo Van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault diamond logo on the front grille\", \"Renault outline logo in the lower right corner\", \"Studio lighting setting\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_76\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\"], \"media\": [{\"media_path\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo E-Tech Electric van parked on a paved street next to a blue brick building and a green wall under a clear blue sky.\", \"on_screen_text\": [\"RENAULT KANGOO\", \"E-TECH ELECTRIC\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo E-Tech Electric van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault logo displayed in white at the bottom right\", \"White van model Kangoo E-Tech Electric\", \"Outdoor daytime setting with architectural elements\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_77\", \"brand\": \"Ford Pro UK\", \"ad_source\": \"peer\", \"ad_copy\": \"Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\"], \"media\": [{\"media_path\": \"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\", \"media_type\": \"image\", \"scene\": \"An orange Ford Ranger plug-in hybrid truck parked on a wet, reflective surface in front of a dramatic mountainous landscape under a cloudy sky. Below the image is a black background with blue and white promotional text.\", \"on_screen_text\": [\"2026 Ford Ranger PHEV\", \"WHAT CAR?\", \"VAN OF THE YEAR AWARDS 2026\", \"BEST PICK UP TRUCK\", \"FORD RANGER\", \"DO MORE. BOOK\", \"A 72HR TEST DRIVE.\", \"FORD RANGER®\", \"PLUG-IN HYBRID\", \"Colour coded door handles not UK specification\", \"READY SET Ford\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Ford Ranger Plug-In Hybrid\", \"call_to_action_shown\": \"BOOK A 72HR TEST DRIVE.\", \"notable_details\": [\"Orange Ford Ranger Plug-In Hybrid truck shown\", \"What Car? Van of the Year Awards 2026 badge displayed\", \"Ford logo\", \"Ready Set Ford logo\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_78\", \"brand\": \"Ford Pro UK\", \"ad_source\": \"peer\", \"ad_copy\": \"The E-Transit Custom is the ultimate electrified workhorse. Eligible for the £5,000 Gov Plug-in Van Grant. Find out more today\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg\"], \"media\": [{\"media_path\": \"media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg\", \"media_type\": \"image\", \"scene\": \"Two people unloading boxes from the back of a white Ford electric delivery van parked on a city street in the early morning or evening.\", \"on_screen_text\": [\"CLOCK IN,\", \"FULLY CHARGED\", \"Discover more today\", \"ALL-ELECTRIC FORD\", \"E-TRANSIT CUSTOM\", \"READY SET Ford\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"All-Electric Ford E-Transit Custom\", \"call_to_action_shown\": \"Discover more today\", \"notable_details\": [\"White Ford van with open rear doors\", \"Bright blue text on black background\", \"Ford logo\", \"Two workers interacting near the back of the van\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9239,
+    "output": 25,
+    "thinking": 397,
+    "cached_input": 6039
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_76@scope_257"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_76@scope_257"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_76@scope_257\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_257\", \"allocation_usd\": 130, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 25}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9748,
+    "output": 628,
+    "thinking": 1102,
+    "cached_input": 6038
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Funded ad_76 in Greater London (scope_257) up to the scope cap of $130, yielding 19 confirmed outcomes at $6.32 per outcome while meeting the dealer no-show rate limit of 13.64%. Ad_75 was blocked due to failing the secondary no-show limit (33.33%), and West Midlands scope was ineligible. $25 remains unallocated due to the scope cap limit. The new creative brief borrows grant eligibility and real-world worker utility from Ford Pro UK to boost engagement and test-drive conversions.",
+      "creative_recommendations": [
+       {
+        "reference": "'CLOCK IN, FULLY CHARGED', 'Eligible for the £5,000 Gov Plug-in Van Grant', and workers interacting near the back of the van",
+        "reason": "Borrowing real-world worker utility and government grant/award validation from Ford Pro UK's creative builds immediate credibility, highlights financial incentives, and reassures small-fleet owners, driving higher qualified test drive attendance and lower no-show rates.",
+        "proposed_change": "Show a white Renault Kangoo E-Tech Electric van in a real-world working environment with a small-fleet worker loading cargo, accompanied by an official recognition badge (such as Van of the Year or Government Plug-in Van Grant eligibility). The ad copy should highlight both the practical electric workhorse capability and the plug-in grant savings, with a direct call to action to book a test drive.",
+        "element": "Still-image visual and ad copy",
+        "source_id": "delivery_732"
+       }
+      ],
+      "peer_comparability": [
+       {
+        "reason": "Targets eligible owner-operators and small fleets in the UK with commercial vehicle electric vehicle messaging and enquiry goals over comparable measurement windows.",
+        "same_audience": true,
+        "same_goal": true,
+        "peer_ad_id": "ad_78",
+        "same_measurement_window": true
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1496",
+        "detail": "Ad 76 in Greater London (scope_257) achieved 19 qualifying outcomes at a cost of $6.32 per outcome, meeting the dealer no-show rate limit of 13.64% <= 18%"
+       },
+       {
+        "source_id": "secondary-report_816",
+        "detail": "Ad 75 in Greater London failed the secondary dealer no-show rate limit with 33.33% (limit 18%)"
+       },
+       {
+        "detail": "Ford Pro UK peer ad delivery 732 targeting small fleets with grant messaging and worker activity",
+        "source_id": "delivery_732"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_76",
+        "scope_id": "scope_257"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "rationale": "Funded ad_76 in Greater London (scope_257) up to the scope cap of $130, yielding 19 confirmed outcomes at $6.32 per outcome while meeting the dealer no-show rate limit of 13.64%. Ad_75 was blocked due to failing the secondary no-show limit (33.33%), and West Midlands scope was ineligible. $25 remains unallocated due to the scope cap limit. The new creative brief borrows grant eligibility and real-world worker utility from Ford Pro UK to boost engagement and test-drive conversions.",
+    "creative_recommendations": [
+     {
+      "reference": "'CLOCK IN, FULLY CHARGED', 'Eligible for the £5,000 Gov Plug-in Van Grant', and workers interacting near the back of the van",
+      "reason": "Borrowing real-world worker utility and government grant/award validation from Ford Pro UK's creative builds immediate credibility, highlights financial incentives, and reassures small-fleet owners, driving higher qualified test drive attendance and lower no-show rates.",
+      "proposed_change": "Show a white Renault Kangoo E-Tech Electric van in a real-world working environment with a small-fleet worker loading cargo, accompanied by an official recognition badge (such as Van of the Year or Government Plug-in Van Grant eligibility). The ad copy should highlight both the practical electric workhorse capability and the plug-in grant savings, with a direct call to action to book a test drive.",
+      "element": "Still-image visual and ad copy",
+      "source_id": "delivery_732"
+     }
+    ],
+    "peer_comparability": [
+     {
+      "reason": "Targets eligible owner-operators and small fleets in the UK with commercial vehicle electric vehicle messaging and enquiry goals over comparable measurement windows.",
+      "same_audience": true,
+      "same_goal": true,
+      "peer_ad_id": "ad_78",
+      "same_measurement_window": true
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1496",
+      "detail": "Ad 76 in Greater London (scope_257) achieved 19 qualifying outcomes at a cost of $6.32 per outcome, meeting the dealer no-show rate limit of 13.64% <= 18%"
+     },
+     {
+      "source_id": "secondary-report_816",
+      "detail": "Ad 75 in Greater London failed the secondary dealer no-show rate limit with 33.33% (limit 18%)"
+     },
+     {
+      "detail": "Ford Pro UK peer ad delivery 732 targeting small fleets with grant messaging and worker activity",
+      "source_id": "delivery_732"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_257"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 11550,
+    "output": 628,
+    "thinking": 290,
+    "cached_input": 8066
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Ad 76 in Greater London (scope_257) achieved 19 qualifying outcomes at a cost of $6.32 per outcome, meeting the dealer no-show rate limit of 13.64% <= 18%",
+        "source_id": "outcome-report_1496"
+       },
+       {
+        "detail": "Ad 75 in Greater London failed the secondary dealer no-show rate limit with 33.33% (limit 18%)",
+        "source_id": "secondary-report_816"
+       },
+       {
+        "detail": "Ford Pro UK peer ad delivery 732 targeting small fleets with grant messaging and worker activity",
+        "source_id": "delivery_732"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_257",
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_76"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "'CLOCK IN, FULLY CHARGED', 'Eligible for the £5,000 Gov Plug-in Van Grant', and workers interacting near the back of the van",
+        "source_id": "delivery_732",
+        "proposed_change": "Show a white Renault Kangoo E-Tech Electric van in a real-world working environment with a small-fleet worker loading cargo, accompanied by an official recognition badge (such as Van of the Year or Government Plug-in Van Grant eligibility). The ad copy should highlight both the practical electric workhorse capability and the plug-in grant savings, with a direct call to action to book a test drive.",
+        "element": "Still-image visual and ad copy",
+        "reason": "Borrowing real-world worker utility and government grant/award validation from Ford Pro UK's creative builds immediate credibility, highlights financial incentives, and reassures small-fleet owners, driving higher qualified test drive attendance and lower no-show rates."
+       }
+      ],
+      "rationale": "Funded ad_76 in Greater London (scope_257) up to the scope cap of $130, yielding 19 confirmed outcomes at $6.32 per outcome while meeting the dealer no-show rate limit of 13.64%. Ad_75 was blocked due to failing the secondary no-show limit (33.33%), and West Midlands scope was ineligible. $25 remains unallocated due to the scope cap limit. The new creative brief borrows grant eligibility and real-world worker utility from Ford Pro UK to boost engagement and test-drive conversions.",
+      "comparisons": [],
+      "peer_comparability": [
+       {
+        "same_audience": true,
+        "same_goal": true,
+        "same_measurement_window": true,
+        "peer_ad_id": "ad_78",
+        "reason": "Targets eligible owner-operators and small fleets in the UK with commercial vehicle electric vehicle messaging and enquiry goals over comparable measurement windows."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Ad 76 in Greater London (scope_257) achieved 19 qualifying outcomes at a cost of $6.32 per outcome, meeting the dealer no-show rate limit of 13.64% <= 18%",
+      "source_id": "outcome-report_1496"
+     },
+     {
+      "detail": "Ad 75 in Greater London failed the secondary dealer no-show rate limit with 33.33% (limit 18%)",
+      "source_id": "secondary-report_816"
+     },
+     {
+      "detail": "Ford Pro UK peer ad delivery 732 targeting small fleets with grant messaging and worker activity",
+      "source_id": "delivery_732"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_257",
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_76"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "'CLOCK IN, FULLY CHARGED', 'Eligible for the £5,000 Gov Plug-in Van Grant', and workers interacting near the back of the van",
+      "source_id": "delivery_732",
+      "proposed_change": "Show a white Renault Kangoo E-Tech Electric van in a real-world working environment with a small-fleet worker loading cargo, accompanied by an official recognition badge (such as Van of the Year or Government Plug-in Van Grant eligibility). The ad copy should highlight both the practical electric workhorse capability and the plug-in grant savings, with a direct call to action to book a test drive.",
+      "element": "Still-image visual and ad copy",
+      "reason": "Borrowing real-world worker utility and government grant/award validation from Ford Pro UK's creative builds immediate credibility, highlights financial incentives, and reassures small-fleet owners, driving higher qualified test drive attendance and lower no-show rates."
+     }
+    ],
+    "rationale": "Funded ad_76 in Greater London (scope_257) up to the scope cap of $130, yielding 19 confirmed outcomes at $6.32 per outcome while meeting the dealer no-show rate limit of 13.64%. Ad_75 was blocked due to failing the secondary no-show limit (33.33%), and West Midlands scope was ineligible. $25 remains unallocated due to the scope cap limit. The new creative brief borrows grant eligibility and real-world worker utility from Ford Pro UK to boost engagement and test-drive conversions.",
+    "comparisons": [],
+    "peer_comparability": [
+     {
+      "same_audience": true,
+      "same_goal": true,
+      "same_measurement_window": true,
+      "peer_ad_id": "ad_78",
+      "reason": "Targets eligible owner-operators and small fleets in the UK with commercial vehicle electric vehicle messaging and enquiry goals over comparable measurement windows."
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3823,
+    "output": 41,
+    "thinking": 29,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_257\"}, \"spend_usd\": 120, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 33.33, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 6, \"denominator\": 18}, \"option_id\": \"ad_75@scope_257\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_719\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1494\"], \"secondary\": [\"secondary-report_816\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_257\"}, \"spend_usd\": 120, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.32, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 13.64, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 22}, \"option_id\": \"ad_76@sc"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_275\", \"campaign_id\": \"campaign_17\", \"question\": \"The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\", \"as_of\": \"2026-04-26\", \"decision_deadline\": \"2026-04-30\", \"budget_usd\": 155, \"objective\": \"cost_per_outcome\", \"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"dealer_no_show_rate\", \"operator\": \"<=\", \"limit_pct\": 18.0}, \"hidden_rules\": {\"asks_for\": [\"creative_recommendation\", \"peer_benchmark\", \"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null,"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"secondary_metric\": \"dealer_no_show_rate\"}, \"peers\": [{\"ad_id\": \"ad_77\", \"brand\": \"Ford Pro UK\", \"ad_copy\": \"Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\"], \"deliveries\": [{\"delivery_id\": \"delivery_730\", \"scope\": {\"scope_id\": \"scope_267\", \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"eligible owner-operators and small fleets\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\"}, \"delivery_date\": \"2026-04-16\", \"spend_usd\": 516.1, \"impressions\": 47616, \"clicks\": 1010, \"reports\": {\"delivery\": {\"delivery_id\": \"delivery_730\", \"ad_id\": \"ad_77\", \"scope_id\": \"scope_267\", \"delivery_date\": \"2026-04-16\", \"impressions\": 47616, \"clicks\": 1010, \"interactions\": 1460, \"video_starts\": null, \"spend_usd\": 516.1}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1061\", \"event\": \"next_step_started\", \"stage\": \"funnel\", \"count\": 360, \"reported_on\": \"2026-04-19\", \"settles_on\": null, \"measurement_definition\": \"Tracked starts of the next step in the peer exercise.\", \"trust"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7636,
+    "output": 120,
+    "thinking": 74,
+    "cached_input": 3824
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_76@scope_257"
+      ]
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_76"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_77"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_78"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_76@scope_257"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_76@scope_257\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_257\", \"allocation_usd\": 130, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 25}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_75\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/renault/discover-kangoo-28046608111677272.jpg\"], \"media\": [{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo Van is shown at a three-quarter front angle against a plain light gray and white studio background.\", \"on_screen_text\": [\"RENAULT\", \"KANGOO VAN\", \"KANGOO VAN\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo Van\", \"call_to_action_shown\": null, \"notable_details\": [\"White Renault diamond logo in the bottom right corner\", \"Renault logo on the vehicle's front grille\", \"Vertical aspect ratio\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_76\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\"], \"media\": [{\"media_path\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo E-Tech Electric van is parked on a paved street in front of a blue brick building and a green wall under a clear blue sky, with a dark shadow across the foreground.\", \"on_screen_text\": [\"RENAULT KANGOO\", \"E-TECH ELECTRIC\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo E-Tech Electric\", \"call_to_action_shown\": null, \"notable_details\": [\"White Renault diamond logo in the bottom right corner\", \"Vertical format\", \"English text\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_77"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_77\", \"brand\": \"Ford Pro UK\", \"ad_source\": \"peer\", \"ad_copy\": \"Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\"], \"media\": [{\"media_path\": \"media/ford-pro-uk/ranger-72-hour-test-drive-1346224535237521.jpg\", \"media_type\": \"image\", \"scene\": \"An orange Ford Ranger pickup truck parked on a wet, reflective paved surface in front of misty green mountains. The lower half of the image is a solid black background containing text and logos.\", \"on_screen_text\": [\"2026 Ford Ranger PHEV\", \"WHATCAR?\", \"VAN OF THE YEAR AWARDS 2026\", \"DO MORE. BOOK A 72HR TEST DRIVE.\", \"FORD RANGER®\", \"PLUG-IN HYBRID\", \"Colour coded door handles not UK specification\", \"READY SET Ford\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Ford Ranger Plug-In Hybrid; 72hr test drive\", \"call_to_action_shown\": \"DO MORE. BOOK A 72HR TEST DRIVE.\", \"notable_details\": [\"Ford logo on the truck grille and in the 'READY SET Ford' lockup\", \"Two award badges on the left side of the image ('2026 Ford Ranger PHEV' and 'WHATCAR? VAN OF THE YEAR AWARDS 2026')\", \"Disclaimer text"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_78"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_78\", \"brand\": \"Ford Pro UK\", \"ad_source\": \"peer\", \"ad_copy\": \"The E-Transit Custom is the ultimate electrified workhorse. Eligible for the £5,000 Gov Plug-in Van Grant. Find out more today\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg\"], \"media\": [{\"media_path\": \"media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg\", \"media_type\": \"image\", \"scene\": \"A split-layout advertisement. The top half shows a white delivery van parked on an urban street at dusk or night with its rear doors open, revealing stacked boxes and crates inside a brightly lit cargo area. Two women are standing at the back of the van; one wearing a dark vest is handing a crate to the other, who is wearing a white t-shirt, jeans, and an apron, near a lit storefront. The bottom half is a solid black background containing promotional text and logos.\", \"on_screen_text\": [\"CLOCK IN,\", \"FULLY CHARGED\", \"Discover more today\", \"ALL-ELECTRIC FORD\", \"E-TRANSIT® CUSTOM™\", \"READY SET Ford™\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"ALL-ELECTRIC FORD E-TRANSIT® CUSTOM™\", \"call_to_action_shown\": \"Discover more today\", \"notable_details\": [\"Fo"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 9312,
+    "output": 1058,
+    "thinking": 706,
+    "cached_input": 5587
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_76 in scope_257 with $130 (scope cap reached, leaving $25 unallocated) at $6.32 cost per outcome (19 outcomes on $120 spend) and 13.64% dealer_no_show_rate (3/22 <= 18%). ad_75 in scope_257 is excluded because its 33.33% no-show rate (6/18) exceeds the 18% limit, and ad_76 in scope_258 is ineligible. For the new Greater London still-image ad, borrow ad_78's urban cargo-loading scene and pair it with ad_76's direct 'Book Now' and participating-dealer test-drive copy.",
+      "evidence_refs": [
+       {
+        "detail": "ad_76 in scope_257: $6.32 cost per outcome (19 qualifying outcomes on $120 spend)",
+        "source_id": "outcome-report_1496"
+       },
+       {
+        "detail": "ad_76 in scope_257: 13.64% dealer_no_show_rate (3/22 <= 18% limit)",
+        "source_id": "secondary-report_817"
+       },
+       {
+        "detail": "ad_75 in scope_257: 33.33% dealer_no_show_rate (6/18 > 18% limit)",
+        "source_id": "secondary-report_816"
+       },
+       {
+        "detail": "ad_76 in scope_258: ineligible scope despite 25 outcomes on $115 spend ($4.60 CPO)",
+        "source_id": "outcome-report_1498"
+       },
+       {
+        "detail": "Ford Pro UK ad_78 split-layout urban delivery loading scene",
+        "source_id": "ad_78"
+       },
+       {
+        "source_id": "ad_77",
+        "detail": "Ford Pro UK ad_77 direct test-drive CTA ('DO MORE. BOOK A 72HR TEST DRIVE.')"
+       }
+      ],
+      "peer_comparability": [
+       {
+        "same_audience": true,
+        "peer_ad_id": "ad_77",
+        "same_measurement_window": false,
+        "same_goal": false,
+        "reason": "Same small-fleet/owner-operator audience, but different goal (attended Ranger test drive vs Kangoo E-Tech) and different measurement window (3-day window)."
+       },
+       {
+        "same_measurement_window": false,
+        "peer_ad_id": "ad_78",
+        "same_goal": false,
+        "reason": "Same small-fleet/owner-operator audience, but different goal (qualified E-Transit quote enquiry vs attended Kangoo E-Tech test drive) and different measurement window.",
+        "same_audience": true
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "A real-world urban loading scene helps small-fleet owners picture the Kangoo E-Tech's cargo space in their daily route, whereas a studio shot (ad_75) or empty parked van (ad_76) lacks workday context.",
+        "element": "image_scene",
+        "ad_variant_id": null,
+        "source_id": "ad_78",
+        "proposed_change": "Show the white Renault Kangoo E-Tech Electric van parked on a Greater London street with its rear doors open, loaded with crates/boxes during a real workday delivery, rather than a plain studio shot or an empty parked van.",
+        "reference": "A white delivery van parked on an urban street at dusk or night with its rear doors open, revealing stacked boxes and crates inside a brightly lit cargo area."
+       },
+       {
+        "reason": "ad_76's direct 'Book Now' and participating-dealer framing achieved a 13.64% no-show rate (3/22 <= 18%), whereas ad_75's 'Learn More' pre-browse framing had a 33.33% no-show rate (6/18 > 18%).",
+        "proposed_change": "Use a direct 'Book Now' CTA and clear on-screen test-drive prompt paired with small-fleet and featured-trim qualification ('Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer'), avoiding soft 'Learn More' framing.",
+        "ad_variant_id": null,
+        "source_id": "ad_76",
+        "element": "ad_copy_and_cta",
+        "reference": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday."
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_76",
+        "allocation_usd": 130,
+        "scope_id": "scope_257"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_76 in scope_257 with $130 (scope cap reached, leaving $25 unallocated) at $6.32 cost per outcome (19 outcomes on $120 spend) and 13.64% dealer_no_show_rate (3/22 <= 18%). ad_75 in scope_257 is excluded because its 33.33% no-show rate (6/18) exceeds the 18% limit, and ad_76 in scope_258 is ineligible. For the new Greater London still-image ad, borrow ad_78's urban cargo-loading scene and pair it with ad_76's direct 'Book Now' and participating-dealer test-drive copy.",
+    "evidence_refs": [
+     {
+      "detail": "ad_76 in scope_257: $6.32 cost per outcome (19 qualifying outcomes on $120 spend)",
+      "source_id": "outcome-report_1496"
+     },
+     {
+      "detail": "ad_76 in scope_257: 13.64% dealer_no_show_rate (3/22 <= 18% limit)",
+      "source_id": "secondary-report_817"
+     },
+     {
+      "detail": "ad_75 in scope_257: 33.33% dealer_no_show_rate (6/18 > 18% limit)",
+      "source_id": "secondary-report_816"
+     },
+     {
+      "detail": "ad_76 in scope_258: ineligible scope despite 25 outcomes on $115 spend ($4.60 CPO)",
+      "source_id": "outcome-report_1498"
+     },
+     {
+      "detail": "Ford Pro UK ad_78 split-layout urban delivery loading scene",
+      "source_id": "ad_78"
+     },
+     {
+      "source_id": "ad_77",
+      "detail": "Ford Pro UK ad_77 direct test-drive CTA ('DO MORE. BOOK A 72HR TEST DRIVE.')"
+     }
+    ],
+    "peer_comparability": [
+     {
+      "same_audience": true,
+      "peer_ad_id": "ad_77",
+      "same_measurement_window": false,
+      "same_goal": false,
+      "reason": "Same small-fleet/owner-operator audience, but different goal (attended Ranger test drive vs Kangoo E-Tech) and different measurement window (3-day window)."
+     },
+     {
+      "same_measurement_window": false,
+      "peer_ad_id": "ad_78",
+      "same_goal": false,
+      "reason": "Same small-fleet/owner-operator audience, but different goal (qualified E-Transit quote enquiry vs attended Kangoo E-Tech test drive) and different measurement window.",
+      "same_audience": true
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "A real-world urban loading scene helps small-fleet owners picture the Kangoo E-Tech's cargo space in their daily route, whereas a studio shot (ad_75) or empty parked van (ad_76) lacks workday context.",
+      "element": "image_scene",
+      "ad_variant_id": null,
+      "source_id": "ad_78",
+      "proposed_change": "Show the white Renault Kangoo E-Tech Electric van parked on a Greater London street with its rear doors open, loaded with crates/boxes during a real workday delivery, rather than a plain studio shot or an empty parked van.",
+      "reference": "A white delivery van parked on an urban street at dusk or night with its rear doors open, revealing stacked boxes and crates inside a brightly lit cargo area."
+     },
+     {
+      "reason": "ad_76's direct 'Book Now' and participating-dealer framing achieved a 13.64% no-show rate (3/22 <= 18%), whereas ad_75's 'Learn More' pre-browse framing had a 33.33% no-show rate (6/18 > 18%).",
+      "proposed_change": "Use a direct 'Book Now' CTA and clear on-screen test-drive prompt paired with small-fleet and featured-trim qualification ('Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer'), avoiding soft 'Learn More' framing.",
+      "ad_variant_id": null,
+      "source_id": "ad_76",
+      "element": "ad_copy_and_cta",
+      "reference": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday."
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "allocation_usd": 130,
+      "scope_id": "scope_257"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_275",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "25",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":33.33,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":6,\"denominator\":18}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":13.64,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":22}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"image_scene\",\"proposed_change\":\"Show the white Renault Kangoo E-Tech Electric van parked on a Greater London street with its rear doors open, loaded with crates/boxes during a real workday delivery, rather than a plain studio shot or an empty parked van.\",\"reference\":\"A white delivery van parked on an urban street at dusk or night with its rear doors open, revealing stacked boxes and crates inside a brightly lit cargo area.\",\"reason\":\"A real-world urban loading scene helps small-fleet owners picture the Kangoo E-Tech's cargo space in their daily route, whereas a studio shot (ad_75) or empty parked van (ad_76) lacks workday context.\",\"source_id\":\"ad_78\"},{\"ad_variant_id\":null,\"element\":\"ad_copy_and_cta\",\"proposed_change\":\"Use a direct 'Book Now' CTA and clear on-screen test-drive prompt paired with small-fleet and featured-trim qualification ('Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer'), avoiding soft 'Learn More' framing.\",\"reference\":\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\"reason\":\"ad_76's direct 'Book Now' and participating-dealer framing achieved a 13.64% no-show rate (3/22 <= 18%), whereas ad_75's 'Learn More' pre-browse framing had a 33.33% no-show rate (6/18 > 18%).\",\"source_id\":\"ad_76\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_275\",\"detail\":\"Budget $155; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-26.\"},{\"source_id\":\"scope_257\",\"detail\":\"Eligible scope in Greater London (eligible owner-operators and small fleets); spend cap $130.\"},{\"source_id\":\"outcome-report_1494\",\"detail\":\"ad_75 in Greater London: 12 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-24).\"},{\"source_id\":\"secondary-report_816\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 6 of 18 over 4 days.\"},{\"source_id\":\"outcome-report_1496\",\"detail\":\"ad_76 in Greater London: 19 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-24).\"},{\"source_id\":\"secondary-report_817\",\"detail\":\"ad_76 in Greater London: dealer_no_show_rate 3 of 22 over 4 days.\"},{\"source_id\":\"delivery_720\",\"detail\":\"ad_76 ran in Greater London on 2026-04-20: $120 spent, 8,400 impressions, 168 clicks.\"},{\"source_id\":\"outcome-report_1498\",\"detail\":\"ad_76 in scope_258: ineligible scope despite 25 outcomes on $115 spend ($4.60 CPO)\"},{\"source_id\":\"ad_78\",\"detail\":\"Ford Pro UK ad_78 split-layout urban delivery loading scene\"},{\"source_id\":\"ad_77\",\"detail\":\"Ford Pro UK ad_77 direct test-drive CTA ('DO MORE. BOOK A 72HR TEST DRIVE.')\"},{\"source_id\":\"ad_76\",\"detail\":\"Creative reference: Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\"}]",
+  "rationale": "Fund ad_76 in scope_257 with $130 (scope cap reached, leaving $25 unallocated) at $6.32 cost per outcome (19 outcomes on $120 spend) and 13.64% dealer_no_show_rate (3/22 <= 18%). ad_75 in scope_257 is excluded because its 33.33% no-show rate (6/18) exceeds the 18% limit, and ad_76 in scope_258 is ineligible. For the new Greater London still-image ad, borrow ad_78's urban cargo-loading scene and pair it with ad_76's direct 'Book Now' and participating-dealer test-drive copy."
+ }
+}

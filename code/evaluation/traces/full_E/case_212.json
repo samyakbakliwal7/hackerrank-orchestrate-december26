@@ -1,0 +1,177 @@
+{
+ "case_id": "case_212",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7382,
+   "cached_input": 1180,
+   "output": 315,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7382,
+  "cached_input": 1180,
+  "output": 315,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.003,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3190,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_772\", \"allocation_usd\": 77, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_773\", \"allocation_usd\": 35, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 43, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_772\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_772\"}, \"spend_usd\": 1233.76, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 6158.24, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 6.25, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 66, \"denominator\": 1056}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1497\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_217\", \"max_spend_usd\": 77.0, \"effective_on\": \"2026-06-17\", \"reason\": \"Placement approval for this variant and segment.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3149\"], \"secondary\": [\"secondary-report_1566\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_772\"}, \"spend_usd\": 1233.76, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3386.24, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"l"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4192,
+    "output": 292,
+    "thinking": 0,
+    "cached_input": 1180
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "detail": "ad_123 in scope_772 funded $77 with net_value $6158.24",
+        "source_id": "outcome-report_3149"
+       },
+       {
+        "detail": "ad_124 in scope_773 funded $35 with net_value $1923.13",
+        "source_id": "outcome-report_3151"
+       }
+      ],
+      "rationale": "We fund ad_123 with $77 in scope_772 and ad_124 with $35 in scope_773, using the engine's exact allocations and available room. Both meet the return rate limit of <= 8% (ad_123 at 6.25%, ad_124 at 4.55%). The remaining $43 of the budget is unallocated due to scope caps.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_123",
+        "allocation_usd": 77,
+        "scope_id": "scope_772"
+       },
+       {
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_124",
+        "scope_id": "scope_773"
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "detail": "ad_123 in scope_772 funded $77 with net_value $6158.24",
+      "source_id": "outcome-report_3149"
+     },
+     {
+      "detail": "ad_124 in scope_773 funded $35 with net_value $1923.13",
+      "source_id": "outcome-report_3151"
+     }
+    ],
+    "rationale": "We fund ad_123 with $77 in scope_772 and ad_124 with $35 in scope_773, using the engine's exact allocations and available room. Both meet the return rate limit of <= 8% (ad_123 at 6.25%, ad_124 at 4.55%). The remaining $43 of the budget is unallocated due to scope caps.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_123",
+      "allocation_usd": 77,
+      "scope_id": "scope_772"
+     },
+     {
+      "allocation_usd": 35,
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_773"
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_212",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"allocation_usd\":77},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": "43",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":6158.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":66,\"denominator\":1056}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3386.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":42,\"denominator\":756}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"spend_usd\":1310.87,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1923.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":4.55,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":33,\"denominator\":726}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_212\",\"detail\":\"Budget $155; objective net_value; coastal_collection_return_rate <= 8%; evidence cutoff 2026-06-18.\"},{\"source_id\":\"scope_772\",\"detail\":\"Eligible scope in New York (Bose shoppers who saved a Coastal Collection color); spend cap $77.\"},{\"source_id\":\"scope_773\",\"detail\":\"Eligible scope in Massachusetts (Bose shoppers who saved a Coastal Collection color); spend cap $35.\"},{\"source_id\":\"outcome-report_3149\",\"detail\":\"ad_123 in New York: 176 retained_eligible_coastal_collection_order (reported 2026-06-11).\"},{\"source_id\":\"secondary-report_1566\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 66 of 1056 over 7 days.\"},{\"source_id\":\"ad-limit_217\",\"detail\":\"ad_123 in New York limited to $77 from 2026-06-17: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3147\",\"detail\":\"ad_124 in New York: 110 retained_eligible_coastal_collection_order (reported 2026-06-11).\"},{\"source_id\":\"secondary-report_1565\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 42 of 756 over 7 days.\"},{\"source_id\":\"ad-limit_216\",\"detail\":\"ad_124 in New York limited to $77 from 2026-06-17: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3151\",\"detail\":\"ad_124 in Massachusetts: 77 retained_eligible_coastal_collection_order (reported 2026-06-11).\"},{\"source_id\":\"secondary-report_1567\",\"detail\":\"ad_124 in Massachusetts: coastal_collection_return_rate 33 of 726 over 7 days.\"},{\"source_id\":\"delivery_1497\",\"detail\":\"ad_123 ran in New York on 2026-06-03: $1,233.76 spent, 85,315 impressions, 3,800 clicks.\"},{\"source_id\":\"delivery_1498\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-03: $1,310.87 spent, 96,425 impressions, 2,931 clicks.\"}]",
+  "rationale": "We fund ad_123 with $77 in scope_772 and ad_124 with $35 in scope_773, using the engine's exact allocations and available room. Both meet the return rate limit of <= 8% (ad_123 at 6.25%, ad_124 at 4.55%). The remaining $43 of the budget is unallocated due to scope caps."
+ }
+}

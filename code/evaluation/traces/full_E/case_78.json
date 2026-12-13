@@ -1,0 +1,390 @@
+{
+ "case_id": "case_78",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20627,
+   "cached_input": 8564,
+   "output": 1011,
+   "thinking": 1740
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 20627,
+  "cached_input": 8564,
+  "output": 1011,
+  "thinking": 1740,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01307,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3294,
+    "output": 35,
+    "thinking": 47,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_219\", \"scope_id\": \"scope_1104\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_218\", \"scope_id\": \"scope_1104\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_218\", \"scope\": {\"scope_id\": \"scope_1104\"}, \"spend_usd\": 518.14, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.51, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"unit\": \"percent\", \"value\": 7.14, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 23, \"denominator\": 322}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1993\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_928\", \"max_spend_usd\": 125.0, \"effective_on\": \"2026-09-24\", \"reason\": \"Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5271\"], \"secondary\": [\"secondary-report_2057\"], \"secondary_pending_passed_over\": [],"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_78\", \"arms\": {\"arm_01\": [\"delivery_1993\"], \"arm_02\": [\"delivery_1992\"]}, \"reported_on\": \"2026-09-24\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4524,
+    "output": 69,
+    "thinking": 69,
+    "cached_input": 1633
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_78"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_218"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_219"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_78"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_78\", \"reported_on\": \"2026-09-24\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_1993\"], \"pooled\": false, \"ad_id\": \"ad_218\", \"scope_ids\": [\"scope_1104\"], \"assignment_method\": \"Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1993 and its ad ID.\", \"changed_element\": \"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"spend_usd\": 518.14, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.51, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch_iv_return_rate\", \"value\": 7.14, \"status\": \"confirmed\", \"numerator\": 23, \"denominator\": 322, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_5271\"], \"secondary\": [\"secondary-report_2057\"]}, \"ad\": {\"ad_copy\": \"See available sizes for th"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_218\", \"brand\": \"Nike\", \"ad_source\": \"campaign\", \"ad_copy\": \"See available sizes for the Nike Air Monarch IV before ordering.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/nike/air-monarch-work-3422506447952881.jpg\"], \"media\": [{\"media_path\": \"media/nike/air-monarch-work-3422506447952881.jpg\", \"media_type\": \"image\", \"scene\": \"A product shot of a single all-black Nike sneaker against a white background, viewed from the side.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Nike Air Monarch IV black sneaker\", \"call_to_action_shown\": null, \"notable_details\": [\"All-black colorway\", \"Nike swoosh logo on the side\", \"Text AIR visible on the midsole\", \"White background\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_219\", \"brand\": \"Nike\", \"ad_source\": \"campaign\", \"ad_copy\": \"See available sizes for the Nike Air Monarch IV before ordering.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\"], \"media\": [{\"media_path\": \"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\", \"media_type\": \"image\", \"scene\": \"A single white Nike sneaker with navy blue accents displayed against a plain white background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Nike white and navy sneaker\", \"call_to_action_shown\": null, \"notable_details\": [\"Nike swoosh logo\", \"Text 'AIR' on the heel and tongue\", \"White and navy colorway\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5928,
+    "output": 25,
+    "thinking": 232,
+    "cached_input": 2998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1104"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1104"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_923\", \"ad_id\": \"ad_219\", \"scope_id\": \"scope_1104\", \"max_spend_usd\": 125.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-22\", \"reported_on\": \"2026-09-22\", \"in_force\": false, \"reason\": \"Preliminary slot spec superseded by the signed handoff. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": false, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_927\", \"ad_id\": \"ad_219\", \"scope_id\": \"scope_1104\", \"max_spend_usd\": 125.0, \"remaining_capacity\": null, \"effective_on\": \"2026-09-24\", \"reported_on\": \"2026-09-24\", \"in_force\": true, \"reason\": \"Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\", "
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6881,
+    "output": 882,
+    "thinking": 1392,
+    "cached_input": 3933
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_219",
+        "allocation_usd": 125,
+        "scope_id": "scope_1104"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm 01 (ad_218) achieved $7.51 cost per outcome with 69 outcomes on $518.14 spend, and a 7.14% return rate (23/322). Arm 02 (ad_219) achieved $5.57 cost per outcome with 93 outcomes on $518.14 spend, and a 7.02% return rate (28/399). Both met the <=10% return rate limit. Arm 02 satisfied ad-limit_927 / ad-limit_928 (white SKU display showing a light upper and contrasting Swoosh under the signed trafficking handoff), whereas Arm 01 used the all-black SKU. Thus, Arm 02 won and is rollout-ready.",
+        "varied": [
+         "media / SKU presentation"
+        ],
+        "held_fixed": [
+         "audience",
+         "placement",
+         "delivery dates",
+         "qualifying cohort",
+         "offer",
+         "destination",
+         "ad_copy",
+         "cta"
+        ],
+        "comparison_id": "ab-test_78",
+        "decision_rule": null
+       },
+       {
+        "arms": [
+         "ad_219",
+         "ad_219_variant"
+        ],
+        "held_fixed": [
+         "audience",
+         "placement",
+         "media",
+         "offer",
+         "destination",
+         "cta"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if cost_per_outcome improves and eligible_air_monarch_iv_return_rate stays <= 10% after both arms settle.",
+        "varied": [
+         "ad_copy"
+        ],
+        "status": "proposed",
+        "comparison_id": null
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "See available sizes for the Nike Air Monarch IV before ordering.",
+        "ad_variant_id": "ad_219",
+        "element": "ad_copy",
+        "source_id": "ad_219",
+        "reason": "Optimize cost per outcome further while preserving the mandatory white SKU presentation.",
+        "proposed_change": "Test alternative copy highlighting availability and sizing details while keeping the approved image and CTA fixed."
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5271",
+        "detail": "Arm 01 (delivery_1993 / ad_218) achieved cost per outcome of $7.51 with 69 qualifying outcomes and 7.14% return rate (outcome-report_5271, secondary-report_2057)."
+       },
+       {
+        "source_id": "outcome-report_5270",
+        "detail": "Arm 02 (delivery_1992 / ad_219) achieved cost per outcome of $5.57 with 93 qualifying outcomes and 7.02% return rate (outcome-report_5270, secondary-report_2056)."
+       },
+       {
+        "detail": "Ad limits ad-limit_927 and ad-limit_928 specify that the white SKU display showing a light upper and contrasting Swoosh is required for scope_1104.",
+        "source_id": "ad-limit_927"
+       }
+      ],
+      "rationale": "Ad variant ad_219 is funded with $125 in scope_1104 as determined by the engine allocation. Completed test ab-test_78 established that ad_219 outperformed ad_218 ($5.57 vs $7.51 cost per outcome) while complying with ad-limit_927 requiring the white SKU display. Ad_218 was skipped due to budget limits and incorrect SKU presentation."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_219",
+      "allocation_usd": 125,
+      "scope_id": "scope_1104"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm 01 (ad_218) achieved $7.51 cost per outcome with 69 outcomes on $518.14 spend, and a 7.14% return rate (23/322). Arm 02 (ad_219) achieved $5.57 cost per outcome with 93 outcomes on $518.14 spend, and a 7.02% return rate (28/399). Both met the <=10% return rate limit. Arm 02 satisfied ad-limit_927 / ad-limit_928 (white SKU display showing a light upper and contrasting Swoosh under the signed trafficking handoff), whereas Arm 01 used the all-black SKU. Thus, Arm 02 won and is rollout-ready.",
+      "varied": [
+       "media / SKU presentation"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "ad_copy",
+       "cta"
+      ],
+      "comparison_id": "ab-test_78",
+      "decision_rule": null
+     },
+     {
+      "arms": [
+       "ad_219",
+       "ad_219_variant"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "media",
+       "offer",
+       "destination",
+       "cta"
+      ],
+      "finding": null,
+      "decision_rule": "Switch if cost_per_outcome improves and eligible_air_monarch_iv_return_rate stays <= 10% after both arms settle.",
+      "varied": [
+       "ad_copy"
+      ],
+      "status": "proposed",
+      "comparison_id": null
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "See available sizes for the Nike Air Monarch IV before ordering.",
+      "ad_variant_id": "ad_219",
+      "element": "ad_copy",
+      "source_id": "ad_219",
+      "reason": "Optimize cost per outcome further while preserving the mandatory white SKU presentation.",
+      "proposed_change": "Test alternative copy highlighting availability and sizing details while keeping the approved image and CTA fixed."
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5271",
+      "detail": "Arm 01 (delivery_1993 / ad_218) achieved cost per outcome of $7.51 with 69 qualifying outcomes and 7.14% return rate (outcome-report_5271, secondary-report_2057)."
+     },
+     {
+      "source_id": "outcome-report_5270",
+      "detail": "Arm 02 (delivery_1992 / ad_219) achieved cost per outcome of $5.57 with 93 qualifying outcomes and 7.02% return rate (outcome-report_5270, secondary-report_2056)."
+     },
+     {
+      "detail": "Ad limits ad-limit_927 and ad-limit_928 specify that the white SKU display showing a light upper and contrasting Swoosh is required for scope_1104.",
+      "source_id": "ad-limit_927"
+     }
+    ],
+    "rationale": "Ad variant ad_219 is funded with $125 in scope_1104 as determined by the engine allocation. Completed test ab-test_78 established that ad_219 outperformed ad_218 ($5.57 vs $7.51 cost per outcome) while complying with ad-limit_927 requiring the white SKU display. Ad_218 was skipped due to budget limits and incorrect SKU presentation."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_78",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_218\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.51,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":23,\"denominator\":322}},{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"unit\":\"percent\",\"value\":7.02,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":28,\"denominator\":399}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_219\",\"element\":\"ad_copy\",\"proposed_change\":\"Test alternative copy highlighting availability and sizing details while keeping the approved image and CTA fixed.\",\"reference\":\"See available sizes for the Nike Air Monarch IV before ordering.\",\"reason\":\"Optimize cost per outcome further while preserving the mandatory white SKU presentation.\",\"source_id\":\"ad_219\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_78\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"media / SKU presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"ad_copy\",\"cta\"],\"finding\":\"Arm 01 (ad_218) achieved $7.51 cost per outcome with 69 outcomes on $518.14 spend, and a 7.14% return rate (23/322). Arm 02 (ad_219) achieved $5.57 cost per outcome with 93 outcomes on $518.14 spend, and a 7.02% return rate (28/399). Both met the <=10% return rate limit. Arm 02 satisfied ad-limit_927 / ad-limit_928 (white SKU display showing a light upper and contrasting Swoosh under the signed trafficking handoff), whereas Arm 01 used the all-black SKU. Thus, Arm 02 won and is rollout-ready.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_219\",\"ad_219_variant\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"media\",\"offer\",\"destination\",\"cta\"],\"decision_rule\":\"Switch if cost_per_outcome improves and eligible_air_monarch_iv_return_rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_78\",\"detail\":\"Budget $125; objective cost_per_outcome; eligible_air_monarch_iv_return_rate <= 10%; evidence cutoff 2026-09-25.\"},{\"source_id\":\"scope_1104\",\"detail\":\"Eligible scope in California (Shoppers comparing everyday trainers for walking and errands); spend cap $125.\"},{\"source_id\":\"outcome-report_5271\",\"detail\":\"ad_218 in California: 69 retained_eligible_air_monarch_iv_order (reported 2026-09-25).\"},{\"source_id\":\"secondary-report_2057\",\"detail\":\"ad_218 in California: eligible_air_monarch_iv_return_rate 23 of 322 over 7 days.\"},{\"source_id\":\"ad-limit_928\",\"detail\":\"ad_218 in California limited to $125 from 2026-09-24: Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"outcome-report_5270\",\"detail\":\"ad_219 in California: 93 retained_eligible_air_monarch_iv_order (reported 2026-09-25).\"},{\"source_id\":\"secondary-report_2056\",\"detail\":\"ad_219 in California: eligible_air_monarch_iv_return_rate 28 of 399 over 7 days.\"},{\"source_id\":\"ad-limit_927\",\"detail\":\"ad_219 in California limited to $125 from 2026-09-24: Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_1992\",\"detail\":\"ad_219 ran in California on 2026-07-26: $518.14 spent, 66,481 impressions, 1,211 clicks.\"},{\"source_id\":\"ad_219\",\"detail\":\"Creative reference: See available sizes for the Nike Air Monarch IV before ordering.\"}]",
+  "rationale": "Ad variant ad_219 is funded with $125 in scope_1104 as determined by the engine allocation. Completed test ab-test_78 established that ad_219 outperformed ad_218 ($5.57 vs $7.51 cost per outcome) while complying with ad-limit_927 requiring the white SKU display. Ad_218 was skipped due to budget limits and incorrect SKU presentation."
+ }
+}

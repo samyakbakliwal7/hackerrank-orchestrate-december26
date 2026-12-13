@@ -1,0 +1,282 @@
+{
+ "case_id": "case_54",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20066,
+   "cached_input": 5997,
+   "output": 448,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 20066,
+  "cached_input": 5997,
+  "output": 448,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00714,
+ "seconds": 0.1,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": true,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Book at most one complete block at its signed amount.",
+   "No partial blocks.",
+   "Round the projected count down to a whole outcome."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3262,
+    "output": 33,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_54\", \"campaign_id\": \"campaign_09\", \"question\": \"Samsung can take one California Fold8 switcher booking before the return-window review. Which signed booking supports more retained orders after you check the returns ceiling? Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-03-26\", \"decision_deadline\": \"2026-03-29\", \"budget_usd\": 160, \"objective\": \"max_confirmed_outcomes\", \"success_event\": \"retained_eligible_fold8_switcher_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_fold8_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": 1, \"whole_blocks_only\": true, \"projection_rounding\": \"down\", \"secondary_report_rule\":"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_336\", \"allocation_usd\": 150, \"rank\": 1, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 10, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_336\", \"reason\": \"max_bookings_1_reached\"}], \"blocked\": [], \"rules_applied\": {\"max_allocations\": \"1\", \"whole_blocks_only\": \"True\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_336\"}, \"spend_usd\": 1453.08, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 108, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 7.63, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 90, \"denominator\": 1180}, \"projection\": {\"block_usd\": 150, \"projected_outcomes\": 11, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"150 / 1453.08 x 108 = 11.149, rounded down to 11\"}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_825\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_713\", \"max_spend_usd\": 150.0, \"effective_on\": \"2026-03-25\", \"reason\": \"Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_1654\"], \"secondary\": [\"secondary-report_894\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}},"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4993,
+    "output": 44,
+    "thinking": 0,
+    "cached_input": 2000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_825"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_826"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_825"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_825\", \"ad_id\": \"ad_41\", \"scope_id\": \"scope_336\", \"delivery_date\": \"2026-03-08\", \"impressions\": 120388, \"clicks\": 3309, \"interactions\": 4172, \"video_starts\": 16140, \"spend_usd\": 1453.08}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1650\", \"event\": \"featured_fold8_order_placed\", \"stage\": \"funnel\", \"count\": 1180, \"reported_on\": \"2026-03-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1651\", \"event\": \"retained_eligible_fold8_switcher_order\", \"stage\": \"outcome\", \"count\": 228, \"reported_on\": \"2026-03-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1654\", \"event\": \"retained_eligible_fold8_switcher_order\", \"stage\": \"outcome\", \"count\": 108, \"reported_on\": \"2026-03-18\", \"settles_on\": null, \"measurement_definition\": \"Signed review replacing the cumulative snapshot. Exclusions include existing Samsung household, wrong featured device, or later return.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_894\""
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_826"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_826\", \"ad_id\": \"ad_42\", \"scope_id\": \"scope_336\", \"delivery_date\": \"2026-03-08\", \"impressions\": 149825, \"clicks\": 4276, \"interactions\": 5265, \"video_starts\": 42936, \"spend_usd\": 1453.08}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1652\", \"event\": \"featured_fold8_order_placed\", \"stage\": \"funnel\", \"count\": 972, \"reported_on\": \"2026-03-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1653\", \"event\": \"retained_eligible_fold8_switcher_order\", \"stage\": \"outcome\", \"count\": 156, \"reported_on\": \"2026-03-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_895\", \"metric\": \"eligible_fold8_return_rate\", \"numerator\": 72, \"denominator\": 972, \"window_days\": 7, \"reported_on\": \"2026-03-17\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5838,
+    "output": 79,
+    "thinking": 0,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "c": 108,
+      "b": 1453.08,
+      "op": "projected_outcomes",
+      "a": 150
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 71,
+      "op": "projected_outcomes",
+      "b": 1453.08,
+      "c": 156
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "c": 108,
+    "b": 1453.08,
+    "op": "projected_outcomes",
+    "a": 150
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 11.0, \"exact\": \"11\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 71,
+    "op": "projected_outcomes",
+    "b": 1453.08,
+    "c": 156
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 7.0, \"exact\": \"7\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5973,
+    "output": 292,
+    "thinking": 0,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_713",
+        "detail": "ad_41 signed booking is $150 with 11 projected retained orders (delivery_825, outcome-report_1654, secondary-report_894, ad-limit_713)"
+       },
+       {
+        "source_id": "ad-limit_715",
+        "detail": "ad_42 signed booking is $71 with 7 projected retained orders (delivery_826, outcome-report_1653, secondary-report_895, ad-limit_715)"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_41",
+        "scope_id": "scope_336",
+        "allocation_usd": 150
+       }
+      ],
+      "rationale": "Ad 41 (ad_41) is funded with USD 150 for scope_336 because its signed block projects 11 retained orders, which is more than ad_42's 7 projected orders. Both meet the secondary return rate ceiling of <= 10% (7.63% and 7.41% respectively). Ad 42 was skipped due to the max bookings limit of 1."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_713",
+      "detail": "ad_41 signed booking is $150 with 11 projected retained orders (delivery_825, outcome-report_1654, secondary-report_894, ad-limit_713)"
+     },
+     {
+      "source_id": "ad-limit_715",
+      "detail": "ad_42 signed booking is $71 with 7 projected retained orders (delivery_826, outcome-report_1653, secondary-report_895, ad-limit_715)"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_336",
+      "allocation_usd": 150
+     }
+    ],
+    "rationale": "Ad 41 (ad_41) is funded with USD 150 for scope_336 because its signed block projects 11 retained orders, which is more than ad_42's 7 projected orders. Both meet the secondary return rate ceiling of <= 10% (7.63% and 7.41% respectively). Ad 42 was skipped due to the max bookings limit of 1."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_54",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_336\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": "10",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_336\"},\"spend_usd\":1453.08,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":108,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.63,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":90,\"denominator\":1180},\"projection\":{\"block_usd\":150,\"projected_outcomes\":11,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"150 / 1453.08 x 108 = 11.149, rounded down to 11\"}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_336\"},\"spend_usd\":1453.08,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":156,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":72,\"denominator\":972},\"projection\":{\"block_usd\":71,\"projected_outcomes\":7,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"71 / 1453.08 x 156 = 7.622, rounded down to 7\"}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_54\",\"detail\":\"Budget $160; objective max_confirmed_outcomes; eligible_fold8_return_rate <= 10%; evidence cutoff 2026-03-26.\"},{\"source_id\":\"scope_336\",\"detail\":\"Eligible scope in California (Phone switchers checking whether their chats and photos will transfer); spend cap $160.\"},{\"source_id\":\"outcome-report_1654\",\"detail\":\"ad_41 in California: 108 retained_eligible_fold8_switcher_order (reported 2026-03-18).\"},{\"source_id\":\"secondary-report_894\",\"detail\":\"ad_41 in California: eligible_fold8_return_rate 90 of 1180 over 7 days.\"},{\"source_id\":\"ad-limit_713\",\"detail\":\"ad_41 in California limited to $150 from 2026-03-25: Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_1653\",\"detail\":\"ad_42 in California: 156 retained_eligible_fold8_switcher_order (reported 2026-03-16).\"},{\"source_id\":\"secondary-report_895\",\"detail\":\"ad_42 in California: eligible_fold8_return_rate 72 of 972 over 7 days.\"},{\"source_id\":\"ad-limit_715\",\"detail\":\"ad_42 in California limited to $71 from 2026-03-25: Signed indivisible booking for the next flight: $71 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"delivery_825\",\"detail\":\"ad_41 ran in California on 2026-03-08: $1,453.08 spent, 120,388 impressions, 3,309 clicks.\"}]",
+  "rationale": "Ad 41 (ad_41) is funded with USD 150 for scope_336 because its signed block projects 11 retained orders, which is more than ad_42's 7 projected orders. Both meet the secondary return rate ceiling of <= 10% (7.63% and 7.41% respectively). Ad 42 was skipped due to the max bookings limit of 1."
+ }
+}

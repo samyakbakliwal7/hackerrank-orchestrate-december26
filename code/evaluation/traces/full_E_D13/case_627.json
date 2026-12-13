@@ -1,0 +1,558 @@
+{
+ "case_id": "case_627",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 45531,
+   "cached_input": 28107,
+   "output": 1230,
+   "thinking": 2560
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 13,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 45531,
+  "cached_input": 28107,
+  "output": 1230,
+  "thinking": 2560,
+  "calls": 6,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02313,
+ "seconds": 14.6,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3765,
+    "output": 54,
+    "thinking": 68,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_1"
+     }
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_627\", \"campaign_id\": \"campaign_30\", \"question\": \"The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\", \"as_of\": \"2026-11-13\", \"decision_deadline\": \"2026-11-16\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_verified_assigned_workflow_after_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1377\", \"eligible\": true, \"max_spend_usd\": 130.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"New Copilot app users checking their first workflow result\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_202\", \"ad_203\"]}, {\"scope_id\": \"scope_1378\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"New Copilot app users checking their first workflow result\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_141\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_1"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: scope_1 is not a scope of this case\"}"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_627\", \"arms\": {\"arm_01\": [\"delivery_2369\"], \"arm_02\": [\"delivery_2370\"]}, \"reported_on\": \"2026-11-12\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4734,
+    "output": 51,
+    "thinking": 68,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_1377"
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_627"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_1377"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_202\", \"scope\": {\"scope_id\": \"scope_1377\"}, \"spend_usd\": 419.46, \"qualifying_outcomes\": 47, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.92, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 8.2, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 25, \"denominator\": 305}, \"option_id\": \"ad_202@scope_1377\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2369\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_837\", \"max_spend_usd\": 130.0, \"effective_on\": \"2026-11-12\", \"reason\": \"Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5240\"], \"secondary\": [\"secondary-report_2380\"], \"secondary_pending_pa"
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_627"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_627\", \"reported_on\": \"2026-11-12\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2369\"], \"pooled\": false, \"ad_id\": \"ad_202\", \"scope_ids\": [\"scope_1377\"], \"assignment_method\": \"Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2369 and its ad ID.\", \"changed_element\": \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"spend_usd\": 419.46, \"qualifying_outcomes\": 47, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.92, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"value\": 8.2, \"status\": \"confirmed\", \"numerator\": 25, \"denominator\": 305, \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_5240\"], \"secondary\": [\"secondary-report_2380\"]}, \"ad\": {\"ad_copy\": \"Run the assi"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6393,
+    "output": 94,
+    "thinking": 70,
+    "cached_input": 4005
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_202"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_203"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2369"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2370"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_202"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_202\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen recording showing the GitHub Copilot App interface demonstrating how to set up automations for repetitive work, with a mouse cursor clicking on 'New automation' and filling out a form.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Home\", \"My work\", \"Automations\", \"Customize\", \"Settings\", \"New automation\", \"Set up automations\", \"Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing skill into an automation.\", \"Start automating\", \"Issue triage\", \"Review the latest GitHub issues and propose priorities and owners.\", \"Weekly\", \"Changelog draft\", \"Summarize key merged PRs this week into a release-note draft.\", \"Weekly\", \"Repo audit\", \"Audit open PRs and identify blockers or "
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_203"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_203\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A screen recording showing the GitHub Copilot App interface demonstrating how to set up automations for repetitive work, with a mouse cursor clicking on 'New automation' and filling out a form.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Home\", \"My work\", \"Automations\", \"Customize\", \"Settings\", \"New automation\", \"Set up automations\", \"Use agents to handle recurring work on a cadence you choose or triggered by events. You can start from scratch or turn an existing skill into an automation.\", \"Start automating\", \"Issue triage\", \"Review the latest GitHub issues and propose priorities and owners.\", \"Weekly\", \"Changelog draft\", \"Summarize key merged PRs this week into a release-note draft.\", \"Weekly\", \"Repo audit\", \"Audit open PRs and identify blockers or "
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2369"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2369\", \"ad_id\": \"ad_202\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_573\", \"start_ms\": 2700, \"end_ms\": 3819, \"window\": \"00:02.7–00:03.819\", \"playbacks_at_start\": 6659, \"playbacks_at_end\": 5260, \"retention_pct\": 78.99, \"cta_clicks\": 26, \"cta_clicks_per_100_playbacks_at_start\": 0.39, \"reported_on\": \"2026-11-12\"}, {\"segment_report_id\": \"video-segment_574\", \"start_ms\": 3819, \"end_ms\": 5184, \"window\": \"00:03.819–00:05.184\", \"playbacks_at_start\": 5260, \"playbacks_at_end\": 4128, \"retention_pct\": 78.48, \"cta_clicks\": 44, \"cta_clicks_per_100_playbacks_at_start\": 0.84, \"reported_on\": \"2026-11-12\"}, {\"segment_report_id\": \"video-segment_575\", \"start_ms\": 5184, \"end_ms\": 6200, \"window\": \"00:05.184–00:06.2\", \"playbacks_at_start\": 4128, \"playbacks_at_end\": 3662, \"retention_pct\": 88.71, \"cta_clicks\": 35, \"cta_clicks_per_100_playbacks_at_start\": 0.85, \"reported_on\": \"2026-11-12\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2370"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2370\", \"ad_id\": \"ad_203\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_576\", \"start_ms\": 8700, \"end_ms\": 9627, \"window\": \"00:08.7–00:09.627\", \"playbacks_at_start\": 7468, \"playbacks_at_end\": 5899, \"retention_pct\": 78.99, \"cta_clicks\": 30, \"cta_clicks_per_100_playbacks_at_start\": 0.4, \"reported_on\": \"2026-11-12\"}, {\"segment_report_id\": \"video-segment_577\", \"start_ms\": 9627, \"end_ms\": 10758, \"window\": \"00:09.627–00:10.758\", \"playbacks_at_start\": 5899, \"playbacks_at_end\": 4630, \"retention_pct\": 78.49, \"cta_clicks\": 50, \"cta_clicks_per_100_playbacks_at_start\": 0.85, \"reported_on\": \"2026-11-12\"}, {\"segment_report_id\": \"video-segment_578\", \"start_ms\": 10758, \"end_ms\": 11600, \"window\": \"00:10.758–00:11.6\", \"playbacks_at_start\": 4630, \"playbacks_at_end\": 4107, \"retention_pct\": 88.7, \"cta_clicks\": 40, \"cta_clicks_per_100_playbacks_at_start\": 0.86, \"reported_on\": \"2026-11-12\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9216,
+    "output": 80,
+    "thinking": 296,
+    "cached_input": 6027
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_202",
+      "end_ms": 3819,
+      "start_ms": 2700
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_203",
+      "end_ms": 9627,
+      "start_ms": 8700
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_202",
+    "end_ms": 3819,
+    "start_ms": 2700
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_202\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A software interface showing a new automation creation window for GitHub Copilot App on a Mac desktop, with a green background at the top and on-screen text.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"New automation\", \"Name\", \"Chyingling\", \"Trigger\", \"Time of day\", \"Day of week\", \"Weekly\", \"10:00 AM\", \"Friday\", \"Run in the cloud\", \"Run even when your computer is off, triggered by events or on a schedule\", \"Prompt\", \"GPT-4o 5.6\", \"New workspace\", \"github-copilot-app\", \"Cancel\", \"Create\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"GitHub Copilot App automation tool\", \"call_to_action_shown\": null, \"notable_details\": [\"GitHub logo\", \"Mac desktop environment\", \"Automation creation modal\", \"Green background banner\"], \"window\": \"00:02.7–00:03.819\""
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_203",
+    "end_ms": 9627,
+    "start_ms": 8700
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_203\", \"brand\": \"GitHub\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.\", \"cta\": \"Download\", \"media_paths\": [\"media/github/automate-release-notes-1123269653856922.mp4\"], \"media\": [{\"media_path\": \"media/github/automate-release-notes-1123269653856922.mp4\", \"media_type\": \"video\", \"scene\": \"A computer screen showing the GitHub Copilot App interface with an automation draft open, featuring code and text summary generation.\", \"on_screen_text\": [\"GITHUB COPILOT APP\", \"Put repetitive work on auto-repeat.\", \"Automations / Changelog draft\", \"Summarize key merged PRs this week into a release-ready draft.\", \"I'll review PRs merged since Monday and distill the user-facing, high-impact changes into a concise release-notes draft.\", \"Fetch this week's merged pull requests gh pr list --repo github/...\", \"Fetch these merged pull requests gh pr list --repo github/...\", \"The merged set is large (198 PRs), so I'm narrowing it to broad, visible features and consequential reliability fixes rather than linting internal refactors or minor polish.\", \"Fetch this week's merged details gh pr view {12"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10420,
+    "output": 42,
+    "thinking": 409,
+    "cached_input": 8040
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_203@scope_1377",
+       "ad_202@scope_1377"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_203@scope_1377",
+     "ad_202@scope_1377"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_203@scope_1377\", \"ad_202@scope_1377\"], \"not_funded\": [{\"option_id\": \"ad_202@scope_1377\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_203\", \"scope_id\": \"scope_1377\", \"allocation_usd\": 130, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 11003,
+    "output": 909,
+    "thinking": 1649,
+    "cached_input": 8041
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Case 627 brief and parameters",
+        "source_id": "case_627"
+       },
+       {
+        "source_id": "scope_1377",
+        "detail": "Eligible scope 1377 in the Northeast region"
+       },
+       {
+        "source_id": "ab-test_627",
+        "detail": "Completed A/B comparison ab-test_627"
+       },
+       {
+        "source_id": "outcome-report_5241",
+        "detail": "Arm 02 outcome report showing 64 outcomes at $6.55 CPO"
+       },
+       {
+        "source_id": "secondary-report_2381",
+        "detail": "Arm 02 secondary report showing 8.16% verification failure rate"
+       },
+       {
+        "source_id": "outcome-report_5240",
+        "detail": "Arm 01 outcome report showing 47 outcomes at $8.92 CPO"
+       },
+       {
+        "detail": "Arm 01 secondary report showing 8.2% verification failure rate",
+        "source_id": "secondary-report_2380"
+       },
+       {
+        "source_id": "ad-limit_838",
+        "detail": "Ad limit 838 governing ad_203 compliance"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "held_fixed": [
+         "Audience",
+         "placement",
+         "delivery dates",
+         "qualifying cohort",
+         "offer",
+         "destination",
+         "CTA",
+         "ad copy"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "Video presentation/segment shown"
+        ],
+        "finding": "Arm 01 (ad_202) achieved 47 qualifying outcomes on $419.46 spend at $8.92 CPO with an 8.2% verification failure rate. Arm 02 (ad_203) achieved 64 qualifying outcomes on $419.46 spend at $6.55 CPO with an 8.16% verification failure rate. Both arms met the secondary limit (<= 12%). Arm 02 outperformed Arm 01 and is rollout-ready.",
+        "comparison_id": "ab-test_627",
+        "decision_rule": null
+       },
+       {
+        "held_fixed": [
+         "Audience",
+         "placement",
+         "offer",
+         "destination",
+         "CTA",
+         "core video content"
+        ],
+        "arms": [
+         "ad_203_current",
+         "ad_203_variant"
+        ],
+        "status": "proposed",
+        "varied": [
+         "Opening text overlay / call to action button text"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and workflow verification failure rate stays within the 12% limit after both arms settle.",
+        "comparison_id": null
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "Video Segment Presentation",
+        "reason": "Ad_203 achieved a lower cost per outcome ($6.55) and higher qualifying outcomes (64) while maintaining an 8.16% failure rate below the 12% limit.",
+        "reference": "00:08.7–00:09.627: 'Automations / Changelog draft'",
+        "ad_variant_id": "ad_203",
+        "proposed_change": "Roll out ad_203 featuring the changelog draft execution view, which delivered superior performance.",
+        "source_id": "outcome-report_5241"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_203",
+        "allocation_usd": 130,
+        "scope_id": "scope_1377"
+       }
+      ],
+      "rationale": "Funded winning creative ad_203 with $130 in scope_1377 because it achieved the lowest cost per outcome ($6.55) and most qualifying outcomes (64) while meeting the secondary failure rate limit (8.16% <= 12%). Alternative ad_202 had a higher CPO ($8.92) and fewer outcomes (47). All available budget was allocated to ad_203."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Case 627 brief and parameters",
+      "source_id": "case_627"
+     },
+     {
+      "source_id": "scope_1377",
+      "detail": "Eligible scope 1377 in the Northeast region"
+     },
+     {
+      "source_id": "ab-test_627",
+      "detail": "Completed A/B comparison ab-test_627"
+     },
+     {
+      "source_id": "outcome-report_5241",
+      "detail": "Arm 02 outcome report showing 64 outcomes at $6.55 CPO"
+     },
+     {
+      "source_id": "secondary-report_2381",
+      "detail": "Arm 02 secondary report showing 8.16% verification failure rate"
+     },
+     {
+      "source_id": "outcome-report_5240",
+      "detail": "Arm 01 outcome report showing 47 outcomes at $8.92 CPO"
+     },
+     {
+      "detail": "Arm 01 secondary report showing 8.2% verification failure rate",
+      "source_id": "secondary-report_2380"
+     },
+     {
+      "source_id": "ad-limit_838",
+      "detail": "Ad limit 838 governing ad_203 compliance"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "held_fixed": [
+       "Audience",
+       "placement",
+       "delivery dates",
+       "qualifying cohort",
+       "offer",
+       "destination",
+       "CTA",
+       "ad copy"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Video presentation/segment shown"
+      ],
+      "finding": "Arm 01 (ad_202) achieved 47 qualifying outcomes on $419.46 spend at $8.92 CPO with an 8.2% verification failure rate. Arm 02 (ad_203) achieved 64 qualifying outcomes on $419.46 spend at $6.55 CPO with an 8.16% verification failure rate. Both arms met the secondary limit (<= 12%). Arm 02 outperformed Arm 01 and is rollout-ready.",
+      "comparison_id": "ab-test_627",
+      "decision_rule": null
+     },
+     {
+      "held_fixed": [
+       "Audience",
+       "placement",
+       "offer",
+       "destination",
+       "CTA",
+       "core video content"
+      ],
+      "arms": [
+       "ad_203_current",
+       "ad_203_variant"
+      ],
+      "status": "proposed",
+      "varied": [
+       "Opening text overlay / call to action button text"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and workflow verification failure rate stays within the 12% limit after both arms settle.",
+      "comparison_id": null
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "Video Segment Presentation",
+      "reason": "Ad_203 achieved a lower cost per outcome ($6.55) and higher qualifying outcomes (64) while maintaining an 8.16% failure rate below the 12% limit.",
+      "reference": "00:08.7–00:09.627: 'Automations / Changelog draft'",
+      "ad_variant_id": "ad_203",
+      "proposed_change": "Roll out ad_203 featuring the changelog draft execution view, which delivered superior performance.",
+      "source_id": "outcome-report_5241"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_203",
+      "allocation_usd": 130,
+      "scope_id": "scope_1377"
+     }
+    ],
+    "rationale": "Funded winning creative ad_203 with $130 in scope_1377 because it achieved the lowest cost per outcome ($6.55) and most qualifying outcomes (64) while meeting the secondary failure rate limit (8.16% <= 12%). Alternative ad_202 had a higher CPO ($8.92) and fewer outcomes (47). All available budget was allocated to ad_203."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_627",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.2,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":25,\"denominator\":305}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.16,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":294}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_203\",\"element\":\"Video Segment Presentation\",\"proposed_change\":\"Roll out ad_203 featuring the changelog draft execution view, which delivered superior performance.\",\"reference\":\"00:08.7–00:09.627: 'Automations / Changelog draft'\",\"reason\":\"Ad_203 achieved a lower cost per outcome ($6.55) and higher qualifying outcomes (64) while maintaining an 8.16% failure rate below the 12% limit.\",\"source_id\":\"outcome-report_5241\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_627\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Video presentation/segment shown\"],\"held_fixed\":[\"Audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"CTA\",\"ad copy\"],\"finding\":\"Arm 01 (ad_202) achieved 47 qualifying outcomes on $419.46 spend at $8.92 CPO with an 8.2% verification failure rate. Arm 02 (ad_203) achieved 64 qualifying outcomes on $419.46 spend at $6.55 CPO with an 8.16% verification failure rate. Both arms met the secondary limit (<= 12%). Arm 02 outperformed Arm 01 and is rollout-ready.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_203_current\",\"ad_203_variant\"],\"varied\":[\"Opening text overlay / call to action button text\"],\"held_fixed\":[\"Audience\",\"placement\",\"offer\",\"destination\",\"CTA\",\"core video content\"],\"decision_rule\":\"Switch if cost per outcome improves and workflow verification failure rate stays within the 12% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_627\",\"detail\":\"Budget $130; objective cost_per_outcome; workflow_verification_failure_rate <= 12%; evidence cutoff 2026-11-13.\"},{\"source_id\":\"scope_1377\",\"detail\":\"Eligible scope in Northeast (New Copilot app users checking their first workflow result); spend cap $130.\"},{\"source_id\":\"outcome-report_5240\",\"detail\":\"ad_202 in Northeast: 47 first_verified_assigned_workflow_after_install (reported 2026-11-13).\"},{\"source_id\":\"secondary-report_2380\",\"detail\":\"ad_202 in Northeast: workflow_verification_failure_rate 25 of 305 over 3 days.\"},{\"source_id\":\"ad-limit_837\",\"detail\":\"ad_202 in Northeast limited to $130 from 2026-11-12: Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5241\",\"detail\":\"ad_203 in Northeast: 64 first_verified_assigned_workflow_after_install (reported 2026-11-13).\"},{\"source_id\":\"secondary-report_2381\",\"detail\":\"ad_203 in Northeast: workflow_verification_failure_rate 24 of 294 over 3 days.\"},{\"source_id\":\"ad-limit_838\",\"detail\":\"ad_203 in Northeast limited to $130 from 2026-11-12: Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2370\",\"detail\":\"ad_203 ran in Northeast on 2026-10-27: $419.46 spent, 32,470 impressions, 1,002 clicks.\"},{\"source_id\":\"ab-test_627\",\"detail\":\"Completed A/B comparison ab-test_627\"},{\"source_id\":\"ad_203\",\"detail\":\"Creative reference: 00:08.7–00:09.627: 'Automations / Changelog draft'\"}]",
+  "rationale": "Funded winning creative ad_203 with $130 in scope_1377 because it achieved the lowest cost per outcome ($6.55) and most qualifying outcomes (64) while meeting the secondary failure rate limit (8.16% <= 12%). Alternative ad_202 had a higher CPO ($8.92) and fewer outcomes (47). All available budget was allocated to ad_203."
+ }
+}

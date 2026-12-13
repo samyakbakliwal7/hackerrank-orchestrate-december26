@@ -1,0 +1,242 @@
+{
+ "case_id": "case_19",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "default",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 17526,
+  "cached_input": 7935,
+  "output": 564,
+  "thinking": 837,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.02549,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3119,
+    "output": 28,
+    "thinking": 29,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_74\", \"allocation_usd\": 81, \"rank\": 1, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 101, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_83\", \"scope_id\": \"scope_74\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_28\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_28\", \"blockers\": [\"scope_cap_zero\"]}, {\"ad_variant_id\": \"ad_83\", \"scope_id\": \"scope_28\", \"blockers\": [\"scope_cap_zero\"]}, {\"ad_variant_id\": \"ad_84\", \"scope_id\": \"scope_28\", \"blockers\": [\"scope_cap_zero\", \"secondary_pending\"]}, {\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_74\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_84\", \"scope_id\": \"scope_74\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_28\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.64, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 18.52, \"status\": \"confirmed\", \"limit\": 7.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 5, \"denominator\": 27}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_309\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_618\"], \"secondary\": [\"secondary-report_345\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_28\"}, \"spend_usd\": 63, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.15, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 4.76, \"status\": \"confirmed\", \"limit\": 7.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 21}, \"eligible_scope\": true, \"fundable\": false, \"bloc"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 6864,
+    "output": 94,
+    "thinking": 484,
+    "cached_input": 3120
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "max_count_within_limit",
+      "a": 18
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 81,
+      "c": 17,
+      "op": "projected_outcomes",
+      "b": 54
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "b": 69,
+      "op": "projected_outcomes",
+      "a": 81,
+      "c": 20
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "max_count_within_limit",
+    "a": 18
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"max_count_within_limit\", \"value\": 1.0, \"exact\": \"1\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 81,
+    "c": 17,
+    "op": "projected_outcomes",
+    "b": 54
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 25.0, \"exact\": \"25\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 69,
+    "op": "projected_outcomes",
+    "a": 81,
+    "c": 20
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"projected_outcomes\", \"value\": 23.0, \"exact\": \"23\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 7543,
+    "output": 442,
+    "thinking": 324,
+    "cached_input": 4815
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_74",
+        "allocation_usd": 81,
+        "ad_variant_id": "ad_82"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_302",
+        "detail": "ad_82 in scope_74: $3.45 cost/outcome (20 outcomes, $69 spend), 4.76% substitution rate (1/21 <= 7%)."
+       },
+       {
+        "detail": "ad_84 in scope_74: $3.18 cost/outcome (17 outcomes, $54 spend), substitution_rate pending (denominator 18, max 1 substitution to stay <= 7%).",
+        "source_id": "delivery_303"
+       },
+       {
+        "source_id": "secondary-report_336",
+        "detail": "ad_81 in scope_74 blocked: 18.52% substitution rate (5/27 > 7%)."
+       },
+       {
+        "detail": "ad_83 in scope_74 skipped: $4.87 cost/outcome, 6.25% substitution rate, no room under $81 scope_cap.",
+        "source_id": "delivery_304"
+       }
+      ],
+      "rationale": "Fund ad_82 in scope_74 for $81 ($3.45 cost/outcome, 4.76% substitution rate), hitting the $81 scope cap and leaving $101 unallocated because scope_28 has a $0 cap. In scope_74, ad_81 failed the 7% limit (18.52%), ad_83 was skipped for cap room, and ad_84 is blocked by a pending substitution review. Yes, ad_84 ($3.18 cost/outcome, projecting 25 vs 23 outcomes at $81) is worth revisiting if it clears with at most 1 substitution out of 18 orders."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_74",
+      "allocation_usd": 81,
+      "ad_variant_id": "ad_82"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_302",
+      "detail": "ad_82 in scope_74: $3.45 cost/outcome (20 outcomes, $69 spend), 4.76% substitution rate (1/21 <= 7%)."
+     },
+     {
+      "detail": "ad_84 in scope_74: $3.18 cost/outcome (17 outcomes, $54 spend), substitution_rate pending (denominator 18, max 1 substitution to stay <= 7%).",
+      "source_id": "delivery_303"
+     },
+     {
+      "source_id": "secondary-report_336",
+      "detail": "ad_81 in scope_74 blocked: 18.52% substitution rate (5/27 > 7%)."
+     },
+     {
+      "detail": "ad_83 in scope_74 skipped: $4.87 cost/outcome, 6.25% substitution rate, no room under $81 scope_cap.",
+      "source_id": "delivery_304"
+     }
+    ],
+    "rationale": "Fund ad_82 in scope_74 for $81 ($3.45 cost/outcome, 4.76% substitution rate), hitting the $81 scope cap and leaving $101 unallocated because scope_28 has a $0 cap. In scope_74, ad_81 failed the 7% limit (18.52%), ad_83 was skipped for cap room, and ad_84 is blocked by a pending substitution review. Yes, ad_84 ($3.18 cost/outcome, projecting 25 vs 23 outcomes at $81) is worth revisiting if it clears with at most 1 substitution out of 18 orders."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_19",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_74\"},\"allocation_usd\":81}]",
+  "unallocated_budget_usd": "101",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_28\"},\"spend_usd\":58,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":18.52,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":27}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_28\"},\"spend_usd\":63,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":21}},{\"ad_variant_id\":\"ad_83\",\"scope\":{\"scope_id\":\"scope_28\"},\"spend_usd\":78,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":15}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_28\"},\"spend_usd\":56,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":17}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_74\"},\"spend_usd\":80,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":18.52,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":27}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_74\"},\"spend_usd\":69,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":21}},{\"ad_variant_id\":\"ad_83\",\"scope\":{\"scope_id\":\"scope_74\"},\"spend_usd\":73,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.87,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":16}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_74\"},\"spend_usd\":54,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":18}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_19\",\"detail\":\"Budget $182; objective cost_per_outcome; substitution_rate <= 7%; evidence cutoff 2026-07-07.\"},{\"source_id\":\"scope_28\",\"detail\":\"Eligible scope in Chicago (eligible first-time Amazon Grocery shoppers); spend cap $0.\"},{\"source_id\":\"scope_74\",\"detail\":\"Eligible scope in Atlanta (eligible first-time Amazon Grocery shoppers); spend cap $81.\"},{\"source_id\":\"outcome-report_618\",\"detail\":\"ad_81 in Chicago: 22 fulfilled_eligible_first_grocery_order (reported 2026-06-28).\"},{\"source_id\":\"secondary-report_345\",\"detail\":\"ad_81 in Chicago: substitution_rate 5 of 27 over 3 days.\"},{\"source_id\":\"outcome-report_620\",\"detail\":\"ad_82 in Chicago: 20 fulfilled_eligible_first_grocery_order (reported 2026-06-30).\"},{\"source_id\":\"secondary-report_346\",\"detail\":\"ad_82 in Chicago: substitution_rate 1 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_624\",\"detail\":\"ad_83 in Chicago: 14 fulfilled_eligible_first_grocery_order (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_349\",\"detail\":\"ad_83 in Chicago: substitution_rate 1 of 15 over 3 days.\"},{\"source_id\":\"outcome-report_622\",\"detail\":\"ad_84 in Chicago: 16 fulfilled_eligible_first_grocery_order (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_347\",\"detail\":\"ad_84 in Chicago: substitution_rate pending; settles 2026-07-08.\"},{\"source_id\":\"outcome-report_602\",\"detail\":\"ad_81 in Atlanta: 22 fulfilled_eligible_first_grocery_order (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_336\",\"detail\":\"ad_81 in Atlanta: substitution_rate 5 of 27 over 3 days.\"},{\"source_id\":\"outcome-report_604\",\"detail\":\"ad_82 in Atlanta: 20 fulfilled_eligible_first_grocery_order (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_337\",\"detail\":\"ad_82 in Atlanta: substitution_rate 1 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_608\",\"detail\":\"ad_83 in Atlanta: 15 fulfilled_eligible_first_grocery_order (reported 2026-06-28).\"},{\"source_id\":\"secondary-report_340\",\"detail\":\"ad_83 in Atlanta: substitution_rate 1 of 16 over 3 days.\"},{\"source_id\":\"outcome-report_606\",\"detail\":\"ad_84 in Atlanta: 17 fulfilled_eligible_first_grocery_order (reported 2026-06-30).\"},{\"source_id\":\"secondary-report_338\",\"detail\":\"ad_84 in Atlanta: substitution_rate pending; settles 2026-07-08.\"},{\"source_id\":\"delivery_302\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-25: $69 spent, 3,188 impressions, 84 clicks.\"},{\"source_id\":\"delivery_303\",\"detail\":\"ad_84 in scope_74: $3.18 cost/outcome (17 outcomes, $54 spend), substitution_rate pending (denominator 18, max 1 substitution to stay <= 7%).\"},{\"source_id\":\"delivery_304\",\"detail\":\"ad_83 in scope_74 skipped: $4.87 cost/outcome, 6.25% substitution rate, no room under $81 scope_cap.\"}]",
+  "rationale": "Fund ad_82 in scope_74 for $81 ($3.45 cost/outcome, 4.76% substitution rate), hitting the $81 scope cap and leaving $101 unallocated because scope_28 has a $0 cap. In scope_74, ad_81 failed the 7% limit (18.52%), ad_83 was skipped for cap room, and ad_84 is blocked by a pending substitution review. Yes, ad_84 ($3.18 cost/outcome, projecting 25 vs 23 outcomes at $81) is worth revisiting if it clears with at most 1 substitution out of 18 orders."
+ }
+}

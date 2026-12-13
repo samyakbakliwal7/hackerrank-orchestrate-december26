@@ -1,0 +1,382 @@
+{
+ "case_id": "case_198",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 29963,
+   "cached_input": 14025,
+   "output": 853,
+   "thinking": 2699
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 8,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 29963,
+  "cached_input": 14025,
+  "output": 853,
+  "thinking": 2699,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01787,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "peer_benchmark",
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3183,
+    "output": 46,
+    "thinking": 126,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_198\", \"campaign_id\": \"campaign_18\", \"question\": \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2082 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.\", \"as_of\": \"2026-07-05\", \"decision_deadline\": \"2026-07-09\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"peer_benchmark\", \"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/amazon.md\", \"text\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Groce"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_1167\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_1167\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1166\"}, \"spend_usd\": 1185.9, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"unavailable\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": null}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"primary_unavailable\", \"secondary_unavailable\"], \"delivery_ids\": [\"delivery_2082\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [], \"secondary\": [], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1167\"}, \"spend_usd\": 1255.65, \"qualifying_outcomes\": 315, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.99, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 6.25, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 30, \"denominator\": 480}, \"eligible_scope\": true, \"fundable\""
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"fulfilled_eligible_first_grocery_order\", \"secondary_metric\": \"substitution_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4821,
+    "output": 65,
+    "thinking": 174,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_81"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_82"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2082"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_81\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her house where Amazon grocery bags are waiting on the porch, then she is inside with kids eating food around a table, and finally an Amazon grocery bag filled with fresh produce is shown on a table.\", \"on_screen_text\": [\"amazon grocery\", \"amazon\", \"Low prices, every day.\", \"amazon grocery\", \"Spend less. Smile more.\"], \"spoken_or_audio\": \"With Amazon Grocery, you can finally spend less on all those vultures who eat your food. Like your kids, and a bunch of other people's kids. No, Caprisun? Uh, no. So spend less on your groceries with Amazon.\", \"product_or_offer_shown\": \"Amazon Grocery\", \"call_to_action_shown\": \"Spend less.\", \"notable_details\": [\"Amazon logo and branding\", \"Smartphone displaying the Amazon app\", \"Grocery bags with 'amazon grocery' logo\", \"Fres"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_82\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-fiber-staples-1651592216504856.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-fiber-staples-1651592216504856.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her house past Amazon Grocery bags, talks to the camera about spending less on loved ones like her husband, who is drinking a green smoothie in the kitchen, and the ad concludes with an Amazon Grocery bag on a table.\", \"on_screen_text\": [\"amazon grocery\", \"amazon\", \"Low prices, every day.\", \"amazon grocery\", \"Spend less.\", \"Spend less. Smile more.\"], \"spoken_or_audio\": \"With Amazon Grocery you can finally spend less on all the people you love. Like your husband and his latest health kick. Hey babe, this colon is not going to cleanse itself. That's just disgusting. So spend less on your groceries with Amazon.\", \"product_or_offer_shown\": \"Amazon Grocery\", \"call_to_action_shown\": null, \"notable_details\": [\"Amazon logo and branding\", \"Grocery delivery bags w"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2082"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2082\", \"ad_id\": \"ad_81\", \"scope_id\": \"scope_1166\", \"delivery_date\": \"2026-06-03\", \"impressions\": 105795, \"clicks\": 2880, \"interactions\": 5325, \"video_starts\": 30495, \"spend_usd\": 1185.9}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4374\", \"event\": \"landing_engaged_session\", \"stage\": \"funnel\", \"count\": 240, \"reported_on\": \"2026-06-04\", \"settles_on\": null, \"measurement_definition\": \"Engaged sessions. The final day is a partial export. Reporting window 2026-05-28 through 2026-06-03.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4375\", \"event\": \"landing_page_session\", \"stage\": \"funnel\", \"count\": 9750, \"reported_on\": \"2026-06-04\", \"settles_on\": null, \"measurement_definition\": \"Session denominator for this dashboard. The final day is incomplete.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6133,
+    "output": 10,
+    "thinking": 163,
+    "cached_input": 3996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1166\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_81\"]}, {\"scope_id\": \"scope_1167\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_81\", \"ad_82\"]}, {\"scope_id\": \"scope_1168\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_82\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6631,
+    "output": 401,
+    "thinking": 2102,
+    "cached_input": 3998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "delivery_2082 has an unavailable primary metric status and no fulfilled first grocery order outcomes",
+        "source_id": "delivery_2082"
+       },
+       {
+        "detail": "ad_81 in scope_1167 achieved cost per outcome of $3.99 with 315 qualifying outcomes and 6.25% substitution rate",
+        "source_id": "delivery_2079"
+       },
+       {
+        "source_id": "delivery_2080",
+        "detail": "ad_82 in scope_1167 achieved cost per outcome of $4.92 with 255 qualifying outcomes and 7.94% substitution rate"
+       }
+      ],
+      "peer_comparability": [
+       {
+        "peer_ad_id": "ad_81",
+        "reason": "delivery_2082 lacks fulfilled first grocery order outcome data (primary metric unavailable), making it unusable as a benchmark for this client's campaign goal.",
+        "same_measurement_window": false,
+        "same_goal": false,
+        "same_audience": true
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_1167",
+        "ad_variant_id": "ad_81",
+        "allocation_usd": 160
+       }
+      ],
+      "rationale": "Fund ad_81 in scope_1167 with USD 160.0 because it achieved a lower cost per outcome of $3.99 (delivery_2079) compared to ad_82's $4.92 (delivery_2080), while meeting the substitution rate limit (6.25% <= 10%). Past campaign delivery_2082 is not a usable benchmark because its primary outcome status is unavailable and it lacks fulfilled first grocery order data.",
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "peer_comparability names ad_81, which is not a peer ad of this campaign"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "delivery_2082 has an unavailable primary metric status and no fulfilled first grocery order outcomes",
+      "source_id": "delivery_2082"
+     },
+     {
+      "detail": "ad_81 in scope_1167 achieved cost per outcome of $3.99 with 315 qualifying outcomes and 6.25% substitution rate",
+      "source_id": "delivery_2079"
+     },
+     {
+      "source_id": "delivery_2080",
+      "detail": "ad_82 in scope_1167 achieved cost per outcome of $4.92 with 255 qualifying outcomes and 7.94% substitution rate"
+     }
+    ],
+    "peer_comparability": [
+     {
+      "peer_ad_id": "ad_81",
+      "reason": "delivery_2082 lacks fulfilled first grocery order outcome data (primary metric unavailable), making it unusable as a benchmark for this client's campaign goal.",
+      "same_measurement_window": false,
+      "same_goal": false,
+      "same_audience": true
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_1167",
+      "ad_variant_id": "ad_81",
+      "allocation_usd": 160
+     }
+    ],
+    "rationale": "Fund ad_81 in scope_1167 with USD 160.0 because it achieved a lower cost per outcome of $3.99 (delivery_2079) compared to ad_82's $4.92 (delivery_2080), while meeting the substitution rate limit (6.25% <= 10%). Past campaign delivery_2082 is not a usable benchmark because its primary outcome status is unavailable and it lacks fulfilled first grocery order data.",
+    "creative_recommendations": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 9195,
+    "output": 331,
+    "thinking": 134,
+    "cached_input": 6031
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "detail": "delivery_2082 has an unavailable primary metric status and no fulfilled first grocery order outcomes",
+        "source_id": "delivery_2082"
+       },
+       {
+        "source_id": "delivery_2079",
+        "detail": "ad_81 in scope_1167 achieved cost per outcome of $3.99 with 315 qualifying outcomes and 6.25% substitution rate"
+       },
+       {
+        "detail": "ad_82 in scope_1167 achieved cost per outcome of $4.92 with 255 qualifying outcomes and 7.94% substitution rate",
+        "source_id": "delivery_2080"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_81",
+        "scope_id": "scope_1167",
+        "allocation_usd": 160
+       }
+      ],
+      "rationale": "Fund ad_81 in scope_1167 with USD 160.0 because it achieved a lower cost per outcome of $3.99 (delivery_2079) compared to ad_82's $4.92 (delivery_2080), while meeting the substitution rate limit (6.25% <= 10%). Past campaign delivery_2082 is not a usable benchmark because its primary outcome status is unavailable and it lacks fulfilled first grocery order data.",
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [],
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "detail": "delivery_2082 has an unavailable primary metric status and no fulfilled first grocery order outcomes",
+      "source_id": "delivery_2082"
+     },
+     {
+      "source_id": "delivery_2079",
+      "detail": "ad_81 in scope_1167 achieved cost per outcome of $3.99 with 315 qualifying outcomes and 6.25% substitution rate"
+     },
+     {
+      "detail": "ad_82 in scope_1167 achieved cost per outcome of $4.92 with 255 qualifying outcomes and 7.94% substitution rate",
+      "source_id": "delivery_2080"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1167",
+      "allocation_usd": 160
+     }
+    ],
+    "rationale": "Fund ad_81 in scope_1167 with USD 160.0 because it achieved a lower cost per outcome of $3.99 (delivery_2079) compared to ad_82's $4.92 (delivery_2080), while meeting the substitution rate limit (6.25% <= 10%). Past campaign delivery_2082 is not a usable benchmark because its primary outcome status is unavailable and it lacks fulfilled first grocery order data.",
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_198",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1167\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1167\"},\"spend_usd\":1255.65,\"qualifying_outcomes\":315,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":480}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1167\"},\"spend_usd\":1255.65,\"qualifying_outcomes\":255,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.94,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":75,\"denominator\":945}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_198\",\"detail\":\"Budget $160; objective cost_per_outcome; substitution_rate <= 10%; evidence cutoff 2026-07-05.\"},{\"source_id\":\"scope_1167\",\"detail\":\"Eligible scope in Atlanta (First-time shoppers pricing their weekly grocery basket); spend cap $160.\"},{\"source_id\":\"outcome-report_4368\",\"detail\":\"ad_81 in Atlanta: 315 fulfilled_eligible_first_grocery_order (reported 2026-06-28).\"},{\"source_id\":\"secondary-report_2131\",\"detail\":\"ad_81 in Atlanta: substitution_rate 30 of 480 over 3 days.\"},{\"source_id\":\"outcome-report_4370\",\"detail\":\"ad_82 in Atlanta: 255 fulfilled_eligible_first_grocery_order (reported 2026-06-28).\"},{\"source_id\":\"secondary-report_2132\",\"detail\":\"ad_82 in Atlanta: substitution_rate 75 of 945 over 3 days.\"},{\"source_id\":\"delivery_2079\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-24: $1,255.65 spent, 98,595 impressions, 2,415 clicks.\"},{\"source_id\":\"delivery_2082\",\"detail\":\"delivery_2082 has an unavailable primary metric status and no fulfilled first grocery order outcomes\"},{\"source_id\":\"delivery_2080\",\"detail\":\"ad_82 in scope_1167 achieved cost per outcome of $4.92 with 255 qualifying outcomes and 7.94% substitution rate\"}]",
+  "rationale": "Fund ad_81 in scope_1167 with USD 160.0 because it achieved a lower cost per outcome of $3.99 (delivery_2079) compared to ad_82's $4.92 (delivery_2080), while meeting the substitution rate limit (6.25% <= 10%). Past campaign delivery_2082 is not a usable benchmark because its primary outcome status is unavailable and it lacks fulfilled first grocery order data."
+ }
+}

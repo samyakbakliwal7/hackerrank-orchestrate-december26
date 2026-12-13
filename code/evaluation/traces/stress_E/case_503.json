@@ -1,0 +1,825 @@
+{
+ "case_id": "case_503",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, placement_fit",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 7,
+   "tool_calls": 10,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "creative reference text 'run the starter tests before submitting your first agent-change review. (ad_186)' is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)",
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 44440,
+   "cached_input": 24994,
+   "output": 1804,
+   "thinking": 1497
+  },
+  "gemini-4-hydrogen": {
+   "input": 14067,
+   "cached_input": 5450,
+   "output": 938,
+   "thinking": 795
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 58507,
+  "cached_input": 30444,
+  "output": 2742,
+  "thinking": 2292,
+  "calls": 10,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.04792,
+ "seconds": 24.8,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3189,
+    "output": 45,
+    "thinking": 61,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_503\", \"campaign_id\": \"campaign_29\", \"question\": \"The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\", \"as_of\": \"2026-10-09\", \"decision_deadline\": \"2026-10-12\", \"budget_usd\": 125, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_submitted_review_of_passing_agent_change\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_exercise_test_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/cursor.md\", \"text\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_186\", \"scope_id\": \"scope_246\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_246\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_246\"}, \"spend_usd\": 324.68, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.76, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 10.68, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 33, \"denominator\": 309}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_704\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1464\"], \"secondary\": [\"secondary-report_802\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_186\", \"scope\": {\"scope_id\": \"scope_246\"}, \"spend_usd\": 324.68, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.12, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 11.46, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 44, \"denominator\": 384}, \"eligible_scope\": true, \"fundable\": true"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_503\", \"arms\": {\"arm_01\": [\"delivery_704\"], \"arm_02\": [\"delivery_705\"]}, \"reported_on\": \"2026-08-12\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4591,
+    "output": 70,
+    "thinking": 87,
+    "cached_input": 2437
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_503"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_186"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_135"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_503"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_503\", \"reported_on\": \"2026-08-12\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_704\"], \"pooled\": false, \"ad_id\": \"ad_135\", \"scope_ids\": [\"scope_246\"], \"assignment_method\": \"Arm A drew its control group at random from “Developers setting up the assigned Cursor starter repo”. Cursor ran this ad in Northeast on 2026-08-03.\", \"changed_element\": \"This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Open the starter exercise” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-08-03.\", \"spend_usd\": 324.68, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.76, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.68, \"status\": \"confirmed\", \"numerator\": 33,"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_186\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run the starter tests before submitting your first agent-change review.\\nRun one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"media\": [{\"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"scene\": \"A man in an office setting talks about using a computer to handle multiple tasks and demos simultaneously.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"So, agents can now use a computer. Uh what changes? You do a lot of uh firing tasks off. So instead of planning uh the work that you're going to do in sort of smaller chunks, you can just do more and you can fire these tasks off and we'll have like four of these running. We'll split it across different models, and when they come back, they're coming back with a demo. So you can actually quickly scan through that those demos and see which one got the closest to the idea that you had in your head.\", \"product_or_offer_shown\": \"CURSOR\", "
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_135\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"cta\": \"Open the starter exercise\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"media\": [{\"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"scene\": \"A man in an office setting talks about using a computer to handle multiple tasks and demos simultaneously.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"So, agents can now use a computer. Uh what changes? You do a lot of uh firing tasks off. So instead of planning uh the work that you're going to do in sort of smaller chunks, you can just do more and you can fire these tasks off and we'll have like four of these running. We'll split it across different models, and when they come back, they're coming back with a demo. So you can actually quickly scan through that those demos and see which one got the closest to the idea that you had in your head.\", \"product_or_offer_shown\": \"CURSOR\", \"call_to_action_shown\": null, \"notable_details\": [\"A man s"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6488,
+    "output": 24,
+    "thinking": 28,
+    "cached_input": 3000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_705"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_705"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_705\", \"ad_id\": \"ad_186\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6618,
+    "output": 10,
+    "thinking": 295,
+    "cached_input": 4480
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_246\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers setting up the assigned Cursor starter repo\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"ads_delivered\": [\"ad_135\", \"ad_186\"]}, {\"scope_id\": \"scope_247\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Developers setting up the assigned Cursor starter repo\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"ads_delivered\": [\"ad_136\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7155,
+    "output": 13,
+    "thinking": 22,
+    "cached_input": 4618
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"first_submitted_review_of_passing_agent_change\", \"secondary_metric\": \"first_exercise_test_failure_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7291,
+    "output": 827,
+    "thinking": 867,
+    "cached_input": 5148
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "reference": "Run the starter tests before submitting your first agent-change review. (ad_186)",
+        "reason": "ab-test_503 varied both elements at once, preventing attribution to a single edit.",
+        "source_id": "ab-test_503",
+        "proposed_change": "Isolate creative edits by testing the ad copy opening line and CTA changes in separate A/B tests rather than simultaneously.",
+        "element": "ad_copy and cta"
+       }
+      ],
+      "rationale": "We fund ad_186 in scope_246 with USD 125 as proposed by the engine, achieving a cost per outcome of USD 3.12 while meeting the secondary test failure rate limit of 11.46% <= 12% (secondary-report_803). We cannot credit a single creative edit for the improvement because ab-test_503 varied both the ad copy opening line and the CTA simultaneously. Alternative option ad_135 was skipped due to budget limits.",
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend (ab-test_503).",
+        "finding": "Arm 1 (delivery_704) spent USD 324.68, achieved 48 qualifying outcomes at a primary cost of USD 6.76 per outcome, with a secondary first exercise test failure rate of 10.68% (33/309) meeting the <= 12% limit. Arm 2 (delivery_705) spent USD 324.68, achieved 104 qualifying outcomes at a primary cost of USD 3.12 per outcome, with a secondary failure rate of 11.46% (44/384) meeting the limit. Both arms met the secondary limit. However, because both the ad copy opening line and CTA were varied simultaneously, we cannot credit a single creative edit for the improvement.",
+        "comparison_id": "ab-test_503",
+        "varied": [
+         "ad_copy opening line",
+         "cta"
+        ],
+        "status": "analyzed"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_246",
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_186"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Arm 1 outcome report outcome-report_1464: 48 qualifying outcomes, spend USD 324.68, primary cost USD 6.76.",
+        "source_id": "outcome-report_1464"
+       },
+       {
+        "source_id": "outcome-report_1466",
+        "detail": "Arm 2 outcome report outcome-report_1466: 104 qualifying outcomes, spend USD 324.68, primary cost USD 3.12."
+       },
+       {
+        "source_id": "secondary-report_802",
+        "detail": "Secondary report secondary-report_802: 33/309 failure rate 10.68% for Arm 1."
+       },
+       {
+        "source_id": "secondary-report_803",
+        "detail": "Secondary report secondary-report_803: 44/384 failure rate 11.46% for Arm 2."
+       },
+       {
+        "detail": "A/B test comparison ab-test_503 comparing delivery_704 and delivery_705.",
+        "source_id": "ab-test_503"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "creative reference text 'run the starter tests before submitting your first agent-change review. (ad_186)' is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)",
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "reference": "Run the starter tests before submitting your first agent-change review. (ad_186)",
+      "reason": "ab-test_503 varied both elements at once, preventing attribution to a single edit.",
+      "source_id": "ab-test_503",
+      "proposed_change": "Isolate creative edits by testing the ad copy opening line and CTA changes in separate A/B tests rather than simultaneously.",
+      "element": "ad_copy and cta"
+     }
+    ],
+    "rationale": "We fund ad_186 in scope_246 with USD 125 as proposed by the engine, achieving a cost per outcome of USD 3.12 while meeting the secondary test failure rate limit of 11.46% <= 12% (secondary-report_803). We cannot credit a single creative edit for the improvement because ab-test_503 varied both the ad copy opening line and the CTA simultaneously. Alternative option ad_135 was skipped due to budget limits.",
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend (ab-test_503).",
+      "finding": "Arm 1 (delivery_704) spent USD 324.68, achieved 48 qualifying outcomes at a primary cost of USD 6.76 per outcome, with a secondary first exercise test failure rate of 10.68% (33/309) meeting the <= 12% limit. Arm 2 (delivery_705) spent USD 324.68, achieved 104 qualifying outcomes at a primary cost of USD 3.12 per outcome, with a secondary failure rate of 11.46% (44/384) meeting the limit. Both arms met the secondary limit. However, because both the ad copy opening line and CTA were varied simultaneously, we cannot credit a single creative edit for the improvement.",
+      "comparison_id": "ab-test_503",
+      "varied": [
+       "ad_copy opening line",
+       "cta"
+      ],
+      "status": "analyzed"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_246",
+      "allocation_usd": 125,
+      "ad_variant_id": "ad_186"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Arm 1 outcome report outcome-report_1464: 48 qualifying outcomes, spend USD 324.68, primary cost USD 6.76.",
+      "source_id": "outcome-report_1464"
+     },
+     {
+      "source_id": "outcome-report_1466",
+      "detail": "Arm 2 outcome report outcome-report_1466: 104 qualifying outcomes, spend USD 324.68, primary cost USD 3.12."
+     },
+     {
+      "source_id": "secondary-report_802",
+      "detail": "Secondary report secondary-report_802: 33/309 failure rate 10.68% for Arm 1."
+     },
+     {
+      "source_id": "secondary-report_803",
+      "detail": "Secondary report secondary-report_803: 44/384 failure rate 11.46% for Arm 2."
+     },
+     {
+      "detail": "A/B test comparison ab-test_503 comparing delivery_704 and delivery_705.",
+      "source_id": "ab-test_503"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9108,
+    "output": 815,
+    "thinking": 137,
+    "cached_input": 5311
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend (ab-test_503).",
+        "comparison_id": "ab-test_503",
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm 1 (delivery_704) spent USD 324.68, achieved 48 qualifying outcomes at a primary cost of USD 6.76 per outcome, with a secondary first exercise test failure rate of 10.68% (33/309) meeting the <= 12% limit. Arm 2 (delivery_705) spent USD 324.68, achieved 104 qualifying outcomes at a primary cost of USD 3.12 per outcome, with a secondary failure rate of 11.46% (44/384) meeting the limit. Both arms met the secondary limit. However, because both the ad copy opening line and CTA were varied simultaneously, we cannot credit a single creative edit for the improvement.",
+        "varied": [
+         "ad_copy opening line",
+         "cta"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1464",
+        "detail": "Arm 1 outcome report outcome-report_1464: 48 qualifying outcomes, spend USD 324.68, primary cost USD 6.76."
+       },
+       {
+        "detail": "Arm 2 outcome report outcome-report_1466: 104 qualifying outcomes, spend USD 324.68, primary cost USD 3.12.",
+        "source_id": "outcome-report_1466"
+       },
+       {
+        "source_id": "secondary-report_802",
+        "detail": "Secondary report secondary-report_802: 33/309 failure rate 10.68% for Arm 1."
+       },
+       {
+        "detail": "Secondary report secondary-report_803: 44/384 failure rate 11.46% for Arm 2.",
+        "source_id": "secondary-report_803"
+       },
+       {
+        "detail": "A/B test comparison ab-test_503 comparing delivery_704 and delivery_705.",
+        "source_id": "ab-test_503"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_186",
+        "allocation_usd": 125,
+        "scope_id": "scope_246"
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "reference": "Run the starter tests before submitting your first agent-change review.",
+        "element": "ad_copy",
+        "source_id": "delivery_705",
+        "reason": "ab-test_503 varied both elements at once, preventing attribution to a single edit.",
+        "proposed_change": "Isolate creative edits by testing the ad copy opening line and CTA changes in separate A/B tests rather than simultaneously."
+       }
+      ],
+      "rationale": "We fund ad_186 in scope_246 with USD 125 as proposed by the engine, achieving a cost per outcome of USD 3.12 while meeting the secondary test failure rate limit of 11.46% <= 12% (secondary-report_803). We cannot credit a single creative edit for the improvement because ab-test_503 varied both the ad copy opening line and the CTA simultaneously. Alternative option ad_135 was skipped due to budget limits."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "comparisons": [
+     {
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend (ab-test_503).",
+      "comparison_id": "ab-test_503",
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm 1 (delivery_704) spent USD 324.68, achieved 48 qualifying outcomes at a primary cost of USD 6.76 per outcome, with a secondary first exercise test failure rate of 10.68% (33/309) meeting the <= 12% limit. Arm 2 (delivery_705) spent USD 324.68, achieved 104 qualifying outcomes at a primary cost of USD 3.12 per outcome, with a secondary failure rate of 11.46% (44/384) meeting the limit. Both arms met the secondary limit. However, because both the ad copy opening line and CTA were varied simultaneously, we cannot credit a single creative edit for the improvement.",
+      "varied": [
+       "ad_copy opening line",
+       "cta"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1464",
+      "detail": "Arm 1 outcome report outcome-report_1464: 48 qualifying outcomes, spend USD 324.68, primary cost USD 6.76."
+     },
+     {
+      "detail": "Arm 2 outcome report outcome-report_1466: 104 qualifying outcomes, spend USD 324.68, primary cost USD 3.12.",
+      "source_id": "outcome-report_1466"
+     },
+     {
+      "source_id": "secondary-report_802",
+      "detail": "Secondary report secondary-report_802: 33/309 failure rate 10.68% for Arm 1."
+     },
+     {
+      "detail": "Secondary report secondary-report_803: 44/384 failure rate 11.46% for Arm 2.",
+      "source_id": "secondary-report_803"
+     },
+     {
+      "detail": "A/B test comparison ab-test_503 comparing delivery_704 and delivery_705.",
+      "source_id": "ab-test_503"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_186",
+      "allocation_usd": 125,
+      "scope_id": "scope_246"
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "reference": "Run the starter tests before submitting your first agent-change review.",
+      "element": "ad_copy",
+      "source_id": "delivery_705",
+      "reason": "ab-test_503 varied both elements at once, preventing attribution to a single edit.",
+      "proposed_change": "Isolate creative edits by testing the ad copy opening line and CTA changes in separate A/B tests rather than simultaneously."
+     }
+    ],
+    "rationale": "We fund ad_186 in scope_246 with USD 125 as proposed by the engine, achieving a cost per outcome of USD 3.12 while meeting the secondary test failure rate limit of 11.46% <= 12% (secondary-report_803). We cannot credit a single creative edit for the improvement because ab-test_503 varied both the ad copy opening line and the CTA simultaneously. Alternative option ad_135 was skipped due to budget limits."
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3272,
+    "output": 42,
+    "thinking": 30,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_186\", \"scope_id\": \"scope_246\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_246\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_246\"}, \"spend_usd\": 324.68, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.76, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 10.68, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 33, \"denominator\": 309}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_704\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1464\"], \"secondary\": [\"secondary-report_802\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_186\", \"scope\": {\"scope_id\": \"scope_246\"}, \"spend_usd\": 324.68, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.12, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 11.46, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 44, \"denominator\": 384}, \"eligible_scope\": true, \"fundable\": true"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_503\", \"arms\": {\"arm_01\": [\"delivery_704\"], \"arm_02\": [\"delivery_705\"]}, \"reported_on\": \"2026-08-12\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4229,
+    "output": 89,
+    "thinking": 94,
+    "cached_input": 1223
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_503"
+     }
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_186"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_135"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_503"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_503\", \"reported_on\": \"2026-08-12\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_704\"], \"pooled\": false, \"ad_id\": \"ad_135\", \"scope_ids\": [\"scope_246\"], \"assignment_method\": \"Arm A drew its control group at random from “Developers setting up the assigned Cursor starter repo”. Cursor ran this ad in Northeast on 2026-08-03.\", \"changed_element\": \"This is the Cursor control in Northeast. The caption opens with “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work…” The button reads “Open the starter exercise”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Open the starter exercise” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Cursor control ran on LinkedIn feed in Northeast on 2026-08-03.\", \"spend_usd\": 324.68, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.76, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"value\": 10.68, \"status\": \"confirmed\", \"numerator\": 33,"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_246\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers setting up the assigned Cursor starter repo\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"ads_delivered\": [\"ad_135\", \"ad_186\"]}, {\"scope_id\": \"scope_247\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Developers setting up the assigned Cursor starter repo\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18-24\", \"ads_delivered\": [\"ad_136\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_186"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_186\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run the starter tests before submitting your first agent-change review.\\nRun one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"media\": [{\"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"scene\": \"A man in an olive sweater sits at a wooden table in front of a chalkboard and asks a question. The video then cuts between close-up and medium shots of a second man in a dark blue sweater sitting behind a MacBook laptop, explaining how using AI agents changes his workflow. The video concludes with a white screen displaying the Cursor logo.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"Man 1: So agents can now use a computer. Uh, what changes? Man 2: You do a lot of, uh, firing tasks off. So instead of planning, uh, the work that you're going to do in sort of smaller chunks, you can just do more, and you can fire these tasks off and we'll have like four of these running, we'll split i"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_135\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"cta\": \"Open the starter exercise\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"media\": [{\"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"scene\": \"A man in an olive sweater sits at a wooden table in front of a chalkboard and asks a question. The video then cuts between close-up and medium shots of a second man in a dark blue sweater sitting behind a MacBook laptop, explaining how using AI agents changes his workflow. The video concludes with a white screen displaying the Cursor logo.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"Man 1: So agents can now use a computer. Uh, what changes? Man 2: You do a lot of, uh, firing tasks off. So instead of planning, uh, the work that you're going to do in sort of smaller chunks, you can just do more, and you can fire these tasks off and we'll have like four of these running, we'll split it across different models, and when they come back, they'r"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 6566,
+    "output": 807,
+    "thinking": 671,
+    "cached_input": 4227
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_186 in eligible scope_246 (US Northeast, LinkedIn feed) for the full $125 budget, leaving $0 unallocated. In ab-test_503, ad_186 ($3.12 cost_per_outcome, 104 outcomes; 11.46% failure rate <= 12%) outperformed ad_135 ($6.76 cost_per_outcome, 48 outcomes; 10.68% failure rate), which is skipped due to no remaining budget. We cannot credit a single creative edit because both the opening copy line and CTA changed. We cannot repeat ad_186 in scope_247 (West Coast) because it is ineligible.",
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "finding": "In ab-test_503, arm_02 (ad_186, delivery_705) achieved $3.12 cost_per_outcome (104 outcomes on $324.68 spend, outcome-report_1466) and 11.46% first_exercise_test_failure_rate (44/384, secondary-report_803), outperforming arm_01 (ad_135, delivery_704) at $6.76 cost_per_outcome (48 outcomes on $324.68 spend, outcome-report_1464) and 10.68% failure rate (33/309, secondary-report_802). Both arms met the <= 12% limit and no reports are pending. However, we cannot credit a single edit because both ad_copy and cta changed (added opening line plus CTA changed from 'Open the starter exercise' to 'Learn More'); we can only compare the full ads. This supports funding ad_186 in scope_246.",
+        "decision_rule": null,
+        "held_fixed": [
+         "audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "total arm spend"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "comparison_id": "ab-test_503",
+        "varied": [
+         "ad_copy (added opening line)",
+         "cta ('Open the starter exercise' to 'Learn More')"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_186",
+        "allocation_usd": 125,
+        "scope_id": "scope_246"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ab-test_503: arm_02 (ad_186) $3.12 cost_per_outcome (104 outcomes, $324.68 spend) vs arm_01 (ad_135) $6.76 (48 outcomes, $324.68 spend); both ad_copy and cta varied.",
+        "source_id": "ab-test_503"
+       },
+       {
+        "source_id": "scope_246",
+        "detail": "scope_246 (US Northeast, LinkedIn feed, 18-24, desktop/web, en-US) is eligible with max_spend_usd 125; ad_186 is funded here."
+       },
+       {
+        "source_id": "scope_247",
+        "detail": "scope_247 (US West Coast) is not eligible (eligible: false), so ad_186 cannot be repeated there."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_186 in eligible scope_246 (US Northeast, LinkedIn feed) for the full $125 budget, leaving $0 unallocated. In ab-test_503, ad_186 ($3.12 cost_per_outcome, 104 outcomes; 11.46% failure rate <= 12%) outperformed ad_135 ($6.76 cost_per_outcome, 48 outcomes; 10.68% failure rate), which is skipped due to no remaining budget. We cannot credit a single creative edit because both the opening copy line and CTA changed. We cannot repeat ad_186 in scope_247 (West Coast) because it is ineligible.",
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "finding": "In ab-test_503, arm_02 (ad_186, delivery_705) achieved $3.12 cost_per_outcome (104 outcomes on $324.68 spend, outcome-report_1466) and 11.46% first_exercise_test_failure_rate (44/384, secondary-report_803), outperforming arm_01 (ad_135, delivery_704) at $6.76 cost_per_outcome (48 outcomes on $324.68 spend, outcome-report_1464) and 10.68% failure rate (33/309, secondary-report_802). Both arms met the <= 12% limit and no reports are pending. However, we cannot credit a single edit because both ad_copy and cta changed (added opening line plus CTA changed from 'Open the starter exercise' to 'Learn More'); we can only compare the full ads. This supports funding ad_186 in scope_246.",
+      "decision_rule": null,
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "comparison_id": "ab-test_503",
+      "varied": [
+       "ad_copy (added opening line)",
+       "cta ('Open the starter exercise' to 'Learn More')"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_186",
+      "allocation_usd": 125,
+      "scope_id": "scope_246"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ab-test_503: arm_02 (ad_186) $3.12 cost_per_outcome (104 outcomes, $324.68 spend) vs arm_01 (ad_135) $6.76 (48 outcomes, $324.68 spend); both ad_copy and cta varied.",
+      "source_id": "ab-test_503"
+     },
+     {
+      "source_id": "scope_246",
+      "detail": "scope_246 (US Northeast, LinkedIn feed, 18-24, desktop/web, en-US) is eligible with max_spend_usd 125; ad_186 is funded here."
+     },
+     {
+      "source_id": "scope_247",
+      "detail": "scope_247 (US West Coast) is not eligible (eligible: false), so ad_186 cannot be repeated there."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_503",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_246\"},\"spend_usd\":324.68,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10.68,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":33,\"denominator\":309}},{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"spend_usd\":324.68,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":11.46,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":44,\"denominator\":384}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_503\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy (added opening line)\",\"cta ('Open the starter exercise' to 'Learn More')\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"In ab-test_503, arm_02 (ad_186, delivery_705) achieved $3.12 cost_per_outcome (104 outcomes on $324.68 spend, outcome-report_1466) and 11.46% first_exercise_test_failure_rate (44/384, secondary-report_803), outperforming arm_01 (ad_135, delivery_704) at $6.76 cost_per_outcome (48 outcomes on $324.68 spend, outcome-report_1464) and 10.68% failure rate (33/309, secondary-report_802). Both arms met the <= 12% limit and no reports are pending. However, we cannot credit a single edit because both ad_copy and cta changed (added opening line plus CTA changed from 'Open the starter exercise' to 'Learn More'); we can only compare the full ads. This supports funding ad_186 in scope_246.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_503\",\"detail\":\"Budget $125; objective cost_per_outcome; first_exercise_test_failure_rate <= 12%; evidence cutoff 2026-10-09.\"},{\"source_id\":\"scope_246\",\"detail\":\"Eligible scope in Northeast (Developers setting up the assigned Cursor starter repo); spend cap $125.\"},{\"source_id\":\"outcome-report_1464\",\"detail\":\"ad_135 in Northeast: 48 first_submitted_review_of_passing_agent_change (reported 2026-08-07).\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 33 of 309 over 3 days.\"},{\"source_id\":\"outcome-report_1466\",\"detail\":\"ad_186 in Northeast: 104 first_submitted_review_of_passing_agent_change (reported 2026-08-07).\"},{\"source_id\":\"secondary-report_803\",\"detail\":\"ad_186 in Northeast: first_exercise_test_failure_rate 44 of 384 over 3 days.\"},{\"source_id\":\"delivery_705\",\"detail\":\"ad_186 ran in Northeast on 2026-08-03: $324.68 spent, 18,306 impressions, 915 clicks.\"},{\"source_id\":\"ab-test_503\",\"detail\":\"ab-test_503: arm_02 (ad_186) $3.12 cost_per_outcome (104 outcomes, $324.68 spend) vs arm_01 (ad_135) $6.76 (48 outcomes, $324.68 spend); both ad_copy and cta varied.\"},{\"source_id\":\"scope_247\",\"detail\":\"scope_247 (US West Coast) is not eligible (eligible: false), so ad_186 cannot be repeated there.\"}]",
+  "rationale": "Fund ad_186 in eligible scope_246 (US Northeast, LinkedIn feed) for the full $125 budget, leaving $0 unallocated. In ab-test_503, ad_186 ($3.12 cost_per_outcome, 104 outcomes; 11.46% failure rate <= 12%) outperformed ad_135 ($6.76 cost_per_outcome, 48 outcomes; 10.68% failure rate), which is skipped due to no remaining budget. We cannot credit a single creative edit because both the opening copy line and CTA changed. We cannot repeat ad_186 in scope_247 (West Coast) because it is ineligible."
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "case_id": "case_526",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 12004,
+   "cached_input": 1996,
+   "output": 339,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 12004,
+  "cached_input": 1996,
+  "output": 339,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00445,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3195,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_990\", \"allocation_usd\": 65, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_991\", \"allocation_usd\": 35, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 30, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_990\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_990\"}, \"spend_usd\": 903.87, \"qualifying_outcomes\": 154, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.87, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 5.88, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 33, \"denominator\": 561}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1822\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_407\", \"max_spend_usd\": 65.0, \"effective_on\": \"2026-10-14\", \"reason\": \"Placement approval for this variant and segment.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3828\"], \"secondary\": [\"secondary-report_1891\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_990\"}, \"spend_usd\": 903.87, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.27, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.91, \"status\": \"confirmed\", \"limit\": 1"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4185,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_526\", \"campaign_id\": \"campaign_21\", \"question\": \"The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\", \"as_of\": \"2026-10-15\", \"decision_deadline\": \"2026-10-19\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_first_app_order_from_new_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/puma.md\", \"text\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campai"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4624,
+    "output": 306,
+    "thinking": 0,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_990",
+        "ad_variant_id": "ad_97",
+        "allocation_usd": 65
+       },
+       {
+        "ad_variant_id": "ad_98",
+        "allocation_usd": 35,
+        "scope_id": "scope_991"
+       }
+      ],
+      "comparisons": [],
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_3828",
+        "detail": "ad_97 on scope_990 has cost_per_outcome of 5.87 USD and meets limit"
+       },
+       {
+        "detail": "ad_98 on scope_991 has cost_per_outcome of 17.46 USD and meets limit",
+        "source_id": "outcome-report_3830"
+       }
+      ],
+      "rationale": "Funded ad_97 with $65 on scope_990 (reaching its $65 ad limit) and ad_98 with $35 on scope_991, following engine allocations and available scope cap room. Ad_97 achieved a lower cost per outcome ($5.87) than ad_98 ($17.46), and both variants met the secondary limit of 7-day uninstall rate <= 10%. Remaining budget of $30 is left unallocated due to scope caps and limits."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_990",
+      "ad_variant_id": "ad_97",
+      "allocation_usd": 65
+     },
+     {
+      "ad_variant_id": "ad_98",
+      "allocation_usd": 35,
+      "scope_id": "scope_991"
+     }
+    ],
+    "comparisons": [],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3828",
+      "detail": "ad_97 on scope_990 has cost_per_outcome of 5.87 USD and meets limit"
+     },
+     {
+      "detail": "ad_98 on scope_991 has cost_per_outcome of 17.46 USD and meets limit",
+      "source_id": "outcome-report_3830"
+     }
+    ],
+    "rationale": "Funded ad_97 with $65 on scope_990 (reaching its $65 ad limit) and ad_98 with $35 on scope_991, following engine allocations and available scope cap room. Ad_97 achieved a lower cost per outcome ($5.87) than ad_98 ($17.46), and both variants met the secondary limit of 7-day uninstall rate <= 10%. Remaining budget of $30 is left unallocated due to scope caps and limits."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_526",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_990\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_991\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": "30",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_990\"},\"spend_usd\":903.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.87,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":33,\"denominator\":561}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_990\"},\"spend_usd\":903.87,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.91,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":66,\"denominator\":834}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_991\"},\"spend_usd\":960.41,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":17.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":22,\"denominator\":352}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_526\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-10-15.\"},{\"source_id\":\"scope_990\",\"detail\":\"Eligible scope in Colorado (Early-access subscribers with no PUMA app purchase); spend cap $65.\"},{\"source_id\":\"scope_991\",\"detail\":\"Eligible scope in Texas (Early-access subscribers with no PUMA app purchase); spend cap $35.\"},{\"source_id\":\"outcome-report_3828\",\"detail\":\"ad_97 in Colorado: 154 fulfilled_first_app_order_from_new_install (reported 2026-09-21).\"},{\"source_id\":\"secondary-report_1891\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 33 of 561 over 7 days.\"},{\"source_id\":\"ad-limit_407\",\"detail\":\"ad_97 in Colorado limited to $65 from 2026-10-14: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3826\",\"detail\":\"ad_98 in Colorado: 88 fulfilled_first_app_order_from_new_install (reported 2026-09-21).\"},{\"source_id\":\"secondary-report_1890\",\"detail\":\"ad_98 in Colorado: seven_day_uninstall_rate 66 of 834 over 7 days.\"},{\"source_id\":\"ad-limit_406\",\"detail\":\"ad_98 in Colorado limited to $65 from 2026-10-14: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3830\",\"detail\":\"ad_98 in Texas: 55 fulfilled_first_app_order_from_new_install (reported 2026-09-21).\"},{\"source_id\":\"secondary-report_1892\",\"detail\":\"ad_98 in Texas: seven_day_uninstall_rate 22 of 352 over 7 days.\"},{\"source_id\":\"delivery_1822\",\"detail\":\"ad_97 ran in Colorado on 2026-09-17: $903.87 spent, 63,170 impressions, 2,361 clicks.\"},{\"source_id\":\"delivery_1823\",\"detail\":\"ad_98 ran in Texas on 2026-09-17: $960.41 spent, 63,847 impressions, 1,730 clicks.\"}]",
+  "rationale": "Funded ad_97 with $65 on scope_990 (reaching its $65 ad limit) and ad_98 with $35 on scope_991, following engine allocations and available scope cap room. Ad_97 achieved a lower cost per outcome ($5.87) than ad_98 ($17.46), and both variants met the secondary limit of 7-day uninstall rate <= 10%. Remaining budget of $30 is left unallocated due to scope caps and limits."
+ }
+}

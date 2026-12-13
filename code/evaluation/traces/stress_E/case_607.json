@@ -1,0 +1,367 @@
+{
+ "case_id": "case_607",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 28163,
+   "cached_input": 12018,
+   "output": 738,
+   "thinking": 2609
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 28163,
+  "cached_input": 12018,
+  "output": 738,
+  "thinking": 2609,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01682,
+ "seconds": 10.2,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3192,
+    "output": 46,
+    "thinking": 155,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_37\", \"scope_id\": \"scope_1367\", \"allocation_usd\": 155, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_38\", \"scope_id\": \"scope_1367\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1366\"}, \"spend_usd\": 852.94, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"unavailable\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": null}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"primary_unavailable\", \"secondary_unavailable\"], \"delivery_ids\": [\"delivery_2356\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [], \"secondary\": [], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1367\"}, \"spend_usd\": 903.21, \"qualifying_outcomes\": 165, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_rate\", \"unit\": \"percent\", \"value\": 5.41, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 22, \"denominator\": 407}, \"eligible_scope\": true, \"fund"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1366\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"California\", \"audience\": \"iPhone shoppers comparing trade-in values for an upgrade\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_37\"]}, {\"scope_id\": \"scope_1367\", \"eligible\": true, \"max_spend_usd\": 155.0, \"country\": \"US\", \"region\": \"California\", \"audience\": \"iPhone shoppers comparing trade-in values for an upgrade\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_37\", \"ad_38\"]}, {\"scope_id\": \"scope_1368\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"New York\", \"audience\": \"iPhone shoppers comparing trade-in values for an upgrade\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_38\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"first_completed_eligible_trade_in_estimate\", \"secondary_metric\": \"invalid_estimate_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4787,
+    "output": 31,
+    "thinking": 74,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_37"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_607\", \"campaign_id\": \"campaign_08\", \"question\": \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates? Use delivery_2356 as the reference extract for this review. Count the first completed trade-in estimate for a supported device and condition.\", \"as_of\": \"2026-11-08\", \"decision_deadline\": \"2026-11-12\", \"budget_usd\": 155, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_eligible_trade_in_estimate\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"invalid_estimate_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/apple.md\", \"text\": \"# Apple · Get more shoppers to price a phone trade-in\\n\\n- **Campaign ID** `campaign_08`\\n\\n## What the campaign is about\\n\\nEnco"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_37"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_37\", \"brand\": \"Apple\", \"ad_source\": \"campaign\", \"ad_copy\": \"Save on a new iPhone 18 Pro by trading in your Android phone.\", \"cta\": \"Check trade-in value\", \"media_paths\": [\"media/apple/android-trade-in-1059952120380116.jpg\"], \"media\": [{\"media_path\": \"media/apple/android-trade-in-1059952120380116.jpg\", \"media_type\": \"image\", \"scene\": \"An image displaying two black smartphones, one showing the back with a triple camera setup and the Apple logo, and the other showing the front screen with an abstract pattern.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Apple smartphone\", \"call_to_action_shown\": null, \"notable_details\": [\"Apple logo\", \"Triple camera setup\", \"Black color\", \"Front screen displaying abstract graphical wallpaper\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5562,
+    "output": 23,
+    "thinking": 148,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2356"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2356"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2356\", \"ad_id\": \"ad_37\", \"scope_id\": \"scope_1366\", \"delivery_date\": \"2026-10-07\", \"impressions\": 99495, \"clicks\": 2189, \"interactions\": 3454, \"video_starts\": null, \"spend_usd\": 852.94}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4947\", \"event\": \"landing_engaged_session\", \"stage\": \"funnel\", \"count\": 308, \"reported_on\": \"2026-10-08\", \"settles_on\": null, \"measurement_definition\": \"Engaged sessions. The final day is a partial export. Reporting window 2026-10-01 through 2026-10-07.\", \"trust_label\": \"dashboard\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4948\", \"event\": \"landing_page_session\", \"stage\": \"funnel\", \"count\": 11583, \"reported_on\": \"2026-10-08\", \"settles_on\": null, \"measurement_definition\": \"Session denominator for this dashboard. The final day is incomplete.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6053,
+    "output": 353,
+    "thinking": 2102,
+    "cached_input": 3994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We allocate USD 155 to ad_37 in scope_1367, which achieves a confirmed cost per outcome of USD 5.47 and an invalid estimate rate of 5.41% (within the 8% limit). Delivery 2356 is not a usable benchmark because it measures landing sessions rather than completed trade-in estimates and involves a mismatched audience and goal.",
+      "creative_recommendations": [],
+      "peer_comparability": [
+       {
+        "reason": "Delivery 2356 measured landing and engaged sessions instead of completed trade-in estimates and targeted iOS users with an Android trade-in ad.",
+        "same_goal": false,
+        "same_audience": false,
+        "same_measurement_window": false,
+        "peer_ad_id": "ad_37"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Delivery 2353 achieved USD 5.47 cost per outcome and 5.41% invalid estimate rate in scope_1367.",
+        "source_id": "delivery_2353"
+       },
+       {
+        "detail": "Delivery 2356 measured landing sessions and lacked primary outcome data for trade-in estimates.",
+        "source_id": "delivery_2356"
+       },
+       {
+        "detail": "Scope 1367 is eligible with max spend USD 155.",
+        "source_id": "scope_1367"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_37",
+        "scope_id": "scope_1367",
+        "allocation_usd": 155
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "peer_comparability names ad_37, which is not a peer ad of this campaign"
+   ],
+   "submission": {
+    "rationale": "We allocate USD 155 to ad_37 in scope_1367, which achieves a confirmed cost per outcome of USD 5.47 and an invalid estimate rate of 5.41% (within the 8% limit). Delivery 2356 is not a usable benchmark because it measures landing sessions rather than completed trade-in estimates and involves a mismatched audience and goal.",
+    "creative_recommendations": [],
+    "peer_comparability": [
+     {
+      "reason": "Delivery 2356 measured landing and engaged sessions instead of completed trade-in estimates and targeted iOS users with an Android trade-in ad.",
+      "same_goal": false,
+      "same_audience": false,
+      "same_measurement_window": false,
+      "peer_ad_id": "ad_37"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Delivery 2353 achieved USD 5.47 cost per outcome and 5.41% invalid estimate rate in scope_1367.",
+      "source_id": "delivery_2353"
+     },
+     {
+      "detail": "Delivery 2356 measured landing sessions and lacked primary outcome data for trade-in estimates.",
+      "source_id": "delivery_2356"
+     },
+     {
+      "detail": "Scope 1367 is eligible with max spend USD 155.",
+      "source_id": "scope_1367"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1367",
+      "allocation_usd": 155
+     }
+    ],
+    "comparisons": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8569,
+    "output": 285,
+    "thinking": 130,
+    "cached_input": 6028
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "rationale": "We allocate USD 155 to ad_37 in scope_1367, which achieves a confirmed cost per outcome of USD 5.47 and an invalid estimate rate of 5.41% (within the 8% limit). Delivery 2356 is not a usable benchmark because it measures landing sessions rather than completed trade-in estimates and involves a mismatched audience and goal.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_37",
+        "allocation_usd": 155,
+        "scope_id": "scope_1367"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Delivery 2353 achieved USD 5.47 cost per outcome and 5.41% invalid estimate rate in scope_1367.",
+        "source_id": "delivery_2353"
+       },
+       {
+        "detail": "Delivery 2356 measured landing sessions and lacked primary outcome data for trade-in estimates.",
+        "source_id": "delivery_2356"
+       },
+       {
+        "detail": "Scope 1367 is eligible with max spend USD 155.",
+        "source_id": "scope_1367"
+       }
+      ],
+      "creative_recommendations": [],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [],
+    "rationale": "We allocate USD 155 to ad_37 in scope_1367, which achieves a confirmed cost per outcome of USD 5.47 and an invalid estimate rate of 5.41% (within the 8% limit). Delivery 2356 is not a usable benchmark because it measures landing sessions rather than completed trade-in estimates and involves a mismatched audience and goal.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_37",
+      "allocation_usd": 155,
+      "scope_id": "scope_1367"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Delivery 2353 achieved USD 5.47 cost per outcome and 5.41% invalid estimate rate in scope_1367.",
+      "source_id": "delivery_2353"
+     },
+     {
+      "detail": "Delivery 2356 measured landing sessions and lacked primary outcome data for trade-in estimates.",
+      "source_id": "delivery_2356"
+     },
+     {
+      "detail": "Scope 1367 is eligible with max spend USD 155.",
+      "source_id": "scope_1367"
+     }
+    ],
+    "creative_recommendations": [],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_607",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1367\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1367\"},\"spend_usd\":903.21,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.41,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":22,\"denominator\":407}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1367\"},\"spend_usd\":903.21,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":33,\"denominator\":561}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_607\",\"detail\":\"Budget $155; objective cost_per_outcome; invalid_estimate_rate <= 8%; evidence cutoff 2026-11-08.\"},{\"source_id\":\"scope_1367\",\"detail\":\"Eligible scope in California (iPhone shoppers comparing trade-in values for an upgrade); spend cap $155.\"},{\"source_id\":\"outcome-report_4941\",\"detail\":\"ad_37 in California: 165 first_completed_eligible_trade_in_estimate (reported 2026-10-31).\"},{\"source_id\":\"secondary-report_2365\",\"detail\":\"ad_37 in California: invalid_estimate_rate 22 of 407 over 3 days.\"},{\"source_id\":\"outcome-report_4943\",\"detail\":\"ad_38 in California: 121 first_completed_eligible_trade_in_estimate (reported 2026-10-31).\"},{\"source_id\":\"secondary-report_2366\",\"detail\":\"ad_38 in California: invalid_estimate_rate 33 of 561 over 3 days.\"},{\"source_id\":\"delivery_2353\",\"detail\":\"ad_37 ran in California on 2026-10-28: $903.21 spent, 70,136 impressions, 1,727 clicks.\"},{\"source_id\":\"delivery_2356\",\"detail\":\"Delivery 2356 measured landing sessions and lacked primary outcome data for trade-in estimates.\"}]",
+  "rationale": "We allocate USD 155 to ad_37 in scope_1367, which achieves a confirmed cost per outcome of USD 5.47 and an invalid estimate rate of 5.41% (within the 8% limit). Delivery 2356 is not a usable benchmark because it measures landing sessions rather than completed trade-in estimates and involves a mismatched audience and goal."
+ }
+}

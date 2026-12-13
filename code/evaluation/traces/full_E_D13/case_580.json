@@ -1,0 +1,241 @@
+{
+ "case_id": "case_580",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 19528,
+   "cached_input": 4004,
+   "output": 344,
+   "thinking": 1011
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19528,
+  "cached_input": 4004,
+  "output": 344,
+  "thinking": 1011,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00925,
+ "seconds": 4.6,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3661,
+    "output": 22,
+    "thinking": 72,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_580\", \"campaign_id\": \"campaign_18\", \"question\": \"Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.\", \"as_of\": \"2026-07-05\", \"decision_deadline\": \"2026-07-09\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/amazon.md\", \"text\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta "
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_634\"}, \"spend_usd\": 1198.68, \"qualifying_outcomes\": 204, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.88, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 11.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 121, \"denominator\": 1100}, \"option_id\": \"ad_81@scope_634\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_1281\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2693\"], \"secondary\": [\"secondary-report_1350\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_634\"}, \"spend_usd\": 1198.68, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.32, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 96, \"denominator\": 1200}, \"option_id"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4868,
+    "output": 25,
+    "thinking": 270,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_82@scope_634"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_82@scope_634"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_82@scope_634\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_634\", \"allocation_usd\": 160, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5247,
+    "output": 23,
+    "thinking": 139,
+    "cached_input": 2002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1282"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1282"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1282\", \"ad_id\": \"ad_82\", \"scope_id\": \"scope_634\", \"delivery_date\": \"2026-06-22\", \"impressions\": 95409, \"clicks\": 2945, \"interactions\": 4166, \"video_starts\": 20880, \"spend_usd\": 1198.68}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2694\", \"event\": \"first_grocery_cart_started\", \"stage\": \"funnel\", \"count\": 1368, \"reported_on\": \"2026-06-23\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2695\", \"event\": \"fulfilled_eligible_first_grocery_order\", \"stage\": \"outcome\", \"count\": 144, \"reported_on\": \"2026-06-26\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1351\", \"metric\": \"substitution_rate\", \"numerator\": 96, \"denominator\": 1200, \"window_days\": 3, \"reported_on\": \"2026-06-27\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5752,
+    "output": 274,
+    "thinking": 530,
+    "cached_input": 2002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_634",
+        "ad_variant_id": "ad_82",
+        "allocation_usd": 160
+       }
+      ],
+      "rationale": "Ad 82 in scope 634 is funded for the full $160 budget because it achieves a confirmed cost per outcome of $8.32 and meets the secondary substitution rate limit at 8%. Ad 81 in scope 634 is blocked due to exceeding the substitution rate limit at 11%, and Ad 81 in scope 635 is ineligible. There is $0 unallocated budget.",
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2695",
+        "detail": "144 qualifying fulfilled eligible first grocery orders for ad_82"
+       },
+       {
+        "detail": "8% substitution rate for ad_82 meeting the <= 10% limit",
+        "source_id": "secondary-report_1351"
+       },
+       {
+        "source_id": "secondary-report_1350",
+        "detail": "11% substitution rate for ad_81 failing the <= 10% limit"
+       }
+      ],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_634",
+      "ad_variant_id": "ad_82",
+      "allocation_usd": 160
+     }
+    ],
+    "rationale": "Ad 82 in scope 634 is funded for the full $160 budget because it achieves a confirmed cost per outcome of $8.32 and meets the secondary substitution rate limit at 8%. Ad 81 in scope 634 is blocked due to exceeding the substitution rate limit at 11%, and Ad 81 in scope 635 is ineligible. There is $0 unallocated budget.",
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2695",
+      "detail": "144 qualifying fulfilled eligible first grocery orders for ad_82"
+     },
+     {
+      "detail": "8% substitution rate for ad_82 meeting the <= 10% limit",
+      "source_id": "secondary-report_1351"
+     },
+     {
+      "source_id": "secondary-report_1350",
+      "detail": "11% substitution rate for ad_81 failing the <= 10% limit"
+     }
+    ],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_580",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_634\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_634\"},\"spend_usd\":1198.68,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":11.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":121,\"denominator\":1100}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_634\"},\"spend_usd\":1198.68,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":96,\"denominator\":1200}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_580\",\"detail\":\"Budget $160; objective cost_per_outcome; substitution_rate <= 10%; evidence cutoff 2026-07-05.\"},{\"source_id\":\"scope_634\",\"detail\":\"Eligible scope in Atlanta (First-order shoppers comparing evening delivery slots); spend cap $160.\"},{\"source_id\":\"outcome-report_2693\",\"detail\":\"ad_81 in Atlanta: 204 fulfilled_eligible_first_grocery_order (reported 2026-06-26).\"},{\"source_id\":\"secondary-report_1350\",\"detail\":\"ad_81 in Atlanta: substitution_rate 121 of 1100 over 3 days.\"},{\"source_id\":\"outcome-report_2695\",\"detail\":\"ad_82 in Atlanta: 144 fulfilled_eligible_first_grocery_order (reported 2026-06-26).\"},{\"source_id\":\"secondary-report_1351\",\"detail\":\"ad_82 in Atlanta: substitution_rate 96 of 1200 over 3 days.\"},{\"source_id\":\"delivery_1282\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-22: $1,198.68 spent, 95,409 impressions, 2,945 clicks.\"}]",
+  "rationale": "Ad 82 in scope 634 is funded for the full $160 budget because it achieves a confirmed cost per outcome of $8.32 and meets the secondary substitution rate limit at 8%. Ad 81 in scope 634 is blocked due to exceeding the substitution rate limit at 11%, and Ad 81 in scope 635 is ineligible. There is $0 unallocated budget."
+ }
+}

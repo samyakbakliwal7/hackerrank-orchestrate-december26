@@ -1,0 +1,185 @@
+{
+ "case_id": "case_178",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 13012,
+   "cached_input": 2000,
+   "output": 219,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 13012,
+  "cached_input": 2000,
+  "output": 219,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00445,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3170,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_744\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_744\", \"reason\": \"no_room_budget\"}], \"blocked\": [{\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_745\", \"blockers\": [\"scope_cap_zero\"]}, {\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_745\", \"blockers\": [\"scope_cap_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_744\"}, \"spend_usd\": 320.44, \"qualifying_outcomes\": 68, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.71, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 4.76, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 252}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1452\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3055\"], \"secondary\": [\"secondary-report_1521\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_744\"}, \"spend_usd\": 320.44, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.9, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 6.25, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 192}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4741,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_744\", \"eligible\": true, \"max_spend_usd\": 120.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_46\", \"ad_47\"]}, {\"scope_id\": \"scope_745\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_46\", \"ad_47\"]}, {\"scope_id\": \"scope_746\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Infrastructure teams pricing their first DGX deployment\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_46\", \"ad_47\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5101,
+    "output": 186,
+    "thinking": 0,
+    "cached_input": 2000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_46",
+        "allocation_usd": 120,
+        "scope_id": "scope_744"
+       }
+      ],
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "detail": "ad_46 on scope_744 has cost_per_outcome of 4.71 USD and meets secondary limit",
+        "source_id": "delivery_1452"
+       }
+      ],
+      "rationale": "The next spend is allocated entirely to ad_46 on scope_744 because it achieves the most efficient qualified delivery for unique confirmed AI factory guide downloads with a cost per outcome of 4.71 USD while meeting the failed guide delivery rate limit. Other options are either blocked by zero scope caps, ineligible scopes, or have higher costs per outcome.",
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_46",
+      "allocation_usd": 120,
+      "scope_id": "scope_744"
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "detail": "ad_46 on scope_744 has cost_per_outcome of 4.71 USD and meets secondary limit",
+      "source_id": "delivery_1452"
+     }
+    ],
+    "rationale": "The next spend is allocated entirely to ad_46 on scope_744 because it achieves the most efficient qualified delivery for unique confirmed AI factory guide downloads with a cost per outcome of 4.71 USD while meeting the failed guide delivery rate limit. Other options are either blocked by zero scope caps, ineligible scopes, or have higher costs per outcome.",
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_178",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.71,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":252}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":192}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.01,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.63,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":32,\"denominator\":568}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.81,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.29,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":27,\"denominator\":429}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_178\",\"detail\":\"Budget $120; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-08-22.\"},{\"source_id\":\"scope_744\",\"detail\":\"Eligible scope in Northeast (Infrastructure teams pricing their first DGX deployment); spend cap $120.\"},{\"source_id\":\"scope_745\",\"detail\":\"Eligible scope in Northeast (Infrastructure teams pricing their first DGX deployment); spend cap $0.\"},{\"source_id\":\"outcome-report_3055\",\"detail\":\"ad_46 in Northeast: 68 unique_confirmed_ai_factory_guide_download (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_1521\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 12 of 252 over 3 days.\"},{\"source_id\":\"outcome-report_3057\",\"detail\":\"ad_47 in Northeast: 36 unique_confirmed_ai_factory_guide_download (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_1522\",\"detail\":\"ad_47 in Northeast: failed_guide_delivery_rate 12 of 192 over 3 days.\"},{\"source_id\":\"outcome-report_3059\",\"detail\":\"ad_46 in Northeast: 32 unique_confirmed_ai_factory_guide_download (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_1523\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 32 of 568 over 3 days.\"},{\"source_id\":\"outcome-report_3061\",\"detail\":\"ad_47 in Northeast: 84 unique_confirmed_ai_factory_guide_download (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_1524\",\"detail\":\"ad_47 in Northeast: failed_guide_delivery_rate 27 of 429 over 3 days.\"},{\"source_id\":\"delivery_1452\",\"detail\":\"ad_46 ran in Northeast on 2026-06-26: $320.44 spent, 36,153 impressions, 909 clicks.\"}]",
+  "rationale": "The next spend is allocated entirely to ad_46 on scope_744 because it achieves the most efficient qualified delivery for unique confirmed AI factory guide downloads with a cost per outcome of 4.71 USD while meeting the failed guide delivery rate limit. Other options are either blocked by zero scope caps, ineligible scopes, or have higher costs per outcome."
+ }
+}

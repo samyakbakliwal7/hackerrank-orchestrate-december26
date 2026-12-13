@@ -1,0 +1,391 @@
+{
+ "case_id": "case_457",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 15283,
+   "cached_input": 4003,
+   "output": 1170,
+   "thinking": 2528
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 10,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 15283,
+  "cached_input": 4003,
+  "output": 1170,
+  "thinking": 2528,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.01383,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3230,
+    "output": 35,
+    "thinking": 27,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_167\", \"scope_id\": \"scope_189\", \"allocation_usd\": 150, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_189\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_189\"}, \"spend_usd\": 352.23, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.34, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"unit\": \"percent\", \"value\": 9.17, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 30, \"denominator\": 327}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_617\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_705\", \"max_spend_usd\": 150.0, \"effective_on\": \"2026-05-21\", \"reason\": \"For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1290\"], \"secondary\": [\"secondary-report_710\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_167\", \"scope\": {\"scope_id\": \"scope_189\"}, \"spend_usd\": 352.23, \"qualifying_outc"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_457\", \"arms\": {\"arm_01\": [\"delivery_617\"], \"arm_02\": [\"delivery_618\", \"delivery_619\"]}, \"reported_on\": \"2026-05-22\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4438,
+    "output": 171,
+    "thinking": 66,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_457"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_618"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_619"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_617"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_189",
+      "ad_id": "ad_167"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_167"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_71"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_457"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_457\", \"reported_on\": \"2026-05-22\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_617\"], \"pooled\": false, \"ad_id\": \"ad_71\", \"scope_ids\": [\"scope_189\"], \"assignment_method\": \"Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"spend_usd\": 352.23, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.34, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"value\": 9.17, \"status\": \"confirmed\", \"numerator\": 30, \"denominator\": 327, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1290\"], \"secondary\": [\"secondary-report_710\"]}, \"ad\": {\"a"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_618"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_618\", \"ad_id\": \"ad_167\", \"scope_id\": \"scope_189\", \"delivery_date\": \"2026-03-21\", \"impressions\": 36109, \"clicks\": 1428, \"interactions\": 1706, \"video_starts\": null, \"spend_usd\": 211.32}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1291\", \"event\": \"parlour_directions_tap\", \"stage\": \"funnel\", \"count\": 495, \"reported_on\": \"2026-03-22\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1292\", \"event\": \"verified_eligible_in_store_purchase\", \"stage\": \"outcome\", \"count\": 24, \"reported_on\": \"2026-03-24\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_711\", \"metric\": \"invalid_campaign_code_rate\", \"numerator\": 15, \"denominator\": 180, \"window_days\": 3, \"reported_on\": \"2026-03-31\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_619"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_619\", \"ad_id\": \"ad_167\", \"scope_id\": \"scope_189\", \"delivery_date\": \"2026-03-21\", \"impressions\": 24074, \"clicks\": 1178, \"interactions\": 1424, \"video_starts\": null, \"spend_usd\": 140.91}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1293\", \"event\": \"parlour_directions_tap\", \"stage\": \"funnel\", \"count\": 330, \"reported_on\": \"2026-03-22\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1294\", \"event\": \"verified_eligible_in_store_purchase\", \"stage\": \"outcome\", \"count\": 57, \"reported_on\": \"2026-03-24\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_712\", \"metric\": \"invalid_campaign_code_rate\", \"numerator\": 12, \"denominator\": 141, \"window_days\": 3, \"reported_on\": \"2026-03-31\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_617"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_617\", \"ad_id\": \"ad_71\", \"scope_id\": \"scope_189\", \"delivery_date\": \"2026-03-21\", \"impressions\": 60183, \"clicks\": 1992, \"interactions\": 2811, \"video_starts\": null, \"spend_usd\": 352.23}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1289\", \"event\": \"parlour_directions_tap\", \"stage\": \"funnel\", \"count\": 606, \"reported_on\": \"2026-03-23\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1290\", \"event\": \"verified_eligible_in_store_purchase\", \"stage\": \"outcome\", \"count\": 48, \"reported_on\": \"2026-03-24\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_710\", \"metric\": \"invalid_campaign_code_rate\", \"numerator\": 30, \"denominator\": 327, \"window_days\": 3, \"reported_on\": \"2026-03-31\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_189",
+    "ad_id": "ad_167"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_706\", \"ad_id\": \"ad_167\", \"scope_id\": \"scope_189\", \"max_spend_usd\": 150.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-21\", \"reported_on\": \"2026-05-21\", \"in_force\": true, \"reason\": \"For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_167\", \"brand\": \"Amul\", \"ad_source\": \"campaign\", \"ad_copy\": \"Visit the Panchvati parlour in Nashik for this campaign.\\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/amul/nashik-scooping-parlour-1931441694681199.jpg\"], \"media\": [{\"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for an Amul Ice-cream Parlour featuring an exterior and interior view of the store, with yellow armchairs, small tables, and promotional graphics on the walls.\", \"on_screen_text\": [\"Amul\", \"Real Milk. Real Ice Cream.\", \"अमूल\", \"Ice-cream Parlour\", \"The Taste of India\", \"Real Milk. Real Ice-cream\", \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\", \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Amul Ice-cream Parlour franchise location\", \"call_to_action_shown\": null, \"notable_details\": [\"Amul logo and branding\", \"Store address: PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\", \"Vegetarian sy"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_71\", \"brand\": \"Amul\", \"ad_source\": \"campaign\", \"ad_copy\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/amul/nashik-scooping-parlour-1931441694681199.jpg\"], \"media\": [{\"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for an Amul Ice-cream Parlour featuring an exterior and interior view of the store, with yellow armchairs, small tables, and promotional graphics on the walls.\", \"on_screen_text\": [\"Amul\", \"Real Milk. Real Ice Cream.\", \"अमूल\", \"Ice-cream Parlour\", \"The Taste of India\", \"Real Milk. Real Ice-cream\", \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\", \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Amul Ice-cream Parlour franchise location\", \"call_to_action_shown\": null, \"notable_details\": [\"Amul logo and branding\", \"Store address: PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\", \"Vegetarian symbol in the top right corner\", \"English and Hindi text\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7615,
+    "output": 964,
+    "thinking": 2435,
+    "cached_input": 4003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Arm 01 achieved 48 qualifying outcomes at $352.23 spend.",
+        "source_id": "outcome-report_1290"
+       },
+       {
+        "source_id": "secondary-report_710",
+        "detail": "Arm 01 had 30 invalid codes out of 327 (9.17%)."
+       },
+       {
+        "detail": "Arm 02 delivery_618 achieved 24 qualifying outcomes.",
+        "source_id": "outcome-report_1292"
+       },
+       {
+        "detail": "Arm 02 delivery_619 achieved 57 qualifying outcomes ($352.23 total spend, 81 total outcomes).",
+        "source_id": "outcome-report_1294"
+       },
+       {
+        "detail": "Arm 02 delivery_618 had 15 invalid codes out of 180.",
+        "source_id": "secondary-report_711"
+       },
+       {
+        "source_id": "secondary-report_712",
+        "detail": "Arm 02 delivery_612 had 12 invalid codes out of 141 (27 total invalid codes out of 321, 8.41%)."
+       },
+       {
+        "source_id": "ad-limit_706",
+        "detail": "Storefront artwork clearance requires displaying the top 76% of its height with supplied Nashik caption and CTA unchanged, excluding other store addresses."
+       }
+      ],
+      "rationale": "Allocated $150.00 to ad_167 on scope_189 as determined by the engine. Arm 02 (ad_167) won the Nashik receipt pilot with 81 qualifying outcomes at $4.35 cost per outcome and an 8.41% invalid campaign code rate, outperforming Arm 01 ($7.34 cost per outcome, 9.17% rate). Storefront artwork clearance requires cropping the common photo to the top 76% of its height with the supplied caption and CTA unchanged.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_167",
+        "allocation_usd": 150,
+        "scope_id": "scope_189"
+       }
+      ],
+      "comparisons": [
+       {
+        "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window",
+        "comparison_id": "ab-test_457",
+        "finding": "Arm 01 (ad_71, delivery_617) spent $352.23 with 48 qualifying outcomes ($7.34 cost per outcome) and 30 invalid campaign codes out of 327 (9.17% rate). Arm 02 (ad_167, deliveries_618 and 619) spent $352.23 with 81 qualifying outcomes ($4.35 cost per outcome) and 27 invalid campaign codes out of 321 (8.41% rate). Both arms met the invalid campaign code rate limit of <= 10%. No results are pending. Arm 02 outperformed Arm 01 and informs the recommendation.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "Caption"
+        ],
+        "status": "analyzed"
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "source_id": "ad-limit_706",
+        "element": "Caption",
+        "proposed_change": "Keep the supplied Nashik caption ('Visit the Panchvati parlour in Nashik for this campaign. In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.') and display the top 76% height of the storefront photo while excluding other store addresses.",
+        "ad_variant_id": "ad_167",
+        "reason": "Arm 02 achieved a superior cost per outcome ($4.35) while meeting the secondary rate limit (8.41%), and storefront artwork clearance requires displaying the top 76% of the height with the supplied Nashik caption and CTA unchanged.",
+        "reference": "Visit the Panchvati parlour in Nashik for this campaign.\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Arm 01 achieved 48 qualifying outcomes at $352.23 spend.",
+      "source_id": "outcome-report_1290"
+     },
+     {
+      "source_id": "secondary-report_710",
+      "detail": "Arm 01 had 30 invalid codes out of 327 (9.17%)."
+     },
+     {
+      "detail": "Arm 02 delivery_618 achieved 24 qualifying outcomes.",
+      "source_id": "outcome-report_1292"
+     },
+     {
+      "detail": "Arm 02 delivery_619 achieved 57 qualifying outcomes ($352.23 total spend, 81 total outcomes).",
+      "source_id": "outcome-report_1294"
+     },
+     {
+      "detail": "Arm 02 delivery_618 had 15 invalid codes out of 180.",
+      "source_id": "secondary-report_711"
+     },
+     {
+      "source_id": "secondary-report_712",
+      "detail": "Arm 02 delivery_612 had 12 invalid codes out of 141 (27 total invalid codes out of 321, 8.41%)."
+     },
+     {
+      "source_id": "ad-limit_706",
+      "detail": "Storefront artwork clearance requires displaying the top 76% of its height with supplied Nashik caption and CTA unchanged, excluding other store addresses."
+     }
+    ],
+    "rationale": "Allocated $150.00 to ad_167 on scope_189 as determined by the engine. Arm 02 (ad_167) won the Nashik receipt pilot with 81 qualifying outcomes at $4.35 cost per outcome and an 8.41% invalid campaign code rate, outperforming Arm 01 ($7.34 cost per outcome, 9.17% rate). Storefront artwork clearance requires cropping the common photo to the top 76% of its height with the supplied caption and CTA unchanged.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_167",
+      "allocation_usd": 150,
+      "scope_id": "scope_189"
+     }
+    ],
+    "comparisons": [
+     {
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window",
+      "comparison_id": "ab-test_457",
+      "finding": "Arm 01 (ad_71, delivery_617) spent $352.23 with 48 qualifying outcomes ($7.34 cost per outcome) and 30 invalid campaign codes out of 327 (9.17% rate). Arm 02 (ad_167, deliveries_618 and 619) spent $352.23 with 81 qualifying outcomes ($4.35 cost per outcome) and 27 invalid campaign codes out of 321 (8.41% rate). Both arms met the invalid campaign code rate limit of <= 10%. No results are pending. Arm 02 outperformed Arm 01 and informs the recommendation.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "Caption"
+      ],
+      "status": "analyzed"
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "source_id": "ad-limit_706",
+      "element": "Caption",
+      "proposed_change": "Keep the supplied Nashik caption ('Visit the Panchvati parlour in Nashik for this campaign. In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.') and display the top 76% height of the storefront photo while excluding other store addresses.",
+      "ad_variant_id": "ad_167",
+      "reason": "Arm 02 achieved a superior cost per outcome ($4.35) while meeting the secondary rate limit (8.41%), and storefront artwork clearance requires displaying the top 76% of the height with the supplied Nashik caption and CTA unchanged.",
+      "reference": "Visit the Panchvati parlour in Nashik for this campaign.\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_457",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":9.17,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":327}},{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":81,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.35,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"unit\":\"percent\",\"value\":8.41,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":27,\"denominator\":321}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_167\",\"element\":\"Caption\",\"proposed_change\":\"Keep the supplied Nashik caption ('Visit the Panchvati parlour in Nashik for this campaign. In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.') and display the top 76% height of the storefront photo while excluding other store addresses.\",\"reference\":\"Visit the Panchvati parlour in Nashik for this campaign.\\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\",\"reason\":\"Arm 02 achieved a superior cost per outcome ($4.35) while meeting the secondary rate limit (8.41%), and storefront artwork clearance requires displaying the top 76% of the height with the supplied Nashik caption and CTA unchanged.\",\"source_id\":\"ad-limit_706\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_457\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Caption\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window\"],\"finding\":\"Arm 01 (ad_71, delivery_617) spent $352.23 with 48 qualifying outcomes ($7.34 cost per outcome) and 30 invalid campaign codes out of 327 (9.17% rate). Arm 02 (ad_167, deliveries_618 and 619) spent $352.23 with 81 qualifying outcomes ($4.35 cost per outcome) and 27 invalid campaign codes out of 321 (8.41% rate). Both arms met the invalid campaign code rate limit of <= 10%. No results are pending. Arm 02 outperformed Arm 01 and informs the recommendation.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_457\",\"detail\":\"Budget $150; objective cost_per_outcome; invalid_campaign_code_rate <= 10%; evidence cutoff 2026-05-22.\"},{\"source_id\":\"scope_189\",\"detail\":\"Eligible scope in Nashik (Shoppers living near a participating Amul parlour); spend cap $150.\"},{\"source_id\":\"outcome-report_1290\",\"detail\":\"ad_71 in Nashik: 48 verified_eligible_in_store_purchase (reported 2026-03-24).\"},{\"source_id\":\"secondary-report_710\",\"detail\":\"ad_71 in Nashik: invalid_campaign_code_rate 30 of 327 over 3 days.\"},{\"source_id\":\"ad-limit_705\",\"detail\":\"ad_71 in Nashik limited to $150 from 2026-05-21: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"},{\"source_id\":\"outcome-report_1292\",\"detail\":\"ad_167 in Nashik: 24 verified_eligible_in_store_purchase (reported 2026-03-24).\"},{\"source_id\":\"outcome-report_1294\",\"detail\":\"ad_167 in Nashik: 57 verified_eligible_in_store_purchase (reported 2026-03-24).\"},{\"source_id\":\"secondary-report_711\",\"detail\":\"ad_167 in Nashik: invalid_campaign_code_rate 15 of 180 over 3 days.\"},{\"source_id\":\"secondary-report_712\",\"detail\":\"ad_167 in Nashik: invalid_campaign_code_rate 12 of 141 over 3 days.\"},{\"source_id\":\"ad-limit_706\",\"detail\":\"ad_167 in Nashik limited to $150 from 2026-05-21: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"},{\"source_id\":\"delivery_618\",\"detail\":\"ad_167 ran in Nashik on 2026-03-21: $211.32 spent, 36,109 impressions, 1,428 clicks.\"},{\"source_id\":\"delivery_619\",\"detail\":\"ad_167 ran in Nashik on 2026-03-21: $140.91 spent, 24,074 impressions, 1,178 clicks.\"},{\"source_id\":\"ad_167\",\"detail\":\"Creative reference: Visit the Panchvati parlour in Nashik for this campaign.\\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\"}]",
+  "rationale": "Allocated $150.00 to ad_167 on scope_189 as determined by the engine. Arm 02 (ad_167) won the Nashik receipt pilot with 81 qualifying outcomes at $4.35 cost per outcome and an 8.41% invalid campaign code rate, outperforming Arm 01 ($7.34 cost per outcome, 9.17% rate). Storefront artwork clearance requires cropping the common photo to the top 76% of its height with the supplied caption and CTA unchanged."
+ }
+}

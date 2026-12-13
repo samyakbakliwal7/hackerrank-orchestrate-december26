@@ -1,0 +1,682 @@
+{
+ "case_id": "case_294",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 52521,
+   "cached_input": 24041,
+   "output": 2038,
+   "thinking": 3333
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 8,
+ "tool_calls": 11,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 52521,
+  "cached_input": 24041,
+  "output": 2038,
+  "thinking": 3333,
+  "calls": 0,
+  "cache_hits": 8
+ },
+ "cost_usd": 0.02918,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3193,
+    "output": 35,
+    "thinking": 45,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_152\", \"scope_id\": \"scope_150\", \"allocation_usd\": 145, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_28\", \"scope_id\": \"scope_150\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_150\"}, \"spend_usd\": 621.54, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.97, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"unit\": \"percent\", \"value\": 8.57, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 21, \"denominator\": 245}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_558\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1172\"], \"secondary\": [\"secondary-report_648\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_152\", \"scope\": {\"scope_id\": \"scope_150\"}, \"spend_usd\": 621.54, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.84, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"unit\": \"percent\", \"value\": 8.66, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 33, \"denominator\": 381}, \"eligible_scope\": true, \"fundable\": true, \"blockers"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_294\", \"arms\": {\"arm_01\": [\"delivery_558\"], \"arm_02\": [\"delivery_559\"]}, \"reported_on\": \"2026-03-11\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4143,
+    "output": 26,
+    "thinking": 113,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_294"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_294"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_294\", \"reported_on\": \"2026-03-11\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_558\"], \"pooled\": false, \"ad_id\": \"ad_28\", \"scope_ids\": [\"scope_150\"], \"assignment_method\": \"Arm A drew its control group at random from “Households checking whether four unlocked phones can switch”. AT&T ran this ad in Dallas–Fort Worth on 2026-03-01.\", \"changed_element\": \"This is the AT&T control in Dallas–Fort Worth. The caption opens with “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The AT&T control ran on Instagram feed in Dallas–Fort Worth on 2026-03-01.\", \"spend_usd\": 621.54, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.97, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"value\": 8.57, \"status\": \"confirmed\", \"numerator\": 21, \"denominat"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5267,
+    "output": 43,
+    "thinking": 27,
+    "cached_input": 1999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_28"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_152"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_28"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_28\", \"brand\": \"AT&T\", \"ad_source\": \"campaign\", \"ad_copy\": \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/att/bring-your-phone-still-1448495016928983.jpg\"], \"media\": [{\"media_path\": \"media/att/bring-your-phone-still-1448495016928983.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for AT&T with a bright blue background featuring four hands holding different colored smartphones (lime green, white, orange, and teal). The AT&T logo and promotional offer text are displayed prominently at the top.\", \"on_screen_text\": [\"AT&T\", \"Learn how to get\", \"AT&T unlimited\", \"starting at\", \"$25 mo\", \"per line\", \"for 4 lines\", \"AT&T may temporarily slow data speeds if the network is busy.\", \"Taxes & fees extra. Terms & rest's apply.\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"AT&T unlimited starting at $25/mo per line for 4 lines\", \"call_to_action_shown\": \"Learn how to get AT&T unlimited starting at $25 mo per line for 4 lines\", \"notable_details\": [\"AT&T logo at the top\", \"Four smartphones in various colors (lime g"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_152"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_152\", \"brand\": \"AT&T\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check all four devices before you start switching your household.\\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/att/bring-your-phone-still-1448495016928983.jpg\"], \"media\": [{\"media_path\": \"media/att/bring-your-phone-still-1448495016928983.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for AT&T with a bright blue background featuring four hands holding different colored smartphones (lime green, white, orange, and teal). The AT&T logo and promotional offer text are displayed prominently at the top.\", \"on_screen_text\": [\"AT&T\", \"Learn how to get\", \"AT&T unlimited\", \"starting at\", \"$25 mo\", \"per line\", \"for 4 lines\", \"AT&T may temporarily slow data speeds if the network is busy.\", \"Taxes & fees extra. Terms & rest's apply.\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"AT&T unlimited starting at $25/mo per line for 4 lines\", \"call_to_action_shown\": \"Learn how to get AT&T unlimited starting at $25 mo per line for 4 lines\", \"notable_details\""
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6184,
+    "output": 10,
+    "thinking": 148,
+    "cached_input": 4001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_294\", \"campaign_id\": \"campaign_06\", \"question\": \"The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.\", \"as_of\": \"2026-03-14\", \"decision_deadline\": \"2026-03-18\", \"budget_usd\": 145, \"objective\": \"cost_per_outcome\", \"success_event\": \"four_distinct_lines_active_and_ports_complete\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"number_transfer_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/att.md\", \"text\": \"# AT&T · Switch the whole household\\n\\n- **Campaign ID** `campaign_06`\\n\\n## What the campaign is about\\n\\nGet hous"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6837,
+    "output": 23,
+    "thinking": 29,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_150\", \"eligible\": true, \"max_spend_usd\": 145.0, \"country\": \"US\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Households checking whether four unlocked phones can switch\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_28\", \"ad_152\"]}, {\"scope_id\": \"scope_151\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Houston\", \"audience\": \"Households checking whether four unlocked phones can switch\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_29\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"four_distinct_lines_active_and_ports_complete\", \"secondary_metric\": \"number_transfer_failure_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7219,
+    "output": 44,
+    "thinking": 30,
+    "cached_input": 3999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_558"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_559"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_558"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_558\", \"ad_id\": \"ad_28\", \"scope_id\": \"scope_150\", \"delivery_date\": \"2026-03-01\", \"impressions\": 46485, \"clicks\": 1366, \"interactions\": 1985, \"video_starts\": null, \"spend_usd\": 621.54}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1171\", \"event\": \"household_switch_started\", \"stage\": \"funnel\", \"count\": 278, \"reported_on\": \"2026-03-04\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1172\", \"event\": \"four_distinct_lines_active_and_ports_complete\", \"stage\": \"outcome\", \"count\": 78, \"reported_on\": \"2026-03-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_648\", \"metric\": \"number_transfer_failure_rate\", \"numerator\": 21, \"denominator\": 245, \"window_days\": 3, \"reported_on\": \"2026-03-12\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_559"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_559\", \"ad_id\": \"ad_152\", \"scope_id\": \"scope_150\", \"delivery_date\": \"2026-03-01\", \"impressions\": 46485, \"clicks\": 1779, \"interactions\": 2438, \"video_starts\": null, \"spend_usd\": 621.54}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1173\", \"event\": \"household_switch_started\", \"stage\": \"funnel\", \"count\": 493, \"reported_on\": \"2026-03-02\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1174\", \"event\": \"four_distinct_lines_active_and_ports_complete\", \"stage\": \"outcome\", \"count\": 162, \"reported_on\": \"2026-03-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_649\", \"metric\": \"number_transfer_failure_rate\", \"numerator\": 33, \"denominator\": 381, \"window_days\": 3, \"reported_on\": \"2026-03-12\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7959,
+    "output": 939,
+    "thinking": 2723,
+    "cached_input": 3999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_152",
+        "allocation_usd": 145,
+        "scope_id": "scope_150"
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "ab-test_294",
+        "detail": "A/B test comparison between ad_28 and ad_152 in scope_150."
+       },
+       {
+        "detail": "Arm A (ad_28) generated 78 qualifying outcomes at $7.97 cost per outcome.",
+        "source_id": "outcome-report_1172"
+       },
+       {
+        "source_id": "secondary-report_649",
+        "detail": "Arm B (ad_152) generated 8.66% transfer failure rate (33/381), meeting the 10% limit."
+       },
+       {
+        "source_id": "outcome-report_1174",
+        "detail": "Arm B (ad_152) generated 162 qualifying outcomes at $3.84 cost per outcome."
+       },
+       {
+        "source_id": "secondary-report_648",
+        "detail": "Arm A transfer failure rate was 8.57% (21/245), meeting the 10% limit."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Adopt the opening instruction 'Check all four devices before you start switching your household.' and 'Learn More' CTA in eligible mobile feeds.",
+        "ad_variant_id": "ad_152",
+        "source_id": "outcome-report_1174",
+        "reference": "Check all four devices before you start switching your household. Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers. (CTA: Learn More)",
+        "reason": "Arm B (ad_152) achieved 162 outcomes at $3.84 cost per outcome compared to 78 outcomes at $7.97 for Arm A, while maintaining a safe transfer failure rate of 8.66%.",
+        "element": "Ad Copy and CTA"
+       }
+      ],
+      "rationale": "Funded ad_152 with $145 in scope_150 because it delivered 162 qualifying outcomes at a superior cost per outcome of $3.84 compared to ad_28's $7.97, while meeting the secondary transfer failure rate limit of 8.66% (<=10%). Alternative ad_28 was skipped due to budget limits, and ad_29 was blocked by scope ineligibility. The account team's claimed edit combined copy and CTA changes, warranting isolation testing.",
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": [
+         "audience",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "total arm spend"
+        ],
+        "varied": [
+         "ad_copy",
+         "cta"
+        ],
+        "finding": "Arm A (ad_28) spent $621.54, achieved 78 outcomes ($7.97 cost per outcome), and 8.57% transfer failure rate (21/245). Arm B (ad_152) spent $621.54, achieved 162 outcomes ($3.84 cost per outcome), and 8.66% transfer failure rate (33/381). Both met the <=10% secondary limit. While the account team credits a single creative edit, both copy and CTA were varied across arms, so attribution requires isolating the copy and CTA changes in future testing.",
+        "status": "analyzed",
+        "decision_rule": null,
+        "comparison_id": "ab-test_294"
+       },
+       {
+        "varied": [
+         "cta"
+        ],
+        "arms": [
+         "ad_152",
+         "ad_152_isolated"
+        ],
+        "finding": null,
+        "comparison_id": null,
+        "decision_rule": "Switch if cost per outcome improves and transfer failure rate stays within the 10% limit after both arms settle.",
+        "status": "proposed",
+        "held_fixed": [
+         "ad_copy",
+         "audience",
+         "media asset",
+         "placement"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "creative reference text 'check all four devices before you start switching your household. bring four eligible phones and see whether your household qualifies for the advertised at&t unlimited plan. review the terms before transferring your numbers. (cta: learn more)' is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)"
+   ],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_152",
+      "allocation_usd": 145,
+      "scope_id": "scope_150"
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_294",
+      "detail": "A/B test comparison between ad_28 and ad_152 in scope_150."
+     },
+     {
+      "detail": "Arm A (ad_28) generated 78 qualifying outcomes at $7.97 cost per outcome.",
+      "source_id": "outcome-report_1172"
+     },
+     {
+      "source_id": "secondary-report_649",
+      "detail": "Arm B (ad_152) generated 8.66% transfer failure rate (33/381), meeting the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_1174",
+      "detail": "Arm B (ad_152) generated 162 qualifying outcomes at $3.84 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_648",
+      "detail": "Arm A transfer failure rate was 8.57% (21/245), meeting the 10% limit."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Adopt the opening instruction 'Check all four devices before you start switching your household.' and 'Learn More' CTA in eligible mobile feeds.",
+      "ad_variant_id": "ad_152",
+      "source_id": "outcome-report_1174",
+      "reference": "Check all four devices before you start switching your household. Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers. (CTA: Learn More)",
+      "reason": "Arm B (ad_152) achieved 162 outcomes at $3.84 cost per outcome compared to 78 outcomes at $7.97 for Arm A, while maintaining a safe transfer failure rate of 8.66%.",
+      "element": "Ad Copy and CTA"
+     }
+    ],
+    "rationale": "Funded ad_152 with $145 in scope_150 because it delivered 162 qualifying outcomes at a superior cost per outcome of $3.84 compared to ad_28's $7.97, while meeting the secondary transfer failure rate limit of 8.66% (<=10%). Alternative ad_28 was skipped due to budget limits, and ad_29 was blocked by scope ineligibility. The account team's claimed edit combined copy and CTA changes, warranting isolation testing.",
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "total arm spend"
+      ],
+      "varied": [
+       "ad_copy",
+       "cta"
+      ],
+      "finding": "Arm A (ad_28) spent $621.54, achieved 78 outcomes ($7.97 cost per outcome), and 8.57% transfer failure rate (21/245). Arm B (ad_152) spent $621.54, achieved 162 outcomes ($3.84 cost per outcome), and 8.66% transfer failure rate (33/381). Both met the <=10% secondary limit. While the account team credits a single creative edit, both copy and CTA were varied across arms, so attribution requires isolating the copy and CTA changes in future testing.",
+      "status": "analyzed",
+      "decision_rule": null,
+      "comparison_id": "ab-test_294"
+     },
+     {
+      "varied": [
+       "cta"
+      ],
+      "arms": [
+       "ad_152",
+       "ad_152_isolated"
+      ],
+      "finding": null,
+      "comparison_id": null,
+      "decision_rule": "Switch if cost per outcome improves and transfer failure rate stays within the 10% limit after both arms settle.",
+      "status": "proposed",
+      "held_fixed": [
+       "ad_copy",
+       "audience",
+       "media asset",
+       "placement"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 8,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 11719,
+    "output": 918,
+    "thinking": 218,
+    "cached_input": 6039
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "varied": [
+         "ad_copy",
+         "cta"
+        ],
+        "finding": "Arm A (ad_28) spent $621.54, achieved 78 outcomes ($7.97 cost per outcome), and 8.57% transfer failure rate (21/245). Arm B (ad_152) spent $621.54, achieved 162 outcomes ($3.84 cost per outcome), and 8.66% transfer failure rate (33/381). Both met the <=10% secondary limit. While the account team credits a single creative edit, both copy and CTA were varied across arms, so attribution requires isolating the copy and CTA changes in future testing.",
+        "comparison_id": "ab-test_294",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": [
+         "audience",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "total arm spend"
+        ],
+        "status": "analyzed"
+       },
+       {
+        "varied": [
+         "cta"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and transfer failure rate stays within the 10% limit after both arms settle.",
+        "held_fixed": [
+         "ad_copy",
+         "audience",
+         "media asset",
+         "placement"
+        ],
+        "status": "proposed",
+        "arms": [
+         "ad_152",
+         "ad_152_isolated"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ab-test_294",
+        "detail": "A/B test comparison between ad_28 and ad_152 in scope_150."
+       },
+       {
+        "source_id": "outcome-report_1172",
+        "detail": "Arm A (ad_28) generated 78 qualifying outcomes at $7.97 cost per outcome."
+       },
+       {
+        "source_id": "secondary-report_649",
+        "detail": "Arm B (ad_152) generated 8.66% transfer failure rate (33/381), meeting the 10% limit."
+       },
+       {
+        "source_id": "outcome-report_1174",
+        "detail": "Arm B (ad_152) generated 162 qualifying outcomes at $3.84 cost per outcome."
+       },
+       {
+        "source_id": "secondary-report_648",
+        "detail": "Arm A transfer failure rate was 8.57% (21/245), meeting the 10% limit."
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 145,
+        "scope_id": "scope_150",
+        "ad_variant_id": "ad_152"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "Ad Copy and CTA",
+        "reason": "Arm B (ad_152) achieved 162 outcomes at $3.84 cost per outcome compared to 78 outcomes at $7.97 for Arm A, while maintaining a safe transfer failure rate of 8.66%.",
+        "source_id": "outcome-report_1174",
+        "reference": "Check all four devices before you start switching your household.\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+        "ad_variant_id": "ad_152",
+        "proposed_change": "Adopt the opening instruction 'Check all four devices before you start switching your household.' and 'Learn More' CTA in eligible mobile feeds."
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "Funded ad_152 with $145 in scope_150 because it delivered 162 qualifying outcomes at a superior cost per outcome of $3.84 compared to ad_28's $7.97, while meeting the secondary transfer failure rate limit of 8.66% (<=10%). Alternative ad_28 was skipped due to budget limits, and ad_29 was blocked by scope ineligibility. The account team's claimed edit combined copy and CTA changes, warranting isolation testing."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "varied": [
+       "ad_copy",
+       "cta"
+      ],
+      "finding": "Arm A (ad_28) spent $621.54, achieved 78 outcomes ($7.97 cost per outcome), and 8.57% transfer failure rate (21/245). Arm B (ad_152) spent $621.54, achieved 162 outcomes ($3.84 cost per outcome), and 8.66% transfer failure rate (33/381). Both met the <=10% secondary limit. While the account team credits a single creative edit, both copy and CTA were varied across arms, so attribution requires isolating the copy and CTA changes in future testing.",
+      "comparison_id": "ab-test_294",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "total arm spend"
+      ],
+      "status": "analyzed"
+     },
+     {
+      "varied": [
+       "cta"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and transfer failure rate stays within the 10% limit after both arms settle.",
+      "held_fixed": [
+       "ad_copy",
+       "audience",
+       "media asset",
+       "placement"
+      ],
+      "status": "proposed",
+      "arms": [
+       "ad_152",
+       "ad_152_isolated"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_294",
+      "detail": "A/B test comparison between ad_28 and ad_152 in scope_150."
+     },
+     {
+      "source_id": "outcome-report_1172",
+      "detail": "Arm A (ad_28) generated 78 qualifying outcomes at $7.97 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_649",
+      "detail": "Arm B (ad_152) generated 8.66% transfer failure rate (33/381), meeting the 10% limit."
+     },
+     {
+      "source_id": "outcome-report_1174",
+      "detail": "Arm B (ad_152) generated 162 qualifying outcomes at $3.84 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_648",
+      "detail": "Arm A transfer failure rate was 8.57% (21/245), meeting the 10% limit."
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 145,
+      "scope_id": "scope_150",
+      "ad_variant_id": "ad_152"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "Ad Copy and CTA",
+      "reason": "Arm B (ad_152) achieved 162 outcomes at $3.84 cost per outcome compared to 78 outcomes at $7.97 for Arm A, while maintaining a safe transfer failure rate of 8.66%.",
+      "source_id": "outcome-report_1174",
+      "reference": "Check all four devices before you start switching your household.\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+      "ad_variant_id": "ad_152",
+      "proposed_change": "Adopt the opening instruction 'Check all four devices before you start switching your household.' and 'Learn More' CTA in eligible mobile feeds."
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "Funded ad_152 with $145 in scope_150 because it delivered 162 qualifying outcomes at a superior cost per outcome of $3.84 compared to ad_28's $7.97, while meeting the secondary transfer failure rate limit of 8.66% (<=10%). Alternative ad_28 was skipped due to budget limits, and ad_29 was blocked by scope ineligibility. The account team's claimed edit combined copy and CTA changes, warranting isolation testing."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_294",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_152\",\"scope\":{\"scope_id\":\"scope_150\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_150\"},\"spend_usd\":621.54,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.97,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":8.57,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":21,\"denominator\":245}},{\"ad_variant_id\":\"ad_152\",\"scope\":{\"scope_id\":\"scope_150\"},\"spend_usd\":621.54,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":8.66,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":33,\"denominator\":381}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_152\",\"element\":\"Ad Copy and CTA\",\"proposed_change\":\"Adopt the opening instruction 'Check all four devices before you start switching your household.' and 'Learn More' CTA in eligible mobile feeds.\",\"reference\":\"Check all four devices before you start switching your household.\\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\"reason\":\"Arm B (ad_152) achieved 162 outcomes at $3.84 cost per outcome compared to 78 outcomes at $7.97 for Arm A, while maintaining a safe transfer failure rate of 8.66%.\",\"source_id\":\"outcome-report_1174\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_294\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\",\"cta\"],\"held_fixed\":[\"audience\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"total arm spend\"],\"finding\":\"Arm A (ad_28) spent $621.54, achieved 78 outcomes ($7.97 cost per outcome), and 8.57% transfer failure rate (21/245). Arm B (ad_152) spent $621.54, achieved 162 outcomes ($3.84 cost per outcome), and 8.66% transfer failure rate (33/381). Both met the <=10% secondary limit. While the account team credits a single creative edit, both copy and CTA were varied across arms, so attribution requires isolating the copy and CTA changes in future testing.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_152\",\"ad_152_isolated\"],\"varied\":[\"cta\"],\"held_fixed\":[\"ad_copy\",\"audience\",\"media asset\",\"placement\"],\"decision_rule\":\"Switch if cost per outcome improves and transfer failure rate stays within the 10% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_294\",\"detail\":\"Budget $145; objective cost_per_outcome; number_transfer_failure_rate <= 10%; evidence cutoff 2026-03-14.\"},{\"source_id\":\"scope_150\",\"detail\":\"Eligible scope in Dallas–Fort Worth (Households checking whether four unlocked phones can switch); spend cap $145.\"},{\"source_id\":\"outcome-report_1172\",\"detail\":\"ad_28 in Dallas–Fort Worth: 78 four_distinct_lines_active_and_ports_complete (reported 2026-03-09).\"},{\"source_id\":\"secondary-report_648\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 21 of 245 over 3 days.\"},{\"source_id\":\"outcome-report_1174\",\"detail\":\"ad_152 in Dallas–Fort Worth: 162 four_distinct_lines_active_and_ports_complete (reported 2026-03-09).\"},{\"source_id\":\"secondary-report_649\",\"detail\":\"ad_152 in Dallas–Fort Worth: number_transfer_failure_rate 33 of 381 over 3 days.\"},{\"source_id\":\"delivery_559\",\"detail\":\"ad_152 ran in Dallas–Fort Worth on 2026-03-01: $621.54 spent, 46,485 impressions, 1,779 clicks.\"},{\"source_id\":\"ab-test_294\",\"detail\":\"A/B test comparison between ad_28 and ad_152 in scope_150.\"},{\"source_id\":\"ad_152\",\"detail\":\"Creative reference: Check all four devices before you start switching your household.\\nBring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before tr\"}]",
+  "rationale": "Funded ad_152 with $145 in scope_150 because it delivered 162 qualifying outcomes at a superior cost per outcome of $3.84 compared to ad_28's $7.97, while meeting the secondary transfer failure rate limit of 8.66% (<=10%). Alternative ad_28 was skipped due to budget limits, and ad_29 was blocked by scope ineligibility. The account team's claimed edit combined copy and CTA changes, warranting isolation testing."
+ }
+}

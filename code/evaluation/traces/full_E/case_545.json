@@ -1,0 +1,195 @@
+{
+ "case_id": "case_545",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11398,
+   "cached_input": 0,
+   "output": 301,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11398,
+  "cached_input": 0,
+  "output": 301,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00417,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 9,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 9 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3200,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_98\", \"scope_id\": \"scope_608\", \"allocation_usd\": 65, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 65, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_608\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"9\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_608\"}, \"spend_usd\": 118.68, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.25, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 5, \"denominator\": 69}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1240\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2601\"], \"secondary\": [\"secondary-report_1309\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_608\"}, \"spend_usd\": 118.68, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.79, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.95, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 7, \"denominator\": 88}, \"eligible_scope\": true"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3869,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_545\", \"campaign_id\": \"campaign_21\", \"question\": \"Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\", \"as_of\": \"2026-10-14\", \"decision_deadline\": \"2026-10-18\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_first_app_order_from_new_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 9, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 9 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/puma.md\", \"text\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `cam"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4329,
+    "output": 268,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "detail": "ad_98 is funded with $65 under ad-limit_119, achieving 11 confirmed qualifying outcomes with a unit cost of 10.79 USD and a 7.95% seven_day_uninstall_rate.",
+        "source_id": "delivery_1241"
+       },
+       {
+        "source_id": "delivery_1240",
+        "detail": "ad_97 is blocked because its primary status is pending and it has below min outcomes under outcome-report_2601."
+       }
+      ],
+      "rationale": "We can commit $65 of the $130 budget to ad_98 because it is funded under ad-limit_119 with 11 confirmed outcomes, meeting the requirement of at least 9 confirmed outcomes. Ad_97 is blocked because its primary outcome status is pending and it has below min outcomes. The remaining $65 is unallocated due to the ad spending ceiling.",
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_98",
+        "allocation_usd": 65,
+        "scope_id": "scope_608"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "detail": "ad_98 is funded with $65 under ad-limit_119, achieving 11 confirmed qualifying outcomes with a unit cost of 10.79 USD and a 7.95% seven_day_uninstall_rate.",
+      "source_id": "delivery_1241"
+     },
+     {
+      "source_id": "delivery_1240",
+      "detail": "ad_97 is blocked because its primary status is pending and it has below min outcomes under outcome-report_2601."
+     }
+    ],
+    "rationale": "We can commit $65 of the $130 budget to ad_98 because it is funded under ad-limit_119 with 11 confirmed outcomes, meeting the requirement of at least 9 confirmed outcomes. Ad_97 is blocked because its primary outcome status is pending and it has below min outcomes. The remaining $65 is unallocated due to the ad spending ceiling.",
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_98",
+      "allocation_usd": 65,
+      "scope_id": "scope_608"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_545",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": "65",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.25,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":5,\"denominator\":69}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.95,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":7,\"denominator\":88}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_545\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-10-14.\"},{\"source_id\":\"scope_608\",\"detail\":\"Eligible scope in Colorado (Early-access subscribers with no PUMA app purchase); spend cap $130.\"},{\"source_id\":\"outcome-report_2601\",\"detail\":\"ad_97 in Colorado: fulfilled_first_app_order_from_new_install pending; settles 2026-10-19.\"},{\"source_id\":\"secondary-report_1309\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 5 of 69 over 7 days.\"},{\"source_id\":\"outcome-report_2600\",\"detail\":\"ad_98 in Colorado: 11 fulfilled_first_app_order_from_new_install (reported 2026-10-07).\"},{\"source_id\":\"secondary-report_1310\",\"detail\":\"ad_98 in Colorado: seven_day_uninstall_rate 7 of 88 over 7 days.\"},{\"source_id\":\"ad-limit_119\",\"detail\":\"ad_98 in Colorado limited to $65 from 2026-10-13: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1241\",\"detail\":\"ad_98 ran in Colorado on 2026-10-03: $118.68 spent, 12,172 impressions, 419 clicks.\"},{\"source_id\":\"delivery_1240\",\"detail\":\"ad_97 is blocked because its primary status is pending and it has below min outcomes under outcome-report_2601.\"}]",
+  "rationale": "We can commit $65 of the $130 budget to ad_98 because it is funded under ad-limit_119 with 11 confirmed outcomes, meeting the requirement of at least 9 confirmed outcomes. Ad_97 is blocked because its primary outcome status is pending and it has below min outcomes. The remaining $65 is unallocated due to the ad spending ceiling."
+ }
+}

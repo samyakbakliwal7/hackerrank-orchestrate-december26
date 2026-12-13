@@ -1,0 +1,551 @@
+{
+ "case_id": "case_412",
+ "setup": "D",
+ "model": "gemini-4-hydrogen",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 15,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 40054,
+  "cached_input": 22686,
+  "output": 1749,
+  "thinking": 3227,
+  "calls": 6,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.06507,
+ "seconds": 28.8,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3132,
+    "output": 54,
+    "thinking": 118,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_146\", \"scope_id\": \"scope_135\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_135\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.73, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 88, \"denominator\": 1008}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_535\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1126\"], \"secondary\": [\"secondary-report_625\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.89, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 64, \"denominator\": 720}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [],"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_412\", \"arms\": {\"arm_01\": [\"delivery_535\"], \"arm_02\": [\"delivery_536\", \"delivery_537\"]}, \"reported_on\": \"2026-06-05\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_412\", \"campaign_id\": \"campaign_03\", \"question\": \"Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.\", \"as_of\": \"2026-06-05\", \"decision_deadline\": \"2026-06-07\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_fulfilled_attributed_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/starbucks.md\", \"text\": \"# Starbucks · From ad click to first app order\\n\\n- **Campaign ID** `campaign_0"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4758,
+    "output": 88,
+    "thinking": 114,
+    "cached_input": 1083
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_412"
+     }
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_146"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_412"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_412\", \"reported_on\": \"2026-06-05\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_535\"], \"pooled\": false, \"ad_id\": \"ad_13\", \"scope_ids\": [\"scope_135\"], \"assignment_method\": \"Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.73, \"status\": \"confirmed\", \"numerator\": 88, \"denominator\": 1008, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1126\"], \"secondary\": [\"secondary-report_625\"]}, \"ad\": {\"a"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_135\", \"eligible\": true, \"max_spend_usd\": 130.0, \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"iPhone users browsing pickup at nearby Starbucks stores\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_13\", \"ad_146\"]}, {\"scope_id\": \"scope_136\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Boston\", \"audience\": \"iPhone users browsing pickup at nearby Starbucks stores\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_12\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A smiling woman in a green sweater inside a car holds a green iced Starbucks beverage. The scene cuts to a close-up of a hand in a denim jacket holding a smartphone and car keys outdoors. Next, over a close-up background of coffee crema, an app interface overlay demonstrates selecting a pickup time. The video concludes with a call-to-action message over the coffee crema background.\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3–6 mins\", \"or schedule\", \"ASAP in 3–6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"Download the app and join\", \"At participating stores. Restrictions apply. See starbucks.com/rewards/terms for details.\"], \"spoken_or_audio\": \"Funky instrumental music throughout;"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_146\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"Choose a pickup time in the Starbucks app before you leave.\\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A smiling woman in a green sweater inside a car holds a green iced Starbucks beverage. The scene cuts to a close-up of a hand in a denim jacket holding a smartphone and car keys outdoors. Next, over a close-up background of coffee crema, an app interface overlay demonstrates selecting a pickup time. The video concludes with a call-to-action message over the coffee crema background.\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3–6 mins\", \"or schedule\", \"ASAP in 3–6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"Download the app and join\", \"At participating stores. Restrictions apply. See starbucks.com/rewards/terms for detail"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7277,
+    "output": 79,
+    "thinking": 168,
+    "cached_input": 4756
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_536"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_537"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_535"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_536"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_536\", \"ad_id\": \"ad_146\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_537"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_537\", \"ad_id\": \"ad_146\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_535"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_535\", \"ad_id\": \"ad_13\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7763,
+    "output": 13,
+    "thinking": 138,
+    "cached_input": 5228
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "estimate_test",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {},
+   "ok": false,
+   "result_preview": "{\"error\": \"no per-arm media price in the request; pass media_per_arm_usd\"}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7954,
+    "output": 73,
+    "thinking": 111,
+    "cached_input": 5714
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_535"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_536"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_537"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_535"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_535\", \"ad_id\": \"ad_13\", \"scope_id\": \"scope_135\", \"delivery_date\": \"2025-11-24\", \"impressions\": 65041, \"clicks\": 3190, \"interactions\": 3980, \"video_starts\": 4856, \"spend_usd\": 880.16}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1125\", \"event\": \"attributed_new_install\", \"stage\": \"funnel\", \"count\": 1030, \"reported_on\": \"2025-11-26\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1126\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": 104, \"reported_on\": \"2025-11-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_625\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": 88, \"denominator\": 1008, \"window_days\": 7, \"reported_on\": \"2025-12-04\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_536"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_536\", \"ad_id\": \"ad_146\", \"scope_id\": \"scope_135\", \"delivery_date\": \"2025-11-24\", \"impressions\": 39023, \"clicks\": 2222, \"interactions\": 2790, \"video_starts\": 4408, \"spend_usd\": 528.08}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1127\", \"event\": \"attributed_new_install\", \"stage\": \"funnel\", \"count\": 843, \"reported_on\": \"2025-11-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1128\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": 48, \"reported_on\": \"2025-11-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_626\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": 32, \"denominator\": 400, \"window_days\": 7, \"reported_on\": \"2025-12-04\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_537"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_537\", \"ad_id\": \"ad_146\", \"scope_id\": \"scope_135\", \"delivery_date\": \"2025-11-24\", \"impressions\": 26018, \"clicks\": 1935, \"interactions\": 2435, \"video_starts\": 3288, \"spend_usd\": 352.08}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1129\", \"event\": \"attributed_new_install\", \"stage\": \"funnel\", \"count\": 592, \"reported_on\": \"2025-11-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1130\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": 144, \"reported_on\": \"2025-11-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_627\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": 32, \"denominator\": 320, \"window_days\": 7, \"reported_on\": \"2025-12-04\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 9170,
+    "output": 1442,
+    "thinking": 2578,
+    "cached_input": 5905
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_146",
+        "reason": "Matching the button CTA to the video's end-card prompt may increase first fulfilled app orders without increasing 7-day uninstalls.",
+        "element": "cta",
+        "reference": "CTA button 'Install Now' vs video on-screen CTA 'Download the app and join'",
+        "proposed_change": "Test aligning the ad CTA button with the video closing prompt ('Download the app and join' / 'Download') against the current 'Install Now' CTA button.",
+        "source_id": "ad_146"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ab-test_412: arm_02 (ad_146, pooled delivery_536 + delivery_537) beat arm_01 (ad_13, delivery_535) at $4.58 vs $8.46 cost_per_outcome with mutually exclusive assignment roster and identical media/CTA/scope.",
+        "source_id": "ab-test_412"
+       },
+       {
+        "detail": "Confirmed 104 first_fulfilled_attributed_app_order outcomes on $880.16 spend ($8.46 CPO) for ad_13 (delivery_535).",
+        "source_id": "outcome-report_1126"
+       },
+       {
+        "source_id": "secondary-report_625",
+        "detail": "Confirmed 8.73% seven_day_uninstall_rate (88/1008, <= 10% limit met) for ad_13 (delivery_535)."
+       },
+       {
+        "source_id": "outcome-report_1128",
+        "detail": "Confirmed 48 first_fulfilled_attributed_app_order outcomes on $528.08 spend for ad_146 (delivery_536)."
+       },
+       {
+        "source_id": "outcome-report_1130",
+        "detail": "Confirmed 144 first_fulfilled_attributed_app_order outcomes on $352.08 spend for ad_146 (delivery_537); pooled with delivery_536 for 192 outcomes on $880.16 ($4.58 CPO)."
+       },
+       {
+        "source_id": "secondary-report_626",
+        "detail": "Confirmed 32/400 seven_day_uninstall_rate for ad_146 (delivery_536)."
+       },
+       {
+        "source_id": "secondary-report_627",
+        "detail": "Confirmed 32/320 seven_day_uninstall_rate for ad_146 (delivery_537); pooled 64/720 = 8.89% (<= 10% limit met)."
+       },
+       {
+        "source_id": "ad_146",
+        "detail": "ad_146 uses 'Install Now' button CTA while video end-card displays 'Download the app and join'."
+       },
+       {
+        "detail": "Boston scope_136 (ad_12, $3.42 CPO) is ineligible for this Seattle booking.",
+        "source_id": "scope_136"
+       }
+      ],
+      "rationale": "Allocate the full $130.00 budget to ad_146 in Seattle (scope_135). In ab-test_412, ad_146 achieved $4.58 cost per outcome (192 orders on $880.16) and 8.89% 7-day uninstall rate (64/720, within the 10% limit), beating ad_13 ($8.46 CPO, 104 orders, 8.73% uninstall rate) under a clean mutually exclusive roster. ad_13 was skipped for lack of remaining budget, ad_12 (scope_136) is ineligible, and $0 remains unallocated.",
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "scope_id": "scope_135",
+        "ad_variant_id": "ad_146"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "status": "analyzed",
+        "held_fixed": [
+         "CTA (Install Now)",
+         "video media (scheduled-pickup-1094349916323568.mp4)",
+         "original body copy",
+         "scope_135 (Seattle iOS Facebook Feed)",
+         "delivery dates and mutually exclusive assignment roster"
+        ],
+        "decision_rule": null,
+        "comparison_id": "ab-test_412",
+        "finding": "arm_02 (ad_146, pooled delivery_536 and delivery_537) achieved $4.58 cost_per_outcome (192 qualifying orders on $880.16 spend) and 8.89% seven_day_uninstall_rate (64/720), meeting the <= 10% limit. arm_01 (ad_13, delivery_535) achieved $8.46 cost_per_outcome (104 qualifying orders on $880.16 spend) and 8.73% seven_day_uninstall_rate (88/1008), also meeting the <= 10% limit. Both arms are fully confirmed with no pending reports. Because media, CTA, original body copy, scope_135, and delivery dates were identical across arms and the two treatment batches used a preassigned, mutually exclusive roster with disjoint subjects and distinct event keys, we can credit the new opening line and promote ad_146.",
+        "varied": [
+         "ad_copy opening sentence"
+        ]
+       },
+       {
+        "decision_rule": "Switch if cost_per_outcome improves below $4.58 and seven_day_uninstall_rate stays <= 10% after both arms settle.",
+        "comparison_id": null,
+        "held_fixed": [
+         "ad_copy (winning opening line + body)",
+         "video media (scheduled-pickup-1094349916323568.mp4)",
+         "scope_135 (Seattle iOS Facebook Feed)",
+         "mutually exclusive assignment roster"
+        ],
+        "arms": [
+         "ad_146_control_cta",
+         "ad_146_aligned_cta"
+        ],
+        "status": "proposed",
+        "varied": [
+         "cta"
+        ],
+        "finding": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_146",
+      "reason": "Matching the button CTA to the video's end-card prompt may increase first fulfilled app orders without increasing 7-day uninstalls.",
+      "element": "cta",
+      "reference": "CTA button 'Install Now' vs video on-screen CTA 'Download the app and join'",
+      "proposed_change": "Test aligning the ad CTA button with the video closing prompt ('Download the app and join' / 'Download') against the current 'Install Now' CTA button.",
+      "source_id": "ad_146"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ab-test_412: arm_02 (ad_146, pooled delivery_536 + delivery_537) beat arm_01 (ad_13, delivery_535) at $4.58 vs $8.46 cost_per_outcome with mutually exclusive assignment roster and identical media/CTA/scope.",
+      "source_id": "ab-test_412"
+     },
+     {
+      "detail": "Confirmed 104 first_fulfilled_attributed_app_order outcomes on $880.16 spend ($8.46 CPO) for ad_13 (delivery_535).",
+      "source_id": "outcome-report_1126"
+     },
+     {
+      "source_id": "secondary-report_625",
+      "detail": "Confirmed 8.73% seven_day_uninstall_rate (88/1008, <= 10% limit met) for ad_13 (delivery_535)."
+     },
+     {
+      "source_id": "outcome-report_1128",
+      "detail": "Confirmed 48 first_fulfilled_attributed_app_order outcomes on $528.08 spend for ad_146 (delivery_536)."
+     },
+     {
+      "source_id": "outcome-report_1130",
+      "detail": "Confirmed 144 first_fulfilled_attributed_app_order outcomes on $352.08 spend for ad_146 (delivery_537); pooled with delivery_536 for 192 outcomes on $880.16 ($4.58 CPO)."
+     },
+     {
+      "source_id": "secondary-report_626",
+      "detail": "Confirmed 32/400 seven_day_uninstall_rate for ad_146 (delivery_536)."
+     },
+     {
+      "source_id": "secondary-report_627",
+      "detail": "Confirmed 32/320 seven_day_uninstall_rate for ad_146 (delivery_537); pooled 64/720 = 8.89% (<= 10% limit met)."
+     },
+     {
+      "source_id": "ad_146",
+      "detail": "ad_146 uses 'Install Now' button CTA while video end-card displays 'Download the app and join'."
+     },
+     {
+      "detail": "Boston scope_136 (ad_12, $3.42 CPO) is ineligible for this Seattle booking.",
+      "source_id": "scope_136"
+     }
+    ],
+    "rationale": "Allocate the full $130.00 budget to ad_146 in Seattle (scope_135). In ab-test_412, ad_146 achieved $4.58 cost per outcome (192 orders on $880.16) and 8.89% 7-day uninstall rate (64/720, within the 10% limit), beating ad_13 ($8.46 CPO, 104 orders, 8.73% uninstall rate) under a clean mutually exclusive roster. ad_13 was skipped for lack of remaining budget, ad_12 (scope_136) is ineligible, and $0 remains unallocated.",
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "scope_id": "scope_135",
+      "ad_variant_id": "ad_146"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "status": "analyzed",
+      "held_fixed": [
+       "CTA (Install Now)",
+       "video media (scheduled-pickup-1094349916323568.mp4)",
+       "original body copy",
+       "scope_135 (Seattle iOS Facebook Feed)",
+       "delivery dates and mutually exclusive assignment roster"
+      ],
+      "decision_rule": null,
+      "comparison_id": "ab-test_412",
+      "finding": "arm_02 (ad_146, pooled delivery_536 and delivery_537) achieved $4.58 cost_per_outcome (192 qualifying orders on $880.16 spend) and 8.89% seven_day_uninstall_rate (64/720), meeting the <= 10% limit. arm_01 (ad_13, delivery_535) achieved $8.46 cost_per_outcome (104 qualifying orders on $880.16 spend) and 8.73% seven_day_uninstall_rate (88/1008), also meeting the <= 10% limit. Both arms are fully confirmed with no pending reports. Because media, CTA, original body copy, scope_135, and delivery dates were identical across arms and the two treatment batches used a preassigned, mutually exclusive roster with disjoint subjects and distinct event keys, we can credit the new opening line and promote ad_146.",
+      "varied": [
+       "ad_copy opening sentence"
+      ]
+     },
+     {
+      "decision_rule": "Switch if cost_per_outcome improves below $4.58 and seven_day_uninstall_rate stays <= 10% after both arms settle.",
+      "comparison_id": null,
+      "held_fixed": [
+       "ad_copy (winning opening line + body)",
+       "video media (scheduled-pickup-1094349916323568.mp4)",
+       "scope_135 (Seattle iOS Facebook Feed)",
+       "mutually exclusive assignment roster"
+      ],
+      "arms": [
+       "ad_146_control_cta",
+       "ad_146_aligned_cta"
+      ],
+      "status": "proposed",
+      "varied": [
+       "cta"
+      ],
+      "finding": null
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_412",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.73,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":88,\"denominator\":1008}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.89,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":64,\"denominator\":720}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_146\",\"element\":\"cta\",\"proposed_change\":\"Test aligning the ad CTA button with the video closing prompt ('Download the app and join' / 'Download') against the current 'Install Now' CTA button.\",\"reference\":\"CTA button 'Install Now' vs video on-screen CTA 'Download the app and join'\",\"reason\":\"Matching the button CTA to the video's end-card prompt may increase first fulfilled app orders without increasing 7-day uninstalls.\",\"source_id\":\"ad_146\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_412\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy opening sentence\"],\"held_fixed\":[\"CTA (Install Now)\",\"video media (scheduled-pickup-1094349916323568.mp4)\",\"original body copy\",\"scope_135 (Seattle iOS Facebook Feed)\",\"delivery dates and mutually exclusive assignment roster\"],\"finding\":\"arm_02 (ad_146, pooled delivery_536 and delivery_537) achieved $4.58 cost_per_outcome (192 qualifying orders on $880.16 spend) and 8.89% seven_day_uninstall_rate (64/720), meeting the <= 10% limit. arm_01 (ad_13, delivery_535) achieved $8.46 cost_per_outcome (104 qualifying orders on $880.16 spend) and 8.73% seven_day_uninstall_rate (88/1008), also meeting the <= 10% limit. Both arms are fully confirmed with no pending reports. Because media, CTA, original body copy, scope_135, and delivery dates were identical across arms and the two treatment batches used a preassigned, mutually exclusive roster with disjoint subjects and distinct event keys, we can credit the new opening line and promote ad_146.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_146_control_cta\",\"ad_146_aligned_cta\"],\"varied\":[\"cta\"],\"held_fixed\":[\"ad_copy (winning opening line + body)\",\"video media (scheduled-pickup-1094349916323568.mp4)\",\"scope_135 (Seattle iOS Facebook Feed)\",\"mutually exclusive assignment roster\"],\"decision_rule\":\"Switch if cost_per_outcome improves below $4.58 and seven_day_uninstall_rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_412\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-05.\"},{\"source_id\":\"scope_135\",\"detail\":\"Eligible scope in Seattle (iPhone users browsing pickup at nearby Starbucks stores); spend cap $130.\"},{\"source_id\":\"outcome-report_1126\",\"detail\":\"ad_13 in Seattle: 104 first_fulfilled_attributed_app_order (reported 2025-11-28).\"},{\"source_id\":\"secondary-report_625\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 88 of 1008 over 7 days.\"},{\"source_id\":\"outcome-report_1128\",\"detail\":\"ad_146 in Seattle: 48 first_fulfilled_attributed_app_order (reported 2025-11-28).\"},{\"source_id\":\"outcome-report_1130\",\"detail\":\"ad_146 in Seattle: 144 first_fulfilled_attributed_app_order (reported 2025-11-28).\"},{\"source_id\":\"secondary-report_626\",\"detail\":\"ad_146 in Seattle: seven_day_uninstall_rate 32 of 400 over 7 days.\"},{\"source_id\":\"secondary-report_627\",\"detail\":\"ad_146 in Seattle: seven_day_uninstall_rate 32 of 320 over 7 days.\"},{\"source_id\":\"delivery_536\",\"detail\":\"ad_146 ran in Seattle on 2025-11-24: $528.08 spent, 39,023 impressions, 2,222 clicks.\"},{\"source_id\":\"delivery_537\",\"detail\":\"ad_146 ran in Seattle on 2025-11-24: $352.08 spent, 26,018 impressions, 1,935 clicks.\"},{\"source_id\":\"ab-test_412\",\"detail\":\"ab-test_412: arm_02 (ad_146, pooled delivery_536 + delivery_537) beat arm_01 (ad_13, delivery_535) at $4.58 vs $8.46 cost_per_outcome with mutually exclusive assignment roster and identical media/CTA/scope.\"},{\"source_id\":\"ad_146\",\"detail\":\"ad_146 uses 'Install Now' button CTA while video end-card displays 'Download the app and join'.\"},{\"source_id\":\"scope_136\",\"detail\":\"Boston scope_136 (ad_12, $3.42 CPO) is ineligible for this Seattle booking.\"}]",
+  "rationale": "Allocate the full $130.00 budget to ad_146 in Seattle (scope_135). In ab-test_412, ad_146 achieved $4.58 cost per outcome (192 orders on $880.16) and 8.89% 7-day uninstall rate (64/720, within the 10% limit), beating ad_13 ($8.46 CPO, 104 orders, 8.73% uninstall rate) under a clean mutually exclusive roster. ad_13 was skipped for lack of remaining budget, ad_12 (scope_136) is ineligible, and $0 remains unallocated."
+ }
+}

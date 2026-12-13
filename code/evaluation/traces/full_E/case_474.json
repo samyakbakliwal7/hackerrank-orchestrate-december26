@@ -1,0 +1,343 @@
+{
+ "case_id": "case_474",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 24850,
+   "cached_input": 7994,
+   "output": 925,
+   "thinking": 1028
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 24850,
+  "cached_input": 7994,
+  "output": 925,
+  "thinking": 1028,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01234,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3186,
+    "output": 35,
+    "thinking": 64,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_182\", \"scope_id\": \"scope_231\", \"allocation_usd\": 155, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_231\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_231\"}, \"spend_usd\": 642.32, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3725.68, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 6.61, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 605}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_681\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1418\"], \"secondary\": [\"secondary-report_777\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_182\", \"scope\": {\"scope_id\": \"scope_231\"}, \"spend_usd\": 642.32, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 6749.68, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 7.53, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 56, \"denominator\": 744}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": ["
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_474\", \"arms\": {\"arm_01\": [\"delivery_681\"], \"arm_02\": [\"delivery_682\"]}, \"reported_on\": \"2026-06-13\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4157,
+    "output": 26,
+    "thinking": 61,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_474"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_474"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_474\", \"reported_on\": \"2026-06-13\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_681\"], \"pooled\": false, \"ad_id\": \"ad_123\", \"scope_ids\": [\"scope_231\"], \"assignment_method\": \"Arm A drew its control group at random from “Shoppers looking for Bose Coastal Collection stock”. Bose ran this ad in New York on 2026-06-03.\", \"changed_element\": \"This is the Bose control in New York. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New York on 2026-06-03.\", \"spend_usd\": 642.32, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"net_value\", \"value\": 3725.68, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 6.61, \"status\": \"confirmed\", \"numerator\": 40, \"denominator\": 605, \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}, \"source_ids\": {\"o"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5181,
+    "output": 44,
+    "thinking": 28,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_123"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_182"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_123"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_123\", \"brand\": \"Bose\", \"ad_source\": \"campaign\", \"ad_copy\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\"], \"media\": [{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"scene\": \"A split-screen advertisement image featuring a young man wearing blue Bose Sport Open Earbuds. The top panel shows him adjusting his dark blue hooded jacket over a green t-shirt against a light blue background. The bottom panel provides a close-up of his ear wearing the blue earbud with the Bose logo visible.\", \"on_screen_text\": [\"Flex a cool hue\", \"SPORT OPEN EARBUDS\", \"BOSE\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Bose Sport Open Earbuds\", \"call_to_action_shown\": null, \"notable_details\": [\"Bose logo\", \"Product is Bose Sport Open Earbuds in blue\", \"Young man wearing a navy blue jacket and green t-shirt\", \"Split-screen layout\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_182"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_182\", \"brand\": \"Bose\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check availability for the Coastal Collection open earbuds first.\\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\"], \"media\": [{\"media_path\": \"media/bose/coastal-sport-open-earbuds-2400310990780695.jpg\", \"media_type\": \"image\", \"scene\": \"A split-screen advertisement image featuring a young man wearing blue Bose Sport Open Earbuds. The top panel shows him adjusting his dark blue hooded jacket over a green t-shirt against a light blue background. The bottom panel provides a close-up of his ear wearing the blue earbud with the Bose logo visible.\", \"on_screen_text\": [\"Flex a cool hue\", \"SPORT OPEN EARBUDS\", \"BOSE\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Bose Sport Open Earbuds\", \"call_to_action_shown\": null, \"notable_details\": [\"Bose logo\", \"Product is Bose Sport Open Earbuds in blue\", \"Young man wearing a navy blue jacket and green t-shirt\", \"Split-screen layout\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5900,
+    "output": 10,
+    "thinking": 87,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_474\", \"campaign_id\": \"campaign_26\", \"question\": \"Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\", \"as_of\": \"2026-06-20\", \"decision_deadline\": \"2026-06-23\", \"budget_usd\": 155, \"objective\": \"net_value\", \"success_event\": \"retained_eligible_coastal_collection_order\", \"outcome_value_usd\": 42.0, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"coastal_collection_return_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/bose.md\", \"text\": \"# Bose · Sell the Bose Coastal Collection before it sells out\\n\\n- **Campaign ID** `campaign_26`\\n\\n## What the campaign is about\\n\\nSell limited-"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6426,
+    "output": 810,
+    "thinking": 788,
+    "cached_input": 3998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "comparison_id": "ab-test_474",
+        "status": "analyzed",
+        "decision_rule": null,
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm A (control ad_123, spend USD 642.32) achieved USD 3,725.68 net value across 104 outcomes with a 6.61% return rate (40/605). Arm B (treatment ad_182, spend USD 642.32) achieved USD 6,749.68 net value across 176 outcomes with a 7.53% return rate (56/744). Both arms met the secondary return rate limit of <= 8%. Arm B significantly outperformed Arm A in net value and qualifying outcomes. Nothing is pending, and this supports applying the creative edit.",
+        "held_fixed": [
+         "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+        ],
+        "varied": [
+         "ad copy opening line"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_681",
+        "detail": "Arm A (ad_123) net value USD 3,725.68, 104 outcomes, return rate 6.61% (40/605), spend USD 642.32."
+       },
+       {
+        "detail": "Arm B (ad_182) net value USD 6,749.68, 176 outcomes, return rate 7.53% (56/744), spend USD 642.32.",
+        "source_id": "delivery_682"
+       },
+       {
+        "source_id": "ab-test_474",
+        "detail": "A/B test comparison ab-test_474 between ad_123 and ad_182."
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 155,
+        "ad_variant_id": "ad_182",
+        "scope_id": "scope_231"
+       }
+      ],
+      "rationale": "Treatment ad_182 is funded with USD 155 in scope_231 because it delivered superior net value (USD 6,749.68 vs USD 3,725.68) and more qualifying outcomes (176 vs 104) than control ad_123, while maintaining a return rate of 7.53% (within the 8% limit). Control ad_123 was skipped due to lower performance. The creative edit can be applied in New York before the next flight.",
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_182",
+        "reference": "Check availability for the Coastal Collection open earbuds first.\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+        "element": "ad copy",
+        "proposed_change": "Check availability for the Coastal Collection open earbuds first.\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+        "reason": "Arm B's creative edit significantly increased net contribution to USD 6,749.68 (176 outcomes) compared to USD 3,725.68 (104 outcomes) for control ad_123, while keeping the return rate at 7.53%, safely below the 8% limit.",
+        "source_id": "delivery_682"
+       }
+      ],
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "comparison_id": "ab-test_474",
+      "status": "analyzed",
+      "decision_rule": null,
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm A (control ad_123, spend USD 642.32) achieved USD 3,725.68 net value across 104 outcomes with a 6.61% return rate (40/605). Arm B (treatment ad_182, spend USD 642.32) achieved USD 6,749.68 net value across 176 outcomes with a 7.53% return rate (56/744). Both arms met the secondary return rate limit of <= 8%. Arm B significantly outperformed Arm A in net value and qualifying outcomes. Nothing is pending, and this supports applying the creative edit.",
+      "held_fixed": [
+       "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend"
+      ],
+      "varied": [
+       "ad copy opening line"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_681",
+      "detail": "Arm A (ad_123) net value USD 3,725.68, 104 outcomes, return rate 6.61% (40/605), spend USD 642.32."
+     },
+     {
+      "detail": "Arm B (ad_182) net value USD 6,749.68, 176 outcomes, return rate 7.53% (56/744), spend USD 642.32.",
+      "source_id": "delivery_682"
+     },
+     {
+      "source_id": "ab-test_474",
+      "detail": "A/B test comparison ab-test_474 between ad_123 and ad_182."
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 155,
+      "ad_variant_id": "ad_182",
+      "scope_id": "scope_231"
+     }
+    ],
+    "rationale": "Treatment ad_182 is funded with USD 155 in scope_231 because it delivered superior net value (USD 6,749.68 vs USD 3,725.68) and more qualifying outcomes (176 vs 104) than control ad_123, while maintaining a return rate of 7.53% (within the 8% limit). Control ad_123 was skipped due to lower performance. The creative edit can be applied in New York before the next flight.",
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_182",
+      "reference": "Check availability for the Coastal Collection open earbuds first.\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+      "element": "ad copy",
+      "proposed_change": "Check availability for the Coastal Collection open earbuds first.\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+      "reason": "Arm B's creative edit significantly increased net contribution to USD 6,749.68 (176 outcomes) compared to USD 3,725.68 (104 outcomes) for control ad_123, while keeping the return rate at 7.53%, safely below the 8% limit.",
+      "source_id": "delivery_682"
+     }
+    ],
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_474",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3725.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":6.61,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":605}},{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":6749.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":7.53,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":56,\"denominator\":744}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_182\",\"element\":\"ad copy\",\"proposed_change\":\"Check availability for the Coastal Collection open earbuds first.\\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\"reference\":\"Check availability for the Coastal Collection open earbuds first.\\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\"reason\":\"Arm B's creative edit significantly increased net contribution to USD 6,749.68 (176 outcomes) compared to USD 3,725.68 (104 outcomes) for control ad_123, while keeping the return rate at 7.53%, safely below the 8% limit.\",\"source_id\":\"delivery_682\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_474\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad copy opening line\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend\"],\"finding\":\"Arm A (control ad_123, spend USD 642.32) achieved USD 3,725.68 net value across 104 outcomes with a 6.61% return rate (40/605). Arm B (treatment ad_182, spend USD 642.32) achieved USD 6,749.68 net value across 176 outcomes with a 7.53% return rate (56/744). Both arms met the secondary return rate limit of <= 8%. Arm B significantly outperformed Arm A in net value and qualifying outcomes. Nothing is pending, and this supports applying the creative edit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_474\",\"detail\":\"Budget $155; objective net_value; coastal_collection_return_rate <= 8%; evidence cutoff 2026-06-20.\"},{\"source_id\":\"scope_231\",\"detail\":\"Eligible scope in New York (Shoppers looking for Bose Coastal Collection stock); spend cap $155.\"},{\"source_id\":\"outcome-report_1418\",\"detail\":\"ad_123 in New York: 104 retained_eligible_coastal_collection_order (reported 2026-06-11).\"},{\"source_id\":\"secondary-report_777\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 40 of 605 over 7 days.\"},{\"source_id\":\"outcome-report_1420\",\"detail\":\"ad_182 in New York: 176 retained_eligible_coastal_collection_order (reported 2026-06-11).\"},{\"source_id\":\"secondary-report_778\",\"detail\":\"ad_182 in New York: coastal_collection_return_rate 56 of 744 over 7 days.\"},{\"source_id\":\"delivery_682\",\"detail\":\"ad_182 ran in New York on 2026-06-03: $642.32 spent, 42,176 impressions, 2,035 clicks.\"},{\"source_id\":\"delivery_681\",\"detail\":\"Arm A (ad_123) net value USD 3,725.68, 104 outcomes, return rate 6.61% (40/605), spend USD 642.32.\"},{\"source_id\":\"ab-test_474\",\"detail\":\"A/B test comparison ab-test_474 between ad_123 and ad_182.\"},{\"source_id\":\"ad_182\",\"detail\":\"Creative reference: Check availability for the Coastal Collection open earbuds first.\\nLooking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"}]",
+  "rationale": "Treatment ad_182 is funded with USD 155 in scope_231 because it delivered superior net value (USD 6,749.68 vs USD 3,725.68) and more qualifying outcomes (176 vs 104) than control ad_123, while maintaining a return rate of 7.53% (within the 8% limit). Control ad_123 was skipped due to lower performance. The creative edit can be applied in New York before the next flight."
+ }
+}

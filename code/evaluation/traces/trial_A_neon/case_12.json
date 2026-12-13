@@ -1,0 +1,185 @@
+{
+ "case_id": "case_12",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "default",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 9974,
+  "cached_input": 3127,
+  "output": 535,
+  "thinking": 272,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.01656,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3126,
+    "output": 28,
+    "thinking": 21,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_53\", \"scope_id\": \"scope_101\", \"allocation_usd\": 75, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_53\", \"scope_id\": \"scope_46\", \"allocation_usd\": 50, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_46\", \"reason\": \"no_room_budget\"}, {\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_101\", \"reason\": \"no_room_budget\"}], \"blocked\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_46\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_52\", \"scope_id\": \"scope_46\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_101\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_52\", \"scope_id\": \"scope_101\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_41\"}, \"spend_usd\": 78, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 416.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"unit\": \"percent\", \"value\": 5.0, \"status\": \"confirmed\", \"limit\": 13.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 20}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\"], \"delivery_ids\": [\"delivery_200\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_400\"], \"secondary\": [\"secondary-report_223\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_41\"}, \"spend_usd\": 71, \"qualifying_outcomes\": 25, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 579.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"playset_return_rate\", \"unit\": \"percent\", \"value\": 3.85, \"status\": \"confirmed\", \"limit\": 13.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 26}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 6848,
+    "output": 507,
+    "thinking": 251,
+    "cached_input": 3127
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_53 in scope_101 ($75, scope cap; $329 net value on $61 spend, 6.25% return rate) first, then ad_53 in scope_46 ($50, remaining budget; $343 net value on $73 spend, 5.88% return rate), leaving $0 unallocated. ad_51 is blocked in both scopes for exceeding the 13% return rate limit (17.39% and 18.18%), ad_52 is blocked due to pending return rate reports, and fundable ad_50 is skipped for lack of budget.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_53",
+        "allocation_usd": 75,
+        "scope_id": "scope_101"
+       },
+       {
+        "allocation_usd": 50,
+        "ad_variant_id": "ad_53",
+        "scope_id": "scope_46"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_388",
+        "detail": "ad_53 in scope_101: net_value $329 on $61 spend (15 outcomes), return rate 6.25% (1/16 <= 13%)."
+       },
+       {
+        "detail": "ad_53 in scope_46: net_value $343 on $73 spend (16 outcomes), return rate 5.88% (1/17 <= 13%).",
+        "source_id": "outcome-report_372"
+       },
+       {
+        "source_id": "secondary-report_206",
+        "detail": "ad_51 in scope_46 failed return rate limit at 17.39% (4/23 > 13%)."
+       },
+       {
+        "source_id": "secondary-report_215",
+        "detail": "ad_51 in scope_101 failed return rate limit at 18.18% (4/22 > 13%)."
+       },
+       {
+        "detail": "ad_52 in scope_46 and scope_101 had pending return rate reports.",
+        "source_id": "secondary-report_208"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_53 in scope_101 ($75, scope cap; $329 net value on $61 spend, 6.25% return rate) first, then ad_53 in scope_46 ($50, remaining budget; $343 net value on $73 spend, 5.88% return rate), leaving $0 unallocated. ad_51 is blocked in both scopes for exceeding the 13% return rate limit (17.39% and 18.18%), ad_52 is blocked due to pending return rate reports, and fundable ad_50 is skipped for lack of budget.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_53",
+      "allocation_usd": 75,
+      "scope_id": "scope_101"
+     },
+     {
+      "allocation_usd": 50,
+      "ad_variant_id": "ad_53",
+      "scope_id": "scope_46"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_388",
+      "detail": "ad_53 in scope_101: net_value $329 on $61 spend (15 outcomes), return rate 6.25% (1/16 <= 13%)."
+     },
+     {
+      "detail": "ad_53 in scope_46: net_value $343 on $73 spend (16 outcomes), return rate 5.88% (1/17 <= 13%).",
+      "source_id": "outcome-report_372"
+     },
+     {
+      "source_id": "secondary-report_206",
+      "detail": "ad_51 in scope_46 failed return rate limit at 17.39% (4/23 > 13%)."
+     },
+     {
+      "source_id": "secondary-report_215",
+      "detail": "ad_51 in scope_101 failed return rate limit at 18.18% (4/22 > 13%)."
+     },
+     {
+      "detail": "ad_52 in scope_46 and scope_101 had pending return rate reports.",
+      "source_id": "secondary-report_208"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_12",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_101\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_46\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":58,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":150.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"percent\",\"value\":11.11,\"status\":\"confirmed\",\"limit\":13.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":9}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":58,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":436.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"percent\",\"value\":17.39,\"status\":\"confirmed\",\"limit\":13.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":4,\"denominator\":23}},{\"ad_variant_id\":\"ad_52\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":80,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":232.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":13.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":13}},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":73,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":343.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":13.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":17}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":76,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":132.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"percent\",\"value\":11.11,\"status\":\"confirmed\",\"limit\":13.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":9}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":76,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":392.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"percent\",\"value\":18.18,\"status\":\"confirmed\",\"limit\":13.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":4,\"denominator\":22}},{\"ad_variant_id\":\"ad_52\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":72,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":266.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":13.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":14}},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":61,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":329.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":13.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":16}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_12\",\"detail\":\"Budget $125; objective net_value; playset_return_rate <= 13%; evidence cutoff 2026-12-16.\"},{\"source_id\":\"scope_46\",\"detail\":\"Eligible scope in Northeast (eligible holiday playset shoppers); spend cap $89.\"},{\"source_id\":\"scope_101\",\"detail\":\"Eligible scope in Midwest (eligible holiday playset shoppers); spend cap $75.\"},{\"source_id\":\"outcome-report_376\",\"detail\":\"ad_50 in Northeast: 8 retained_eligible_playset_order (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_210\",\"detail\":\"ad_50 in Northeast: playset_return_rate 1 of 9 over 3 days.\"},{\"source_id\":\"outcome-report_370\",\"detail\":\"ad_51 in Northeast: 19 retained_eligible_playset_order (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_206\",\"detail\":\"ad_51 in Northeast: playset_return_rate 4 of 23 over 3 days.\"},{\"source_id\":\"outcome-report_374\",\"detail\":\"ad_52 in Northeast: 12 retained_eligible_playset_order (reported 2026-12-12).\"},{\"source_id\":\"secondary-report_208\",\"detail\":\"ad_52 in Northeast: playset_return_rate pending; settles 2026-12-17.\"},{\"source_id\":\"outcome-report_372\",\"detail\":\"ad_53 in Northeast: 16 retained_eligible_playset_order (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_207\",\"detail\":\"ad_53 in Northeast: playset_return_rate 1 of 17 over 3 days.\"},{\"source_id\":\"outcome-report_392\",\"detail\":\"ad_50 in Midwest: 8 retained_eligible_playset_order (reported 2026-12-11).\"},{\"source_id\":\"secondary-report_219\",\"detail\":\"ad_50 in Midwest: playset_return_rate 1 of 9 over 3 days.\"},{\"source_id\":\"outcome-report_386\",\"detail\":\"ad_51 in Midwest: 18 retained_eligible_playset_order (reported 2026-12-12).\"},{\"source_id\":\"secondary-report_215\",\"detail\":\"ad_51 in Midwest: playset_return_rate 4 of 22 over 3 days.\"},{\"source_id\":\"outcome-report_390\",\"detail\":\"ad_52 in Midwest: 13 retained_eligible_playset_order (reported 2026-12-11).\"},{\"source_id\":\"secondary-report_217\",\"detail\":\"ad_52 in Midwest: playset_return_rate pending; settles 2026-12-17.\"},{\"source_id\":\"outcome-report_388\",\"detail\":\"ad_53 in Midwest: 15 retained_eligible_playset_order (reported 2026-12-11).\"},{\"source_id\":\"secondary-report_216\",\"detail\":\"ad_53 in Midwest: playset_return_rate 1 of 16 over 3 days.\"},{\"source_id\":\"delivery_194\",\"detail\":\"ad_53 ran in Midwest on 2026-12-04: $61 spent, 7,649 impressions, 105 clicks.\"},{\"source_id\":\"delivery_186\",\"detail\":\"ad_53 ran in Northeast on 2026-12-03: $73 spent, 5,251 impressions, 101 clicks.\"}]",
+  "rationale": "Fund ad_53 in scope_101 ($75, scope cap; $329 net value on $61 spend, 6.25% return rate) first, then ad_53 in scope_46 ($50, remaining budget; $343 net value on $73 spend, 5.88% return rate), leaving $0 unallocated. ad_51 is blocked in both scopes for exceeding the 13% return rate limit (17.39% and 18.18%), ad_52 is blocked due to pending return rate reports, and fundable ad_50 is skipped for lack of budget."
+ }
+}

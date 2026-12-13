@@ -1,0 +1,326 @@
+{
+ "case_id": "case_172",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 13421,
+   "cached_input": 1994,
+   "output": 574,
+   "thinking": 1875
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 13421,
+  "cached_input": 1994,
+  "output": 574,
+  "thinking": 1875,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.01015,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3225,
+    "output": 35,
+    "thinking": 123,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_406\", \"allocation_usd\": 77, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 78, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_406\", \"blockers\": [\"primary_unavailable\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_406\"}, \"spend_usd\": 448.88, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 15.57, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 38, \"denominator\": 244}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_unavailable\"], \"delivery_ids\": [\"delivery_932\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1903\"], \"secondary\": [\"secondary-report_1001\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_406\"}, \"spend_usd\": 533.04, \"qualifying_outcomes\": 44, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 12.11, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 15.93, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 72, \"denominator\": 452}, \"eligible_scope\": true, \"fundable\": true, \"b"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4253,
+    "output": 121,
+    "thinking": 144,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_932"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_933"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_406",
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_76"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_932"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_932\", \"ad_id\": \"ad_75\", \"scope_id\": \"scope_406\", \"delivery_date\": \"2026-04-09\", \"impressions\": 37873, \"clicks\": 735, \"interactions\": 856, \"video_starts\": null, \"spend_usd\": 448.88}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1899\", \"event\": \"test_drive_booked\", \"stage\": \"funnel\", \"count\": 244, \"reported_on\": \"2026-04-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1902\", \"event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-04-19\", \"settles_on\": \"2026-04-21\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1903\", \"event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"stage\": \"outcome\", \"count\": 0, \"reported_on\": \"2026-04-21\", \"settles_on\": null, \"measurement_definition\": \"Final unique qualifying outcomes after reconciliation.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_1906\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"co"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_933"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_933\", \"ad_id\": \"ad_76\", \"scope_id\": \"scope_406\", \"delivery_date\": \"2026-04-09\", \"impressions\": 41966, \"clicks\": 1611, \"interactions\": 1786, \"video_starts\": null, \"spend_usd\": 533.04}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1900\", \"event\": \"test_drive_booked\", \"stage\": \"funnel\", \"count\": 452, \"reported_on\": \"2026-04-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1901\", \"event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"stage\": \"outcome\", \"count\": 44, \"reported_on\": \"2026-04-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1002\", \"metric\": \"dealer_no_show_rate\", \"numerator\": 72, \"denominator\": 452, \"window_days\": 3, \"reported_on\": \"2026-04-14\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_406",
+    "ad_id": "ad_75"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_75\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/renault/discover-kangoo-28046608111677272.jpg\"], \"media\": [{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo Van is presented against a gradient grey studio background, angled slightly toward the viewer.\", \"on_screen_text\": [\"RENAULT\", \"KANGOO VAN\", \"KANGOO VAN\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo Van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault diamond logo on the front grille\", \"Renault outline logo in the lower right corner\", \"Studio lighting setting\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_76\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\"], \"media\": [{\"media_path\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo E-Tech Electric van parked on a paved street next to a blue brick building and a green wall under a clear blue sky.\", \"on_screen_text\": [\"RENAULT KANGOO\", \"E-TECH ELECTRIC\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo E-Tech Electric van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault logo displayed in white at the bottom right\", \"White van model Kangoo E-Tech Electric\", \"Outdoor daytime setting with architectural elements\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5943,
+    "output": 418,
+    "thinking": 1608,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "arms": [
+         "Current ad_75",
+         "Revised ad_75"
+        ],
+        "held_fixed": [
+         "Targeting scope_406",
+         "Visual media"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and dealer_no_show_rate <= 18% after both arms settle.",
+        "status": "proposed",
+        "varied": [
+         "CTA"
+        ],
+        "comparison_id": null
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "reason": "Ad_75 yielded a settled count of zero qualifying outcomes, satisfying the account note condition for a follow-up creative test.",
+        "source_id": "outcome-report_1903",
+        "proposed_change": "Change CTA from Learn More to Book Now",
+        "reference": "Learn More",
+        "ad_variant_id": "ad_75",
+        "element": "CTA"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_76",
+        "allocation_usd": 77,
+        "scope_id": "scope_406"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1903",
+        "detail": "Ad_75 settled with 0 attended eligible Kangoo E-Tech test drives."
+       },
+       {
+        "source_id": "delivery_933",
+        "detail": "Ad_76 funded 77 USD with 44 outcomes and 12.11 cost per outcome."
+       }
+      ],
+      "rationale": "We commit 77 USD to ad_76 in scope_406, which achieved a confirmed cost per outcome of 12.11 USD. Ad_75 is blocked due to primary unavailable and its current cohort settled with zero qualifying outcomes (outcome-report_1903), meeting the condition for a follow-up creative test. The remaining 78 USD is unallocated due to ad limits."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "arms": [
+       "Current ad_75",
+       "Revised ad_75"
+      ],
+      "held_fixed": [
+       "Targeting scope_406",
+       "Visual media"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and dealer_no_show_rate <= 18% after both arms settle.",
+      "status": "proposed",
+      "varied": [
+       "CTA"
+      ],
+      "comparison_id": null
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "reason": "Ad_75 yielded a settled count of zero qualifying outcomes, satisfying the account note condition for a follow-up creative test.",
+      "source_id": "outcome-report_1903",
+      "proposed_change": "Change CTA from Learn More to Book Now",
+      "reference": "Learn More",
+      "ad_variant_id": "ad_75",
+      "element": "CTA"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "allocation_usd": 77,
+      "scope_id": "scope_406"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1903",
+      "detail": "Ad_75 settled with 0 attended eligible Kangoo E-Tech test drives."
+     },
+     {
+      "source_id": "delivery_933",
+      "detail": "Ad_76 funded 77 USD with 44 outcomes and 12.11 cost per outcome."
+     }
+    ],
+    "rationale": "We commit 77 USD to ad_76 in scope_406, which achieved a confirmed cost per outcome of 12.11 USD. Ad_75 is blocked due to primary unavailable and its current cohort settled with zero qualifying outcomes (outcome-report_1903), meeting the condition for a follow-up creative test. The remaining 78 USD is unallocated due to ad limits."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_172",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": "78",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":448.88,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.57,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":38,\"denominator\":244}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":533.04,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":12.11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.93,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":72,\"denominator\":452}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"CTA\",\"proposed_change\":\"Change CTA from Learn More to Book Now\",\"reference\":\"Learn More\",\"reason\":\"Ad_75 yielded a settled count of zero qualifying outcomes, satisfying the account note condition for a follow-up creative test.\",\"source_id\":\"outcome-report_1903\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current ad_75\",\"Revised ad_75\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Targeting scope_406\",\"Visual media\"],\"decision_rule\":\"Switch if cost_per_outcome improves and dealer_no_show_rate <= 18% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_172\",\"detail\":\"Budget $155; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-22.\"},{\"source_id\":\"scope_406\",\"detail\":\"Eligible scope in Greater London (Local tradespeople browsing electric vans for their next lease); spend cap $155.\"},{\"source_id\":\"outcome-report_1903\",\"detail\":\"ad_75 in Greater London: 0 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-21).\"},{\"source_id\":\"secondary-report_1001\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 38 of 244 over 3 days.\"},{\"source_id\":\"outcome-report_1901\",\"detail\":\"ad_76 in Greater London: 44 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-17).\"},{\"source_id\":\"secondary-report_1002\",\"detail\":\"ad_76 in Greater London: dealer_no_show_rate 72 of 452 over 3 days.\"},{\"source_id\":\"ad-limit_88\",\"detail\":\"ad_76 in Greater London limited to $77 from 2026-04-21: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_933\",\"detail\":\"ad_76 ran in Greater London on 2026-04-09: $533.04 spent, 41,966 impressions, 1,611 clicks.\"},{\"source_id\":\"ad_75\",\"detail\":\"Creative reference: Learn More\"}]",
+  "rationale": "We commit 77 USD to ad_76 in scope_406, which achieved a confirmed cost per outcome of 12.11 USD. Ad_75 is blocked due to primary unavailable and its current cohort settled with zero qualifying outcomes (outcome-report_1903), meeting the condition for a follow-up creative test. The remaining 78 USD is unallocated due to ad limits."
+ }
+}

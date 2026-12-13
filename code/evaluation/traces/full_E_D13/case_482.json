@@ -1,0 +1,333 @@
+{
+ "case_id": "case_482",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20775,
+   "cached_input": 8008,
+   "output": 665,
+   "thinking": 1726
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 6,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 20775,
+  "cached_input": 8008,
+  "output": 665,
+  "thinking": 1726,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01221,
+ "seconds": 7.6,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3723,
+    "output": 34,
+    "thinking": 115,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_482\", \"campaign_id\": \"campaign_22\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\", \"as_of\": \"2026-07-22\", \"decision_deadline\": \"2026-07-24\", \"budget_usd\": 135, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/chagee.md\", \"text\": \""
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_574\"}, \"spend_usd\": 540, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 11.25, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.94, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 303}, \"option_id\": \"ad_101@scope_574\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1188\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_113\", \"max_spend_usd\": 67.0, \"effective_on\": \"2026-07-21\", \"reason\": \"Current approved ceiling for this delivery line.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2482\"], \"secondary\": [\"secondary-report_1257\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_574\"}, \"spend_usd\": 454.72, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5149,
+    "output": 26,
+    "thinking": 201,
+    "cached_input": 2002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_101@scope_574"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_101@scope_574"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_101@scope_574\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_574\", \"allocation_usd\": 67, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 68}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5464,
+    "output": 44,
+    "thinking": 210,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_101\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for CHAGEE showcasing two versions of a tea'ramisu Matcha Latte drink against a light textured background with a polaroid-style image in the center.\", \"on_screen_text\": [\"CHAGEE\", \"1 tea'ramisu Matcha Latte\", \"(earthy, creamy, smooth)\", \"1\", \"tiramisu base\", \"Matcha tea base\", \"2\", \"silky cap\", \"2 tea'ramisu Matcha Latte with Cap\", \"(layered, creamy, indulgent)\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap by CHAGEE\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top\", \"Two drinks displayed in a polaroid frame\", \"Handwritten-style annotations pointing to drink ingredients such as tiramisu base, Matcha tea base, and silky cap\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_102\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for a milk tea beverage by CHAGEE, featuring a polaroid-style image of the drink with handwritten-style annotations pointing out its ingredients and qualities.\", \"on_screen_text\": [\"CHAGEE\", \"layered, creamy, indulgent\", \"silky cap & cocoa dusting\", \"CHAGEE\", \"tiramisu base\", \"Da Hong Pao tea\", \"tearamisu Da Hong Pao Milk tea with cap\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tearamisu Da Hong Pao Milk tea with Cap by CHAGEE\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top\", \"Polaroid photo style presentation\", \"Handwritten-style font annotations pointing to specific parts of the drink\", \"Cup features the CHAGEE brand name\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6439,
+    "output": 561,
+    "thinking": 1200,
+    "cached_input": 4005
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_101 achieved 48 qualifying outcomes at $540 spend",
+        "source_id": "outcome-report_2482"
+       },
+       {
+        "detail": "ad_102 achieved 0 qualifying outcomes in its cohort",
+        "source_id": "outcome-report_2484"
+       },
+       {
+        "detail": "ad-limit_113 enforced max spend of $67",
+        "source_id": "ad-limit_113"
+       },
+       {
+        "source_id": "secondary-report_1257",
+        "detail": "ad_101 paid pickup cancellation rate is 5.94%"
+       },
+       {
+        "source_id": "secondary-report_1256",
+        "detail": "ad_102 paid pickup cancellation rate is 5.56%"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_574",
+        "allocation_usd": 67,
+        "ad_variant_id": "ad_101"
+       }
+      ],
+      "rationale": "We commit $67 to fund ad_101 in scope_574, reaching the $67 ad limit with 48 qualifying outcomes and a 5.94% cancellation rate. Ad_102 is not funded because its primary outcome status is unavailable with 0 qualifying outcomes. Since ad_102 has a settled count of zero, we propose a follow-up creative test for ad_102 to revise the creative. The remaining $68 of the $135 budget is unallocated due to the ad spending cap.",
+      "creative_recommendations": [
+       {
+        "proposed_change": "Revise ad copy and media focus to highlight clearer product benefits as seen in successful ads.",
+        "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+        "source_id": "outcome-report_2484",
+        "element": "ad copy",
+        "reason": "Recommend a follow-up creative test for ad_102 only since the current cohort has a settled count of zero.",
+        "ad_variant_id": "ad_102"
+       }
+      ],
+      "comparisons": [
+       {
+        "comparison_id": null,
+        "decision_rule": "Switch if primary metric improves and secondary metric stays within its limit after both arms settle.",
+        "varied": [
+         "creative media and text"
+        ],
+        "held_fixed": [
+         "audience and budget"
+        ],
+        "arms": [
+         "ad_102 current",
+         "ad_102 revised"
+        ],
+        "status": "proposed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_101 achieved 48 qualifying outcomes at $540 spend",
+      "source_id": "outcome-report_2482"
+     },
+     {
+      "detail": "ad_102 achieved 0 qualifying outcomes in its cohort",
+      "source_id": "outcome-report_2484"
+     },
+     {
+      "detail": "ad-limit_113 enforced max spend of $67",
+      "source_id": "ad-limit_113"
+     },
+     {
+      "source_id": "secondary-report_1257",
+      "detail": "ad_101 paid pickup cancellation rate is 5.94%"
+     },
+     {
+      "source_id": "secondary-report_1256",
+      "detail": "ad_102 paid pickup cancellation rate is 5.56%"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_574",
+      "allocation_usd": 67,
+      "ad_variant_id": "ad_101"
+     }
+    ],
+    "rationale": "We commit $67 to fund ad_101 in scope_574, reaching the $67 ad limit with 48 qualifying outcomes and a 5.94% cancellation rate. Ad_102 is not funded because its primary outcome status is unavailable with 0 qualifying outcomes. Since ad_102 has a settled count of zero, we propose a follow-up creative test for ad_102 to revise the creative. The remaining $68 of the $135 budget is unallocated due to the ad spending cap.",
+    "creative_recommendations": [
+     {
+      "proposed_change": "Revise ad copy and media focus to highlight clearer product benefits as seen in successful ads.",
+      "reference": "Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "source_id": "outcome-report_2484",
+      "element": "ad copy",
+      "reason": "Recommend a follow-up creative test for ad_102 only since the current cohort has a settled count of zero.",
+      "ad_variant_id": "ad_102"
+     }
+    ],
+    "comparisons": [
+     {
+      "comparison_id": null,
+      "decision_rule": "Switch if primary metric improves and secondary metric stays within its limit after both arms settle.",
+      "varied": [
+       "creative media and text"
+      ],
+      "held_fixed": [
+       "audience and budget"
+      ],
+      "arms": [
+       "ad_102 current",
+       "ad_102 revised"
+      ],
+      "status": "proposed"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_482",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": "68",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":540,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.25,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.94,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":303}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":454.72,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":324}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"ad copy\",\"proposed_change\":\"Revise ad copy and media focus to highlight clearer product benefits as seen in successful ads.\",\"reference\":\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"reason\":\"Recommend a follow-up creative test for ad_102 only since the current cohort has a settled count of zero.\",\"source_id\":\"outcome-report_2484\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102 current\",\"ad_102 revised\"],\"varied\":[\"creative media and text\"],\"held_fixed\":[\"audience and budget\"],\"decision_rule\":\"Switch if primary metric improves and secondary metric stays within its limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_482\",\"detail\":\"Budget $135; objective cost_per_outcome; paid_pickup_cancellation_rate <= 8%; evidence cutoff 2026-07-22.\"},{\"source_id\":\"scope_574\",\"detail\":\"Eligible scope in Los Angeles (Nearby tea shoppers who checked the pickup menu); spend cap $135.\"},{\"source_id\":\"outcome-report_2482\",\"detail\":\"ad_101 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-14).\"},{\"source_id\":\"secondary-report_1257\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 18 of 303 over 3 days.\"},{\"source_id\":\"ad-limit_113\",\"detail\":\"ad_101 in Los Angeles limited to $67 from 2026-07-21: Current approved ceiling for this delivery line.\"},{\"source_id\":\"outcome-report_2484\",\"detail\":\"ad_102 in Los Angeles: 0 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-21).\"},{\"source_id\":\"secondary-report_1256\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 18 of 324 over 3 days.\"},{\"source_id\":\"delivery_1188\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-07: $540 spent, 43,700 impressions, 655 clicks.\"},{\"source_id\":\"ad_102\",\"detail\":\"Creative reference: Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"}]",
+  "rationale": "We commit $67 to fund ad_101 in scope_574, reaching the $67 ad limit with 48 qualifying outcomes and a 5.94% cancellation rate. Ad_102 is not funded because its primary outcome status is unavailable with 0 qualifying outcomes. Since ad_102 has a settled count of zero, we propose a follow-up creative test for ad_102 to revise the creative. The remaining $68 of the $135 budget is unallocated due to the ad spending cap."
+ }
+}

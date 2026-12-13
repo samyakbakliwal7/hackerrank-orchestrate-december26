@@ -1,0 +1,193 @@
+{
+ "case_id": "case_20",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "default",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 10960,
+  "cached_input": 3138,
+  "output": 551,
+  "thinking": 474,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.01966,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3137,
+    "output": 28,
+    "thinking": 26,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_87\", \"scope_id\": \"scope_34\", \"allocation_usd\": 94, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_87\", \"scope_id\": \"scope_09\", \"allocation_usd\": 74, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 23, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_89\", \"scope_id\": \"scope_09\", \"reason\": \"no_room_scope_cap\"}, {\"ad_variant_id\": \"ad_89\", \"scope_id\": \"scope_34\", \"reason\": \"no_room_scope_cap\"}, {\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_34\", \"reason\": \"no_room_scope_cap\"}, {\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_09\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [{\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_09\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_90\", \"scope_id\": \"scope_09\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_34\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_90\", \"scope_id\": \"scope_34\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_09\"}, \"spend_usd\": 72, \"qualifying_outcomes\": 16, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.5, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 11.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 17}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_pending\"], \"delivery_ids\": [\"delivery_329\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_658\"], \"secondary\": [\"secondary-report_367\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_09\"}, \"spend_usd\": 70, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.78, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit\": 11.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 10}, \"eligible_scope\": true, \"fundable\": true, \"blockers"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 7823,
+    "output": 523,
+    "thinking": 448,
+    "cached_input": 3138
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_87 in scope_34: $2.80/outcome (20 outcomes, $56 spend), failure rate 4.76% (1/21 <= 11%)",
+        "source_id": "outcome-report_636"
+       },
+       {
+        "detail": "ad_87 in scope_09: $3.56/outcome (18 outcomes, $64 spend), failure rate 5.26% (1/19 <= 11%)",
+        "source_id": "outcome-report_656"
+       },
+       {
+        "detail": "ad_90 in scope_34 failed secondary limit: 17.86% (5/28 > 11%)",
+        "source_id": "secondary-report_354"
+       },
+       {
+        "detail": "ad_90 in scope_09 failed secondary limit: 19.23% (5/26 > 11%)",
+        "source_id": "secondary-report_365"
+       },
+       {
+        "source_id": "secondary-report_356",
+        "detail": "ad_85 in scope_34 blocked: secondary_pending"
+       },
+       {
+        "source_id": "secondary-report_367",
+        "detail": "ad_85 in scope_09 blocked: secondary_pending"
+       }
+      ],
+      "rationale": "Fund ad_87 in scope_34 ($94, scope_cap) and scope_09 ($74, scope_cap). It has the best confirmed cost per outcome ($2.80 in scope_34; $3.56 in scope_09) while meeting the 11% delivery failure limit (4.76% and 5.26%). ad_90 failed the limit in both scopes (17.86%, 19.23%), ad_85 is pending secondary results, and ad_89/ad_86 were skipped due to scope caps, leaving $23 unallocated.",
+      "allocations": [
+       {
+        "scope_id": "scope_34",
+        "ad_variant_id": "ad_87",
+        "allocation_usd": 94
+       },
+       {
+        "scope_id": "scope_09",
+        "allocation_usd": 74,
+        "ad_variant_id": "ad_87"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_87 in scope_34: $2.80/outcome (20 outcomes, $56 spend), failure rate 4.76% (1/21 <= 11%)",
+      "source_id": "outcome-report_636"
+     },
+     {
+      "detail": "ad_87 in scope_09: $3.56/outcome (18 outcomes, $64 spend), failure rate 5.26% (1/19 <= 11%)",
+      "source_id": "outcome-report_656"
+     },
+     {
+      "detail": "ad_90 in scope_34 failed secondary limit: 17.86% (5/28 > 11%)",
+      "source_id": "secondary-report_354"
+     },
+     {
+      "detail": "ad_90 in scope_09 failed secondary limit: 19.23% (5/26 > 11%)",
+      "source_id": "secondary-report_365"
+     },
+     {
+      "source_id": "secondary-report_356",
+      "detail": "ad_85 in scope_34 blocked: secondary_pending"
+     },
+     {
+      "source_id": "secondary-report_367",
+      "detail": "ad_85 in scope_09 blocked: secondary_pending"
+     }
+    ],
+    "rationale": "Fund ad_87 in scope_34 ($94, scope_cap) and scope_09 ($74, scope_cap). It has the best confirmed cost per outcome ($2.80 in scope_34; $3.56 in scope_09) while meeting the 11% delivery failure limit (4.76% and 5.26%). ad_90 failed the limit in both scopes (17.86%, 19.23%), ad_85 is pending secondary results, and ad_89/ad_86 were skipped due to scope caps, leaving $23 unallocated.",
+    "allocations": [
+     {
+      "scope_id": "scope_34",
+      "ad_variant_id": "ad_87",
+      "allocation_usd": 94
+     },
+     {
+      "scope_id": "scope_09",
+      "allocation_usd": 74,
+      "ad_variant_id": "ad_87"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_20",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_87\",\"scope\":{\"scope_id\":\"scope_34\"},\"allocation_usd\":94},{\"ad_variant_id\":\"ad_87\",\"scope\":{\"scope_id\":\"scope_09\"},\"allocation_usd\":74}]",
+  "unallocated_budget_usd": "23",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_09\"},\"spend_usd\":72,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":17}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_09\"},\"spend_usd\":70,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":10}},{\"ad_variant_id\":\"ad_87\",\"scope\":{\"scope_id\":\"scope_09\"},\"spend_usd\":64,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.56,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":19}},{\"ad_variant_id\":\"ad_89\",\"scope\":{\"scope_id\":\"scope_09\"},\"spend_usd\":56,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":13}},{\"ad_variant_id\":\"ad_90\",\"scope\":{\"scope_id\":\"scope_09\"},\"spend_usd\":62,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":19.23,\"status\":\"confirmed\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":26}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_34\"},\"spend_usd\":61,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":18}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_34\"},\"spend_usd\":52,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":10}},{\"ad_variant_id\":\"ad_87\",\"scope\":{\"scope_id\":\"scope_34\"},\"spend_usd\":56,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":21}},{\"ad_variant_id\":\"ad_89\",\"scope\":{\"scope_id\":\"scope_34\"},\"spend_usd\":68,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.86,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":15}},{\"ad_variant_id\":\"ad_90\",\"scope\":{\"scope_id\":\"scope_34\"},\"spend_usd\":62,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.7,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_delivery_failure_rate\",\"unit\":\"percent\",\"value\":17.86,\"status\":\"confirmed\",\"limit\":11.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":28}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_20\",\"detail\":\"Budget $191; objective cost_per_outcome; first_delivery_failure_rate <= 11%; evidence cutoff 2026-11-27.\"},{\"source_id\":\"scope_09\",\"detail\":\"Eligible scope in Pune (eligible first-time app shoppers); spend cap $74.\"},{\"source_id\":\"scope_34\",\"detail\":\"Eligible scope in Hyderabad (eligible first-time app shoppers); spend cap $94.\"},{\"source_id\":\"outcome-report_658\",\"detail\":\"ad_85 in Pune: 16 first_paid_delivered_eligible_app_order (reported 2026-11-21).\"},{\"source_id\":\"secondary-report_367\",\"detail\":\"ad_85 in Pune: first_delivery_failure_rate pending; settles 2026-11-28.\"},{\"source_id\":\"outcome-report_662\",\"detail\":\"ad_86 in Pune: 9 first_paid_delivered_eligible_app_order (reported 2026-11-20).\"},{\"source_id\":\"secondary-report_370\",\"detail\":\"ad_86 in Pune: first_delivery_failure_rate 1 of 10 over 3 days.\"},{\"source_id\":\"outcome-report_656\",\"detail\":\"ad_87 in Pune: 18 first_paid_delivered_eligible_app_order (reported 2026-11-20).\"},{\"source_id\":\"secondary-report_366\",\"detail\":\"ad_87 in Pune: first_delivery_failure_rate 1 of 19 over 3 days.\"},{\"source_id\":\"outcome-report_660\",\"detail\":\"ad_89 in Pune: 12 first_paid_delivered_eligible_app_order (reported 2026-11-20).\"},{\"source_id\":\"secondary-report_369\",\"detail\":\"ad_89 in Pune: first_delivery_failure_rate 1 of 13 over 3 days.\"},{\"source_id\":\"outcome-report_654\",\"detail\":\"ad_90 in Pune: 21 first_paid_delivered_eligible_app_order (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_365\",\"detail\":\"ad_90 in Pune: first_delivery_failure_rate 5 of 26 over 3 days.\"},{\"source_id\":\"outcome-report_638\",\"detail\":\"ad_85 in Hyderabad: 17 first_paid_delivered_eligible_app_order (reported 2026-11-20).\"},{\"source_id\":\"secondary-report_356\",\"detail\":\"ad_85 in Hyderabad: first_delivery_failure_rate pending; settles 2026-11-28.\"},{\"source_id\":\"outcome-report_642\",\"detail\":\"ad_86 in Hyderabad: 9 first_paid_delivered_eligible_app_order (reported 2026-11-21).\"},{\"source_id\":\"secondary-report_359\",\"detail\":\"ad_86 in Hyderabad: first_delivery_failure_rate 1 of 10 over 3 days.\"},{\"source_id\":\"outcome-report_636\",\"detail\":\"ad_87 in Hyderabad: 20 first_paid_delivered_eligible_app_order (reported 2026-11-20).\"},{\"source_id\":\"secondary-report_355\",\"detail\":\"ad_87 in Hyderabad: first_delivery_failure_rate 1 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_640\",\"detail\":\"ad_89 in Hyderabad: 14 first_paid_delivered_eligible_app_order (reported 2026-11-20).\"},{\"source_id\":\"secondary-report_358\",\"detail\":\"ad_89 in Hyderabad: first_delivery_failure_rate 1 of 15 over 3 days.\"},{\"source_id\":\"outcome-report_634\",\"detail\":\"ad_90 in Hyderabad: 23 first_paid_delivered_eligible_app_order (reported 2026-11-20).\"},{\"source_id\":\"secondary-report_354\",\"detail\":\"ad_90 in Hyderabad: first_delivery_failure_rate 5 of 28 over 3 days.\"},{\"source_id\":\"delivery_318\",\"detail\":\"ad_87 ran in Hyderabad on 2026-11-15: $56 spent, 9,195 impressions, 97 clicks.\"},{\"source_id\":\"delivery_328\",\"detail\":\"ad_87 ran in Pune on 2026-11-15: $64 spent, 3,468 impressions, 72 clicks.\"}]",
+  "rationale": "Fund ad_87 in scope_34 ($94, scope_cap) and scope_09 ($74, scope_cap). It has the best confirmed cost per outcome ($2.80 in scope_34; $3.56 in scope_09) while meeting the 11% delivery failure limit (4.76% and 5.26%). ad_90 failed the limit in both scopes (17.86%, 19.23%), ad_85 is pending secondary results, and ad_89/ad_86 were skipped due to scope caps, leaving $23 unallocated."
+ }
+}

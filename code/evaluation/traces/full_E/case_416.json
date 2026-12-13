@@ -1,0 +1,933 @@
+{
+ "case_id": "case_416",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 9,
+   "tool_calls": 14,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "schema: ('rationale',): Field required"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "the proposed test compares different ads (ad_107, ad_108): test one change to one ad (its current version against the changed version), holding everything else fixed"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 64424,
+   "cached_input": 38014,
+   "output": 1462,
+   "thinking": 3594
+  },
+  "gemini-4-hydrogen": {
+   "input": 13319,
+   "cached_input": 4390,
+   "output": 816,
+   "thinking": 1088
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 77743,
+  "cached_input": 42404,
+  "output": 2278,
+  "thinking": 4682,
+  "calls": 0,
+  "cache_hits": 12
+ },
+ "cost_usd": 0.05997,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3294,
+    "output": 35,
+    "thinking": 81,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_107\", \"scope_id\": \"scope_1429\", \"allocation_usd\": 80, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_108\", \"scope_id\": \"scope_1430\", \"allocation_usd\": 60, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1429\"}, \"spend_usd\": 361.72, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.62, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 0, \"denominator\": 497}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2436\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_582\", \"max_spend_usd\": 80.0, \"effective_on\": \"2026-10-20\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5108\"], \"secondary\": [\"secondary-report_2447\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_1430\"}, \"spend_usd\": 361.72, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.76, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4130,
+    "output": 54,
+    "thinking": 175,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_107"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_108"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_416\", \"campaign_id\": \"campaign_23\", \"question\": \"The client has $140 left. How many dollars can go into next week’s budget to support first completed assigned test-mode checkouts, and how would you test the second variant later? The shared cap covers ad_107 and ad_108 together. The shared cap published and effective on 2026-10-14 was $148. The shared cap published and effective on 2026-10-20 is $125. The draft creative question is ‘should test mode be shown before the first payment interaction?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.\", \"as_of\": \"2026-10-21\", \"decision_deadline\": \"2026-10-24\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_assigned_test_mode_checkout\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"live_mode_misrouting_rate\", \"operator\": \"<=\", \"limit_pct\": 2.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_bloc"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_107\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"media\": [{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"scene\": \"A man wearing glasses and a cap speaks directly to the camera in a room setting, interspersed with screen recordings of the Stripe dashboard, payment links, and checkout configuration screens.\", \"on_screen_text\": [\"TESTING\", \"SYSTEMS\", \"CONSULTING\", \"AND I\", \"SOMETHING\", \"HOW I\", \"STRIPE'S\", \"LINKS\", \"LIKE\", \"SECONDS.\", \"CREATE\", \"THE CLIENT\", \"PAID\", \"HERE'S\", \"EMBED\", \"ANYWHERE\", \"WEBSITE,\", \"SIGNATURE,\", \"BIOS.\", \"WHATEVER\", \"PREFER\", \"WALLETS,\", \"LOCAL\", \"METHODS.\", \"SHOWS\", \"IN\", \"REAL\", \"PAID\", \"FROM\", \"WHERE?\", \"COMPLIANCE\", \"STUFF\", \"IN.\", \"CHASING\", \"JUST\", \"THEM.\", \"PROCESSED\", \"12\", \"DIFFERENT\", \"COUNTRIES.\", \"SIMPLE\", \"WORKFLOW\", \"EACH\", \"ONE.\", \"STILL\", \"JUGGLING\", \"PAYMENT\", \"TOOLS,\", \"MAKING IT\", \"HARDER\", \"NEEDS\", \"BE.\"], \"spoken_or_audio\": \"I was testing countles"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_108\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/get-paid-without-code-956203527035969.mp4\"], \"media\": [{\"media_path\": \"media/stripe/get-paid-without-code-956203527035969.mp4\", \"media_type\": \"video\", \"scene\": \"A promotional video for Stripe showing UI demonstrations of creating a payment link, sharing it in a chat, and receiving payment notifications.\", \"on_screen_text\": [\"Now that you can build faster\", \"Launch sooner with Stripe\", \"Invoice\", \"Subscription\", \"Payment link\", \"Payment page\", \"After payment\", \"Product\", \"Choose existing or add new\", \"+ Add new product\", \"Lora.app\", \"$15.00 USD\", \"Lora.app\", \"$15.00\", \"Buy\", \"Create link\", \"do we have a link to share?\", \"here it is!\", \"Lora.app\", \"https://buy.stripe.com/aF9UK\", \"Payment Received!\", \"now\", \"2 minutes ago\", \"2 hours ago\", \"Start selling in minutes with payment links\", \"stripe\", \"Get started today\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Stripe Payment Links\", \"call_to_action_shown\": \"Get started today\", \"notable_deta"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6065,
+    "output": 50,
+    "thinking": 62,
+    "cached_input": 4001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2436"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2437"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2436"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2436\", \"ad_id\": \"ad_107\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2437"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2437\", \"ad_id\": \"ad_108\", \"media_paths\": [\"media/stripe/get-paid-without-code-956203527035969.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6332,
+    "output": 50,
+    "thinking": 453,
+    "cached_input": 3993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1429"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1430"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1429"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_581\", \"ad_id\": \"ad_107\", \"scope_id\": \"scope_1429\", \"max_spend_usd\": 92.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-14\", \"reported_on\": \"2026-10-14\", \"in_force\": false, \"reason\": \"Earlier provisional allocation limit.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": false, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_582\", \"ad_id\": \"ad_107\", \"scope_id\": \"scope_1429\", \"max_spend_usd\": 80.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-20\", \"reported_on\": \"2026-10-20\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_584\", \"ad_id\": \"ad_107\", \"scope_id\": \"scope_1429\", \"max_spend_usd\": 140.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-25\", \"reported_on\": \"2026-10-21\", \"in_force\": false, \"reason\": \"Next allocation window after the current booking closes.\", \"note_facts\": "
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1430"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_583\", \"ad_id\": \"ad_108\", \"scope_id\": \"scope_1430\", \"max_spend_usd\": 60.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-20\", \"reported_on\": \"2026-10-20\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7360,
+    "output": 37,
+    "thinking": 180,
+    "cached_input": 3998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_108",
+      "scope_id": "scope_1430"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_108",
+    "scope_id": "scope_1430"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_583\", \"ad_id\": \"ad_108\", \"scope_id\": \"scope_1430\", \"max_spend_usd\": 60.0, \"remaining_capacity\": null, \"effective_on\": \"2026-10-20\", \"reported_on\": \"2026-10-20\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7718,
+    "output": 46,
+    "thinking": 135,
+    "cached_input": 3997
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2436"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2437"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2436"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2436\", \"ad_id\": \"ad_107\", \"scope_id\": \"scope_1429\", \"delivery_date\": \"2026-07-10\", \"impressions\": 38445, \"clicks\": 1192, \"interactions\": 1552, \"video_starts\": 9372, \"spend_usd\": 361.72}, \"outcome_reports\": [{\"report_id\": \"outcome-report_5107\", \"event\": \"assigned_test_checkout_started\", \"stage\": \"funnel\", \"count\": 497, \"reported_on\": \"2026-07-11\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_5108\", \"event\": \"first_completed_assigned_test_mode_checkout\", \"stage\": \"outcome\", \"count\": 100, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2447\", \"metric\": \"live_mode_misrouting_rate\", \"numerator\": 0, \"denominator\": 497, \"window_days\": 3, \"reported_on\": \"2026-07-14\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2437"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2437\", \"ad_id\": \"ad_108\", \"scope_id\": \"scope_1430\", \"delivery_date\": \"2026-07-10\", \"impressions\": 29577, \"clicks\": 1208, \"interactions\": 1588, \"video_starts\": 9536, \"spend_usd\": 361.72}, \"outcome_reports\": [{\"report_id\": \"outcome-report_5109\", \"event\": \"assigned_test_checkout_started\", \"stage\": \"funnel\", \"count\": 416, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_5110\", \"event\": \"first_completed_assigned_test_mode_checkout\", \"stage\": \"outcome\", \"count\": 76, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2448\", \"metric\": \"live_mode_misrouting_rate\", \"numerator\": 0, \"denominator\": 416, \"window_days\": 3, \"reported_on\": \"2026-07-15\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8590,
+    "output": 10,
+    "thinking": 191,
+    "cached_input": 5998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1429\", \"eligible\": true, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"Merchant teams preparing a first checkout in test mode\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_107\"]}, {\"scope_id\": \"scope_1430\", \"eligible\": true, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"US Pacific\", \"audience\": \"Merchant teams preparing a first checkout in test mode\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"Windows\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_108\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 8,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 9005,
+    "output": 593,
+    "thinking": 2287,
+    "cached_input": 5998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationable": "The engine funds USD 80 for ad_107 under scope_1429 and USD 60 for ad_108 under scope_1430, totaling the remaining USD 140 budget. These allocations respect current ad limits ad-limit_582 and ad-limit_583. The remaining USD 140 can roll into next week's budget to support further completed test-mode checkouts under next window limits.",
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "source_id": "ad_107",
+        "ad_variant_id": "ad_107",
+        "reason": "To test whether showing test mode earlier improves first completed test checkouts.",
+        "proposed_change": "Show test mode before the first payment interaction to address the draft creative question.",
+        "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+        "element": "ad copy"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "proposed",
+        "decision_rule": "Switch if cost per completed test checkout improves and live_mode_misrouting_rate stays <= 2% after both arms settle.",
+        "varied": [
+         "show test mode before the first payment interaction"
+        ],
+        "comparison_id": null,
+        "held_fixed": [
+         "Payment Link workflow and target audience"
+        ],
+        "arms": [
+         "ad_107",
+         "ad_108"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_107",
+        "allocation_usd": 80,
+        "scope_id": "scope_1429"
+       },
+       {
+        "scope_id": "scope_1430",
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_108"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5108",
+        "detail": "Ad 107 generated 100 outcomes with USD 361.72 spend (outcome-report_5108)."
+       },
+       {
+        "detail": "Ad 108 generated 76 outcomes with USD 361.72 spend (outcome-report_5110).",
+        "source_id": "outcome-report_5110"
+       },
+       {
+        "source_id": "ad-limit_582",
+        "detail": "Current ad limit max spend USD 80 for ad_107 (ad-limit_582)."
+       },
+       {
+        "detail": "Current ad limit max spend USD 60 for ad_108 (ad-limit_583).",
+        "source_id": "ad-limit_583"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "schema: ('rationale',): Field required"
+   ],
+   "submission": {
+    "rationable": "The engine funds USD 80 for ad_107 under scope_1429 and USD 60 for ad_108 under scope_1430, totaling the remaining USD 140 budget. These allocations respect current ad limits ad-limit_582 and ad-limit_583. The remaining USD 140 can roll into next week's budget to support further completed test-mode checkouts under next window limits.",
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "source_id": "ad_107",
+      "ad_variant_id": "ad_107",
+      "reason": "To test whether showing test mode earlier improves first completed test checkouts.",
+      "proposed_change": "Show test mode before the first payment interaction to address the draft creative question.",
+      "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+      "element": "ad copy"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "decision_rule": "Switch if cost per completed test checkout improves and live_mode_misrouting_rate stays <= 2% after both arms settle.",
+      "varied": [
+       "show test mode before the first payment interaction"
+      ],
+      "comparison_id": null,
+      "held_fixed": [
+       "Payment Link workflow and target audience"
+      ],
+      "arms": [
+       "ad_107",
+       "ad_108"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "allocation_usd": 80,
+      "scope_id": "scope_1429"
+     },
+     {
+      "scope_id": "scope_1430",
+      "allocation_usd": 60,
+      "ad_variant_id": "ad_108"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5108",
+      "detail": "Ad 107 generated 100 outcomes with USD 361.72 spend (outcome-report_5108)."
+     },
+     {
+      "detail": "Ad 108 generated 76 outcomes with USD 361.72 spend (outcome-report_5110).",
+      "source_id": "outcome-report_5110"
+     },
+     {
+      "source_id": "ad-limit_582",
+      "detail": "Current ad limit max spend USD 80 for ad_107 (ad-limit_582)."
+     },
+     {
+      "detail": "Current ad limit max spend USD 60 for ad_108 (ad-limit_583).",
+      "source_id": "ad-limit_583"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 9,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 11930,
+    "output": 587,
+    "thinking": 30,
+    "cached_input": 8038
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_107",
+        "scope_id": "scope_1429",
+        "allocation_usd": 80
+       },
+       {
+        "scope_id": "scope_1430",
+        "ad_variant_id": "ad_108",
+        "allocation_usd": 60
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Ad 107 generated 100 outcomes with USD 361.72 spend (outcome-report_5108).",
+        "source_id": "outcome-report_5108"
+       },
+       {
+        "source_id": "outcome-report_5110",
+        "detail": "Ad 108 generated 76 outcomes with USD 361.72 spend (outcome-report_5110)."
+       },
+       {
+        "detail": "Current ad limit max spend USD 80 for ad_107 (ad-limit_582).",
+        "source_id": "ad-limit_582"
+       },
+       {
+        "detail": "Current ad limit max spend USD 60 for ad_108 (ad-limit_583).",
+        "source_id": "ad-limit_583"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "ad copy",
+        "source_id": "ad_107",
+        "ad_variant_id": "ad_107",
+        "proposed_change": "Show test mode before the first payment interaction to address the draft creative question.",
+        "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+        "reason": "To test whether showing test mode earlier improves first completed test checkouts."
+       }
+      ],
+      "rationale": "The engine funds USD 80 for ad_107 under scope_1429 and USD 60 for ad_108 under scope_1430, totaling the remaining USD 140 budget. These allocations respect current ad limits ad-limit_582 and ad-limit_583. The remaining USD 140 can roll into next week's budget to support further completed test-mode checkouts under next window limits.",
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_107",
+         "ad_108"
+        ],
+        "varied": [
+         "show test mode before the first payment interaction"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+         "Payment Link workflow and target audience"
+        ],
+        "decision_rule": "Switch if cost per completed test checkout improves and live_mode_misrouting_rate stays <= 2% after both arms settle."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_107, ad_108): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_1429",
+      "allocation_usd": 80
+     },
+     {
+      "scope_id": "scope_1430",
+      "ad_variant_id": "ad_108",
+      "allocation_usd": 60
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Ad 107 generated 100 outcomes with USD 361.72 spend (outcome-report_5108).",
+      "source_id": "outcome-report_5108"
+     },
+     {
+      "source_id": "outcome-report_5110",
+      "detail": "Ad 108 generated 76 outcomes with USD 361.72 spend (outcome-report_5110)."
+     },
+     {
+      "detail": "Current ad limit max spend USD 80 for ad_107 (ad-limit_582).",
+      "source_id": "ad-limit_582"
+     },
+     {
+      "detail": "Current ad limit max spend USD 60 for ad_108 (ad-limit_583).",
+      "source_id": "ad-limit_583"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "ad copy",
+      "source_id": "ad_107",
+      "ad_variant_id": "ad_107",
+      "proposed_change": "Show test mode before the first payment interaction to address the draft creative question.",
+      "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+      "reason": "To test whether showing test mode earlier improves first completed test checkouts."
+     }
+    ],
+    "rationale": "The engine funds USD 80 for ad_107 under scope_1429 and USD 60 for ad_108 under scope_1430, totaling the remaining USD 140 budget. These allocations respect current ad limits ad-limit_582 and ad-limit_583. The remaining USD 140 can roll into next week's budget to support further completed test-mode checkouts under next window limits.",
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_107",
+       "ad_108"
+      ],
+      "varied": [
+       "show test mode before the first payment interaction"
+      ],
+      "status": "proposed",
+      "held_fixed": [
+       "Payment Link workflow and target audience"
+      ],
+      "decision_rule": "Switch if cost per completed test checkout improves and live_mode_misrouting_rate stays <= 2% after both arms settle."
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3377,
+    "output": 42,
+    "thinking": 50,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_107\", \"scope_id\": \"scope_1429\", \"allocation_usd\": 80, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_108\", \"scope_id\": \"scope_1430\", \"allocation_usd\": 60, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1429\"}, \"spend_usd\": 361.72, \"qualifying_outcomes\": 100, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.62, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 0, \"denominator\": 497}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2436\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_582\", \"max_spend_usd\": 80.0, \"effective_on\": \"2026-10-20\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5108\"], \"secondary\": [\"secondary-report_2447\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_1430\"}, \"spend_usd\": 361.72, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.76, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 4197,
+    "output": 49,
+    "thinking": 281,
+    "cached_input": 1328
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_107"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_108"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_107\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"media\": [{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"scene\": \"A man wearing glasses, a black shirt, and a dark cap with 'ORIGINAL' on it speaks to the camera in an indoor studio setting. Screen recordings of Stripe's dashboard, payment link creation, embeddable buy button code, website and social media bio integration, checkout pages, and real-time analytics are shown. The video ends with the purple Stripe logo on a white background.\", \"on_screen_text\": [\"Payment Links\", \"Create a checkout page in a few clicks\", \"Consulting Session - 60 Minutes\", \"A$299.00\", \"Book a Consultation\", \"Helping Businesses Leverage AI & Automation to Scale Winning Ad Campaigns\", \"Pay with link\", \"stripe\"], \"spoken_or_audio\": \"I was testing countless payment systems for my consulting business, and I finally found something that actually changed how I work. I use S"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_108"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_108\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/get-paid-without-code-956203527035969.mp4\"], \"media\": [{\"media_path\": \"media/stripe/get-paid-without-code-956203527035969.mp4\", \"media_type\": \"video\", \"scene\": \"An animated advertisement on a purple background begins with white circular lines converging into a dot that bounces along a line. It transitions to a white user interface where a cursor clicks a plus icon, selects 'Payment link' from a dropdown, and chooses an existing product ('Lora.app $15.00 USD'). A payment card preview appears, and the cursor clicks 'Create link'. The scene shifts to a messaging interface where a user asks for a link and receives a preview card with a Stripe payment URL. Next, stacked 'Payment Received!' notifications appear on a purple background, followed by closing text and the Stripe logo.\", \"on_screen_text\": [\"Now that you can build faster\", \"Launch sooner with Stripe\", \"Invoice\", \"Subscription\", \"Payment link\", \"Payment page\", \"After payment\", \"Product\", \"Ch"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 5745,
+    "output": 725,
+    "thinking": 757,
+    "cached_input": 3062
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "varied": [
+         "Showing test mode before the first payment interaction"
+        ],
+        "held_fixed": [
+         "ad_107 video, CTA ('Sign Up'), audience, placement, and measurement window"
+        ],
+        "arms": [
+         "ad_107_current",
+         "ad_107_test_mode_first"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost_per_outcome improves and live_mode_misrouting_rate stays <= 2% after both arms settle.",
+        "comparison_id": null
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1429",
+        "ad_variant_id": "ad_107",
+        "allocation_usd": 80
+       },
+       {
+        "ad_variant_id": "ad_108",
+        "allocation_usd": 60,
+        "scope_id": "scope_1430"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad_107",
+        "detail": "Ad copy: 'Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.'"
+       },
+       {
+        "detail": "ad_107 confirmed cost_per_outcome $3.62 (100 outcomes on $361.72 spend).",
+        "source_id": "outcome-report_5108"
+       },
+       {
+        "source_id": "outcome-report_5110",
+        "detail": "ad_108 confirmed cost_per_outcome $4.76 (76 outcomes on $361.72 spend)."
+       },
+       {
+        "detail": "ad_107 live_mode_misrouting_rate 0% (0/497, limit <= 2%).",
+        "source_id": "secondary-report_2447"
+       },
+       {
+        "source_id": "secondary-report_2448",
+        "detail": "ad_108 live_mode_misrouting_rate 0% (0/416, limit <= 2%)."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "Addresses the draft creative question of whether test mode should be shown before the first payment interaction while keeping live_mode_misrouting_rate <= 2%.",
+        "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+        "ad_variant_id": "ad_107",
+        "proposed_change": "Show test mode before the first payment interaction in the ad copy.",
+        "source_id": "ad_107",
+        "element": "ad_copy"
+       }
+      ],
+      "rationale": "Allocate $80 to ad_107 (scope_1429, capped by ad-limit_582) and $60 to ad_108 (scope_1430, capped by remaining budget and ad-limit_583), leaving $0 unallocated. Both ads have confirmed metrics meeting the <= 2% live_mode_misrouting_rate limit (0% for both), with ad_107 at $3.62 cost_per_outcome and ad_108 at $4.76. Propose a single-element test on ad_107 showing test mode before the first payment interaction."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "varied": [
+       "Showing test mode before the first payment interaction"
+      ],
+      "held_fixed": [
+       "ad_107 video, CTA ('Sign Up'), audience, placement, and measurement window"
+      ],
+      "arms": [
+       "ad_107_current",
+       "ad_107_test_mode_first"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost_per_outcome improves and live_mode_misrouting_rate stays <= 2% after both arms settle.",
+      "comparison_id": null
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1429",
+      "ad_variant_id": "ad_107",
+      "allocation_usd": 80
+     },
+     {
+      "ad_variant_id": "ad_108",
+      "allocation_usd": 60,
+      "scope_id": "scope_1430"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_107",
+      "detail": "Ad copy: 'Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.'"
+     },
+     {
+      "detail": "ad_107 confirmed cost_per_outcome $3.62 (100 outcomes on $361.72 spend).",
+      "source_id": "outcome-report_5108"
+     },
+     {
+      "source_id": "outcome-report_5110",
+      "detail": "ad_108 confirmed cost_per_outcome $4.76 (76 outcomes on $361.72 spend)."
+     },
+     {
+      "detail": "ad_107 live_mode_misrouting_rate 0% (0/497, limit <= 2%).",
+      "source_id": "secondary-report_2447"
+     },
+     {
+      "source_id": "secondary-report_2448",
+      "detail": "ad_108 live_mode_misrouting_rate 0% (0/416, limit <= 2%)."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "Addresses the draft creative question of whether test mode should be shown before the first payment interaction while keeping live_mode_misrouting_rate <= 2%.",
+      "reference": "Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.",
+      "ad_variant_id": "ad_107",
+      "proposed_change": "Show test mode before the first payment interaction in the ad copy.",
+      "source_id": "ad_107",
+      "element": "ad_copy"
+     }
+    ],
+    "rationale": "Allocate $80 to ad_107 (scope_1429, capped by ad-limit_582) and $60 to ad_108 (scope_1430, capped by remaining budget and ad-limit_583), leaving $0 unallocated. Both ads have confirmed metrics meeting the <= 2% live_mode_misrouting_rate limit (0% for both), with ad_107 at $3.62 cost_per_outcome and ad_108 at $4.76. Propose a single-element test on ad_107 showing test mode before the first payment interaction."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_416",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1429\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1430\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1429\"},\"spend_usd\":361.72,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.0,\"status\":\"confirmed\",\"limit\":2.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":0,\"denominator\":497}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1430\"},\"spend_usd\":361.72,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.0,\"status\":\"confirmed\",\"limit\":2.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":0,\"denominator\":416}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"ad_copy\",\"proposed_change\":\"Show test mode before the first payment interaction in the ad copy.\",\"reference\":\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\"reason\":\"Addresses the draft creative question of whether test mode should be shown before the first payment interaction while keeping live_mode_misrouting_rate <= 2%.\",\"source_id\":\"ad_107\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_107_current\",\"ad_107_test_mode_first\"],\"varied\":[\"Showing test mode before the first payment interaction\"],\"held_fixed\":[\"ad_107 video, CTA ('Sign Up'), audience, placement, and measurement window\"],\"decision_rule\":\"Switch if cost_per_outcome improves and live_mode_misrouting_rate stays <= 2% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_416\",\"detail\":\"Budget $140; objective cost_per_outcome; live_mode_misrouting_rate <= 2%; evidence cutoff 2026-10-21.\"},{\"source_id\":\"scope_1429\",\"detail\":\"Eligible scope in US Eastern (Merchant teams preparing a first checkout in test mode); no scope-level spend cap.\"},{\"source_id\":\"scope_1430\",\"detail\":\"Eligible scope in US Pacific (Merchant teams preparing a first checkout in test mode); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_5108\",\"detail\":\"ad_107 in US Eastern: 100 first_completed_assigned_test_mode_checkout (reported 2026-07-13).\"},{\"source_id\":\"secondary-report_2447\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 0 of 497 over 3 days.\"},{\"source_id\":\"ad-limit_582\",\"detail\":\"ad_107 in US Eastern limited to $80 from 2026-10-20: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5110\",\"detail\":\"ad_108 in US Pacific: 76 first_completed_assigned_test_mode_checkout (reported 2026-07-13).\"},{\"source_id\":\"secondary-report_2448\",\"detail\":\"ad_108 in US Pacific: live_mode_misrouting_rate 0 of 416 over 3 days.\"},{\"source_id\":\"ad-limit_583\",\"detail\":\"ad_108 in US Pacific limited to $60 from 2026-10-20: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2436\",\"detail\":\"ad_107 ran in US Eastern on 2026-07-10: $361.72 spent, 38,445 impressions, 1,192 clicks.\"},{\"source_id\":\"delivery_2437\",\"detail\":\"ad_108 ran in US Pacific on 2026-07-10: $361.72 spent, 29,577 impressions, 1,208 clicks.\"},{\"source_id\":\"ad_107\",\"detail\":\"Ad copy: 'Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.'\"}]",
+  "rationale": "Allocate $80 to ad_107 (scope_1429, capped by ad-limit_582) and $60 to ad_108 (scope_1430, capped by remaining budget and ad-limit_583), leaving $0 unallocated. Both ads have confirmed metrics meeting the <= 2% live_mode_misrouting_rate limit (0% for both), with ad_107 at $3.62 cost_per_outcome and ad_108 at $4.76. Propose a single-element test on ad_107 showing test mode before the first payment interaction."
+ }
+}

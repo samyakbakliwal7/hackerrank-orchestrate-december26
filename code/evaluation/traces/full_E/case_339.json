@@ -1,0 +1,189 @@
+{
+ "case_id": "case_339",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11532,
+   "cached_input": 1993,
+   "output": 283,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11532,
+  "cached_input": 1993,
+  "output": 283,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00417,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3166,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_498\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_498\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_498\"}, \"spend_usd\": 1368.15, \"qualifying_outcomes\": 390, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 8771.85, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 5.34, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 91, \"denominator\": 1703}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1072\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2223\"], \"secondary\": [\"secondary-report_1141\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_498\"}, \"spend_usd\": 1368.15, \"qualifying_outcomes\": 300, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 6431.85, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 5.33, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 1125}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delive"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3998,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1072"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1072"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1072\", \"ad_id\": \"ad_50\", \"scope_id\": \"scope_498\", \"delivery_date\": \"2026-12-03\", \"impressions\": 108519, \"clicks\": 5402, \"interactions\": 6448, \"video_starts\": 29580, \"spend_usd\": 1368.15}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2222\", \"event\": \"playset_order_placed\", \"stage\": \"funnel\", \"count\": 1703, \"reported_on\": \"2026-12-08\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2223\", \"event\": \"retained_eligible_playset_order\", \"stage\": \"outcome\", \"count\": 390, \"reported_on\": \"2026-12-14\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1141\", \"metric\": \"late_gift_delivery_rate\", \"numerator\": 91, \"denominator\": 1703, \"window_days\": 3, \"reported_on\": \"2026-12-10\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4368,
+    "output": 237,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_498",
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_50"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2223",
+        "detail": "ad_50 spent 1368.15 USD with 1703 playset_order_placed and 390 retained_eligible_playset_order yielding 8771.85 USD net_value on scope_498"
+       }
+      ],
+      "comparisons": [],
+      "rationale": "The engine allocates the entire remaining budget of $125 to ad_50 on scope_498 because it delivers the highest confirmed net value ($8,771.85) while successfully meeting the late gift delivery rate limit of 8% (at 5.34%). Alternative ad_51 produced a lower net value ($6,431.85), and scope_499 is ineligible.",
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_498",
+      "allocation_usd": 125,
+      "ad_variant_id": "ad_50"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2223",
+      "detail": "ad_50 spent 1368.15 USD with 1703 playset_order_placed and 390 retained_eligible_playset_order yielding 8771.85 USD net_value on scope_498"
+     }
+    ],
+    "comparisons": [],
+    "rationale": "The engine allocates the entire remaining budget of $125 to ad_50 on scope_498 because it delivers the highest confirmed net value ($8,771.85) while successfully meeting the late gift delivery rate limit of 8% (at 5.34%). Alternative ad_51 produced a lower net value ($6,431.85), and scope_499 is ineligible.",
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_339",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_498\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_498\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":390,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":8771.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.34,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":91,\"denominator\":1703}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_498\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":300,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":6431.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.33,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":1125}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_339\",\"detail\":\"Budget $125; objective net_value; late_gift_delivery_rate <= 8%; evidence cutoff 2026-12-18.\"},{\"source_id\":\"scope_498\",\"detail\":\"Eligible scope in Northeast (Parents and relatives checking store stock for the holiday); spend cap $125.\"},{\"source_id\":\"outcome-report_2223\",\"detail\":\"ad_50 in Northeast: 390 retained_eligible_playset_order (reported 2026-12-14).\"},{\"source_id\":\"secondary-report_1141\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 91 of 1703 over 3 days.\"},{\"source_id\":\"outcome-report_2225\",\"detail\":\"ad_51 in Northeast: 300 retained_eligible_playset_order (reported 2026-12-14).\"},{\"source_id\":\"secondary-report_1142\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 60 of 1125 over 3 days.\"},{\"source_id\":\"delivery_1072\",\"detail\":\"ad_50 ran in Northeast on 2026-12-03: $1,368.15 spent, 108,519 impressions, 5,402 clicks.\"}]",
+  "rationale": "The engine allocates the entire remaining budget of $125 to ad_50 on scope_498 because it delivers the highest confirmed net value ($8,771.85) while successfully meeting the late gift delivery rate limit of 8% (at 5.34%). Alternative ad_51 produced a lower net value ($6,431.85), and scope_499 is ineligible."
+ }
+}

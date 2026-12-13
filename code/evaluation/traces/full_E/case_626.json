@@ -1,0 +1,241 @@
+{
+ "case_id": "case_626",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 13434,
+   "cached_input": 1995,
+   "output": 460,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 13434,
+  "cached_input": 1995,
+  "output": 460,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00518,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": true,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Use at most one",
+   "The reservations are full-budget alternatives.",
+   "rounding down"
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3278,
+    "output": 33,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_626\", \"campaign_id\": \"campaign_18\", \"question\": \"The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement yields the highest positive contribution from qualifying baskets without breaching substitution limits? Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-07-03\", \"decision_deadline\": \"2026-07-07\", \"budget_usd\": 160, \"objective\": \"net_value\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": 1.25, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hi"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_649\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_649\", \"reason\": \"max_bookings_1_reached\"}], \"blocked\": [], \"rules_applied\": {\"max_allocations\": \"1\", \"whole_blocks_only\": \"True\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_649\"}, \"spend_usd\": 589.6, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 404.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 64, \"denominator\": 800}, \"projection\": {\"block_usd\": 160, \"projected_outcomes\": 26, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"160 / 589.6 x 96 = 26.052, rounded down to 26\", \"projected_net_value_usd\": 109.1}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1304\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_758\", \"max_spend_usd\": 160.0, \"effective_on\": \"2026-07-02\", \"reason\": \"Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2748\"], \"secondary\": [\"secondary-report_1373\"], \"secondary_pending_passed_ove"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5006,
+    "output": 82,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 11.6,
+      "a": 26,
+      "op": "net_value",
+      "c": 1.25,
+      "d": 160
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "c": 1.25,
+      "d": 160,
+      "a": 34,
+      "op": "net_value",
+      "b": 6.75
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 11.6,
+    "a": 26,
+    "op": "net_value",
+    "c": 1.25,
+    "d": 160
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": 109.1, \"exact\": \"1091/10\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "c": 1.25,
+    "d": 160,
+    "a": 34,
+    "op": "net_value",
+    "b": 6.75
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": 27.0, \"exact\": \"27\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5150,
+    "output": 345,
+    "thinking": 0,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_81 has 26 projected outcomes, $11.60 unit contribution, $1.25 incentive, $160 reservation price, yielding $109.10 net value, and substitution rate of 8% <= 10% limit",
+        "source_id": "ad-limit_758"
+       },
+       {
+        "source_id": "ad-limit_760",
+        "detail": "ad_82 has 34 projected outcomes, $6.75 unit contribution, $1.25 incentive, $160 reservation price, yielding $27.00 net value, and substitution rate of 7.23% <= 10% limit"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_81",
+        "allocation_usd": 160,
+        "scope_id": "scope_649"
+       }
+      ],
+      "rationale": "The engine funds ad_81 with USD 160 under scope_649. ad_81 yields USD 109.10 in net value (26 projected outcomes at $11.60 contribution minus $1.25 incentive, minus the $160 reservation price), which is higher than ad_82's net value of USD 27.00 (34 projected outcomes at $6.75 contribution minus $1.25 incentive, minus the $160 reservation price). Both options meet the substitution rate limit of <= 10%."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_81 has 26 projected outcomes, $11.60 unit contribution, $1.25 incentive, $160 reservation price, yielding $109.10 net value, and substitution rate of 8% <= 10% limit",
+      "source_id": "ad-limit_758"
+     },
+     {
+      "source_id": "ad-limit_760",
+      "detail": "ad_82 has 34 projected outcomes, $6.75 unit contribution, $1.25 incentive, $160 reservation price, yielding $27.00 net value, and substitution rate of 7.23% <= 10% limit"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_81",
+      "allocation_usd": 160,
+      "scope_id": "scope_649"
+     }
+    ],
+    "rationale": "The engine funds ad_81 with USD 160 under scope_649. ad_81 yields USD 109.10 in net value (26 projected outcomes at $11.60 contribution minus $1.25 incentive, minus the $160 reservation price), which is higher than ad_82's net value of USD 27.00 (34 projected outcomes at $6.75 contribution minus $1.25 incentive, minus the $160 reservation price). Both options meet the substitution rate limit of <= 10%."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_626",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":404.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":64,\"denominator\":800},\"projection\":{\"block_usd\":160,\"projected_outcomes\":26,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"160 / 589.6 x 96 = 26.052, rounded down to 26\",\"projected_net_value_usd\":109.1}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":114.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.23,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":48,\"denominator\":664},\"projection\":{\"block_usd\":160,\"projected_outcomes\":34,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"160 / 589.6 x 128 = 34.735, rounded down to 34\",\"projected_net_value_usd\":27}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_626\",\"detail\":\"Budget $160; objective net_value; substitution_rate <= 10%; evidence cutoff 2026-07-03.\"},{\"source_id\":\"scope_649\",\"detail\":\"Eligible scope in Atlanta (First-time shoppers pricing their weekly grocery basket); spend cap $160.\"},{\"source_id\":\"outcome-report_2748\",\"detail\":\"ad_81 in Atlanta: 96 fulfilled_eligible_first_grocery_order (reported 2025-12-01).\"},{\"source_id\":\"secondary-report_1373\",\"detail\":\"ad_81 in Atlanta: substitution_rate 64 of 800 over 3 days.\"},{\"source_id\":\"ad-limit_758\",\"detail\":\"ad_81 in Atlanta limited to $160 from 2026-07-02: Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_2747\",\"detail\":\"ad_82 in Atlanta: 128 fulfilled_eligible_first_grocery_order (reported 2025-11-25).\"},{\"source_id\":\"secondary-report_1374\",\"detail\":\"ad_82 in Atlanta: substitution_rate 48 of 664 over 3 days.\"},{\"source_id\":\"ad-limit_760\",\"detail\":\"ad_82 in Atlanta limited to $160 from 2026-07-02: Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1304\",\"detail\":\"ad_81 ran in Atlanta on 2025-11-21: $589.6 spent, 44,667 impressions, 1,287 clicks.\"}]",
+  "rationale": "The engine funds ad_81 with USD 160 under scope_649. ad_81 yields USD 109.10 in net value (26 projected outcomes at $11.60 contribution minus $1.25 incentive, minus the $160 reservation price), which is higher than ad_82's net value of USD 27.00 (34 projected outcomes at $6.75 contribution minus $1.25 incentive, minus the $160 reservation price). Both options meet the substitution rate limit of <= 10%."
+ }
+}

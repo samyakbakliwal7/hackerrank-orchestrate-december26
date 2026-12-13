@@ -1,0 +1,750 @@
+{
+ "case_id": "case_313",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 4,
+   "tool_calls": 8,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the proposed test compares different ads (ad_81, ad_84): test one change to one ad (its current version against the changed version), holding everything else fixed"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 22453,
+   "cached_input": 10013,
+   "output": 1222,
+   "thinking": 2291
+  },
+  "gemini-4-hydrogen": {
+   "input": 14078,
+   "cached_input": 4046,
+   "output": 861,
+   "thinking": 1044
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 36531,
+  "cached_input": 14059,
+  "output": 2083,
+  "thinking": 3335,
+  "calls": 7,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.04516,
+ "seconds": 33.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3209,
+    "output": 45,
+    "thinking": 65,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_313\", \"campaign_id\": \"campaign_18\", \"question\": \"How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled first grocery order per eligible customer.\", \"as_of\": \"2026-07-01\", \"decision_deadline\": \"2026-07-05\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/a"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_1403\", \"allocation_usd\": 95, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_1404\", \"allocation_usd\": 65, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_84\", \"scope_id\": \"scope_1403\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1403\"}, \"spend_usd\": 1321.46, \"qualifying_outcomes\": 322, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.1, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 6.67, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 42, \"denominator\": 630}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2404\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_530\", \"max_spend_usd\": 95.0, \"effective_on\": \"2026-06-30\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5044\"], \"secondary\": [\"secondary-report_2415\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_84\", \"scope\": {\"scope_id\": \"scope_1403\"}, \"spend_usd\": 1321.46, \"qualifying_outcomes\": 434, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.04, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 14.95, \"status\": \"confirmed\", \"limit\": 10.0, \"op"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4729,
+    "output": 73,
+    "thinking": 223,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_81"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_82"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_84"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1403\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_81\", \"ad_84\"]}, {\"scope_id\": \"scope_1404\", \"eligible\": true, \"max_spend_usd\": 100.0, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"New Amazon Grocery customers checking ZIP-code delivery\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_82\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_81\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her house where Amazon Grocery bags are delivered, then she is shown at a table with kids eating food, and finally an Amazon grocery bag filled with fresh produce is displayed.\", \"on_screen_text\": [\"amazon\", \"amazon grocery\", \"Low prices, every day.\", \"amazon\", \"Spend less. Smile more.\", \"amazon grocery\"], \"spoken_or_audio\": \"With Amazon Grocery you can finally spend less on all those vultures who eat your food. Like your kids and a bunch of other people's kids. No Capicolla? Uh no. So spend less on your groceries with Amazon.\", \"product_or_offer_shown\": \"Amazon Grocery\", \"call_to_action_shown\": null, \"notable_details\": [\"Amazon logo and branding\", \"Amazon Grocery paper bags\", \"Smartphone showing Amazon app\", \"Fresh produce in grocery bags\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_82\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-fiber-staples-1651592216504856.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-fiber-staples-1651592216504856.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her house past Amazon Grocery bags, talks about spending less on loved ones, shows a smartphone app, talks to her husband in the kitchen who drinks a green smoothie, and ends with an Amazon Grocery bag on a table.\", \"on_screen_text\": [\"amazon\", \"amazon grocery\", \"Low prices, every day.\", \"Spend less.\", \"Spend less. Smile more.\"], \"spoken_or_audio\": \"With Amazon Grocery you can finally spend less on all the people you love. Like your husband and his latest health kick. Hey babe. This colon's not gonna cleanse itself. That's just disgusting. So spend less on your groceries with Amazon.\", \"product_or_offer_shown\": \"Amazon Grocery\", \"call_to_action_shown\": null, \"notable_details\": [\"Amazon logo\", \"Amazon Grocery brown paper bags filled with groceries\", \"Smar"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_84"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_84\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Fibermaxxing leading to walletmaxxing? Spend less on your latest health trends on Amazon Grocery. 🥬🍎🥕 Spend Less. Amazon Grocery. Shop 1000+ items under $5\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-fiber-staples-1651592216504856.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-fiber-staples-1651592216504856.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her house past Amazon Grocery bags, talks about spending less on loved ones, shows a smartphone app, talks to her husband in the kitchen who drinks a green smoothie, and ends with an Amazon Grocery bag on a table.\", \"on_screen_text\": [\"amazon\", \"amazon grocery\", \"Low prices, every day.\", \"Spend less.\", \"Spend less. Smile more.\"], \"spoken_or_audio\": \"With Amazon Grocery you can finally spend less on all the people you love. Like your husband and his latest health kick. Hey babe. This colon's not gonna cleanse itself. That's just disgusting. So spend less on your groceries with Amazon.\", \"product_or_offer_shown\": \"Amazon Grocery\", \"call_to_action_shown\": null, \"notable_details\": [\"Amazon logo\", \"Amazon Grocery brown paper bags"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6370,
+    "output": 568,
+    "thinking": 1135,
+    "cached_input": 3995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "varied": [
+         "ad copy and creative flow"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and substitution_rate stays within its limit (<= 10%) after both arms settle.",
+        "held_fixed": [
+         "audience",
+         "channel",
+         "region"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+         "ad_81",
+         "ad_84"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1403",
+        "allocation_usd": 95,
+        "ad_variant_id": "ad_81"
+       },
+       {
+        "allocation_usd": 65,
+        "scope_id": "scope_1404",
+        "ad_variant_id": "ad_82"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_81 allocated $95 in scope_1403 with cost per outcome $4.10 and substitution rate 6.67%",
+        "source_id": "outcome-report_5044"
+       },
+       {
+        "source_id": "outcome-report_5046",
+        "detail": "ad_82 allocated $65 in scope_1404 with cost per outcome $5.90 and substitution rate 7.89%"
+       },
+       {
+        "source_id": "secondary-report_2417",
+        "detail": "ad_84 blocked due to secondary_fails_limit with substitution rate 14.95% exceeding 10% limit"
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "Split the $160 budget by funding $95 to ad_81 in Atlanta (scope_1403) and $65 to ad_82 in Chicago (scope_1404). Alternative ad_84 in Atlanta was blocked due to exceeding the 10% substitution rate limit (14.95%), so the proposed creative test awaiting approval should not affect today's spend.",
+      "creative_recommendations": [
+       {
+        "element": "ad copy and flow",
+        "reference": "Fibermaxxing leading to walletmaxxing? Spend less on your latest health trends on Amazon Grocery. 🥬🍎🥕 Spend Less. Amazon Grocery. Shop 1000+ items under $5",
+        "proposed_change": "Place ZIP availability check before the basket example",
+        "source_id": "secondary-report_2417",
+        "ad_variant_id": "ad_84",
+        "reason": "Test whether placing ZIP availability check before the basket example improves cost per outcome while keeping substitution rate within the 10% limit."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_81, ad_84): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "comparisons": [
+     {
+      "varied": [
+       "ad copy and creative flow"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and substitution_rate stays within its limit (<= 10%) after both arms settle.",
+      "held_fixed": [
+       "audience",
+       "channel",
+       "region"
+      ],
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "ad_81",
+       "ad_84"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1403",
+      "allocation_usd": 95,
+      "ad_variant_id": "ad_81"
+     },
+     {
+      "allocation_usd": 65,
+      "scope_id": "scope_1404",
+      "ad_variant_id": "ad_82"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_81 allocated $95 in scope_1403 with cost per outcome $4.10 and substitution rate 6.67%",
+      "source_id": "outcome-report_5044"
+     },
+     {
+      "source_id": "outcome-report_5046",
+      "detail": "ad_82 allocated $65 in scope_1404 with cost per outcome $5.90 and substitution rate 7.89%"
+     },
+     {
+      "source_id": "secondary-report_2417",
+      "detail": "ad_84 blocked due to secondary_fails_limit with substitution rate 14.95% exceeding 10% limit"
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "Split the $160 budget by funding $95 to ad_81 in Atlanta (scope_1403) and $65 to ad_82 in Chicago (scope_1404). Alternative ad_84 in Atlanta was blocked due to exceeding the 10% substitution rate limit (14.95%), so the proposed creative test awaiting approval should not affect today's spend.",
+    "creative_recommendations": [
+     {
+      "element": "ad copy and flow",
+      "reference": "Fibermaxxing leading to walletmaxxing? Spend less on your latest health trends on Amazon Grocery. 🥬🍎🥕 Spend Less. Amazon Grocery. Shop 1000+ items under $5",
+      "proposed_change": "Place ZIP availability check before the basket example",
+      "source_id": "secondary-report_2417",
+      "ad_variant_id": "ad_84",
+      "reason": "Test whether placing ZIP availability check before the basket example improves cost per outcome while keeping substitution rate within the 10% limit."
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8145,
+    "output": 536,
+    "thinking": 868,
+    "cached_input": 6018
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+        "source_id": "secondary-report_2415",
+        "reason": "Test whether placing ZIP availability check before the basket example improves cost per outcome while keeping substitution rate within the 10% limit.",
+        "proposed_change": "Place ZIP availability check before the basket example",
+        "element": "ad copy and flow",
+        "ad_variant_id": null
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5044",
+        "detail": "ad_81 allocated $95 in scope_1403 with cost per outcome $4.10 and substitution rate 6.67%"
+       },
+       {
+        "detail": "ad_82 allocated $65 in scope_1404 with cost per outcome $5.90 and substitution rate 7.89%",
+        "source_id": "outcome-report_5046"
+       },
+       {
+        "source_id": "secondary-report_2417",
+        "detail": "ad_84 blocked due to secondary_fails_limit with substitution rate 14.95% exceeding 10% limit"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1403",
+        "allocation_usd": 95,
+        "ad_variant_id": "ad_81"
+       },
+       {
+        "allocation_usd": 65,
+        "scope_id": "scope_1404",
+        "ad_variant_id": "ad_82"
+       }
+      ],
+      "rationale": "Split the $160 budget by funding $95 to ad_81 in Atlanta (scope_1403) and $65 to ad_82 in Chicago (scope_1404). Alternative ad_84 in Atlanta was blocked due to exceeding the 10% substitution rate limit (14.95%), so the proposed creative test awaiting approval should not affect today's spend.",
+      "comparisons": [
+       {
+        "varied": [
+         "ad copy and ZIP check flow"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost_per_outcome improves and substitution_rate stays within its limit (<= 10%) after both arms settle.",
+        "held_fixed": [
+         "audience",
+         "channel",
+         "region"
+        ],
+        "arms": [
+         "ad_81",
+         "proposed_variant"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "source_id": "secondary-report_2415",
+      "reason": "Test whether placing ZIP availability check before the basket example improves cost per outcome while keeping substitution rate within the 10% limit.",
+      "proposed_change": "Place ZIP availability check before the basket example",
+      "element": "ad copy and flow",
+      "ad_variant_id": null
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5044",
+      "detail": "ad_81 allocated $95 in scope_1403 with cost per outcome $4.10 and substitution rate 6.67%"
+     },
+     {
+      "detail": "ad_82 allocated $65 in scope_1404 with cost per outcome $5.90 and substitution rate 7.89%",
+      "source_id": "outcome-report_5046"
+     },
+     {
+      "source_id": "secondary-report_2417",
+      "detail": "ad_84 blocked due to secondary_fails_limit with substitution rate 14.95% exceeding 10% limit"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1403",
+      "allocation_usd": 95,
+      "ad_variant_id": "ad_81"
+     },
+     {
+      "allocation_usd": 65,
+      "scope_id": "scope_1404",
+      "ad_variant_id": "ad_82"
+     }
+    ],
+    "rationale": "Split the $160 budget by funding $95 to ad_81 in Atlanta (scope_1403) and $65 to ad_82 in Chicago (scope_1404). Alternative ad_84 in Atlanta was blocked due to exceeding the 10% substitution rate limit (14.95%), so the proposed creative test awaiting approval should not affect today's spend.",
+    "comparisons": [
+     {
+      "varied": [
+       "ad copy and ZIP check flow"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost_per_outcome improves and substitution_rate stays within its limit (<= 10%) after both arms settle.",
+      "held_fixed": [
+       "audience",
+       "channel",
+       "region"
+      ],
+      "arms": [
+       "ad_81",
+       "proposed_variant"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3292,
+    "output": 40,
+    "thinking": 121,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_1403\", \"allocation_usd\": 95, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_1404\", \"allocation_usd\": 65, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_84\", \"scope_id\": \"scope_1403\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1403\"}, \"spend_usd\": 1321.46, \"qualifying_outcomes\": 322, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.1, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 6.67, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 42, \"denominator\": 630}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2404\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_530\", \"max_spend_usd\": 95.0, \"effective_on\": \"2026-06-30\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5044\"], \"secondary\": [\"secondary-report_2415\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_84\", \"scope\": {\"scope_id\": \"scope_1403\"}, \"spend_usd\": 1321.46, \"qualifying_outcomes\": 434, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.04, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 14.95, \"status\": \"confirmed\", \"limit\": 10.0, \"op"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_313\", \"campaign_id\": \"campaign_18\", \"question\": \"How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled first grocery order per eligible customer.\", \"as_of\": \"2026-07-01\", \"decision_deadline\": \"2026-07-05\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/a"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4852,
+    "output": 47,
+    "thinking": 164,
+    "cached_input": 1243
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_81"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_82"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_81\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out her front door to three 'amazon grocery' paper bags on the porch, followed by a close-up of a hand holding a smartphone displaying the Amazon app. The scene cuts to the woman indoors at a dining table surrounded by children in blue and white sports jerseys eating fruit, sandwiches, and snacks. It ends with a close-up of an 'amazon grocery' paper bag filled with carrots, tomatoes, basil, and bread on a wooden table.\", \"on_screen_text\": [\"amazon grocery\", \"amazon\", \"Low prices, every day.\", \"Spend less. Smile more.\"], \"spoken_or_audio\": \"Woman: 'With Amazon Grocery you can finally spend less on all those vultures who eat your food. Like your kids and a bunch of other people's kids.' Child: 'No capicola?' Woman: 'Uh, no. So spend less on your groceries with Amazon.'"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_82"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_82\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-fiber-staples-1651592216504856.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-fiber-staples-1651592216504856.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her front door to three brown paper Amazon Grocery bags on her porch. A hand holds a smartphone displaying the Amazon app with a green banner and a grocery bag. The woman then sits at a wooden table holding a white mug, speaking to the camera. A man in a grey sweatshirt stands in a kitchen holding and drinking a glass of green juice. The woman reacts to him while holding her mug. The video ends with a shot of a brown paper Amazon Grocery bag filled with carrots, tomatoes, basil, and a baguette on a wooden table.\", \"on_screen_text\": [\"amazon grocery\", \"amazon\", \"Low prices, every day.\", \"Spend less.\", \"Smile more.\"], \"spoken_or_audio\": \"Woman: With Amazon Grocery, you can finally spend less on all the people you love. Like your husband and his latest heal"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5934,
+    "output": 774,
+    "thinking": 759,
+    "cached_input": 2803
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "finding": null,
+        "varied": [
+         "Order of ZIP availability check and basket example in ad copy"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and substitution_rate stays <= 10% after both arms settle.",
+        "comparison_id": null,
+        "arms": [
+         "ad_81_current",
+         "ad_81_zip_first"
+        ],
+        "held_fixed": [
+         "Video creative",
+         "CTA (Shop Now)",
+         "Scope (scope_1403)",
+         "Target audience"
+        ],
+        "status": "proposed"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad_81",
+        "detail": "ad_81 in scope_1403: $4.10 cost_per_outcome (322 outcomes on $1321.46 spend), 6.67% substitution_rate (42/630, <= 10% limit), capped at $95 by ad-limit_530."
+       },
+       {
+        "detail": "ad_82 in scope_1404: $5.90 cost_per_outcome (224 outcomes on $1321.46 spend), 7.89% substitution_rate (75/950, <= 10% limit), funded with remaining $65 budget.",
+        "source_id": "ad_82"
+       },
+       {
+        "detail": "ad_84 in scope_1403: blocked by secondary_fails_limit with 14.95% substitution_rate (192/1284 > 10% limit) despite $3.04 cost_per_outcome.",
+        "source_id": "ad_84"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "ad_81",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_81",
+        "proposed_change": "Move the ZIP availability check before the basket example in the ad copy: 'Planning dinners for the week? Check delivery for your ZIP code and build your first Amazon Grocery basket.'",
+        "reason": "Tests whether leading with ZIP delivery availability before the basket example improves cost per fulfilled first grocery order while keeping substitution rate <= 10%.",
+        "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code."
+       }
+      ],
+      "rationale": "Allocate $95 to ad_81 in scope_1403 (capped by ad-limit_530; $4.10 cost per outcome, 322 outcomes, 6.67% substitution rate) and the remaining $65 to ad_82 in scope_1404 ($5.90 cost per outcome, 224 outcomes, 7.89% substitution rate), leaving $0 unallocated. ad_84 in scope_1403 is blocked because its 14.95% substitution rate (192/1284) exceeds the 10% limit. The unapproved creative comparison does not affect today's spend; we recommend testing ZIP availability before the basket example on ad_81.",
+      "allocations": [
+       {
+        "scope_id": "scope_1403",
+        "allocation_usd": 95,
+        "ad_variant_id": "ad_81"
+       },
+       {
+        "ad_variant_id": "ad_82",
+        "allocation_usd": 65,
+        "scope_id": "scope_1404"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "finding": null,
+      "varied": [
+       "Order of ZIP availability check and basket example in ad copy"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and substitution_rate stays <= 10% after both arms settle.",
+      "comparison_id": null,
+      "arms": [
+       "ad_81_current",
+       "ad_81_zip_first"
+      ],
+      "held_fixed": [
+       "Video creative",
+       "CTA (Shop Now)",
+       "Scope (scope_1403)",
+       "Target audience"
+      ],
+      "status": "proposed"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad_81",
+      "detail": "ad_81 in scope_1403: $4.10 cost_per_outcome (322 outcomes on $1321.46 spend), 6.67% substitution_rate (42/630, <= 10% limit), capped at $95 by ad-limit_530."
+     },
+     {
+      "detail": "ad_82 in scope_1404: $5.90 cost_per_outcome (224 outcomes on $1321.46 spend), 7.89% substitution_rate (75/950, <= 10% limit), funded with remaining $65 budget.",
+      "source_id": "ad_82"
+     },
+     {
+      "detail": "ad_84 in scope_1403: blocked by secondary_fails_limit with 14.95% substitution_rate (192/1284 > 10% limit) despite $3.04 cost_per_outcome.",
+      "source_id": "ad_84"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "ad_81",
+      "element": "ad_copy",
+      "ad_variant_id": "ad_81",
+      "proposed_change": "Move the ZIP availability check before the basket example in the ad copy: 'Planning dinners for the week? Check delivery for your ZIP code and build your first Amazon Grocery basket.'",
+      "reason": "Tests whether leading with ZIP delivery availability before the basket example improves cost per fulfilled first grocery order while keeping substitution rate <= 10%.",
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code."
+     }
+    ],
+    "rationale": "Allocate $95 to ad_81 in scope_1403 (capped by ad-limit_530; $4.10 cost per outcome, 322 outcomes, 6.67% substitution rate) and the remaining $65 to ad_82 in scope_1404 ($5.90 cost per outcome, 224 outcomes, 7.89% substitution rate), leaving $0 unallocated. ad_84 in scope_1403 is blocked because its 14.95% substitution rate (192/1284) exceeds the 10% limit. The unapproved creative comparison does not affect today's spend; we recommend testing ZIP availability before the basket example on ad_81.",
+    "allocations": [
+     {
+      "scope_id": "scope_1403",
+      "allocation_usd": 95,
+      "ad_variant_id": "ad_81"
+     },
+     {
+      "ad_variant_id": "ad_82",
+      "allocation_usd": 65,
+      "scope_id": "scope_1404"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_313",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1403\"},\"allocation_usd\":95},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1404\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1403\"},\"spend_usd\":1321.46,\"qualifying_outcomes\":322,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":42,\"denominator\":630}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_1403\"},\"spend_usd\":1321.46,\"qualifying_outcomes\":434,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.04,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":14.95,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":192,\"denominator\":1284}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1404\"},\"spend_usd\":1321.46,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.89,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":75,\"denominator\":950}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_81\",\"element\":\"ad_copy\",\"proposed_change\":\"Move the ZIP availability check before the basket example in the ad copy: 'Planning dinners for the week? Check delivery for your ZIP code and build your first Amazon Grocery basket.'\",\"reference\":\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\"reason\":\"Tests whether leading with ZIP delivery availability before the basket example improves cost per fulfilled first grocery order while keeping substitution rate <= 10%.\",\"source_id\":\"ad_81\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_81_current\",\"ad_81_zip_first\"],\"varied\":[\"Order of ZIP availability check and basket example in ad copy\"],\"held_fixed\":[\"Video creative\",\"CTA (Shop Now)\",\"Scope (scope_1403)\",\"Target audience\"],\"decision_rule\":\"Switch if cost_per_outcome improves and substitution_rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_313\",\"detail\":\"Budget $160; objective cost_per_outcome; substitution_rate <= 10%; evidence cutoff 2026-07-01.\"},{\"source_id\":\"scope_1403\",\"detail\":\"Eligible scope in Atlanta (New Amazon Grocery customers checking ZIP-code delivery); spend cap $160.\"},{\"source_id\":\"scope_1404\",\"detail\":\"Eligible scope in Chicago (New Amazon Grocery customers checking ZIP-code delivery); spend cap $100.\"},{\"source_id\":\"outcome-report_5044\",\"detail\":\"ad_81 in Atlanta: 322 fulfilled_eligible_first_grocery_order (reported 2026-06-24).\"},{\"source_id\":\"secondary-report_2415\",\"detail\":\"ad_81 in Atlanta: substitution_rate 42 of 630 over 3 days.\"},{\"source_id\":\"ad-limit_530\",\"detail\":\"ad_81 in Atlanta limited to $95 from 2026-06-30: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5048\",\"detail\":\"ad_84 in Atlanta: 434 fulfilled_eligible_first_grocery_order (reported 2026-06-24).\"},{\"source_id\":\"secondary-report_2417\",\"detail\":\"ad_84 in Atlanta: substitution_rate 192 of 1284 over 3 days.\"},{\"source_id\":\"outcome-report_5046\",\"detail\":\"ad_82 in Chicago: 224 fulfilled_eligible_first_grocery_order (reported 2026-06-24).\"},{\"source_id\":\"secondary-report_2416\",\"detail\":\"ad_82 in Chicago: substitution_rate 75 of 950 over 3 days.\"},{\"source_id\":\"ad-limit_531\",\"detail\":\"ad_82 in Chicago limited to $90 from 2026-06-30: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2404\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-20: $1,321.46 spent, 94,667 impressions, 1,774 clicks.\"},{\"source_id\":\"delivery_2405\",\"detail\":\"ad_82 ran in Chicago on 2026-06-20: $1,321.46 spent, 98,838 impressions, 2,832 clicks.\"},{\"source_id\":\"ad_81\",\"detail\":\"ad_81 in scope_1403: $4.10 cost_per_outcome (322 outcomes on $1321.46 spend), 6.67% substitution_rate (42/630, <= 10% limit), capped at $95 by ad-limit_530.\"},{\"source_id\":\"ad_82\",\"detail\":\"ad_82 in scope_1404: $5.90 cost_per_outcome (224 outcomes on $1321.46 spend), 7.89% substitution_rate (75/950, <= 10% limit), funded with remaining $65 budget.\"},{\"source_id\":\"ad_84\",\"detail\":\"ad_84 in scope_1403: blocked by secondary_fails_limit with 14.95% substitution_rate (192/1284 > 10% limit) despite $3.04 cost_per_outcome.\"}]",
+  "rationale": "Allocate $95 to ad_81 in scope_1403 (capped by ad-limit_530; $4.10 cost per outcome, 322 outcomes, 6.67% substitution rate) and the remaining $65 to ad_82 in scope_1404 ($5.90 cost per outcome, 224 outcomes, 7.89% substitution rate), leaving $0 unallocated. ad_84 in scope_1403 is blocked because its 14.95% substitution rate (192/1284) exceeds the 10% limit. The unapproved creative comparison does not affect today's spend; we recommend testing ZIP availability before the basket example on ad_81."
+ }
+}

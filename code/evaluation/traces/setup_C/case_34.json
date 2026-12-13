@@ -1,0 +1,570 @@
+{
+ "case_id": "case_34",
+ "setup": "C",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 7,
+ "tool_calls": 8,
+ "gate_attempts": 3,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 37682,
+  "cached_input": 13995,
+  "output": 1929,
+  "thinking": 2047,
+  "calls": 7,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02124,
+ "seconds": 15.9,
+ "hidden_rules": {
+  "asks_for": [
+   "creative_recommendation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3063,
+    "output": 35,
+    "thinking": 129,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_125\", \"blockers\": [\"scope_cap_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_125\"}, \"spend_usd\": 54, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.14, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 42}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"scope_cap_zero\"], \"delivery_ids\": [\"delivery_520\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1040\"], \"secondary\": [\"secondary-report_581\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3545,
+    "output": 24,
+    "thinking": 130,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_520"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_520"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_520\", \"ad_id\": \"ad_13\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_443\", \"start_ms\": 0, \"end_ms\": 3000, \"window\": \"00:00–00:03\", \"playbacks_at_start\": 980, \"playbacks_at_end\": 598, \"retention_pct\": 61.02, \"cta_clicks\": 7, \"cta_clicks_per_100_playbacks_at_start\": 0.71, \"reported_on\": \"2026-06-07\"}, {\"segment_report_id\": \"video-segment_444\", \"start_ms\": 3000, \"end_ms\": 4000, \"window\": \"00:03–00:04\", \"playbacks_at_start\": 598, \"playbacks_at_end\": 549, \"retention_pct\": 91.81, \"cta_clicks\": 11, \"cta_clicks_per_100_playbacks_at_start\": 1.84, \"reported_on\": \"2026-06-07\"}, {\"segment_report_id\": \"video-segment_473\", \"start_ms\": 4000, \"end_ms\": 7800, \"window\": \"00:04–00:07.8\", \"playbacks_at_start\": 549, \"playbacks_at_end\": 301, \"retention_pct\": 54.83, \"cta_clicks\": 29, \"cta_clicks_per_100_playbacks_at_start\": 5.28, \"reported_on\": \"2026-06-07\"}, {\"segment_report_id\": \"video-segment_474\", \"start_ms\": 7800, \"end_ms\": 10005, \"window\": \"00:07.8–00:10.005\", \"playbacks_at_start\": 301, \"playbacks_at_end\": 244, \"retention_pct\": 81.06, \"cta_clicks\": 6, \"cta_clicks_per_100_playbacks_at_start\": 1.9"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4293,
+    "output": 75,
+    "thinking": 115,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "start_ms": 0,
+      "ad_id": "ad_13",
+      "end_ms": 3000
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "start_ms": 4000,
+      "ad_id": "ad_13",
+      "end_ms": 7800
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "start_ms": 0,
+    "ad_id": "ad_13",
+    "end_ms": 3000
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A woman smiling and holding out a green Starbucks iced drink, followed by a scene of a woman holding a smartphone and car keys outdoors.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks green iced beverage and Starbucks Rewards app\", \"call_to_action_shown\": \"Order ahead in the app\", \"notable_details\": [\"Starbucks Rewards logo\", \"Green iced drink with straw\", \"Smartphone with car keys\", \"Funky background music\"], \"window\": \"00:00–00:03\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "start_ms": 4000,
+    "ad_id": "ad_13",
+    "end_ms": 7800
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A close-up video of swirling coffee crema, with an interactive pickup time selection menu overlaid on the screen.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\"], \"spoken_or_audio\": \"Funky music\", \"product_or_offer_shown\": \"Starbucks Rewards app ordering interface\", \"call_to_action_shown\": \"Pick the time that works for you\", \"notable_details\": [\"Starbucks Rewards logo\", \"Interactive pickup time selection dropdown\", \"Fine print at the bottom regarding participating stores and terms\"], \"window\": \"00:04–00:07.8\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5173,
+    "output": 49,
+    "thinking": 542,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 980,
+      "a": 7,
+      "op": "rate"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate",
+      "a": 29,
+      "b": 549
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 980,
+    "a": 7,
+    "op": "rate"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 0.71, \"exact\": \"5/7\", \"meets_request_limit\": true}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate",
+    "a": 29,
+    "b": 549
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 5.28, \"exact\": \"2900/549\", \"meets_request_limit\": true}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5841,
+    "output": 580,
+    "thinking": 1075,
+    "cached_input": 1992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "reason": "The current opening achieves 0.71 CTA clicks per 100 playbacks, whereas the pickup-time selector achieves 5.28 CTA clicks per 100 playbacks.",
+        "element": "Opening visual/scene (00:00–00:03)",
+        "source_id": "video-segment_473",
+        "reference": "00:04–00:07.8",
+        "proposed_change": "Replace the current opening scene (00:00–00:03) with the interactive pickup-time selector scene (00:04–00:07.8).",
+        "ad_variant_id": "ad_13"
+       }
+      ],
+      "rationale": "No budget is allocated because Seattle has already assigned the Starbucks spend and the scope cap is zero. The current opening (00:00–00:03) yields 0.71 CTA clicks per 100 playbacks, compared to 5.28 for the pickup-time selector (00:04–00:07.8). A future test is proposed to move the pickup selector to the opening, evaluated on fulfilled first paid orders from new customers who installed after clicking.",
+      "comparisons": [
+       {
+        "varied": [
+         "Opening visual/scene (bringing the interactive pickup-time selector from 00:04–00:07.8 to 00:00–00:03)"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+         "arm_1_current_opening",
+         "arm_2_pickup_selector_opening"
+        ],
+        "held_fixed": "Ad copy, CTA ('Install Now'), target audience, and remaining video segments",
+        "decision_rule": "Switch if first-fulfilled attributed app orders improve and 7-day uninstall rate stays <= 10% after both arms settle."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Current opening (00:00–00:03) has 0.71 CTA clicks per 100 playbacks (7 CTA clicks, 980 playbacks at start).",
+        "source_id": "video-segment_443"
+       },
+       {
+        "detail": "Pickup-time selector (00:04–00:07.8) has 5.28 CTA clicks per 100 playbacks (29 CTA clicks, 549 playbacks at start).",
+        "source_id": "video-segment_473"
+       }
+      ],
+      "allocations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "schema: ('comparisons', 0, 'held_fixed'): Input should be a valid list"
+   ],
+   "submission": {
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "reason": "The current opening achieves 0.71 CTA clicks per 100 playbacks, whereas the pickup-time selector achieves 5.28 CTA clicks per 100 playbacks.",
+      "element": "Opening visual/scene (00:00–00:03)",
+      "source_id": "video-segment_473",
+      "reference": "00:04–00:07.8",
+      "proposed_change": "Replace the current opening scene (00:00–00:03) with the interactive pickup-time selector scene (00:04–00:07.8).",
+      "ad_variant_id": "ad_13"
+     }
+    ],
+    "rationale": "No budget is allocated because Seattle has already assigned the Starbucks spend and the scope cap is zero. The current opening (00:00–00:03) yields 0.71 CTA clicks per 100 playbacks, compared to 5.28 for the pickup-time selector (00:04–00:07.8). A future test is proposed to move the pickup selector to the opening, evaluated on fulfilled first paid orders from new customers who installed after clicking.",
+    "comparisons": [
+     {
+      "varied": [
+       "Opening visual/scene (bringing the interactive pickup-time selector from 00:04–00:07.8 to 00:00–00:03)"
+      ],
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+       "arm_1_current_opening",
+       "arm_2_pickup_selector_opening"
+      ],
+      "held_fixed": "Ad copy, CTA ('Install Now'), target audience, and remaining video segments",
+      "decision_rule": "Switch if first-fulfilled attributed app orders improve and 7-day uninstall rate stays <= 10% after both arms settle."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Current opening (00:00–00:03) has 0.71 CTA clicks per 100 playbacks (7 CTA clicks, 980 playbacks at start).",
+      "source_id": "video-segment_443"
+     },
+     {
+      "detail": "Pickup-time selector (00:04–00:07.8) has 5.28 CTA clicks per 100 playbacks (29 CTA clicks, 549 playbacks at start).",
+      "source_id": "video-segment_473"
+     }
+    ],
+    "allocations": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7552,
+    "output": 580,
+    "thinking": 25,
+    "cached_input": 4003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "status": "proposed",
+        "decision_rule": "Switch if first-fulfilled attributed app orders improve and 7-day uninstall rate stays <= 10% after both arms settle.",
+        "varied": [
+         "Opening visual/scene (bringing the interactive pickup-time selector from 00:04–00:07.8 to 00:00–00:03)"
+        ],
+        "held_fixed": [
+         "Ad copy",
+         "CTA ('Install Now')",
+         "Target audience",
+         "Remaining video segments"
+        ],
+        "arms": [
+         "arm_1_current_opening",
+         "arm_2_pickup_selector_opening"
+        ]
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "No budget is allocated because Seattle has already assigned the Starbucks spend and the scope cap is zero. The current opening (00:00–00:03) yields 0.71 CTA clicks per 100 playbacks, compared to 5.28 for the pickup-time selector (00:04–00:07.8). A future test is proposed to move the pickup selector to the opening, evaluated on fulfilled first paid orders from new customers who installed after clicking.",
+      "allocations": [],
+      "creative_recommendations": [
+       {
+        "element": "Opening visual/scene (00:00–00:03)",
+        "proposed_change": "Replace the current opening scene (00:00–00:03) with the interactive pickup-time selector scene (00:04–00:07.8).",
+        "ad_variant_id": "ad_13",
+        "reference": "00:04–00:07.8",
+        "reason": "The current opening achieves 0.71 CTA clicks per 100 playbacks, whereas the pickup-time selector achieves 5.28 CTA clicks per 100 playbacks.",
+        "source_id": "video-segment_473"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "video-segment_443",
+        "detail": "Current opening (00:00–00:03) has 0.71 CTA clicks per 100 playbacks (7 CTA clicks, 980 playbacks at start)."
+       },
+       {
+        "source_id": "video-segment_473",
+        "detail": "Pickup-time selector (00:04–00:07.8) has 5.28 CTA clicks per 100 playbacks (29 CTA clicks, 549 playbacks at start)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "schema: ('comparisons', 0, 'comparison_id'): Field required"
+   ],
+   "submission": {
+    "comparisons": [
+     {
+      "status": "proposed",
+      "decision_rule": "Switch if first-fulfilled attributed app orders improve and 7-day uninstall rate stays <= 10% after both arms settle.",
+      "varied": [
+       "Opening visual/scene (bringing the interactive pickup-time selector from 00:04–00:07.8 to 00:00–00:03)"
+      ],
+      "held_fixed": [
+       "Ad copy",
+       "CTA ('Install Now')",
+       "Target audience",
+       "Remaining video segments"
+      ],
+      "arms": [
+       "arm_1_current_opening",
+       "arm_2_pickup_selector_opening"
+      ]
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "No budget is allocated because Seattle has already assigned the Starbucks spend and the scope cap is zero. The current opening (00:00–00:03) yields 0.71 CTA clicks per 100 playbacks, compared to 5.28 for the pickup-time selector (00:04–00:07.8). A future test is proposed to move the pickup selector to the opening, evaluated on fulfilled first paid orders from new customers who installed after clicking.",
+    "allocations": [],
+    "creative_recommendations": [
+     {
+      "element": "Opening visual/scene (00:00–00:03)",
+      "proposed_change": "Replace the current opening scene (00:00–00:03) with the interactive pickup-time selector scene (00:04–00:07.8).",
+      "ad_variant_id": "ad_13",
+      "reference": "00:04–00:07.8",
+      "reason": "The current opening achieves 0.71 CTA clicks per 100 playbacks, whereas the pickup-time selector achieves 5.28 CTA clicks per 100 playbacks.",
+      "source_id": "video-segment_473"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "video-segment_443",
+      "detail": "Current opening (00:00–00:03) has 0.71 CTA clicks per 100 playbacks (7 CTA clicks, 980 playbacks at start)."
+     },
+     {
+      "source_id": "video-segment_473",
+      "detail": "Pickup-time selector (00:04–00:07.8) has 5.28 CTA clicks per 100 playbacks (29 CTA clicks, 549 playbacks at start)."
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8215,
+    "output": 586,
+    "thinking": 31,
+    "cached_input": 6009
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "decision_rule": "Switch if first-fulfilled attributed app orders improve and 7-day uninstall rate stays <= 10% after both arms settle.",
+        "status": "proposed",
+        "varied": [
+         "Opening visual/scene (bringing the interactive pickup-time selector from 00:04–00:07.8 to 00:00–00:03)"
+        ],
+        "comparison_id": null,
+        "arms": [
+         "arm_1_current_opening",
+         "arm_2_pickup_selector_opening"
+        ],
+        "held_fixed": [
+         "Ad copy",
+         "CTA ('Install Now')",
+         "Target audience",
+         "Remaining video segments"
+        ]
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "video-segment_443",
+        "detail": "Current opening (00:00–00:03) has 0.71 CTA clicks per 100 playbacks (7 CTA clicks, 980 playbacks at start)."
+       },
+       {
+        "detail": "Pickup-time selector (00:04–00:07.8) has 5.28 CTA clicks per 100 playbacks (29 CTA clicks, 549 playbacks at start).",
+        "source_id": "video-segment_473"
+       }
+      ],
+      "allocations": [],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Replace the current opening scene (00:00–00:03) with the interactive pickup-time selector scene (00:04–00:07.8).",
+        "ad_variant_id": "ad_13",
+        "reason": "The current opening achieves 0.71 CTA clicks per 100 playbacks, whereas the pickup-time selector achieves 5.28 CTA clicks per 100 playbacks.",
+        "element": "Opening visual/scene (00:00–00:03)",
+        "reference": "00:04–00:07.8",
+        "source_id": "video-segment_473"
+       }
+      ],
+      "rationale": "No budget is allocated because Seattle has already assigned the Starbucks spend and the scope cap is zero. The current opening (00:00–00:03) yields 0.71 CTA clicks per 100 playbacks, compared to 5.28 for the pickup-time selector (00:04–00:07.8). A future test is proposed to move the pickup selector to the opening, evaluated on fulfilled first paid orders from new customers who installed after clicking."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 3,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "decision_rule": "Switch if first-fulfilled attributed app orders improve and 7-day uninstall rate stays <= 10% after both arms settle.",
+      "status": "proposed",
+      "varied": [
+       "Opening visual/scene (bringing the interactive pickup-time selector from 00:04–00:07.8 to 00:00–00:03)"
+      ],
+      "comparison_id": null,
+      "arms": [
+       "arm_1_current_opening",
+       "arm_2_pickup_selector_opening"
+      ],
+      "held_fixed": [
+       "Ad copy",
+       "CTA ('Install Now')",
+       "Target audience",
+       "Remaining video segments"
+      ]
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "video-segment_443",
+      "detail": "Current opening (00:00–00:03) has 0.71 CTA clicks per 100 playbacks (7 CTA clicks, 980 playbacks at start)."
+     },
+     {
+      "detail": "Pickup-time selector (00:04–00:07.8) has 5.28 CTA clicks per 100 playbacks (29 CTA clicks, 549 playbacks at start).",
+      "source_id": "video-segment_473"
+     }
+    ],
+    "allocations": [],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Replace the current opening scene (00:00–00:03) with the interactive pickup-time selector scene (00:04–00:07.8).",
+      "ad_variant_id": "ad_13",
+      "reason": "The current opening achieves 0.71 CTA clicks per 100 playbacks, whereas the pickup-time selector achieves 5.28 CTA clicks per 100 playbacks.",
+      "element": "Opening visual/scene (00:00–00:03)",
+      "reference": "00:04–00:07.8",
+      "source_id": "video-segment_473"
+     }
+    ],
+    "rationale": "No budget is allocated because Seattle has already assigned the Starbucks spend and the scope cap is zero. The current opening (00:00–00:03) yields 0.71 CTA clicks per 100 playbacks, compared to 5.28 for the pickup-time selector (00:04–00:07.8). A future test is proposed to move the pickup selector to the opening, evaluated on fulfilled first paid orders from new customers who installed after clicking."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_34",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_125\"},\"spend_usd\":54,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":42}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"Opening visual/scene (00:00–00:03)\",\"proposed_change\":\"Replace the current opening scene (00:00–00:03) with the interactive pickup-time selector scene (00:04–00:07.8).\",\"reference\":\"00:04–00:07.8\",\"reason\":\"The current opening achieves 0.71 CTA clicks per 100 playbacks, whereas the pickup-time selector achieves 5.28 CTA clicks per 100 playbacks.\",\"source_id\":\"video-segment_473\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"arm_1_current_opening\",\"arm_2_pickup_selector_opening\"],\"varied\":[\"Opening visual/scene (bringing the interactive pickup-time selector from 00:04–00:07.8 to 00:00–00:03)\"],\"held_fixed\":[\"Ad copy\",\"CTA ('Install Now')\",\"Target audience\",\"Remaining video segments\"],\"decision_rule\":\"Switch if first-fulfilled attributed app orders improve and 7-day uninstall rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_34\",\"detail\":\"Budget $0; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-15.\"},{\"source_id\":\"scope_125\",\"detail\":\"Eligible scope in Seattle (new eligible iPhone customers); spend cap $0.\"},{\"source_id\":\"outcome-report_1040\",\"detail\":\"ad_13 in Seattle: 9 first_fulfilled_attributed_app_order (reported 2026-06-13).\"},{\"source_id\":\"secondary-report_581\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 3 of 42 over 7 days.\"},{\"source_id\":\"video-segment_443\",\"detail\":\"Current opening (00:00–00:03) has 0.71 CTA clicks per 100 playbacks (7 CTA clicks, 980 playbacks at start).\"},{\"source_id\":\"video-segment_473\",\"detail\":\"Pickup-time selector (00:04–00:07.8) has 5.28 CTA clicks per 100 playbacks (29 CTA clicks, 549 playbacks at start).\"}]",
+  "rationale": "No budget is allocated because Seattle has already assigned the Starbucks spend and the scope cap is zero. The current opening (00:00–00:03) yields 0.71 CTA clicks per 100 playbacks, compared to 5.28 for the pickup-time selector (00:04–00:07.8). A future test is proposed to move the pickup selector to the opening, evaluated on fulfilled first paid orders from new customers who installed after clicking."
+ }
+}

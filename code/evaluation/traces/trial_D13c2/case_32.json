@@ -1,0 +1,530 @@
+{
+ "case_id": "case_32",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 47776,
+   "cached_input": 29740,
+   "output": 1056,
+   "thinking": 3360
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 7,
+ "tool_calls": 12,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 47776,
+  "cached_input": 29740,
+  "output": 1056,
+  "thinking": 3360,
+  "calls": 7,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02537,
+ "seconds": 16.7,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3710,
+    "output": 34,
+    "thinking": 73,
+    "cached_input": 1686
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_32\", \"campaign_id\": \"campaign_22\", \"question\": \"CHAGEE's designer says the single-cup framing caused the Los Angeles lift. Recover the observed difference in fulfilled pickups at equal spend from the finished test. Decide which still to use for the existing $40 and specify a follow-up that can isolate the framing claim. Use fulfilled orders for the advertised tiramisu drinks, with each paid pickup counted once.\", \"as_of\": \"2026-07-12\", \"decision_deadline\": \"2026-07-14\", \"budget_usd\": 40, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/chagee.md\", \"text\": \"# CHAGEE · Sell the new tiramisu teas\\n\\n- **Camp"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_123\"}, \"spend_usd\": 36, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 3.0, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 100}, \"option_id\": \"ad_101@scope_123\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_518\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1036\"], \"secondary\": [\"secondary-report_579\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_123\"}, \"spend_usd\": 36, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 2.0, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 2, \"denominator\": 100}, \"option_id\": \"ad_102@scope_123\","
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_32\", \"arms\": {\"arm_01\": [\"delivery_517\"], \"arm_02\": [\"delivery_518\"]}, \"reported_on\": \"2026-07-12\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4811,
+    "output": 69,
+    "thinking": 368,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_32"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_517"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_518"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_32"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_32\", \"reported_on\": \"2026-07-12\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_517\"], \"pooled\": false, \"ad_id\": \"ad_102\", \"scope_ids\": [\"scope_123\"], \"assignment_method\": \"Arm A drew its control group at random from “adults in participating shops’ pickup areas”. CHAGEE ran this ad in Los Angeles on 2026-07-02.\", \"changed_element\": \"This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. The product image changed in both cup composition and featured flavor.\", \"held_fixed\": \"Both arms shared audience, placement, caption, and total arm spend. The CHAGEE control ran on Facebook feed in Los Angeles on 2026-07-02.\", \"spend_usd\": 36, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 2.0, \"status\": \"confirmed\", \"numerator\": 2, \"denominator\": 100, \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1034\"], \"secondary\": [\"seconda"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_517"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_517\", \"ad_id\": \"ad_102\", \"scope_id\": \"scope_123\", \"delivery_date\": \"2026-07-02\", \"impressions\": 6000, \"clicks\": 150, \"interactions\": 195, \"video_starts\": null, \"spend_usd\": 36.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1033\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 100, \"reported_on\": \"2026-07-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1034\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": 18, \"reported_on\": \"2026-07-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_578\", \"metric\": \"paid_pickup_cancellation_rate\", \"numerator\": 2, \"denominator\": 100, \"window_days\": 3, \"reported_on\": \"2026-07-12\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_518"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_518\", \"ad_id\": \"ad_101\", \"scope_id\": \"scope_123\", \"delivery_date\": \"2026-07-02\", \"impressions\": 6000, \"clicks\": 150, \"interactions\": 195, \"video_starts\": null, \"spend_usd\": 36.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1035\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 100, \"reported_on\": \"2026-07-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1036\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": 12, \"reported_on\": \"2026-07-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_579\", \"metric\": \"paid_pickup_cancellation_rate\", \"numerator\": 3, \"denominator\": 100, \"window_days\": 3, \"reported_on\": \"2026-07-12\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6811,
+    "output": 40,
+    "thinking": 185,
+    "cached_input": 4011
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_102@scope_123",
+       "ad_101@scope_123"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_102@scope_123",
+     "ad_101@scope_123"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_102@scope_123\", \"ad_101@scope_123\"], \"not_funded\": [{\"option_id\": \"ad_101@scope_123\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_123\", \"allocation_usd\": 40, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7163,
+    "output": 44,
+    "thinking": 106,
+    "cached_input": 4009
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_102\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for a CHAGEE milk tea drink styled like polaroids, featuring a cup with a cocoa dusting on top and a close-up of the tea texture.\", \"on_screen_text\": [\"CHAGEE\", \"layered, creamy, indulgent\", \"silky cap & cocoa dusting\", \"CHAGEE\", \"tiramisu Base\", \"Da Hong Pao tea\", \"tea'ramisu Da Hong Pao Milk tea with Cap\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tea'ramisu Da Hong Pao Milk tea with Cap\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top\", \"Polaroid-style photo frames with handwritten-style annotations\", \"Product features highlighted: layered creamy indulgent, silky cap & cocoa dusting, tiramisu Base, Da Hong Pao tea\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_101\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for CHAGEE featuring two drinks presented inside a polaroid-style image frame against a dark background, detailing the components of their tea'ramisu Matcha Latte products.\", \"on_screen_text\": [\"CHAGEE\", \"1 tea'ramisu Matcha Latte\", \"(earthy, creamy, smooth)\", \"tiramisu base\", \"Matcha tea base\", \"2\", \"silky cap\", \"2 tea'ramisu Matcha Latte with Cap\", \"(layered, creamy, indulgent)\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top\", \"Polaroid-style frame showcasing two drink variations\", \"Ingredient callouts including tiramisu base, Matcha tea base, and silky cap\", \"Flavor profile descriptions for both versions\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8035,
+    "output": 26,
+    "thinking": 434,
+    "cached_input": 6015
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 12,
+      "op": "rate_change",
+      "a": 18
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 12,
+    "op": "rate_change",
+    "a": 18
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"TypeError: unsupported operand type(s) for +: 'Fraction' and 'NoneType'\"}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8527,
+    "output": 56,
+    "thinking": 82,
+    "cached_input": 6015
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 36,
+      "b": 18,
+      "op": "cost_per_outcome"
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "cost_per_outcome",
+      "b": 12,
+      "a": 36
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 36,
+    "b": 18,
+    "op": "cost_per_outcome"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 2.0, \"exact\": \"2\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "cost_per_outcome",
+    "b": 12,
+    "a": 36
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 3.0, \"exact\": \"3\"}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8719,
+    "output": 787,
+    "thinking": 2112,
+    "cached_input": 6006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_102",
+        "allocation_usd": 40,
+        "scope_id": "scope_123"
+       }
+      ],
+      "rationale": "Ad_102 is funded for the full $40 budget because it achieved a lower cost per outcome ($2.00) than ad_101 ($3.00) while meeting the cancellation rate limit. In the finished test, Arm A generated 18 fulfilled pickups versus Arm B's 12 on equal $36 spend, a difference of 6 fulfilled pickups. Ad_101 was not funded due to budget exhaustion after allocating to the more efficient ad_102.",
+      "comparisons": [
+       {
+        "finding": "Arm A (delivery_517) achieved 18 fulfilled paid orders on $36 spend at $2.00 cost per outcome with a 2% cancellation rate (outcome-report_1034, secondary-report_578). Arm B (delivery_518) achieved 12 fulfilled paid orders on $36 spend at $3.00 cost per outcome with a 3% cancellation rate (outcome-report_1036, secondary-report_579). Both met the <=8% limit. Arm A outperformed Arm B by 6 fulfilled pickups at equal spend.",
+        "status": "analyzed",
+        "held_fixed": [
+         "audience",
+         "placement",
+         "caption",
+         "total arm spend"
+        ],
+        "comparison_id": "ab-test_32",
+        "varied": [
+         "product image",
+         "cup composition",
+         "flavor"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ]
+       },
+       {
+        "status": "proposed",
+        "held_fixed": [
+         "ad copy",
+         "placement",
+         "audience",
+         "featured drink flavor/styling"
+        ],
+        "decision_rule": "Switch if cost per fulfilled paid featured-drink order improves and paid pickup cancellation rate stays <= 8% after both arms settle.",
+        "arms": [
+         "current ad_102",
+         "single-cup framing variant"
+        ],
+        "comparison_id": null,
+        "varied": [
+         "single-cup framing"
+        ]
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Test single-cup presentation against multi-cup presentation while keeping the Da Hong Pao tea flavor and styling constant.",
+        "source_id": "outcome-report_1034",
+        "ad_variant_id": "ad_102",
+        "reason": "The finished test varied both flavor and cup composition; a targeted test is required to isolate the designer's single-cup framing claim.",
+        "element": "media framing",
+        "reference": "tea'ramisu Da Hong Pao Milk tea with Cap"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Arm A achieved 18 fulfilled paid featured-drink orders on $36 spend",
+        "source_id": "outcome-report_1034"
+       },
+       {
+        "detail": "Arm B achieved 12 fulfilled paid featured-drink orders on $36 spend",
+        "source_id": "outcome-report_1036"
+       },
+       {
+        "source_id": "secondary-report_578",
+        "detail": "Arm A cancellation rate was 2% (meets <=8% limit)"
+       },
+       {
+        "source_id": "secondary-report_579",
+        "detail": "Arm B cancellation rate was 3% (meets <=8% limit)"
+       },
+       {
+        "source_id": "ab-test_32",
+        "detail": "Completed comparison ab-test_32 between arm_01 and arm_02"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_102",
+      "allocation_usd": 40,
+      "scope_id": "scope_123"
+     }
+    ],
+    "rationale": "Ad_102 is funded for the full $40 budget because it achieved a lower cost per outcome ($2.00) than ad_101 ($3.00) while meeting the cancellation rate limit. In the finished test, Arm A generated 18 fulfilled pickups versus Arm B's 12 on equal $36 spend, a difference of 6 fulfilled pickups. Ad_101 was not funded due to budget exhaustion after allocating to the more efficient ad_102.",
+    "comparisons": [
+     {
+      "finding": "Arm A (delivery_517) achieved 18 fulfilled paid orders on $36 spend at $2.00 cost per outcome with a 2% cancellation rate (outcome-report_1034, secondary-report_578). Arm B (delivery_518) achieved 12 fulfilled paid orders on $36 spend at $3.00 cost per outcome with a 3% cancellation rate (outcome-report_1036, secondary-report_579). Both met the <=8% limit. Arm A outperformed Arm B by 6 fulfilled pickups at equal spend.",
+      "status": "analyzed",
+      "held_fixed": [
+       "audience",
+       "placement",
+       "caption",
+       "total arm spend"
+      ],
+      "comparison_id": "ab-test_32",
+      "varied": [
+       "product image",
+       "cup composition",
+       "flavor"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ]
+     },
+     {
+      "status": "proposed",
+      "held_fixed": [
+       "ad copy",
+       "placement",
+       "audience",
+       "featured drink flavor/styling"
+      ],
+      "decision_rule": "Switch if cost per fulfilled paid featured-drink order improves and paid pickup cancellation rate stays <= 8% after both arms settle.",
+      "arms": [
+       "current ad_102",
+       "single-cup framing variant"
+      ],
+      "comparison_id": null,
+      "varied": [
+       "single-cup framing"
+      ]
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Test single-cup presentation against multi-cup presentation while keeping the Da Hong Pao tea flavor and styling constant.",
+      "source_id": "outcome-report_1034",
+      "ad_variant_id": "ad_102",
+      "reason": "The finished test varied both flavor and cup composition; a targeted test is required to isolate the designer's single-cup framing claim.",
+      "element": "media framing",
+      "reference": "tea'ramisu Da Hong Pao Milk tea with Cap"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Arm A achieved 18 fulfilled paid featured-drink orders on $36 spend",
+      "source_id": "outcome-report_1034"
+     },
+     {
+      "detail": "Arm B achieved 12 fulfilled paid featured-drink orders on $36 spend",
+      "source_id": "outcome-report_1036"
+     },
+     {
+      "source_id": "secondary-report_578",
+      "detail": "Arm A cancellation rate was 2% (meets <=8% limit)"
+     },
+     {
+      "source_id": "secondary-report_579",
+      "detail": "Arm B cancellation rate was 3% (meets <=8% limit)"
+     },
+     {
+      "source_id": "ab-test_32",
+      "detail": "Completed comparison ab-test_32 between arm_01 and arm_02"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_32",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_123\"},\"allocation_usd\":40}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_123\"},\"spend_usd\":36,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":3.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":100}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_123\"},\"spend_usd\":36,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":2.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":2,\"denominator\":100}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"media framing\",\"proposed_change\":\"Test single-cup presentation against multi-cup presentation while keeping the Da Hong Pao tea flavor and styling constant.\",\"reference\":\"tea'ramisu Da Hong Pao Milk tea with Cap\",\"reason\":\"The finished test varied both flavor and cup composition; a targeted test is required to isolate the designer's single-cup framing claim.\",\"source_id\":\"outcome-report_1034\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_32\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"product image\",\"cup composition\",\"flavor\"],\"held_fixed\":[\"audience\",\"placement\",\"caption\",\"total arm spend\"],\"finding\":\"Arm A (delivery_517) achieved 18 fulfilled paid orders on $36 spend at $2.00 cost per outcome with a 2% cancellation rate (outcome-report_1034, secondary-report_578). Arm B (delivery_518) achieved 12 fulfilled paid orders on $36 spend at $3.00 cost per outcome with a 3% cancellation rate (outcome-report_1036, secondary-report_579). Both met the <=8% limit. Arm A outperformed Arm B by 6 fulfilled pickups at equal spend.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_102\",\"single-cup framing variant\"],\"varied\":[\"single-cup framing\"],\"held_fixed\":[\"ad copy\",\"placement\",\"audience\",\"featured drink flavor/styling\"],\"decision_rule\":\"Switch if cost per fulfilled paid featured-drink order improves and paid pickup cancellation rate stays <= 8% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_32\",\"detail\":\"Budget $40; objective cost_per_outcome; paid_pickup_cancellation_rate <= 8%; evidence cutoff 2026-07-12.\"},{\"source_id\":\"scope_123\",\"detail\":\"Eligible scope in Los Angeles (adults in participating shops’ pickup areas); spend cap $40.\"},{\"source_id\":\"outcome-report_1036\",\"detail\":\"ad_101 in Los Angeles: 12 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-10).\"},{\"source_id\":\"secondary-report_579\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 3 of 100 over 3 days.\"},{\"source_id\":\"outcome-report_1034\",\"detail\":\"ad_102 in Los Angeles: 18 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-10).\"},{\"source_id\":\"secondary-report_578\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 2 of 100 over 3 days.\"},{\"source_id\":\"delivery_517\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-02: $36 spent, 6,000 impressions, 150 clicks.\"},{\"source_id\":\"ab-test_32\",\"detail\":\"Completed comparison ab-test_32 between arm_01 and arm_02\"},{\"source_id\":\"ad_102\",\"detail\":\"Creative reference: tea'ramisu Da Hong Pao Milk tea with Cap\"}]",
+  "rationale": "Ad_102 is funded for the full $40 budget because it achieved a lower cost per outcome ($2.00) than ad_101 ($3.00) while meeting the cancellation rate limit. In the finished test, Arm A generated 18 fulfilled pickups versus Arm B's 12 on equal $36 spend, a difference of 6 fulfilled pickups. Ad_101 was not funded due to budget exhaustion after allocating to the more efficient ad_102."
+ }
+}

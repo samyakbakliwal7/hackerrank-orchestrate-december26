@@ -1,0 +1,224 @@
+{
+ "case_id": "case_202",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 12543,
+   "cached_input": 3786,
+   "output": 425,
+   "thinking": 648
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 12543,
+  "cached_input": 3786,
+  "output": 425,
+  "thinking": 648,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00645,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3170,
+    "output": 33,
+    "thinking": 60,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_202\", \"campaign_id\": \"campaign_02\", \"question\": \"The client asks why checkout starts and gross orders and the final result disagree. Where should the next $125 go? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.\", \"as_of\": \"2026-12-18\", \"decision_deadline\": \"2026-12-21\", \"budget_usd\": 125, \"objective\": \"max_confirmed_outcomes\", \"success_event\": \"net_fulfilled_featured_apple_unit\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"late_gift_fulfillment_rate\", \"operator\": \"<=\", \"limit_pct\": 6.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/target.md\", \"text\": \"# Target · Sell more Apple gifts\\n\\n- **Campaign ID** `campaign_02`\\n\\n## What the campaign is about\\n\\nSell more Apple products at Target during the December gifting window. The campaign covers featured AirPods, Apple Watc"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope_id\": \"scope_421\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_11\", \"scope_id\": \"scope_421\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_421\"}, \"spend_usd\": 590.05, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 105, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 3.85, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 20, \"denominator\": 520}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_955\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1952\"], \"secondary\": [\"secondary-report_1024\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_421\"}, \"spend_usd\": 590.05, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 75, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fulfillment_rate\", \"unit\": \"percent\", \"value\": 4.17, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 15, \"denominator\": 360}, \"eligible_scope\": true, \"fundable\": true, \"b"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4492,
+    "output": 22,
+    "thinking": 36,
+    "cached_input": 1292
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_955"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_955"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_955\", \"ad_id\": \"ad_09\", \"scope_id\": \"scope_421\", \"delivery_date\": \"2026-12-05\", \"impressions\": 44478, \"clicks\": 1137, \"interactions\": 1544, \"video_starts\": null, \"spend_usd\": 590.05}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1951\", \"event\": \"featured_units_ordered\", \"stage\": \"funnel\", \"count\": 520, \"reported_on\": \"2026-12-08\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1952\", \"event\": \"net_fulfilled_featured_apple_unit\", \"stage\": \"outcome\", \"count\": 105, \"reported_on\": \"2026-12-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1024\", \"metric\": \"late_gift_fulfillment_rate\", \"numerator\": 20, \"denominator\": 520, \"window_days\": 3, \"reported_on\": \"2026-12-10\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4881,
+    "output": 370,
+    "thinking": 552,
+    "cached_input": 2494
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "comparisons": [],
+      "rationale": "The next $125 goes to ad_09 on scope_421, as recommended by the engine, because it delivered 105 net fulfilled units (delivery_955, outcome-report_1952) while meeting the secondary limit of 3.85% late gift fulfillment rate (secondary-report_1024). Checkout starts, gross orders (520 featured units ordered, outcome-report_1951), and final fulfilled outcomes differ due to funnel drop-offs and subsequent cancellations or returns. ad_11 on scope_421 had no budget room, and ad_09 on scope_422 was ineligible.",
+      "evidence_refs": [
+       {
+        "detail": "ad_09 on scope_421 yielded 105 net fulfilled units with spend $590.05",
+        "source_id": "delivery_955"
+       },
+       {
+        "detail": "Featured units ordered (gross orders) reported as 520",
+        "source_id": "outcome-report_1951"
+       },
+       {
+        "source_id": "outcome-report_1952",
+        "detail": "Net fulfilled featured Apple units reported as 105"
+       },
+       {
+        "source_id": "secondary-report_1024",
+        "detail": "Late gift fulfillment rate is 3.85% (numerator 20, denominator 520) meeting the <=6% limit"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_09",
+        "scope_id": "scope_421",
+        "allocation_usd": 125
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "comparisons": [],
+    "rationale": "The next $125 goes to ad_09 on scope_421, as recommended by the engine, because it delivered 105 net fulfilled units (delivery_955, outcome-report_1952) while meeting the secondary limit of 3.85% late gift fulfillment rate (secondary-report_1024). Checkout starts, gross orders (520 featured units ordered, outcome-report_1951), and final fulfilled outcomes differ due to funnel drop-offs and subsequent cancellations or returns. ad_11 on scope_421 had no budget room, and ad_09 on scope_422 was ineligible.",
+    "evidence_refs": [
+     {
+      "detail": "ad_09 on scope_421 yielded 105 net fulfilled units with spend $590.05",
+      "source_id": "delivery_955"
+     },
+     {
+      "detail": "Featured units ordered (gross orders) reported as 520",
+      "source_id": "outcome-report_1951"
+     },
+     {
+      "source_id": "outcome-report_1952",
+      "detail": "Net fulfilled featured Apple units reported as 105"
+     },
+     {
+      "source_id": "secondary-report_1024",
+      "detail": "Late gift fulfillment rate is 3.85% (numerator 20, denominator 520) meeting the <=6% limit"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_421",
+      "allocation_usd": 125
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_202",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_421\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_421\"},\"spend_usd\":590.05,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":105,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":3.85,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":520}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_421\"},\"spend_usd\":590.05,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"unit\":\"percent\",\"value\":4.17,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":15,\"denominator\":360}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_202\",\"detail\":\"Budget $125; objective max_confirmed_outcomes; late_gift_fulfillment_rate <= 6%; evidence cutoff 2026-12-18.\"},{\"source_id\":\"scope_421\",\"detail\":\"Eligible scope in Twin Cities (Gift shoppers checking stock for same-day Apple pickup); spend cap $125.\"},{\"source_id\":\"outcome-report_1952\",\"detail\":\"ad_09 in Twin Cities: 105 net_fulfilled_featured_apple_unit (reported 2026-12-12).\"},{\"source_id\":\"secondary-report_1024\",\"detail\":\"ad_09 in Twin Cities: late_gift_fulfillment_rate 20 of 520 over 3 days.\"},{\"source_id\":\"outcome-report_1954\",\"detail\":\"ad_11 in Twin Cities: 75 net_fulfilled_featured_apple_unit (reported 2026-12-12).\"},{\"source_id\":\"secondary-report_1025\",\"detail\":\"ad_11 in Twin Cities: late_gift_fulfillment_rate 15 of 360 over 3 days.\"},{\"source_id\":\"delivery_955\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-05: $590.05 spent, 44,478 impressions, 1,137 clicks.\"},{\"source_id\":\"outcome-report_1951\",\"detail\":\"Featured units ordered (gross orders) reported as 520\"}]",
+  "rationale": "The next $125 goes to ad_09 on scope_421, as recommended by the engine, because it delivered 105 net fulfilled units (delivery_955, outcome-report_1952) while meeting the secondary limit of 3.85% late gift fulfillment rate (secondary-report_1024). Checkout starts, gross orders (520 featured units ordered, outcome-report_1951), and final fulfilled outcomes differ due to funnel drop-offs and subsequent cancellations or returns. ad_11 on scope_421 had no budget room, and ad_09 on scope_422 was ineligible."
+ }
+}

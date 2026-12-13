@@ -1,0 +1,345 @@
+{
+ "case_id": "case_539",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 19928,
+   "cached_input": 9978,
+   "output": 801,
+   "thinking": 1553
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19928,
+  "cached_input": 9978,
+  "output": 801,
+  "thinking": 1553,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01186,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3177,
+    "output": 35,
+    "thinking": 31,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_143\", \"scope_id\": \"scope_127\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_127\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_127\"}, \"spend_usd\": 668.01, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.95, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 10.71, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 63, \"denominator\": 588}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_523\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1102\"], \"secondary\": [\"secondary-report_612\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_143\", \"scope\": {\"scope_id\": \"scope_127\"}, \"spend_usd\": 668.01, \"qualifying_outcomes\": 182, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.67, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 11.02, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 78, \"denominator\": 708}, \"eligible_scope\": true, \"fundable\": true, \"bl"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_539\", \"arms\": {\"arm_01\": [\"delivery_523\"], \"arm_02\": [\"delivery_524\"]}, \"reported_on\": \"2025-12-15\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4123,
+    "output": 90,
+    "thinking": 115,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_539"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_143"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_01"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_05"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_539"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_539\", \"reported_on\": \"2025-12-15\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_523\"], \"pooled\": false, \"ad_id\": \"ad_01\", \"scope_ids\": [\"scope_127\"], \"assignment_method\": \"IKEA ran this ad in New York City on 2025-12-06. Arm A drew its control group at random from “Dresser owners looking up anchoring instructions”.\", \"changed_element\": \"This is the IKEA control in New York City. The caption opens with “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06.\", \"spend_usd\": 668.01, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.95, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"value\": 10.71, \"status\": \"confirmed\", \"numerator\": 63, \"denominator\": 588, \"operator\": \"<=\", \"limit\": 12.0, \"meets_limit"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_143"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_143\", \"brand\": \"IKEA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check your dresser model before requesting the free anchoring kit.\\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ikea/free-kit-family-context-1336231831609815.jpg\"], \"media\": [{\"media_path\": \"media/ikea/free-kit-family-context-1336231831609815.jpg\", \"media_type\": \"image\", \"scene\": \"An older woman stands in the foreground with her arms crossed, holding a power drill. Behind her, a white chest of drawers and a small child playing with colorful blocks on the floor are visible.\", \"on_screen_text\": [\"Anchoring furniture\", \"keeps homes safer\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": null, \"call_to_action_shown\": null, \"notable_details\": [\"Woman wearing a red cardigan over a floral top\", \"Holding a black and orange power drill\", \"Child playing with wooden blocks in the background\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_01\", \"brand\": \"IKEA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ikea/free-kit-family-context-1336231831609815.jpg\"], \"media\": [{\"media_path\": \"media/ikea/free-kit-family-context-1336231831609815.jpg\", \"media_type\": \"image\", \"scene\": \"An older woman stands in the foreground with her arms crossed, holding a power drill. Behind her, a white chest of drawers and a small child playing with colorful blocks on the floor are visible.\", \"on_screen_text\": [\"Anchoring furniture\", \"keeps homes safer\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": null, \"call_to_action_shown\": null, \"notable_details\": [\"Woman wearing a red cardigan over a floral top\", \"Holding a black and orange power drill\", \"Child playing with wooden blocks in the background\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_05\", \"brand\": \"IKEA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\"], \"media\": [{\"media_path\": \"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\", \"media_type\": \"image\", \"scene\": \"A woman stands beside a white chest of drawers that is tilting forward precariously, with its drawers pulled open and items spilling out. The setting is a minimalist studio with a grey floor and light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"White chest of drawers\", \"call_to_action_shown\": null, \"notable_details\": [\"A woman wearing a red cardigan, floral top, and burgundy pants.\", \"A chest of drawers tilting dangerously forward with open drawers.\", \"Items inside and on top of the drawers including a stuffed animal, lamp, and picture frame.\", \"The woman is gesturing towards the tipping furniture with her hand.\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6127,
+    "output": 23,
+    "thinking": 30,
+    "cached_input": 3996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"confirmed_eligible_kit_request\", \"secondary_metric\": \"kit_eligibility_rejection_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_127\", \"eligible\": true, \"max_spend_usd\": 120.0, \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"Dresser owners looking up anchoring instructions\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_01\", \"ad_143\"]}, {\"scope_id\": \"scope_128\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"Dresser owners looking up anchoring instructions\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_05\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6501,
+    "output": 653,
+    "thinking": 1377,
+    "cached_input": 3991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_143",
+        "scope_id": "scope_127"
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_143",
+        "proposed_change": "Add an opening line prompting users to check their dresser model before requesting the kit.",
+        "source_id": "outcome-report_1104",
+        "reference": "Check your dresser model before requesting the free anchoring kit.",
+        "element": "ad copy",
+        "reason": "Lowered cost per outcome from $7.95 to $3.67 while keeping rejection rate below the 12% limit."
+       }
+      ],
+      "rationale": "We fund ad_143 in scope_127 with the full $120.0 budget because it achieved a lower cost per outcome ($3.67 vs $7.95) and more qualifying outcomes (182 vs 84) while meeting the secondary rejection rate limit (11.02% <= 12%). Ad_01 was skipped due to budget limits, and ad_05 was blocked as not eligible in its scope. There is $0 unallocated budget.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1102",
+        "detail": "Arm 01 spend $668.01, 84 outcomes, cost $7.95, rejection rate 10.71%"
+       },
+       {
+        "detail": "Arm 02 spend $668.01, 182 outcomes, cost $3.67, rejection rate 11.02%",
+        "source_id": "outcome-report_1104"
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "Added an opening line to the ad copy: Check your dresser model before requesting the free anchoring kit."
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "status": "analyzed",
+        "held_fixed": [
+         "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "finding": "Arm 01 (ad_01) spent $668.01 with 84 outcomes at $7.95 per outcome and a kit eligibility rejection rate of 10.71% (63/588). Arm 02 (ad_143) spent $668.01 with 182 outcomes at $3.67 per outcome and a kit eligibility rejection rate of 11.02% (78/708). Both arms met the secondary limit of <= 12%. Arm 02 achieved a lower cost per outcome and higher qualifying outcomes, proving the single creative edit effective.",
+        "comparison_id": "ab-test_539",
+        "decision_rule": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 120,
+      "ad_variant_id": "ad_143",
+      "scope_id": "scope_127"
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_143",
+      "proposed_change": "Add an opening line prompting users to check their dresser model before requesting the kit.",
+      "source_id": "outcome-report_1104",
+      "reference": "Check your dresser model before requesting the free anchoring kit.",
+      "element": "ad copy",
+      "reason": "Lowered cost per outcome from $7.95 to $3.67 while keeping rejection rate below the 12% limit."
+     }
+    ],
+    "rationale": "We fund ad_143 in scope_127 with the full $120.0 budget because it achieved a lower cost per outcome ($3.67 vs $7.95) and more qualifying outcomes (182 vs 84) while meeting the secondary rejection rate limit (11.02% <= 12%). Ad_01 was skipped due to budget limits, and ad_05 was blocked as not eligible in its scope. There is $0 unallocated budget.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1102",
+      "detail": "Arm 01 spend $668.01, 84 outcomes, cost $7.95, rejection rate 10.71%"
+     },
+     {
+      "detail": "Arm 02 spend $668.01, 182 outcomes, cost $3.67, rejection rate 11.02%",
+      "source_id": "outcome-report_1104"
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "Added an opening line to the ad copy: Check your dresser model before requesting the free anchoring kit."
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "status": "analyzed",
+      "held_fixed": [
+       "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+      ],
+      "finding": "Arm 01 (ad_01) spent $668.01 with 84 outcomes at $7.95 per outcome and a kit eligibility rejection rate of 10.71% (63/588). Arm 02 (ad_143) spent $668.01 with 182 outcomes at $3.67 per outcome and a kit eligibility rejection rate of 11.02% (78/708). Both arms met the secondary limit of <= 12%. Arm 02 achieved a lower cost per outcome and higher qualifying outcomes, proving the single creative edit effective.",
+      "comparison_id": "ab-test_539",
+      "decision_rule": null
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_539",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_143\",\"scope\":{\"scope_id\":\"scope_127\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_127\"},\"spend_usd\":668.01,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":10.71,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":63,\"denominator\":588}},{\"ad_variant_id\":\"ad_143\",\"scope\":{\"scope_id\":\"scope_127\"},\"spend_usd\":668.01,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.67,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":11.02,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":78,\"denominator\":708}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_143\",\"element\":\"ad copy\",\"proposed_change\":\"Add an opening line prompting users to check their dresser model before requesting the kit.\",\"reference\":\"Check your dresser model before requesting the free anchoring kit.\",\"reason\":\"Lowered cost per outcome from $7.95 to $3.67 while keeping rejection rate below the 12% limit.\",\"source_id\":\"outcome-report_1104\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_539\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the ad copy: Check your dresser model before requesting the free anchoring kit.\"],\"held_fixed\":[\"Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm 01 (ad_01) spent $668.01 with 84 outcomes at $7.95 per outcome and a kit eligibility rejection rate of 10.71% (63/588). Arm 02 (ad_143) spent $668.01 with 182 outcomes at $3.67 per outcome and a kit eligibility rejection rate of 11.02% (78/708). Both arms met the secondary limit of <= 12%. Arm 02 achieved a lower cost per outcome and higher qualifying outcomes, proving the single creative edit effective.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_539\",\"detail\":\"Budget $120; objective cost_per_outcome; kit_eligibility_rejection_rate <= 12%; evidence cutoff 2026-01-30.\"},{\"source_id\":\"scope_127\",\"detail\":\"Eligible scope in New York City (Dresser owners looking up anchoring instructions); spend cap $120.\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"ad_01 in New York City: 84 confirmed_eligible_kit_request (reported 2025-12-09).\"},{\"source_id\":\"secondary-report_612\",\"detail\":\"ad_01 in New York City: kit_eligibility_rejection_rate 63 of 588 over 3 days.\"},{\"source_id\":\"outcome-report_1104\",\"detail\":\"ad_143 in New York City: 182 confirmed_eligible_kit_request (reported 2025-12-09).\"},{\"source_id\":\"secondary-report_613\",\"detail\":\"ad_143 in New York City: kit_eligibility_rejection_rate 78 of 708 over 3 days.\"},{\"source_id\":\"delivery_524\",\"detail\":\"ad_143 ran in New York City on 2025-12-06: $668.01 spent, 37,020 impressions, 1,820 clicks.\"},{\"source_id\":\"ad_143\",\"detail\":\"Creative reference: Check your dresser model before requesting the free anchoring kit.\"}]",
+  "rationale": "We fund ad_143 in scope_127 with the full $120.0 budget because it achieved a lower cost per outcome ($3.67 vs $7.95) and more qualifying outcomes (182 vs 84) while meeting the secondary rejection rate limit (11.02% <= 12%). Ad_01 was skipped due to budget limits, and ad_05 was blocked as not eligible in its scope. There is $0 unallocated budget."
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "case_id": "case_183",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 18559,
+   "cached_input": 4001,
+   "output": 301,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 18559,
+  "cached_input": 4001,
+  "output": 301,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00632,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3167,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_749\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_749\", \"reason\": \"no_room_budget\"}], \"blocked\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_750\", \"blockers\": [\"scope_cap_zero\"]}, {\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_750\", \"blockers\": [\"scope_cap_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_749\"}, \"spend_usd\": 606.42, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 2825.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 3.57, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 336}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1461\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3074\"], \"secondary\": [\"secondary-report_1530\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_749\"}, \"spend_usd\": 606.42, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 1577.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 5.88, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 306}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_id"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4740,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_749\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Gift buyers who saved a Calico Critters playset\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_50\", \"ad_51\"]}, {\"scope_id\": \"scope_750\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Gift buyers who saved a Calico Critters playset\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_50\", \"ad_51\"]}, {\"scope_id\": \"scope_751\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"Gift buyers who saved a Calico Critters playset\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_50\", \"ad_51\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5103,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 2000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_183\", \"campaign_id\": \"campaign_11\", \"question\": \"Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\", \"as_of\": \"2026-12-19\", \"decision_deadline\": \"2026-12-22\", \"budget_usd\": 125, \"objective\": \"net_value\", \"success_event\": \"retained_eligible_playset_order\", \"outcome_value_usd\": 26.0, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/barnes-and-noble.md\", \"text\": \"# Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble\\n\\n- **Campaign ID** `campaign_11`\\n\\n## What the campaign is about\\n\\nSell Calico Critters Cozy Cottage and Country Home pla"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5549,
+    "output": 258,
+    "thinking": 0,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "The next spend is funded on ad_50 in scope_749 (USD 125.00), which is the most efficient qualified delivery for net contribution (net_value 2825.58 USD with 132 outcomes and late_gift_delivery_rate 3.57%). Scope_750 has a zero spend cap, and scope_751 is not eligible. ad_51 on scope_749 has no remaining room in the budget allocation.",
+      "creative_recommendations": [],
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_50",
+        "ad_allocation_usd": 125,
+        "allocation_usd": 125,
+        "scope_id": "scope_749"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_1461",
+        "detail": "ad_50 on scope_749 generated net_value of 2825.58 USD with 132 qualifying outcomes and met the late_gift_delivery_rate limit of 3.57% <= 8%"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "The next spend is funded on ad_50 in scope_749 (USD 125.00), which is the most efficient qualified delivery for net contribution (net_value 2825.58 USD with 132 outcomes and late_gift_delivery_rate 3.57%). Scope_750 has a zero spend cap, and scope_751 is not eligible. ad_51 on scope_749 has no remaining room in the budget allocation.",
+    "creative_recommendations": [],
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "ad_allocation_usd": 125,
+      "allocation_usd": 125,
+      "scope_id": "scope_749"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1461",
+      "detail": "ad_50 on scope_749 generated net_value of 2825.58 USD with 132 qualifying outcomes and met the late_gift_delivery_rate limit of 3.57% <= 8%"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_183",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_749\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_749\"},\"spend_usd\":606.42,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":2825.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":3.57,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":336}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_749\"},\"spend_usd\":606.42,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1577.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":306}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_750\"},\"spend_usd\":606.42,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1421.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":6.02,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":996}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_750\"},\"spend_usd\":606.42,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3449.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.55,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":396}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_183\",\"detail\":\"Budget $125; objective net_value; late_gift_delivery_rate <= 8%; evidence cutoff 2026-12-19.\"},{\"source_id\":\"scope_749\",\"detail\":\"Eligible scope in Northeast (Gift buyers who saved a Calico Critters playset); spend cap $125.\"},{\"source_id\":\"scope_750\",\"detail\":\"Eligible scope in Northeast (Gift buyers who saved a Calico Critters playset); spend cap $0.\"},{\"source_id\":\"outcome-report_3074\",\"detail\":\"ad_50 in Northeast: 132 retained_eligible_playset_order (reported 2026-12-07).\"},{\"source_id\":\"secondary-report_1530\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 12 of 336 over 3 days.\"},{\"source_id\":\"outcome-report_3076\",\"detail\":\"ad_51 in Northeast: 84 retained_eligible_playset_order (reported 2026-12-07).\"},{\"source_id\":\"secondary-report_1531\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 18 of 306 over 3 days.\"},{\"source_id\":\"outcome-report_3078\",\"detail\":\"ad_50 in Northeast: 78 retained_eligible_playset_order (reported 2026-12-07).\"},{\"source_id\":\"secondary-report_1532\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 60 of 996 over 3 days.\"},{\"source_id\":\"outcome-report_3080\",\"detail\":\"ad_51 in Northeast: 156 retained_eligible_playset_order (reported 2026-12-07).\"},{\"source_id\":\"secondary-report_1533\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 18 of 396 over 3 days.\"},{\"source_id\":\"delivery_1461\",\"detail\":\"ad_50 ran in Northeast on 2026-11-30: $606.42 spent, 32,420 impressions, 1,064 clicks.\"}]",
+  "rationale": "The next spend is funded on ad_50 in scope_749 (USD 125.00), which is the most efficient qualified delivery for net contribution (net_value 2825.58 USD with 132 outcomes and late_gift_delivery_rate 3.57%). Scope_750 has a zero spend cap, and scope_751 is not eligible. ad_51 on scope_749 has no remaining room in the budget allocation."
+ }
+}

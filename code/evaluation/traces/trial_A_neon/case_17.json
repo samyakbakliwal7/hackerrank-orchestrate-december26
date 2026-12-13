@@ -1,0 +1,517 @@
+{
+ "case_id": "case_17",
+ "model": "gemini-4-neon",
+ "effort": "MEDIUM",
+ "route": "escalated: placement_fit",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 13,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 35629,
+  "cached_input": 22108,
+  "output": 2355,
+  "thinking": 4133,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.1412,
+ "seconds": 0.1,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 3138,
+    "output": 52,
+    "thinking": 70,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_73\", \"scope_id\": \"scope_114\", \"allocation_usd\": 69, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_63\", \"allocation_usd\": 59, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_73\", \"scope_id\": \"scope_63\", \"reason\": \"no_room_budget\"}], \"blocked\": [{\"ad_variant_id\": \"ad_72\", \"scope_id\": \"scope_63\", \"blockers\": [\"secondary_fails_limit\", \"ad_limit_zero\"]}, {\"ad_variant_id\": \"ad_74\", \"scope_id\": \"scope_63\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_71\", \"scope_id\": \"scope_114\", \"blockers\": [\"secondary_pending\", \"ad_limit_zero\"]}, {\"ad_variant_id\": \"ad_72\", \"scope_id\": \"scope_114\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_74\", \"scope_id\": \"scope_114\", \"blockers\": [\"ad_limit_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_13\"}, \"spend_usd\": 61, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"parlour_code_rejection_rate\", \"unit\": \"percent\", \"value\": 4.0, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 25}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\"], \"delivery_ids\": [\"delivery_276\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_552\"], \"secondary\": [\"secondary-report_308\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_13\"}, \"spend_usd\": 77, \"qualifying_outcomes\": 28, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.75, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"parlour_code_rejection_rate\", \"unit\": \"percent\", \"value\": 3.45, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 29}, \"eligible_scope\": false, \"fundable\": false, \"bloc"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_17\", \"campaign_id\": \"campaign_16\", \"question\": \"One Amul market wants to lift the local creative straight into the other parlour's ad slot. Use the wording on the live ads and their current approval records to identify which message can travel and which placement has a hard stop. Give both city bookings using receipt-verified purchases. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.\", \"as_of\": \"2026-05-10\", \"decision_deadline\": \"2026-05-12\", \"budget_usd\": 128, \"objective\": \"cost_per_outcome\", \"success_event\": \"verified_eligible_in_store_purchase\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"parlour_code_rejection_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/amul.md\", \"text\": \"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaig"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_13\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"shoppers near participating parlours\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18–24\", \"ads_delivered\": [\"ad_71\", \"ad_72\", \"ad_73\", \"ad_74\"]}, {\"scope_id\": \"scope_63\", \"eligible\": true, \"max_spend_usd\": 71.0, \"country\": \"IN\", \"region\": \"Nashik\", \"audience\": \"shoppers near participating parlours\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_71\", \"ad_72\", \"ad_73\", \"ad_74\"]}, {\"scope_id\": \"scope_84\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"IN\", \"region\": \"Nashik\", \"audience\": \"shoppers near participating parlours\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"18–24\", \"ads_delivered\": [\"ad_71\", \"ad_72\", \"ad_73\", \"ad_74\"]}, {\"scope_id\": \"scope_114\", \"eligible\": true, \"max_spend_usd\": 69.0, \"country\": \"IN\", \"region\": \"Parbhani\", \"audience\": \"shoppers near participating parlours\", \"platf"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 8187,
+    "output": 107,
+    "thinking": 177,
+    "cached_input": 3139
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_71"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_72"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_73"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_74"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_71"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_71\", \"brand\": \"Amul\", \"ad_source\": \"campaign\", \"ad_copy\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/amul/nashik-scooping-parlour-1931441694681199.jpg\"], \"media\": [{\"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for an Amul Ice-cream Parlour. The upper half features a light blue background with cloud graphics, the Amul logo in the top left, a green vegetarian symbol in the top right, and a central image of an Amul Ice-cream Parlour storefront with glass windows, yellow armchairs, small tables, and interior posters. The lower half has a dark blue background with white text, an address, and circular icons depicting ice cream cups and popsicles.\", \"on_screen_text\": [\"Amul\", \"Real Milk. Real Ice Cream.\", \"Amul\", \"अमूल\", \"Ice-cream Parlour\", \"The Taste of India\", \"Real Milk Real Ice-cream\", \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\", \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Amul Ice-cream Parlou"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_72"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_72\", \"brand\": \"Amul\", \"ad_source\": \"campaign\", \"ad_copy\": \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/amul/parbhani-parlour-1705825387657865.jpg\"], \"media\": [{\"media_path\": \"media/amul/parbhani-parlour-1705825387657865.jpg\", \"media_type\": \"image\", \"scene\": \"A graphic composite of a red-and-white Amul Parlour storefront set against a light blue sky with stylized clouds. Two male staff members wearing red shirts and red caps stand inside behind a counter, surrounded by shelves, a refrigerator, and a display case stocked with Amul products. A white curved foreground at the bottom features a red location pin icon and a red polka-dot border.\", \"on_screen_text\": [\"ALL OF AMUL.\", \"ALL IN ONE PLACE.\", \"Amul\", \"Amul Milk\", \"AMUL PARLOUR NOW OPEN AT\", \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Amul Parlour retail store\", \"call_to_action_shown\": \"AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\", \"notable_details\": [\"Amul logo and Amul Girl mascot\", \"Address: VIDYA NAG"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_73"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_73\", \"brand\": \"Amul\", \"ad_source\": \"campaign\", \"ad_copy\": \"Milky Goodness. Creamy Treats. Have it all at Amul Parlour near you. Visit us to add a wide range of Amul Products to your cart.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/amul/parbhani-parlour-1705825387657865.jpg\"], \"media\": [{\"media_path\": \"media/amul/parbhani-parlour-1705825387657865.jpg\", \"media_type\": \"image\", \"scene\": \"A graphic composite of a red-and-white Amul Parlour storefront set against a light blue sky with stylized clouds. Two male staff members wearing red shirts and red caps stand inside behind a counter, surrounded by shelves, a refrigerator, and a display case stocked with Amul products. A white curved foreground at the bottom features a red location pin icon and a red polka-dot border.\", \"on_screen_text\": [\"ALL OF AMUL.\", \"ALL IN ONE PLACE.\", \"Amul\", \"Amul Milk\", \"AMUL PARLOUR NOW OPEN AT\", \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Amul Parlour retail store\", \"call_to_action_shown\": \"AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401\", \"notable_details\": [\"Amul logo and Amul Girl mas"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_74"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_74\", \"brand\": \"Amul\", \"ad_source\": \"campaign\", \"ad_copy\": \"A feast for all ice cream lovers at Panchvati, Nashik Scoop up your joys. Amul Scooping Parlour makes it's way to your next door.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/amul/nashik-scooping-parlour-1931441694681199.jpg\"], \"media\": [{\"media_path\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for an Amul Ice-cream Parlour. The upper half features a light blue background with cloud graphics, the Amul logo in the top left, a green vegetarian symbol in the top right, and a central image of an Amul Ice-cream Parlour storefront with glass windows, yellow armchairs, small tables, and interior posters. The lower half has a dark blue background with white text, an address, and circular icons depicting ice cream cups and popsicles.\", \"on_screen_text\": [\"Amul\", \"Real Milk. Real Ice Cream.\", \"Amul\", \"अमूल\", \"Ice-cream Parlour\", \"The Taste of India\", \"Real Milk Real Ice-cream\", \"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\", \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\"], \"spoken_or_audio\": null, \"produc"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_02\", \"ad_id\": \"ad_71\", \"scope_id\": \"scope_114\", \"max_spend_usd\": 0.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-10\", \"reported_on\": \"2026-05-10\", \"in_force\": true, \"reason\": \"The creative names the other market's parlour.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_03\", \"ad_id\": \"ad_74\", \"scope_id\": \"scope_114\", \"max_spend_usd\": 0.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-10\", \"reported_on\": \"2026-05-10\", \"in_force\": true, \"reason\": \"The creative names the other market's parlour.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_04\", \"ad_id\": \"ad_72\", \"scope_id\": \"scope_63\", \"max_spend_usd\": 0.0, \"remaining_capacity\": null, \"effective_on\": \"2026-05-10\", \"reported_on\": \"2026-05-10\", \"in_force\": true, \"reason\": \"The creative names the other market's parlour.\", \"note_facts\": {\"contribution_per_out"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 10786,
+    "output": 97,
+    "thinking": 1314,
+    "cached_input": 8185
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_270"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_278"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_271"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_279"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_270"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_270\", \"ad_id\": \"ad_73\", \"scope_id\": \"scope_114\", \"delivery_date\": \"2026-04-29\", \"impressions\": 4351, \"clicks\": 129, \"interactions\": 148, \"video_starts\": null, \"spend_usd\": 56.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_539\", \"event\": \"parlour_directions_tap\", \"stage\": \"funnel\", \"count\": 40, \"reported_on\": \"2026-05-02\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_540\", \"event\": \"verified_eligible_in_store_purchase\", \"stage\": \"outcome\", \"count\": 18, \"reported_on\": \"2026-05-02\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_301\", \"metric\": \"parlour_code_rejection_rate\", \"numerator\": 1, \"denominator\": 19, \"window_days\": 3, \"reported_on\": \"2026-05-07\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_278"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_278\", \"ad_id\": \"ad_71\", \"scope_id\": \"scope_63\", \"delivery_date\": \"2026-04-28\", \"impressions\": 4110, \"clicks\": 63, \"interactions\": 76, \"video_starts\": null, \"spend_usd\": 68.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_555\", \"event\": \"parlour_directions_tap\", \"stage\": \"funnel\", \"count\": 42, \"reported_on\": \"2026-05-01\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_556\", \"event\": \"verified_eligible_in_store_purchase\", \"stage\": \"outcome\", \"count\": 20, \"reported_on\": \"2026-05-01\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_310\", \"metric\": \"parlour_code_rejection_rate\", \"numerator\": 1, \"denominator\": 21, \"window_days\": 3, \"reported_on\": \"2026-05-06\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_271"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_271\", \"ad_id\": \"ad_71\", \"scope_id\": \"scope_114\", \"delivery_date\": \"2026-04-27\", \"impressions\": 8205, \"clicks\": 82, \"interactions\": 90, \"video_starts\": null, \"spend_usd\": 62.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_541\", \"event\": \"parlour_directions_tap\", \"stage\": \"funnel\", \"count\": 33, \"reported_on\": \"2026-04-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_542\", \"event\": \"verified_eligible_in_store_purchase\", \"stage\": \"outcome\", \"count\": 17, \"reported_on\": \"2026-04-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_302\", \"metric\": \"parlour_code_rejection_rate\", \"numerator\": null, \"denominator\": 18, \"window_days\": 3, \"reported_on\": \"2026-05-10\", \"settles_on\": \"2026-05-11\", \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_279"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_279\", \"ad_id\": \"ad_74\", \"scope_id\": \"scope_63\", \"delivery_date\": \"2026-04-28\", \"impressions\": 5832, \"clicks\": 119, \"interactions\": 129, \"video_starts\": null, \"spend_usd\": 63.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_557\", \"event\": \"parlour_directions_tap\", \"stage\": \"funnel\", \"count\": 41, \"reported_on\": \"2026-05-01\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_558\", \"event\": \"verified_eligible_in_store_purchase\", \"stage\": \"outcome\", \"count\": 16, \"reported_on\": \"2026-05-01\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_311\", \"metric\": \"parlour_code_rejection_rate\", \"numerator\": null, \"denominator\": 17, \"window_days\": 3, \"reported_on\": \"2026-05-10\", \"settles_on\": \"2026-05-11\", \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 13518,
+    "output": 2099,
+    "thinking": 2572,
+    "cached_input": 10784
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 69,
+        "ad_variant_id": "ad_73",
+        "scope_id": "scope_114"
+       },
+       {
+        "ad_variant_id": "ad_71",
+        "allocation_usd": 59,
+        "scope_id": "scope_63"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "ad_73 is the only ad without a city name in its copy and has no cross-market ad_limit_zero (fundable in both scope_114 and scope_63), though its image still displays the Parbhani address.",
+        "reference": "ad_copy: 'Have it all at Amul Parlour near you' / image text: 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'",
+        "ad_variant_id": "ad_73",
+        "element": "image_address_overlay",
+        "source_id": "ad_73",
+        "proposed_change": "Keep ad_73's market-neutral copy ('at Amul Parlour near you') for cross-market use, and replace the Parbhani storefront address on its image with the Nashik parlour address if run in scope_63."
+       },
+       {
+        "reference": "ad_copy: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'",
+        "ad_variant_id": "ad_71",
+        "reason": "ad-limit_02 enforces max_spend_usd=0 in scope_114 because ad_71 names Nashik (the other market's parlour), and secondary-report_302 is pending.",
+        "proposed_change": "Keep ad_71 in Nashik (scope_63) only; before lifting into Parbhani (scope_114), remove 'In Panchvati, Nashik?' and localize copy to Parbhani (and correct the Sambhajinagar image address).",
+        "element": "ad_copy",
+        "source_id": "ad-limit_02"
+       },
+       {
+        "reason": "ad-limit_04 enforces max_spend_usd=0 in scope_63 because ad_72 names Parbhani; it also fails the <=12% rejection cap in both scope_63 (17.86%, 5/28) and scope_114 (18.52%, 5/27).",
+        "reference": "ad_copy: 'Near a participating Amul parlour in Parbhani?' / image: 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'",
+        "source_id": "ad-limit_04",
+        "element": "ad_copy_and_image_address",
+        "ad_variant_id": "ad_72",
+        "proposed_change": "Do not lift ad_72 into Nashik (scope_63); localize 'in Parbhani?' and the Parbhani storefront address overlay before cross-market reuse, and fix its high code rejection rate."
+       },
+       {
+        "proposed_change": "Do not lift ad_74 into Parbhani (scope_114); remove 'at Panchvati, Nashik' and localize to Parbhani before cross-market placement.",
+        "element": "ad_copy",
+        "source_id": "ad-limit_03",
+        "reason": "ad-limit_03 enforces max_spend_usd=0 in scope_114 because ad_74 names Nashik; in scope_63 it is blocked by pending secondary-report_311.",
+        "reference": "ad_copy: 'A feast for all ice cream lovers at Panchvati, Nashik Scoop up your joys.'",
+        "ad_variant_id": "ad_74"
+       }
+      ],
+      "rationale": "Fund ad_73 in Parbhani (scope_114) at $69 (scope cap; $3.11 CPO, 18 purchases, 5.26% rejection) and ad_71 in Nashik (scope_63) at $59 (budget; $3.40 CPO, 20 purchases, 4.76% rejection), leaving $0 unallocated. Only ad_73's generic copy ('Amul Parlour near you') can travel without an approval block (fundable in scope_63 at $4.00 CPO, skipped for budget). Hard stops ($0 cap) block ad_71 (ad-limit_02) and ad_74 (ad-limit_03) in scope_114 and ad_72 (ad-limit_04) in scope_63; ad_72 fails the <=12% rejection cap in both scopes, and ad_74 is pending in scope_63.",
+      "evidence_refs": [
+       {
+        "detail": "Generic copy ('Have it all at Amul Parlour near you') has no city name and no cross-market ad limit; fundable in scope_114 ($3.11 CPO, 18 purchases, 5.26% rejection) and scope_63 ($4.00 CPO, 13 purchases, 7.14% rejection). Image shows Parbhani address.",
+        "source_id": "ad_73"
+       },
+       {
+        "detail": "Copy names 'Panchvati, Nashik'; fundable in scope_63 ($3.40 CPO, 20 purchases, 4.76% rejection) but hard-stopped in scope_114 by ad-limit_02. Image shows Sambhajinagar address.",
+        "source_id": "ad_71"
+       },
+       {
+        "detail": "Copy names 'Parbhani' and image shows Parbhani address; hard-stopped in scope_63 by ad-limit_04 and fails <=12% rejection cap in scope_63 (17.86%, 5/28) and scope_114 (18.52%, 5/27).",
+        "source_id": "ad_72"
+       },
+       {
+        "detail": "Copy names 'Panchvati, Nashik'; hard-stopped in scope_114 by ad-limit_03 and pending secondary-report_311 in scope_63.",
+        "source_id": "ad_74"
+       },
+       {
+        "detail": "ad_71 in scope_114 capped at max_spend_usd=0 (effective 2026-05-10): creative names the other market's parlour.",
+        "source_id": "ad-limit_02"
+       },
+       {
+        "source_id": "ad-limit_03",
+        "detail": "ad_74 in scope_114 capped at max_spend_usd=0 (effective 2026-05-10): creative names the other market's parlour."
+       },
+       {
+        "detail": "ad_72 in scope_63 capped at max_spend_usd=0 (effective 2026-05-10): creative names the other market's parlour.",
+        "source_id": "ad-limit_04"
+       },
+       {
+        "source_id": "outcome-report_540",
+        "detail": "ad_73 in scope_114 (delivery_270): 18 verified_eligible_in_store_purchase on $56 spend ($3.11 CPO)."
+       },
+       {
+        "source_id": "secondary-report_301",
+        "detail": "ad_73 in scope_114 (delivery_270): 1/19 (5.26%) parlour_code_rejection_rate, within <=12% limit."
+       },
+       {
+        "detail": "ad_71 in scope_63 (delivery_278): 20 verified_eligible_in_store_purchase on $68 spend ($3.40 CPO).",
+        "source_id": "outcome-report_556"
+       },
+       {
+        "source_id": "secondary-report_310",
+        "detail": "ad_71 in scope_63 (delivery_278): 1/21 (4.76%) parlour_code_rejection_rate, within <=12% limit."
+       },
+       {
+        "source_id": "secondary-report_309",
+        "detail": "ad_72 in scope_63 (delivery_277): 5/28 (17.86%) parlour_code_rejection_rate, fails <=12% limit."
+       },
+       {
+        "detail": "ad_72 in scope_114 (delivery_269): 5/27 (18.52%) parlour_code_rejection_rate, fails <=12% limit.",
+        "source_id": "secondary-report_300"
+       },
+       {
+        "detail": "ad_71 in scope_114 (delivery_271): parlour_code_rejection_rate pending (settles 2026-05-11).",
+        "source_id": "secondary-report_302"
+       },
+       {
+        "source_id": "secondary-report_311",
+        "detail": "ad_74 in scope_63 (delivery_279): parlour_code_rejection_rate pending (settles 2026-05-11)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 69,
+      "ad_variant_id": "ad_73",
+      "scope_id": "scope_114"
+     },
+     {
+      "ad_variant_id": "ad_71",
+      "allocation_usd": 59,
+      "scope_id": "scope_63"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "ad_73 is the only ad without a city name in its copy and has no cross-market ad_limit_zero (fundable in both scope_114 and scope_63), though its image still displays the Parbhani address.",
+      "reference": "ad_copy: 'Have it all at Amul Parlour near you' / image text: 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'",
+      "ad_variant_id": "ad_73",
+      "element": "image_address_overlay",
+      "source_id": "ad_73",
+      "proposed_change": "Keep ad_73's market-neutral copy ('at Amul Parlour near you') for cross-market use, and replace the Parbhani storefront address on its image with the Nashik parlour address if run in scope_63."
+     },
+     {
+      "reference": "ad_copy: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'",
+      "ad_variant_id": "ad_71",
+      "reason": "ad-limit_02 enforces max_spend_usd=0 in scope_114 because ad_71 names Nashik (the other market's parlour), and secondary-report_302 is pending.",
+      "proposed_change": "Keep ad_71 in Nashik (scope_63) only; before lifting into Parbhani (scope_114), remove 'In Panchvati, Nashik?' and localize copy to Parbhani (and correct the Sambhajinagar image address).",
+      "element": "ad_copy",
+      "source_id": "ad-limit_02"
+     },
+     {
+      "reason": "ad-limit_04 enforces max_spend_usd=0 in scope_63 because ad_72 names Parbhani; it also fails the <=12% rejection cap in both scope_63 (17.86%, 5/28) and scope_114 (18.52%, 5/27).",
+      "reference": "ad_copy: 'Near a participating Amul parlour in Parbhani?' / image: 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'",
+      "source_id": "ad-limit_04",
+      "element": "ad_copy_and_image_address",
+      "ad_variant_id": "ad_72",
+      "proposed_change": "Do not lift ad_72 into Nashik (scope_63); localize 'in Parbhani?' and the Parbhani storefront address overlay before cross-market reuse, and fix its high code rejection rate."
+     },
+     {
+      "proposed_change": "Do not lift ad_74 into Parbhani (scope_114); remove 'at Panchvati, Nashik' and localize to Parbhani before cross-market placement.",
+      "element": "ad_copy",
+      "source_id": "ad-limit_03",
+      "reason": "ad-limit_03 enforces max_spend_usd=0 in scope_114 because ad_74 names Nashik; in scope_63 it is blocked by pending secondary-report_311.",
+      "reference": "ad_copy: 'A feast for all ice cream lovers at Panchvati, Nashik Scoop up your joys.'",
+      "ad_variant_id": "ad_74"
+     }
+    ],
+    "rationale": "Fund ad_73 in Parbhani (scope_114) at $69 (scope cap; $3.11 CPO, 18 purchases, 5.26% rejection) and ad_71 in Nashik (scope_63) at $59 (budget; $3.40 CPO, 20 purchases, 4.76% rejection), leaving $0 unallocated. Only ad_73's generic copy ('Amul Parlour near you') can travel without an approval block (fundable in scope_63 at $4.00 CPO, skipped for budget). Hard stops ($0 cap) block ad_71 (ad-limit_02) and ad_74 (ad-limit_03) in scope_114 and ad_72 (ad-limit_04) in scope_63; ad_72 fails the <=12% rejection cap in both scopes, and ad_74 is pending in scope_63.",
+    "evidence_refs": [
+     {
+      "detail": "Generic copy ('Have it all at Amul Parlour near you') has no city name and no cross-market ad limit; fundable in scope_114 ($3.11 CPO, 18 purchases, 5.26% rejection) and scope_63 ($4.00 CPO, 13 purchases, 7.14% rejection). Image shows Parbhani address.",
+      "source_id": "ad_73"
+     },
+     {
+      "detail": "Copy names 'Panchvati, Nashik'; fundable in scope_63 ($3.40 CPO, 20 purchases, 4.76% rejection) but hard-stopped in scope_114 by ad-limit_02. Image shows Sambhajinagar address.",
+      "source_id": "ad_71"
+     },
+     {
+      "detail": "Copy names 'Parbhani' and image shows Parbhani address; hard-stopped in scope_63 by ad-limit_04 and fails <=12% rejection cap in scope_63 (17.86%, 5/28) and scope_114 (18.52%, 5/27).",
+      "source_id": "ad_72"
+     },
+     {
+      "detail": "Copy names 'Panchvati, Nashik'; hard-stopped in scope_114 by ad-limit_03 and pending secondary-report_311 in scope_63.",
+      "source_id": "ad_74"
+     },
+     {
+      "detail": "ad_71 in scope_114 capped at max_spend_usd=0 (effective 2026-05-10): creative names the other market's parlour.",
+      "source_id": "ad-limit_02"
+     },
+     {
+      "source_id": "ad-limit_03",
+      "detail": "ad_74 in scope_114 capped at max_spend_usd=0 (effective 2026-05-10): creative names the other market's parlour."
+     },
+     {
+      "detail": "ad_72 in scope_63 capped at max_spend_usd=0 (effective 2026-05-10): creative names the other market's parlour.",
+      "source_id": "ad-limit_04"
+     },
+     {
+      "source_id": "outcome-report_540",
+      "detail": "ad_73 in scope_114 (delivery_270): 18 verified_eligible_in_store_purchase on $56 spend ($3.11 CPO)."
+     },
+     {
+      "source_id": "secondary-report_301",
+      "detail": "ad_73 in scope_114 (delivery_270): 1/19 (5.26%) parlour_code_rejection_rate, within <=12% limit."
+     },
+     {
+      "detail": "ad_71 in scope_63 (delivery_278): 20 verified_eligible_in_store_purchase on $68 spend ($3.40 CPO).",
+      "source_id": "outcome-report_556"
+     },
+     {
+      "source_id": "secondary-report_310",
+      "detail": "ad_71 in scope_63 (delivery_278): 1/21 (4.76%) parlour_code_rejection_rate, within <=12% limit."
+     },
+     {
+      "source_id": "secondary-report_309",
+      "detail": "ad_72 in scope_63 (delivery_277): 5/28 (17.86%) parlour_code_rejection_rate, fails <=12% limit."
+     },
+     {
+      "detail": "ad_72 in scope_114 (delivery_269): 5/27 (18.52%) parlour_code_rejection_rate, fails <=12% limit.",
+      "source_id": "secondary-report_300"
+     },
+     {
+      "detail": "ad_71 in scope_114 (delivery_271): parlour_code_rejection_rate pending (settles 2026-05-11).",
+      "source_id": "secondary-report_302"
+     },
+     {
+      "source_id": "secondary-report_311",
+      "detail": "ad_74 in scope_63 (delivery_279): parlour_code_rejection_rate pending (settles 2026-05-11)."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_17",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_114\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_63\"},\"allocation_usd\":59}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":68,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":21}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":69,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"percent\",\"value\":17.86,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":28}},{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":52,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":14}},{\"ad_variant_id\":\"ad_74\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":63,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.94,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":17}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":62,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.65,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":18}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":73,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"percent\",\"value\":18.52,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":27}},{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":56,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":19}},{\"ad_variant_id\":\"ad_74\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":66,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":14}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_73\",\"element\":\"image_address_overlay\",\"proposed_change\":\"Keep ad_73's market-neutral copy ('at Amul Parlour near you') for cross-market use, and replace the Parbhani storefront address on its image with the Nashik parlour address if run in scope_63.\",\"reference\":\"ad_copy: 'Have it all at Amul Parlour near you' / image text: 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'\",\"reason\":\"ad_73 is the only ad without a city name in its copy and has no cross-market ad_limit_zero (fundable in both scope_114 and scope_63), though its image still displays the Parbhani address.\",\"source_id\":\"ad_73\"},{\"ad_variant_id\":\"ad_71\",\"element\":\"ad_copy\",\"proposed_change\":\"Keep ad_71 in Nashik (scope_63) only; before lifting into Parbhani (scope_114), remove 'In Panchvati, Nashik?' and localize copy to Parbhani (and correct the Sambhajinagar image address).\",\"reference\":\"ad_copy: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'\",\"reason\":\"ad-limit_02 enforces max_spend_usd=0 in scope_114 because ad_71 names Nashik (the other market's parlour), and secondary-report_302 is pending.\",\"source_id\":\"ad-limit_02\"},{\"ad_variant_id\":\"ad_72\",\"element\":\"ad_copy_and_image_address\",\"proposed_change\":\"Do not lift ad_72 into Nashik (scope_63); localize 'in Parbhani?' and the Parbhani storefront address overlay before cross-market reuse, and fix its high code rejection rate.\",\"reference\":\"ad_copy: 'Near a participating Amul parlour in Parbhani?' / image: 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'\",\"reason\":\"ad-limit_04 enforces max_spend_usd=0 in scope_63 because ad_72 names Parbhani; it also fails the <=12% rejection cap in both scope_63 (17.86%, 5/28) and scope_114 (18.52%, 5/27).\",\"source_id\":\"ad-limit_04\"},{\"ad_variant_id\":\"ad_74\",\"element\":\"ad_copy\",\"proposed_change\":\"Do not lift ad_74 into Parbhani (scope_114); remove 'at Panchvati, Nashik' and localize to Parbhani before cross-market placement.\",\"reference\":\"ad_copy: 'A feast for all ice cream lovers at Panchvati, Nashik Scoop up your joys.'\",\"reason\":\"ad-limit_03 enforces max_spend_usd=0 in scope_114 because ad_74 names Nashik; in scope_63 it is blocked by pending secondary-report_311.\",\"source_id\":\"ad-limit_03\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_17\",\"detail\":\"Budget $128; objective cost_per_outcome; parlour_code_rejection_rate <= 12%; evidence cutoff 2026-05-10.\"},{\"source_id\":\"scope_63\",\"detail\":\"Eligible scope in Nashik (shoppers near participating parlours); spend cap $71.\"},{\"source_id\":\"scope_114\",\"detail\":\"Eligible scope in Parbhani (shoppers near participating parlours); spend cap $69.\"},{\"source_id\":\"outcome-report_556\",\"detail\":\"ad_71 in Nashik: 20 verified_eligible_in_store_purchase (reported 2026-05-01).\"},{\"source_id\":\"secondary-report_310\",\"detail\":\"ad_71 in Nashik: parlour_code_rejection_rate 1 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_554\",\"detail\":\"ad_72 in Nashik: 23 verified_eligible_in_store_purchase (reported 2026-05-02).\"},{\"source_id\":\"secondary-report_309\",\"detail\":\"ad_72 in Nashik: parlour_code_rejection_rate 5 of 28 over 3 days.\"},{\"source_id\":\"ad-limit_04\",\"detail\":\"ad_72 in Nashik limited to $0 from 2026-05-10: The creative names the other market's parlour.\"},{\"source_id\":\"outcome-report_560\",\"detail\":\"ad_73 in Nashik: 13 verified_eligible_in_store_purchase (reported 2026-04-30).\"},{\"source_id\":\"secondary-report_313\",\"detail\":\"ad_73 in Nashik: parlour_code_rejection_rate 1 of 14 over 3 days.\"},{\"source_id\":\"outcome-report_558\",\"detail\":\"ad_74 in Nashik: 16 verified_eligible_in_store_purchase (reported 2026-05-01).\"},{\"source_id\":\"secondary-report_311\",\"detail\":\"ad_74 in Nashik: parlour_code_rejection_rate pending; settles 2026-05-11.\"},{\"source_id\":\"outcome-report_542\",\"detail\":\"ad_71 in Parbhani: 17 verified_eligible_in_store_purchase (reported 2026-04-30).\"},{\"source_id\":\"secondary-report_302\",\"detail\":\"ad_71 in Parbhani: parlour_code_rejection_rate pending; settles 2026-05-11.\"},{\"source_id\":\"ad-limit_02\",\"detail\":\"ad_71 in Parbhani limited to $0 from 2026-05-10: The creative names the other market's parlour.\"},{\"source_id\":\"outcome-report_538\",\"detail\":\"ad_72 in Parbhani: 22 verified_eligible_in_store_purchase (reported 2026-05-01).\"},{\"source_id\":\"secondary-report_300\",\"detail\":\"ad_72 in Parbhani: parlour_code_rejection_rate 5 of 27 over 3 days.\"},{\"source_id\":\"outcome-report_540\",\"detail\":\"ad_73 in Parbhani: 18 verified_eligible_in_store_purchase (reported 2026-05-02).\"},{\"source_id\":\"secondary-report_301\",\"detail\":\"ad_73 in Parbhani: parlour_code_rejection_rate 1 of 19 over 3 days.\"},{\"source_id\":\"outcome-report_544\",\"detail\":\"ad_74 in Parbhani: 13 verified_eligible_in_store_purchase (reported 2026-04-30).\"},{\"source_id\":\"secondary-report_304\",\"detail\":\"ad_74 in Parbhani: parlour_code_rejection_rate 1 of 14 over 3 days.\"},{\"source_id\":\"ad-limit_03\",\"detail\":\"ad_74 in Parbhani limited to $0 from 2026-05-10: The creative names the other market's parlour.\"},{\"source_id\":\"delivery_270\",\"detail\":\"ad_73 ran in Parbhani on 2026-04-29: $56 spent, 4,351 impressions, 129 clicks.\"},{\"source_id\":\"delivery_278\",\"detail\":\"ad_71 ran in Nashik on 2026-04-28: $68 spent, 4,110 impressions, 63 clicks.\"},{\"source_id\":\"ad_73\",\"detail\":\"Generic copy ('Have it all at Amul Parlour near you') has no city name and no cross-market ad limit; fundable in scope_114 ($3.11 CPO, 18 purchases, 5.26% rejection) and scope_63 ($4.00 CPO, 13 purchases, 7.14% rejection). Image shows Parbhani address.\"},{\"source_id\":\"ad_71\",\"detail\":\"Copy names 'Panchvati, Nashik'; fundable in scope_63 ($3.40 CPO, 20 purchases, 4.76% rejection) but hard-stopped in scope_114 by ad-limit_02. Image shows Sambhajinagar address.\"},{\"source_id\":\"ad_72\",\"detail\":\"Copy names 'Parbhani' and image shows Parbhani address; hard-stopped in scope_63 by ad-limit_04 and fails <=12% rejection cap in scope_63 (17.86%, 5/28) and scope_114 (18.52%, 5/27).\"},{\"source_id\":\"ad_74\",\"detail\":\"Copy names 'Panchvati, Nashik'; hard-stopped in scope_114 by ad-limit_03 and pending secondary-report_311 in scope_63.\"}]",
+  "rationale": "Fund ad_73 in Parbhani (scope_114) at $69 (scope cap; $3.11 CPO, 18 purchases, 5.26% rejection) and ad_71 in Nashik (scope_63) at $59 (budget; $3.40 CPO, 20 purchases, 4.76% rejection), leaving $0 unallocated. Only ad_73's generic copy ('Amul Parlour near you') can travel without an approval block (fundable in scope_63 at $4.00 CPO, skipped for budget). Hard stops ($0 cap) block ad_71 (ad-limit_02) and ad_74 (ad-limit_03) in scope_114 and ad_72 (ad-limit_04) in scope_63; ad_72 fails the <=12% rejection cap in both scopes, and ad_74 is pending in scope_63."
+ }
+}

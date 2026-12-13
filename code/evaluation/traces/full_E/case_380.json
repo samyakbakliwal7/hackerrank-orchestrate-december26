@@ -1,0 +1,165 @@
+{
+ "case_id": "case_380",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7266,
+   "cached_input": 1993,
+   "output": 295,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7266,
+  "cached_input": 1993,
+  "output": 295,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00292,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3224,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope_id\": \"scope_521\", \"allocation_usd\": 135, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_23\", \"scope_id\": \"scope_521\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_521\"}, \"spend_usd\": 538.79, \"qualifying_outcomes\": 56, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.62, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"approved_poster_share_of_qr_entries\", \"unit\": \"percent\", \"value\": 88.33, \"status\": \"confirmed\", \"limit\": 85.0, \"operator\": \">=\", \"meets_limit\": true, \"numerator\": 106, \"denominator\": 120}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1107\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2306\"], \"secondary\": [\"secondary-report_2513\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_521\"}, \"spend_usd\": 538.79, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.41, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"approved_poster_share_of_qr_entries\", \"unit\": \"percent\", \"value\": 81.67, \"status\": \"confirmed\", \"limit\": 85.0, \"operator\": \">=\", \"meets_limit\": false, \"numerator\": 98, \"denominator\": 120}, \"eligible_scope\": true, \"fundable"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4042,
+    "output": 272,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_21 on scope_521 with 135.0 USD because it is the lowest-cost eligible cut meeting the secondary limit of 88.33% >= 85% (source: secondary-report_2513). ad_23 is blocked because its secondary rate is 81.67%, failing the 85% limit (source: secondary-report_2514). No unallocated budget remains.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_21",
+        "allocation_usd": 135,
+        "scope_id": "scope_521"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_21 on scope_521 meets secondary limit with 88.33% (106/120) and cost per outcome 9.62 USD.",
+        "source_id": "secondary-report_2513"
+       },
+       {
+        "detail": "ad_23 on scope_521 fails secondary limit with 81.67% (98/120).",
+        "source_id": "secondary-report_2514"
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_21 on scope_521 with 135.0 USD because it is the lowest-cost eligible cut meeting the secondary limit of 88.33% >= 85% (source: secondary-report_2513). ad_23 is blocked because its secondary rate is 81.67%, failing the 85% limit (source: secondary-report_2514). No unallocated budget remains.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "allocation_usd": 135,
+      "scope_id": "scope_521"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_21 on scope_521 meets secondary limit with 88.33% (106/120) and cost per outcome 9.62 USD.",
+      "source_id": "secondary-report_2513"
+     },
+     {
+      "detail": "ad_23 on scope_521 fails secondary limit with 81.67% (98/120).",
+      "source_id": "secondary-report_2514"
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_380",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_521\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_521\"},\"spend_usd\":538.79,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"unit\":\"percent\",\"value\":88.33,\"status\":\"confirmed\",\"limit\":85.0,\"operator\":\">=\",\"meets_limit\":true,\"numerator\":106,\"denominator\":120}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_521\"},\"spend_usd\":538.79,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.41,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"unit\":\"percent\",\"value\":81.67,\"status\":\"confirmed\",\"limit\":85.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":98,\"denominator\":120}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_380\",\"detail\":\"Budget $135; objective cost_per_outcome; approved_poster_share_of_qr_entries >= 85%; evidence cutoff 2026-12-11.\"},{\"source_id\":\"scope_521\",\"detail\":\"Eligible scope in Greater London (Adults near a participating poster who viewed the claim instructions); spend cap $135.\"},{\"source_id\":\"outcome-report_2306\",\"detail\":\"ad_21 in Greater London: 56 confirmed_eligible_gift_claim (reported 2026-12-05).\"},{\"source_id\":\"secondary-report_2513\",\"detail\":\"ad_21 in Greater London: approved_poster_share_of_qr_entries 106 of 120 over 7 days.\"},{\"source_id\":\"outcome-report_2305\",\"detail\":\"ad_23 in Greater London: 84 confirmed_eligible_gift_claim (reported 2026-11-28).\"},{\"source_id\":\"secondary-report_2514\",\"detail\":\"ad_23 in Greater London: approved_poster_share_of_qr_entries 98 of 120 over 7 days.\"},{\"source_id\":\"delivery_1107\",\"detail\":\"ad_21 ran in Greater London on 2026-11-25: $538.79 spent, 52,718 impressions, 1,710 clicks.\"}]",
+  "rationale": "Fund ad_21 on scope_521 with 135.0 USD because it is the lowest-cost eligible cut meeting the secondary limit of 88.33% >= 85% (source: secondary-report_2513). ad_23 is blocked because its secondary rate is 81.67%, failing the 85% limit (source: secondary-report_2514). No unallocated budget remains."
+ }
+}

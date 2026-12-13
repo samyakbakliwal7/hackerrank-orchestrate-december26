@@ -1,0 +1,492 @@
+{
+ "case_id": "case_85",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 23669,
+   "cached_input": 6204,
+   "output": 1881,
+   "thinking": 1365
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 9,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 23669,
+  "cached_input": 6204,
+  "output": 1881,
+  "thinking": 1365,
+  "calls": 1,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.01522,
+ "seconds": 2.4,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3183,
+    "output": 45,
+    "thinking": 87,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_85\", \"campaign_id\": \"campaign_21\", \"question\": \"Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.\", \"as_of\": \"2026-10-17\", \"decision_deadline\": \"2026-10-21\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_first_app_order_from_new_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/puma.md\", \"text\": \"# PUMA · Turn early-access interest into a first PUMA app order\\n\\n- **Campaign ID** `campaign_21`\\n\\n## What the campaign is about\\n\\nTurn interest in early access and app exclusives into first PUMA app ord"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope_id\": \"scope_213\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_174\", \"scope_id\": \"scope_213\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_213\"}, \"spend_usd\": 476.84, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.68, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 9.47, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 63, \"denominator\": 665}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_654\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1364\"], \"secondary\": [\"secondary-report_748\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_174\", \"scope\": {\"scope_id\": \"scope_213\"}, \"spend_usd\": 476.84, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.24, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 791}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"se"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_85\", \"arms\": {\"arm_01\": [\"delivery_654\"], \"arm_02\": [\"delivery_655\"]}, \"reported_on\": \"2026-10-15\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4587,
+    "output": 112,
+    "thinking": 48,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_85"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_97"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_174"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_654"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_655"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_85"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_85\", \"reported_on\": \"2026-10-15\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_654\"], \"pooled\": false, \"ad_id\": \"ad_97\", \"scope_ids\": [\"scope_213\"], \"assignment_method\": \"Arm A drew its control group at random from “Mobile shoppers checking early access in the PUMA app”. PUMA ran this ad in Colorado on 2026-10-02.\", \"changed_element\": \"This is the PUMA control in Colorado. The caption opens with “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA control ran on Instagram feed in Colorado on 2026-10-02.\", \"spend_usd\": 476.84, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.68, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 9.47, \"status\": \"confirmed\", \"numerator\": 63, \"denominator\": 665, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_97"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_97\", \"brand\": \"PUMA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/puma/app-early-access-1829335934289583.jpg\"], \"media\": [{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"scene\": \"An indoor setting with two models posing in vintage-inspired Puma apparel and sneakers. A male model is seated on a large speaker wearing a patterned tracksuit and red sneakers, while a female model stands behind him wearing a cropped top and a red plaid skirt. The room features retro items like a boombox on a table and a small electric fan.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Puma apparel and sneakers\", \"call_to_action_shown\": null, \"notable_details\": [\"Puma leaping cat logo in the top left corner\", \"Vintage retro room decor including a boombox, posters, and a fan\", \"Male model wearing a patterned tracksuit with red and white sneakers\", \"Female model wearing a crop top and red plaid skirt\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_174"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_174\", \"brand\": \"PUMA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check the PUMA app for products you can order during the drop.\\nLooking for early-access drops? Check what’s available in the PUMA app before placing your first order.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/puma/app-early-access-1829335934289583.jpg\"], \"media\": [{\"media_path\": \"media/puma/app-early-access-1829335934289583.jpg\", \"media_type\": \"image\", \"scene\": \"An indoor setting with two models posing in vintage-inspired Puma apparel and sneakers. A male model is seated on a large speaker wearing a patterned tracksuit and red sneakers, while a female model stands behind him wearing a cropped top and a red plaid skirt. The room features retro items like a boombox on a table and a small electric fan.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Puma apparel and sneakers\", \"call_to_action_shown\": null, \"notable_details\": [\"Puma leaping cat logo in the top left corner\", \"Vintage retro room decor including a boombox, posters, and a fan\", \"Male model wearing a patterned tracksuit with red and white sneakers\", \"Female model wearing a crop top and red plaid skirt\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_654"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_654\", \"ad_id\": \"ad_97\", \"scope_id\": \"scope_213\", \"delivery_date\": \"2026-10-02\", \"impressions\": 36804, \"clicks\": 2520, \"interactions\": 3101, \"video_starts\": null, \"spend_usd\": 476.84}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1363\", \"event\": \"attributed_new_app_install\", \"stage\": \"funnel\", \"count\": 1219, \"reported_on\": \"2026-10-07\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1364\", \"event\": \"fulfilled_first_app_order_from_new_install\", \"stage\": \"outcome\", \"count\": 84, \"reported_on\": \"2026-10-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_748\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": 63, \"denominator\": 665, \"window_days\": 7, \"reported_on\": \"2026-10-16\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_655"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_655\", \"ad_id\": \"ad_174\", \"scope_id\": \"scope_213\", \"delivery_date\": \"2026-10-02\", \"impressions\": 36804, \"clicks\": 2912, \"interactions\": 3395, \"video_starts\": null, \"spend_usd\": 476.84}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1365\", \"event\": \"attributed_new_app_install\", \"stage\": \"funnel\", \"count\": 1061, \"reported_on\": \"2026-10-07\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1366\", \"event\": \"fulfilled_first_app_order_from_new_install\", \"stage\": \"outcome\", \"count\": 147, \"reported_on\": \"2026-10-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_749\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": null, \"denominator\": 791, \"window_days\": 7, \"reported_on\": \"2026-10-16\", \"settles_on\": \"2026-10-22\", \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6991,
+    "output": 876,
+    "thinking": 977,
+    "cached_input": 3999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "finding": "Arm A (delivery_654) achieved a confirmed cost per fulfilled first app order of USD 5.68 with 84 outcomes on USD 476.84 spend and a confirmed 7-day uninstall rate of 9.47% (63/665, outcome-report_1364, secondary-report_748). Arm B (delivery_655) achieved a confirmed cost per fulfilled first app order of USD 3.24 with 147 outcomes on USD 476.84 spend (outcome-report_1366), but its 7-day uninstall rate of 791 denominator is pending and settles on 2026-10-22 (secondary-report_749). Because the decision deadline is 2026-10-21, Arm B's secondary metric is pending, so the team cannot apply the proposed creative edit before the next flight.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": "ad copy opening line",
+        "decision_rule": null,
+        "held_fixed": "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend",
+        "comparison_id": "ab-test_85"
+       }
+      ],
+      "rationale": "USD 130 is allocated to ad_97 in scope_213, while ad_174 is blocked due to secondary_pending. Although ad_174 achieved a lower cost per outcome of USD 3.24, its 7-day uninstall rate is pending until 2026-10-22, which exceeds the decision deadline of 2026-10-21. Therefore, the team cannot apply the proposed creative edit in Colorado before the next flight.",
+      "allocations": [
+       {
+        "ad_allocation_usd": 130,
+        "scope_id": "scope_213",
+        "ad_variant_id": "ad_97",
+        "allocation_usd": 130
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Add opening line: 'Check the PUMA app for products you can order during the drop.'",
+        "ad_variant_id": "ad_174",
+        "reason": "Arm B improved primary cost per outcome to USD 3.24 but secondary 7-day uninstall rate is pending until 2026-10-22, past the decision deadline of 2026-10-21.",
+        "source_id": "secondary-report_749",
+        "reference": "Check the PUMA app for products you can order during the drop.\nLooking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "element": "ad copy"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Arm A delivery_654 primary cost per outcome USD 5.68, 84 outcomes, spend USD 476.84",
+        "source_id": "outcome-report_1364"
+       },
+       {
+        "detail": "Arm A secondary 7-day uninstall rate 9.47% (63/665), confirmed",
+        "source_id": "secondary-report_748"
+       },
+       {
+        "source_id": "outcome-report_1366",
+        "detail": "Arm B delivery_655 primary cost per outcome USD 3.24, 147 outcomes, spend USD 476.84"
+       },
+       {
+        "detail": "Arm B secondary 7-day uninstall rate pending until 2026-10-22",
+        "source_id": "secondary-report_749"
+       },
+       {
+        "source_id": "ab-test_85",
+        "detail": "A/B test comparison ab-test_85"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_97); you targeted ad_174"
+   ],
+   "submission": {
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "finding": "Arm A (delivery_654) achieved a confirmed cost per fulfilled first app order of USD 5.68 with 84 outcomes on USD 476.84 spend and a confirmed 7-day uninstall rate of 9.47% (63/665, outcome-report_1364, secondary-report_748). Arm B (delivery_655) achieved a confirmed cost per fulfilled first app order of USD 3.24 with 147 outcomes on USD 476.84 spend (outcome-report_1366), but its 7-day uninstall rate of 791 denominator is pending and settles on 2026-10-22 (secondary-report_749). Because the decision deadline is 2026-10-21, Arm B's secondary metric is pending, so the team cannot apply the proposed creative edit before the next flight.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": "ad copy opening line",
+      "decision_rule": null,
+      "held_fixed": "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend",
+      "comparison_id": "ab-test_85"
+     }
+    ],
+    "rationale": "USD 130 is allocated to ad_97 in scope_213, while ad_174 is blocked due to secondary_pending. Although ad_174 achieved a lower cost per outcome of USD 3.24, its 7-day uninstall rate is pending until 2026-10-22, which exceeds the decision deadline of 2026-10-21. Therefore, the team cannot apply the proposed creative edit in Colorado before the next flight.",
+    "allocations": [
+     {
+      "ad_allocation_usd": 130,
+      "scope_id": "scope_213",
+      "ad_variant_id": "ad_97",
+      "allocation_usd": 130
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Add opening line: 'Check the PUMA app for products you can order during the drop.'",
+      "ad_variant_id": "ad_174",
+      "reason": "Arm B improved primary cost per outcome to USD 3.24 but secondary 7-day uninstall rate is pending until 2026-10-22, past the decision deadline of 2026-10-21.",
+      "source_id": "secondary-report_749",
+      "reference": "Check the PUMA app for products you can order during the drop.\nLooking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "element": "ad copy"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Arm A delivery_654 primary cost per outcome USD 5.68, 84 outcomes, spend USD 476.84",
+      "source_id": "outcome-report_1364"
+     },
+     {
+      "detail": "Arm A secondary 7-day uninstall rate 9.47% (63/665), confirmed",
+      "source_id": "secondary-report_748"
+     },
+     {
+      "source_id": "outcome-report_1366",
+      "detail": "Arm B delivery_655 primary cost per outcome USD 3.24, 147 outcomes, spend USD 476.84"
+     },
+     {
+      "detail": "Arm B secondary 7-day uninstall rate pending until 2026-10-22",
+      "source_id": "secondary-report_749"
+     },
+     {
+      "source_id": "ab-test_85",
+      "detail": "A/B test comparison ab-test_85"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8908,
+    "output": 848,
+    "thinking": 253,
+    "cached_input": 2205
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1364",
+        "detail": "Arm A delivery_654 primary cost per outcome USD 5.68, 84 outcomes, spend USD 476.84"
+       },
+       {
+        "source_id": "secondary-report_748",
+        "detail": "Arm A secondary 7-day uninstall rate 9.47% (63/665), confirmed"
+       },
+       {
+        "source_id": "outcome-report_1366",
+        "detail": "Arm B delivery_655 primary cost per outcome USD 3.24, 147 outcomes, spend USD 476.84"
+       },
+       {
+        "source_id": "secondary-report_749",
+        "detail": "Arm B secondary 7-day uninstall rate pending until 2026-10-22"
+       },
+       {
+        "detail": "A/B test comparison ab-test_85",
+        "source_id": "ab-test_85"
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "Arm A (delivery_654) achieved a confirmed cost per fulfilled first app order of USD 5.68 with 84 outcomes on USD 476.84 spend and a confirmed 7-day uninstall rate of 9.47% (63/665, outcome-report_1364, secondary-report_748). Arm B (delivery_655) achieved a confirmed cost per fulfilled first app order of USD 3.24 with 147 outcomes on USD 476.84 spend (outcome-report_1366), but its 7-day uninstall rate is pending and settles on 2026-10-22 (secondary-report_749). Because the decision deadline is 2026-10-21, Arm B's secondary metric is pending, so the team cannot apply the proposed creative edit before the next flight.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "status": "analyzed",
+        "held_fixed": "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend",
+        "varied": "ad copy opening line",
+        "comparison_id": "ab-test_85"
+       }
+      ],
+      "rationale": "USD 130 is allocated to ad_97 in scope_213, while ad_174 is blocked due to secondary_pending. Although ad_174 achieved a lower cost per outcome of USD 3.24, its 7-day uninstall rate is pending until 2026-10-22, which exceeds the decision deadline of 2026-10-21. Therefore, the team cannot apply the proposed creative edit in Colorado before the next flight.",
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "scope_id": "scope_213",
+        "ad_allocation_usd": 130,
+        "ad_variant_id": "ad_97"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "Arm B improved primary cost per outcome to USD 3.24 but secondary 7-day uninstall rate is pending until 2026-10-22, past the decision deadline of 2026-10-21.",
+        "ad_variant_id": "ad_97",
+        "element": "ad copy",
+        "source_id": "secondary-report_749",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "proposed_change": "Add opening line: 'Check the PUMA app for products you can order during the drop.'"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1364",
+      "detail": "Arm A delivery_654 primary cost per outcome USD 5.68, 84 outcomes, spend USD 476.84"
+     },
+     {
+      "source_id": "secondary-report_748",
+      "detail": "Arm A secondary 7-day uninstall rate 9.47% (63/665), confirmed"
+     },
+     {
+      "source_id": "outcome-report_1366",
+      "detail": "Arm B delivery_655 primary cost per outcome USD 3.24, 147 outcomes, spend USD 476.84"
+     },
+     {
+      "source_id": "secondary-report_749",
+      "detail": "Arm B secondary 7-day uninstall rate pending until 2026-10-22"
+     },
+     {
+      "detail": "A/B test comparison ab-test_85",
+      "source_id": "ab-test_85"
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "Arm A (delivery_654) achieved a confirmed cost per fulfilled first app order of USD 5.68 with 84 outcomes on USD 476.84 spend and a confirmed 7-day uninstall rate of 9.47% (63/665, outcome-report_1364, secondary-report_748). Arm B (delivery_655) achieved a confirmed cost per fulfilled first app order of USD 3.24 with 147 outcomes on USD 476.84 spend (outcome-report_1366), but its 7-day uninstall rate is pending and settles on 2026-10-22 (secondary-report_749). Because the decision deadline is 2026-10-21, Arm B's secondary metric is pending, so the team cannot apply the proposed creative edit before the next flight.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "status": "analyzed",
+      "held_fixed": "audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend",
+      "varied": "ad copy opening line",
+      "comparison_id": "ab-test_85"
+     }
+    ],
+    "rationale": "USD 130 is allocated to ad_97 in scope_213, while ad_174 is blocked due to secondary_pending. Although ad_174 achieved a lower cost per outcome of USD 3.24, its 7-day uninstall rate is pending until 2026-10-22, which exceeds the decision deadline of 2026-10-21. Therefore, the team cannot apply the proposed creative edit in Colorado before the next flight.",
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "scope_id": "scope_213",
+      "ad_allocation_usd": 130,
+      "ad_variant_id": "ad_97"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "Arm B improved primary cost per outcome to USD 3.24 but secondary 7-day uninstall rate is pending until 2026-10-22, past the decision deadline of 2026-10-21.",
+      "ad_variant_id": "ad_97",
+      "element": "ad copy",
+      "source_id": "secondary-report_749",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "proposed_change": "Add opening line: 'Check the PUMA app for products you can order during the drop.'"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_85",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.68,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":9.47,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":63,\"denominator\":665}},{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":791}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"ad copy\",\"proposed_change\":\"Add opening line: 'Check the PUMA app for products you can order during the drop.'\",\"reference\":\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\"reason\":\"Arm B improved primary cost per outcome to USD 3.24 but secondary 7-day uninstall rate is pending until 2026-10-22, past the decision deadline of 2026-10-21.\",\"source_id\":\"secondary-report_749\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_85\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad copy opening line\"],\"held_fixed\":[\"audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend\"],\"finding\":\"Arm A (delivery_654) achieved a confirmed cost per fulfilled first app order of USD 5.68 with 84 outcomes on USD 476.84 spend and a confirmed 7-day uninstall rate of 9.47% (63/665, outcome-report_1364, secondary-report_748). Arm B (delivery_655) achieved a confirmed cost per fulfilled first app order of USD 3.24 with 147 outcomes on USD 476.84 spend (outcome-report_1366), but its 7-day uninstall rate is pending and settles on 2026-10-22 (secondary-report_749). Because the decision deadline is 2026-10-21, Arm B's secondary metric is pending, so the team cannot apply the proposed creative edit before the next flight.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_85\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-10-17.\"},{\"source_id\":\"scope_213\",\"detail\":\"Eligible scope in Colorado (Mobile shoppers checking early access in the PUMA app); spend cap $130.\"},{\"source_id\":\"outcome-report_1364\",\"detail\":\"ad_97 in Colorado: 84 fulfilled_first_app_order_from_new_install (reported 2026-10-10).\"},{\"source_id\":\"secondary-report_748\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 63 of 665 over 7 days.\"},{\"source_id\":\"outcome-report_1366\",\"detail\":\"ad_174 in Colorado: 147 fulfilled_first_app_order_from_new_install (reported 2026-10-10).\"},{\"source_id\":\"secondary-report_749\",\"detail\":\"ad_174 in Colorado: seven_day_uninstall_rate pending; settles 2026-10-22.\"},{\"source_id\":\"delivery_654\",\"detail\":\"ad_97 ran in Colorado on 2026-10-02: $476.84 spent, 36,804 impressions, 2,520 clicks.\"},{\"source_id\":\"ab-test_85\",\"detail\":\"A/B test comparison ab-test_85\"},{\"source_id\":\"ad_97\",\"detail\":\"Creative reference: Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\"}]",
+  "rationale": "USD 130 is allocated to ad_97 in scope_213, while ad_174 is blocked due to secondary_pending. Although ad_174 achieved a lower cost per outcome of USD 3.24, its 7-day uninstall rate is pending until 2026-10-22, which exceeds the decision deadline of 2026-10-21. Therefore, the team cannot apply the proposed creative edit in Colorado before the next flight."
+ }
+}

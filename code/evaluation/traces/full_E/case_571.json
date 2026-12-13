@@ -1,0 +1,360 @@
+{
+ "case_id": "case_571",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 25060,
+   "cached_input": 9982,
+   "output": 665,
+   "thinking": 2712
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 25060,
+  "cached_input": 9982,
+  "output": 665,
+  "thinking": 2712,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01596,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3214,
+    "output": 33,
+    "thinking": 85,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_571\", \"campaign_id\": \"campaign_04\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.\", \"as_of\": \"2026-12-09\", \"decision_deadline\": \"2026-12-11\", \"budget_usd\": 135, \"objective\": \"cost_per_outcome\", \"success_event\": \"confirmed_eligible_gift_claim\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"rejected_eligible_area_claim_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/cadbury.md\", \"text\": \"# Cadbury · Secret Sa"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_23\", \"scope_id\": \"scope_628\", \"allocation_usd\": 67, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 68, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_21\", \"scope_id\": \"scope_628\", \"blockers\": [\"primary_unavailable\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_628\"}, \"spend_usd\": 444.6, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"unit\": \"percent\", \"value\": 5.97, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 670}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_unavailable\"], \"delivery_ids\": [\"delivery_1272\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2674\"], \"secondary\": [\"secondary-report_1341\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_628\"}, \"spend_usd\": 528, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.8, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"unit\": \"percent\", \"value\": 6.06, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 30, \"denominator\": 495}, \"eligible_scope\": true, \""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4724,
+    "output": 12,
+    "thinking": 212,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4965,
+    "output": 42,
+    "thinking": 159,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_21"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_23"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_21\", \"brand\": \"Cadbury\", \"ad_source\": \"campaign\", \"ad_copy\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\", \"cta\": \"Learn More\", \"media_paths\": [\"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\"], \"media\": [{\"media_path\": \"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\", \"media_type\": \"video\", \"scene\": \"A man dressed in a postal uniform stands inside a purple booth labeled \\\"Cadbury Secret Santa Postal Service\\\" and holds up a sign that says \\\"Send a free gift secretly\\\".\", \"on_screen_text\": [\"Cadbury Secret Santa Postal Service\", \"Send a free gift secretly\", \"UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 per IP mobile number. Visit www.cadbury.co.uk for terms and conditions for full T&Cs + privacy notice.\", \"Cadbury Secret Santa\"], \"spoken_or_audio\": \"Send a free gift secretly to someone special.\", \"product_or_offer_shown\": \"Cadbury Secret Santa Postal Service\", \"call_to_action_shown\": \"Send a free gift secretly\", \"notable_details\": [\"Cadbury logo\", \"Santa illustration\", \"Christmas lights\", \"Postal uniform\", \"Web address: www.cadbury.co.uk\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_23\", \"brand\": \"Cadbury\", \"ad_source\": \"campaign\", \"ad_copy\": \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\", \"cta\": \"Learn More\", \"media_paths\": [\"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\"], \"media\": [{\"media_path\": \"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\", \"media_type\": \"video\", \"scene\": \"A purple background with snow particles falling features an animated Santa Claus peeking from the side and putting his finger to his lips in a shushing gesture, promoting Cadbury's Secret Santa.\", \"on_screen_text\": [\"Send a free gift secretly to someone special.\", \"Cadbury Secret Santa\", \"Search Cadbury Secret Santa\", \"UK, 18+. Ends 20/12/2020. Daily redemption cap applies. Scan QR code. Max 1 bar p mobile number. Visit * www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice.\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Cadbury Secret Santa free gift\", \"call_to_action_shown\": \"Search Cadbury Secret Santa\", \"notable_details\": [\"Purple background resembling Cadbury packaging\", \"Animated paper-cut style Santa Claus\", \"Snowflake graphics\", \"Cadbury Secret"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5936,
+    "output": 50,
+    "thinking": 73,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1272"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1273"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1272"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1272\", \"ad_id\": \"ad_21\", \"media_paths\": [\"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1273"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1273\", \"ad_id\": \"ad_23\", \"media_paths\": [\"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6221,
+    "output": 528,
+    "thinking": 2183,
+    "cached_input": 3990
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We commit $67.00 to ad_23 in scope_628, funded by the engine and capped by ad limit ad-limit_123 with a cost per outcome of $8.80. Ad_21 achieved 0 confirmed claims after $444.60 spend (delivery_1272), meeting the condition for a follow-up creative test. Unallocated budget is $68.00.",
+      "evidence_refs": [
+       {
+        "detail": "Ad 21 spent $444.60 with 0 confirmed free-gift claims in scope_628.",
+        "source_id": "delivery_1272"
+       },
+       {
+        "detail": "Ad 23 spent $528.00 with 60 confirmed free-gift claims and $8.80 cost per outcome in scope_628.",
+        "source_id": "delivery_1273"
+       },
+       {
+        "source_id": "ad-limit_123",
+        "detail": "Ad limit ad-limit_123 sets max spend of $67 for ad_23."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "Ad 21 has a settled count of zero confirmed free-gift claims after $444.60 spend, triggering a follow-up creative test per account note.",
+        "proposed_change": "Revise the postal booth scene to a more engaging creative variant.",
+        "source_id": "ad_21",
+        "element": "scene",
+        "reference": "A man dressed in a postal uniform stands inside a purple booth labeled 'Cadbury Secret Santa Postal Service' and holds up a sign that says 'Send a free gift secretly'.",
+        "ad_variant_id": "ad_21"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_21",
+         "ad_21_revised"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and rejected eligible area claim rate stays within its limit after both arms settle.",
+        "varied": [
+         "scene"
+        ],
+        "held_fixed": [
+         "ad_copy",
+         "audience",
+         "measurement_window"
+        ],
+        "status": "proposed",
+        "comparison_id": null
+       }
+      ],
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "scope_id": "scope_628",
+        "allocation_usd": 67,
+        "ad_variant_id": "ad_23"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We commit $67.00 to ad_23 in scope_628, funded by the engine and capped by ad limit ad-limit_123 with a cost per outcome of $8.80. Ad_21 achieved 0 confirmed claims after $444.60 spend (delivery_1272), meeting the condition for a follow-up creative test. Unallocated budget is $68.00.",
+    "evidence_refs": [
+     {
+      "detail": "Ad 21 spent $444.60 with 0 confirmed free-gift claims in scope_628.",
+      "source_id": "delivery_1272"
+     },
+     {
+      "detail": "Ad 23 spent $528.00 with 60 confirmed free-gift claims and $8.80 cost per outcome in scope_628.",
+      "source_id": "delivery_1273"
+     },
+     {
+      "source_id": "ad-limit_123",
+      "detail": "Ad limit ad-limit_123 sets max spend of $67 for ad_23."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "Ad 21 has a settled count of zero confirmed free-gift claims after $444.60 spend, triggering a follow-up creative test per account note.",
+      "proposed_change": "Revise the postal booth scene to a more engaging creative variant.",
+      "source_id": "ad_21",
+      "element": "scene",
+      "reference": "A man dressed in a postal uniform stands inside a purple booth labeled 'Cadbury Secret Santa Postal Service' and holds up a sign that says 'Send a free gift secretly'.",
+      "ad_variant_id": "ad_21"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_21",
+       "ad_21_revised"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and rejected eligible area claim rate stays within its limit after both arms settle.",
+      "varied": [
+       "scene"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "audience",
+       "measurement_window"
+      ],
+      "status": "proposed",
+      "comparison_id": null
+     }
+    ],
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "scope_id": "scope_628",
+      "allocation_usd": 67,
+      "ad_variant_id": "ad_23"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_571",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_628\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": "68",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_628\"},\"spend_usd\":444.6,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":5.97,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":670}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_628\"},\"spend_usd\":528,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":6.06,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":495}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"scene\",\"proposed_change\":\"Revise the postal booth scene to a more engaging creative variant.\",\"reference\":\"A man dressed in a postal uniform stands inside a purple booth labeled 'Cadbury Secret Santa Postal Service' and holds up a sign that says 'Send a free gift secretly'.\",\"reason\":\"Ad 21 has a settled count of zero confirmed free-gift claims after $444.60 spend, triggering a follow-up creative test per account note.\",\"source_id\":\"ad_21\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_21\",\"ad_21_revised\"],\"varied\":[\"scene\"],\"held_fixed\":[\"ad_copy\",\"audience\",\"measurement_window\"],\"decision_rule\":\"Switch if cost per outcome improves and rejected eligible area claim rate stays within its limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_571\",\"detail\":\"Budget $135; objective cost_per_outcome; rejected_eligible_area_claim_rate <= 8%; evidence cutoff 2026-12-09.\"},{\"source_id\":\"scope_628\",\"detail\":\"Eligible scope in Greater London (Gift shoppers who opened the Secret Santa poster map); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2674\",\"detail\":\"ad_21 in Greater London: 0 confirmed_eligible_gift_claim (reported 2026-12-08).\"},{\"source_id\":\"secondary-report_1341\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 40 of 670 over 3 days.\"},{\"source_id\":\"outcome-report_2672\",\"detail\":\"ad_23 in Greater London: 60 confirmed_eligible_gift_claim (reported 2026-12-01).\"},{\"source_id\":\"secondary-report_1342\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 30 of 495 over 3 days.\"},{\"source_id\":\"ad-limit_123\",\"detail\":\"ad_23 in Greater London limited to $67 from 2026-12-08: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1273\",\"detail\":\"ad_23 ran in Greater London on 2026-11-25: $528 spent, 29,224 impressions, 783 clicks.\"},{\"source_id\":\"delivery_1272\",\"detail\":\"Ad 21 spent $444.60 with 0 confirmed free-gift claims in scope_628.\"},{\"source_id\":\"ad_21\",\"detail\":\"Creative reference: A man dressed in a postal uniform stands inside a purple booth labeled 'Cadbury Secret Santa Postal Service' and holds up a sign that says 'Send a free gift secretly'.\"}]",
+  "rationale": "We commit $67.00 to ad_23 in scope_628, funded by the engine and capped by ad limit ad-limit_123 with a cost per outcome of $8.80. Ad_21 achieved 0 confirmed claims after $444.60 spend (delivery_1272), meeting the condition for a follow-up creative test. Unallocated budget is $68.00."
+ }
+}

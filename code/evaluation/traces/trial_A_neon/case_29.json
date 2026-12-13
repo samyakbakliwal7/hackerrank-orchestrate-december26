@@ -1,0 +1,177 @@
+{
+ "case_id": "case_29",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "default",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 17691,
+  "cached_input": 8075,
+  "output": 429,
+  "thinking": 442,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.02156,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3127,
+    "output": 28,
+    "thinking": 22,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_55\", \"allocation_usd\": 96, \"rank\": 1, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 49, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_47\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_47\", \"blockers\": [\"scope_cap_zero\"]}, {\"ad_variant_id\": \"ad_133\", \"scope_id\": \"scope_47\", \"blockers\": [\"scope_cap_zero\", \"secondary_pending\"]}, {\"ad_variant_id\": \"ad_134\", \"scope_id\": \"scope_47\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_55\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_133\", \"scope_id\": \"scope_55\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_134\", \"scope_id\": \"scope_55\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_47\"}, \"spend_usd\": 61, \"qualifying_outcomes\": 8, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.62, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"unit\": \"percent\", \"value\": 88.89, \"status\": \"confirmed\", \"limit\": 90.0, \"operator\": \">=\", \"meets_limit\": false, \"numerator\": 8, \"denominator\": 9}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_480\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_960\"], \"secondary\": [\"secondary-report_537\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_47\"}, \"spend_usd\": 51, \"qualifying_outcomes\": 15, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.4, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"sandbox_publish_verification_rate\", \"unit\": \"percent\", \"value\": 93.75, \"status\": \"confirmed\", \"limit\": 90.0, \"operator\": \">=\", \"meets_limit\": true, \"numerator\": 15, \"denominator\": 16}, \"eligible_sco"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 6996,
+    "output": 12,
+    "thinking": 34,
+    "cached_input": 3128
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_47\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"New York\", \"audience\": \"eligible first-time advertiser organizations\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_131\", \"ad_132\", \"ad_133\", \"ad_134\"]}, {\"scope_id\": \"scope_55\", \"eligible\": true, \"max_spend_usd\": 96.0, \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"eligible first-time advertiser organizations\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_131\", \"ad_132\", \"ad_133\", \"ad_134\"]}, {\"scope_id\": \"scope_80\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"IE\", \"region\": \"Dublin\", \"audience\": \"B2B marketers at recruitment and professional services firms\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-IE\", \"age_band\": \"25–54\", \"ads_delivered\": [\"ad_131\", \"ad_132\", \"ad_133\", \"ad_134\"]}, {\"scope_id\": \"scope_95\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"MX\", \"region\": \"Mexico City\", \"audience\": \""
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 7568,
+    "output": 389,
+    "thinking": 386,
+    "cached_input": 4947
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_132 in scope_55 (Texas) at $96 (scope cap), leaving $49 unallocated. It is the only eligible Texas delivery that passes the 90% verification limit at 93.75% (15/16) with $4.00/outcome ($60/15). Other Texas options fail (ad_133 80.95%, ad_134 87.5%) or are pending (ad_131). Scope_47 (New York) has a $0 cap. The highest verified-publish count is 27 outcomes for ad_133 in scope_95 (Mexico City), which cannot be funded because scope_95 is ineligible (and its secondary is 81.82%).",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_132",
+        "allocation_usd": 96,
+        "scope_id": "scope_55"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_962",
+        "detail": "ad_133 in scope_95 (Mexico City, ineligible) has the highest verified-publish count at 27 outcomes ($55 spend), but scope_95 is not eligible and secondary fails at 81.82% (27/33)."
+       },
+       {
+        "detail": "ad_132 in scope_55 (Texas) is funded at $96 (scope cap): $4.00/outcome ($60/15) and 93.75% verification rate (15/16 >= 90%).",
+        "source_id": "delivery_470"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_132 in scope_55 (Texas) at $96 (scope cap), leaving $49 unallocated. It is the only eligible Texas delivery that passes the 90% verification limit at 93.75% (15/16) with $4.00/outcome ($60/15). Other Texas options fail (ad_133 80.95%, ad_134 87.5%) or are pending (ad_131). Scope_47 (New York) has a $0 cap. The highest verified-publish count is 27 outcomes for ad_133 in scope_95 (Mexico City), which cannot be funded because scope_95 is ineligible (and its secondary is 81.82%).",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_132",
+      "allocation_usd": 96,
+      "scope_id": "scope_55"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_962",
+      "detail": "ad_133 in scope_95 (Mexico City, ineligible) has the highest verified-publish count at 27 outcomes ($55 spend), but scope_95 is not eligible and secondary fails at 81.82% (27/33)."
+     },
+     {
+      "detail": "ad_132 in scope_55 (Texas) is funded at $96 (scope cap): $4.00/outcome ($60/15) and 93.75% verification rate (15/16 >= 90%).",
+      "source_id": "delivery_470"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_29",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_55\"},\"allocation_usd\":96}]",
+  "unallocated_budget_usd": "49",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_47\"},\"spend_usd\":61,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"unit\":\"percent\",\"value\":88.89,\"status\":\"confirmed\",\"limit\":90.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":8,\"denominator\":9}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_47\"},\"spend_usd\":51,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.4,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"unit\":\"percent\",\"value\":93.75,\"status\":\"confirmed\",\"limit\":90.0,\"operator\":\">=\",\"meets_limit\":true,\"numerator\":15,\"denominator\":16}},{\"ad_variant_id\":\"ad_133\",\"scope\":{\"scope_id\":\"scope_47\"},\"spend_usd\":56,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.09,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":90.0,\"operator\":\">=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":12}},{\"ad_variant_id\":\"ad_134\",\"scope\":{\"scope_id\":\"scope_47\"},\"spend_usd\":80,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"unit\":\"percent\",\"value\":80.0,\"status\":\"confirmed\",\"limit\":90.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":16,\"denominator\":20}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_55\"},\"spend_usd\":52,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":90.0,\"operator\":\">=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":11}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_55\"},\"spend_usd\":60,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"unit\":\"percent\",\"value\":93.75,\"status\":\"confirmed\",\"limit\":90.0,\"operator\":\">=\",\"meets_limit\":true,\"numerator\":15,\"denominator\":16}},{\"ad_variant_id\":\"ad_133\",\"scope\":{\"scope_id\":\"scope_55\"},\"spend_usd\":51,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"unit\":\"percent\",\"value\":80.95,\"status\":\"confirmed\",\"limit\":90.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":17,\"denominator\":21}},{\"ad_variant_id\":\"ad_134\",\"scope\":{\"scope_id\":\"scope_55\"},\"spend_usd\":73,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.43,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"unit\":\"percent\",\"value\":87.5,\"status\":\"confirmed\",\"limit\":90.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":7,\"denominator\":8}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_29\",\"detail\":\"Budget $145; objective cost_per_outcome; sandbox_publish_verification_rate >= 90%; evidence cutoff 2026-09-08.\"},{\"source_id\":\"scope_47\",\"detail\":\"Eligible scope in New York (eligible first-time advertiser organizations); spend cap $0.\"},{\"source_id\":\"scope_55\",\"detail\":\"Eligible scope in Texas (eligible first-time advertiser organizations); spend cap $96.\"},{\"source_id\":\"outcome-report_960\",\"detail\":\"ad_131 in New York: 8 verified_first_sandbox_campaign_published (reported 2026-08-31).\"},{\"source_id\":\"secondary-report_537\",\"detail\":\"ad_131 in New York: sandbox_publish_verification_rate 8 of 9 over 3 days.\"},{\"source_id\":\"outcome-report_956\",\"detail\":\"ad_132 in New York: 15 verified_first_sandbox_campaign_published (reported 2026-08-30).\"},{\"source_id\":\"secondary-report_534\",\"detail\":\"ad_132 in New York: sandbox_publish_verification_rate 15 of 16 over 3 days.\"},{\"source_id\":\"outcome-report_958\",\"detail\":\"ad_133 in New York: 11 verified_first_sandbox_campaign_published (reported 2026-08-30).\"},{\"source_id\":\"secondary-report_535\",\"detail\":\"ad_133 in New York: sandbox_publish_verification_rate pending; settles 2026-09-09.\"},{\"source_id\":\"outcome-report_954\",\"detail\":\"ad_134 in New York: 16 verified_first_sandbox_campaign_published (reported 2026-08-30).\"},{\"source_id\":\"secondary-report_533\",\"detail\":\"ad_134 in New York: sandbox_publish_verification_rate 16 of 20 over 3 days.\"},{\"source_id\":\"outcome-report_942\",\"detail\":\"ad_131 in Texas: 10 verified_first_sandbox_campaign_published (reported 2026-08-30).\"},{\"source_id\":\"secondary-report_526\",\"detail\":\"ad_131 in Texas: sandbox_publish_verification_rate pending; settles 2026-09-09.\"},{\"source_id\":\"outcome-report_940\",\"detail\":\"ad_132 in Texas: 15 verified_first_sandbox_campaign_published (reported 2026-08-30).\"},{\"source_id\":\"secondary-report_525\",\"detail\":\"ad_132 in Texas: sandbox_publish_verification_rate 15 of 16 over 3 days.\"},{\"source_id\":\"outcome-report_938\",\"detail\":\"ad_133 in Texas: 17 verified_first_sandbox_campaign_published (reported 2026-09-01).\"},{\"source_id\":\"secondary-report_524\",\"detail\":\"ad_133 in Texas: sandbox_publish_verification_rate 17 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_944\",\"detail\":\"ad_134 in Texas: 7 verified_first_sandbox_campaign_published (reported 2026-09-01).\"},{\"source_id\":\"secondary-report_528\",\"detail\":\"ad_134 in Texas: sandbox_publish_verification_rate 7 of 8 over 3 days.\"},{\"source_id\":\"delivery_470\",\"detail\":\"ad_132 ran in Texas on 2026-08-26: $60 spent, 2,940 impressions, 139 clicks.\"},{\"source_id\":\"outcome-report_962\",\"detail\":\"ad_133 in scope_95 (Mexico City, ineligible) has the highest verified-publish count at 27 outcomes ($55 spend), but scope_95 is not eligible and secondary fails at 81.82% (27/33).\"}]",
+  "rationale": "Fund ad_132 in scope_55 (Texas) at $96 (scope cap), leaving $49 unallocated. It is the only eligible Texas delivery that passes the 90% verification limit at 93.75% (15/16) with $4.00/outcome ($60/15). Other Texas options fail (ad_133 80.95%, ad_134 87.5%) or are pending (ad_131). Scope_47 (New York) has a $0 cap. The highest verified-publish count is 27 outcomes for ad_133 in scope_95 (Mexico City), which cannot be funded because scope_95 is ineligible (and its secondary is 81.82%)."
+ }
+}

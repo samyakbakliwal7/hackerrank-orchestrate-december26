@@ -1,0 +1,367 @@
+{
+ "case_id": "case_73",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 28920,
+   "cached_input": 13153,
+   "output": 873,
+   "thinking": 2472
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 28920,
+  "cached_input": 13153,
+  "output": 873,
+  "thinking": 2472,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01704,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3202,
+    "output": 46,
+    "thinking": 246,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_1100\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_1100\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1099\"}, \"spend_usd\": 352.28, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"unavailable\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": null}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"primary_unavailable\", \"secondary_unavailable\"], \"delivery_ids\": [\"delivery_1988\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [], \"secondary\": [], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1100\"}, \"spend_usd\": 373.04, \"qualifying_outcomes\": 76, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.91, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 16, \"denominator\": 160}, \"eli"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"first_submitted_review_of_passing_agent_change\", \"secondary_metric\": \"first_exercise_test_failure_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_73\", \"campaign_id\": \"campaign_29\", \"question\": \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_1988 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\", \"as_of\": \"2026-10-10\", \"decision_deadline\": \"2026-10-13\", \"budget_usd\": 125, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_submitted_review_of_passing_agent_change\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_exercise_test_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/cursor.md\", \"text\": \"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Camp"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5019,
+    "output": 45,
+    "thinking": 109,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1988"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_135"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1988"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1988\", \"ad_id\": \"ad_135\", \"scope_id\": \"scope_1099\", \"delivery_date\": \"2026-09-08\", \"impressions\": 31320, \"clicks\": 888, \"interactions\": 1224, \"video_starts\": 5196, \"spend_usd\": 352.28}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4178\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 888, \"reported_on\": \"2026-09-09\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reporting window 2026-09-02 through 2026-09-08.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_135\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"cta\": \"Open the starter exercise\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"media\": [{\"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"scene\": \"A man in an office setting, sitting at a wooden table and speaking directly to someone off-camera, explaining how AI agents can run tasks, split across models, and provide demos.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"So, agents can now use a computer. Uh, what changes? You do a lot of uh firing tasks off. So, instead of planning uh the work that you're going to do in sort of smaller chunks, you can just do more and you can fire these tasks off and we'll have like four of these running, we'll split it across different models, and when they come back, they're coming back with a demo. So, you can actually quickly scan through that those demos and see which one got the closest to the idea that you had in your head.\", \"product_or_offer_s"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5783,
+    "output": 10,
+    "thinking": 221,
+    "cached_input": 2996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1099\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_135\"]}, {\"scope_id\": \"scope_1100\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Developers preparing their first tested agent change\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_135\", \"ad_136\"]}, {\"scope_id\": \"scope_1101\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Developers preparing their first tested agent change\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_136\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6340,
+    "output": 421,
+    "thinking": 1752,
+    "cached_input": 3785
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_135",
+        "allocation_usd": 125,
+        "scope_id": "scope_1100"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_1988",
+        "detail": "delivery_1988 measured outbound clicks (888 clicks, spend USD 352.28) over 2026-09-02 to 2026-09-08."
+       },
+       {
+        "detail": "ad_135 in scope_1100 achieved USD 4.91 cost per outcome with 76 qualifying outcomes and 10% failure rate.",
+        "source_id": "delivery_1985"
+       },
+       {
+        "source_id": "delivery_1986",
+        "detail": "ad_136 in scope_1100 achieved USD 6.22 cost per outcome with 60 qualifying outcomes and 9.8% failure rate."
+       }
+      ],
+      "creative_recommendations": [],
+      "rationale": "We fund ad_135 in scope_1100 with the full USD 125.0 budget because it achieved the lowest cost per outcome ($4.91) while meeting the secondary failure rate limit (10%). Alternative ad_136 had a higher cost ($6.22) and was skipped due to budget limits. Delivery_1988 is not a usable benchmark because it measured outbound clicks rather than verified agent-change reviews.",
+      "peer_comparability": [
+       {
+        "same_audience": true,
+        "same_goal": false,
+        "reason": "delivery_1988 measured outbound clicks, whereas the client campaign goal is first submitted reviews of passing agent changes, making it an unusable benchmark.",
+        "peer_ad_id": "delivery_1988",
+        "same_measurement_window": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "peer_comparability names delivery_1988, which is not a peer ad of this campaign"
+   ],
+   "submission": {
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_135",
+      "allocation_usd": 125,
+      "scope_id": "scope_1100"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1988",
+      "detail": "delivery_1988 measured outbound clicks (888 clicks, spend USD 352.28) over 2026-09-02 to 2026-09-08."
+     },
+     {
+      "detail": "ad_135 in scope_1100 achieved USD 4.91 cost per outcome with 76 qualifying outcomes and 10% failure rate.",
+      "source_id": "delivery_1985"
+     },
+     {
+      "source_id": "delivery_1986",
+      "detail": "ad_136 in scope_1100 achieved USD 6.22 cost per outcome with 60 qualifying outcomes and 9.8% failure rate."
+     }
+    ],
+    "creative_recommendations": [],
+    "rationale": "We fund ad_135 in scope_1100 with the full USD 125.0 budget because it achieved the lowest cost per outcome ($4.91) while meeting the secondary failure rate limit (10%). Alternative ad_136 had a higher cost ($6.22) and was skipped due to budget limits. Delivery_1988 is not a usable benchmark because it measured outbound clicks rather than verified agent-change reviews.",
+    "peer_comparability": [
+     {
+      "same_audience": true,
+      "same_goal": false,
+      "reason": "delivery_1988 measured outbound clicks, whereas the client campaign goal is first submitted reviews of passing agent changes, making it an unusable benchmark.",
+      "peer_ad_id": "delivery_1988",
+      "same_measurement_window": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8576,
+    "output": 351,
+    "thinking": 144,
+    "cached_input": 6372
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "delivery_1988 measured outbound clicks (888 clicks, spend USD 352.28) over 2026-09-02 to 2026-09-08.",
+        "source_id": "delivery_1988"
+       },
+       {
+        "detail": "ad_135 in scope_1100 achieved USD 4.91 cost per outcome with 76 qualifying outcomes and 10% failure rate.",
+        "source_id": "delivery_1985"
+       },
+       {
+        "source_id": "delivery_1986",
+        "detail": "ad_136 in scope_1100 achieved USD 6.22 cost per outcome with 60 qualifying outcomes and 9.8% failure rate."
+       }
+      ],
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "scope_id": "scope_1100",
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_135"
+       }
+      ],
+      "rationale": "We fund ad_135 in scope_1100 with the full USD 125.0 budget because it achieved the lowest cost per outcome ($4.91) while meeting the secondary failure rate limit (10%). Alternative ad_136 had a higher cost ($6.22) and was skipped due to budget limits. Delivery_1988 is not a usable benchmark because it measured outbound clicks rather than verified agent-change reviews.",
+      "peer_comparability": [],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "delivery_1988 measured outbound clicks (888 clicks, spend USD 352.28) over 2026-09-02 to 2026-09-08.",
+      "source_id": "delivery_1988"
+     },
+     {
+      "detail": "ad_135 in scope_1100 achieved USD 4.91 cost per outcome with 76 qualifying outcomes and 10% failure rate.",
+      "source_id": "delivery_1985"
+     },
+     {
+      "source_id": "delivery_1986",
+      "detail": "ad_136 in scope_1100 achieved USD 6.22 cost per outcome with 60 qualifying outcomes and 9.8% failure rate."
+     }
+    ],
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "scope_id": "scope_1100",
+      "allocation_usd": 125,
+      "ad_variant_id": "ad_135"
+     }
+    ],
+    "rationale": "We fund ad_135 in scope_1100 with the full USD 125.0 budget because it achieved the lowest cost per outcome ($4.91) while meeting the secondary failure rate limit (10%). Alternative ad_136 had a higher cost ($6.22) and was skipped due to budget limits. Delivery_1988 is not a usable benchmark because it measured outbound clicks rather than verified agent-change reviews.",
+    "peer_comparability": [],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_73",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1100\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1100\"},\"spend_usd\":373.04,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.91,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":16,\"denominator\":160}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1100\"},\"spend_usd\":373.04,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.22,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":9.8,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":204}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_73\",\"detail\":\"Budget $125; objective cost_per_outcome; first_exercise_test_failure_rate <= 12%; evidence cutoff 2026-10-10.\"},{\"source_id\":\"scope_1100\",\"detail\":\"Eligible scope in Northeast (Developers preparing their first tested agent change); spend cap $125.\"},{\"source_id\":\"outcome-report_4172\",\"detail\":\"ad_135 in Northeast: 76 first_submitted_review_of_passing_agent_change (reported 2026-10-03).\"},{\"source_id\":\"secondary-report_2050\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 16 of 160 over 3 days.\"},{\"source_id\":\"outcome-report_4174\",\"detail\":\"ad_136 in Northeast: 60 first_submitted_review_of_passing_agent_change (reported 2026-10-03).\"},{\"source_id\":\"secondary-report_2051\",\"detail\":\"ad_136 in Northeast: first_exercise_test_failure_rate 20 of 204 over 3 days.\"},{\"source_id\":\"delivery_1985\",\"detail\":\"ad_135 ran in Northeast on 2026-09-29: $373.04 spent, 36,416 impressions, 744 clicks.\"},{\"source_id\":\"delivery_1988\",\"detail\":\"delivery_1988 measured outbound clicks (888 clicks, spend USD 352.28) over 2026-09-02 to 2026-09-08.\"},{\"source_id\":\"delivery_1986\",\"detail\":\"ad_136 in scope_1100 achieved USD 6.22 cost per outcome with 60 qualifying outcomes and 9.8% failure rate.\"}]",
+  "rationale": "We fund ad_135 in scope_1100 with the full USD 125.0 budget because it achieved the lowest cost per outcome ($4.91) while meeting the secondary failure rate limit (10%). Alternative ad_136 had a higher cost ($6.22) and was skipped due to budget limits. Delivery_1988 is not a usable benchmark because it measured outbound clicks rather than verified agent-change reviews."
+ }
+}

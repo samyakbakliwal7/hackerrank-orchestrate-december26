@@ -1,0 +1,361 @@
+{
+ "case_id": "case_609",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 37257,
+   "cached_input": 11941,
+   "output": 523,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 8,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 37257,
+  "cached_input": 11941,
+  "output": 523,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 8
+ },
+ "cost_usd": 0.01248,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 10,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 10 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3200,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_140\", \"scope_id\": \"scope_646\", \"allocation_usd\": 65, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 65, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_646\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"10\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_646\"}, \"spend_usd\": 106.09, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 10.53, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 10, \"denominator\": 95}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1298\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2732\"], \"secondary\": [\"secondary-report_1367\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_646\"}, \"spend_usd\": 106.09, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.84, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 9.82, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 11, \"denominator\": 112"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3877,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_609\", \"campaign_id\": \"campaign_30\", \"question\": \"Can we commit the last $130 today? The client needs first verified assigned workflows after install and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count the first assigned workflow after an attributed new install if its output matches the expected result.\", \"as_of\": \"2026-11-11\", \"decision_deadline\": \"2026-11-14\", \"budget_usd\": 130, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_verified_assigned_workflow_after_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 10, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 10 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/github.md\", \"text\": \"# GitHub · Get more teams to compl"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4341,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 1992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1299"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1299"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1299\", \"ad_id\": \"ad_140\", \"scope_id\": \"scope_646\", \"delivery_date\": \"2026-10-31\", \"impressions\": 6135, \"clicks\": 137, \"interactions\": 174, \"video_starts\": 1327, \"spend_usd\": 106.09}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2730\", \"event\": \"attributed_new_copilot_app_install\", \"stage\": \"funnel\", \"count\": 112, \"reported_on\": \"2026-11-02\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2731\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 12, \"reported_on\": \"2026-11-04\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1368\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 11, \"denominator\": 112, \"window_days\": 3, \"reported_on\": \"2026-11-05\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4709,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 1992
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1298"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1298"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1298\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_646\", \"delivery_date\": \"2026-10-31\", \"impressions\": 7287, \"clicks\": 220, \"interactions\": 277, \"video_starts\": 1965, \"spend_usd\": 106.09}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2729\", \"event\": \"attributed_new_copilot_app_install\", \"stage\": \"funnel\", \"count\": 95, \"reported_on\": \"2026-11-01\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2732\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-11-08\", \"settles_on\": \"2026-11-15\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1367\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 10, \"denominator\": 95, \"window_days\": 3, \"reported_on\": \"2026-11-05\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5103,
+    "output": 36,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_646",
+      "ad_id": "ad_140"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_646",
+    "ad_id": "ad_140"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_126\", \"ad_id\": \"ad_140\", \"scope_id\": \"scope_646\", \"max_spend_usd\": 65.0, \"remaining_capacity\": null, \"effective_on\": \"2026-11-10\", \"reported_on\": \"2026-11-10\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5279,
+    "output": 25,
+    "thinking": 0,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate",
+      "a": 65,
+      "b": 130
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate",
+    "a": 65,
+    "b": 130
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 50.0, \"exact\": \"50\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5338,
+    "output": 32,
+    "thinking": 0,
+    "cached_input": 1988
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "cost_per_outcome",
+      "b": 12,
+      "a": 106.09
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "cost_per_outcome",
+    "b": 12,
+    "a": 106.09
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 8.84, \"exact\": \"10609/1200\"}"
+  },
+  {
+   "type": "model",
+   "step": 8,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5410,
+    "output": 351,
+    "thinking": 0,
+    "cached_input": 1985
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "rationale": "We can commit 65.00 USD of the requested 130.00 USD today to ad_140, which is fully proven with 12 confirmed outcomes (exceeding the required 10) and a valid secondary verification failure rate of 9.82 percent (below the 12 percent limit). The remaining 65.00 USD is unallocated because ad_140 is bound by a 65.00 USD ad limit and ad_139 has a pending primary outcome status below the required confirmed outcomes rule.",
+      "evidence_refs": [
+       {
+        "source_id": "delivery_1299",
+        "detail": "ad_140 achieved 12 confirmed outcomes at a unit cost of 8.84 USD with a secondary failure rate of 9.82 percent (report outcome-report_2731, secondary-report_1368)"
+       },
+       {
+        "detail": "ad_139 is blocked due to primary_pending and below_min_outcomes (report outcome-report_2732, scope scope_646)",
+        "source_id": "delivery_1298"
+       },
+       {
+        "detail": "Ad limit ad-limit_126 caps ad_140 spend at 65 USD",
+        "source_id": "ad-limit_126"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 65,
+        "scope_id": "scope_646",
+        "ad_variant_id": "ad_140"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "rationale": "We can commit 65.00 USD of the requested 130.00 USD today to ad_140, which is fully proven with 12 confirmed outcomes (exceeding the required 10) and a valid secondary verification failure rate of 9.82 percent (below the 12 percent limit). The remaining 65.00 USD is unallocated because ad_140 is bound by a 65.00 USD ad limit and ad_139 has a pending primary outcome status below the required confirmed outcomes rule.",
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1299",
+      "detail": "ad_140 achieved 12 confirmed outcomes at a unit cost of 8.84 USD with a secondary failure rate of 9.82 percent (report outcome-report_2731, secondary-report_1368)"
+     },
+     {
+      "detail": "ad_139 is blocked due to primary_pending and below_min_outcomes (report outcome-report_2732, scope scope_646)",
+      "source_id": "delivery_1298"
+     },
+     {
+      "detail": "Ad limit ad-limit_126 caps ad_140 spend at 65 USD",
+      "source_id": "ad-limit_126"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 65,
+      "scope_id": "scope_646",
+      "ad_variant_id": "ad_140"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_609",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_646\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": "65",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_646\"},\"spend_usd\":106.09,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":10.53,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":10,\"denominator\":95}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_646\"},\"spend_usd\":106.09,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.84,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":9.82,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":11,\"denominator\":112}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_609\",\"detail\":\"Budget $130; objective cost_per_outcome; workflow_verification_failure_rate <= 12%; evidence cutoff 2026-11-11.\"},{\"source_id\":\"scope_646\",\"detail\":\"Eligible scope in Northeast (New Copilot app users checking their first workflow result); spend cap $130.\"},{\"source_id\":\"outcome-report_2732\",\"detail\":\"ad_139 in Northeast: first_verified_assigned_workflow_after_install pending; settles 2026-11-15.\"},{\"source_id\":\"secondary-report_1367\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 10 of 95 over 3 days.\"},{\"source_id\":\"outcome-report_2731\",\"detail\":\"ad_140 in Northeast: 12 first_verified_assigned_workflow_after_install (reported 2026-11-04).\"},{\"source_id\":\"secondary-report_1368\",\"detail\":\"ad_140 in Northeast: workflow_verification_failure_rate 11 of 112 over 3 days.\"},{\"source_id\":\"ad-limit_126\",\"detail\":\"ad_140 in Northeast limited to $65 from 2026-11-10: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1299\",\"detail\":\"ad_140 ran in Northeast on 2026-10-31: $106.09 spent, 6,135 impressions, 137 clicks.\"},{\"source_id\":\"delivery_1298\",\"detail\":\"ad_139 is blocked due to primary_pending and below_min_outcomes (report outcome-report_2732, scope scope_646)\"}]",
+  "rationale": "We can commit 65.00 USD of the requested 130.00 USD today to ad_140, which is fully proven with 12 confirmed outcomes (exceeding the required 10) and a valid secondary verification failure rate of 9.82 percent (below the 12 percent limit). The remaining 65.00 USD is unallocated because ad_140 is bound by a 65.00 USD ad limit and ad_139 has a pending primary outcome status below the required confirmed outcomes rule."
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "case_id": "case_569",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 27055,
+   "cached_input": 12003,
+   "output": 573,
+   "thinking": 1388
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 27055,
+  "cached_input": 12003,
+  "output": 573,
+  "thinking": 1388,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01302,
+ "seconds": 6.6,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [
+   {
+    "ad_id": "ad_50",
+    "value_usd": 18.0,
+    "effective_on": "2026-12-15"
+   },
+   {
+    "ad_id": "ad_51",
+    "value_usd": 25.0,
+    "effective_on": "2026-12-15"
+   }
+  ],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_50 and $25 for ad_51."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3820,
+    "output": 22,
+    "thinking": 34,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_569\", \"campaign_id\": \"campaign_11\", \"question\": \"We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\", \"as_of\": \"2026-12-16\", \"decision_deadline\": \"2026-12-19\", \"budget_usd\": 125, \"objective\": \"net_value\", \"success_event\": \"retained_eligible_playset_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [{\"ad_id\": \"ad_50\", \"value_usd\": 18.0, \"effective_on\": \"2026-12-15\"}, {\"ad_id\": \"ad_51\", \"value_usd\": 25.0, \"effective_on\": \"2026-12-15\"}], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false,"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1444\"}, \"spend_usd\": 921.05, \"qualifying_outcomes\": 260, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3758.95, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 4.29, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 36, \"denominator\": 840}, \"option_id\": \"ad_50@scope_1444\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2454\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5144\"], \"secondary\": [\"secondary-report_2465\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1444\"}, \"spend_usd\": 921.05, \"qualifying_outcomes\": 208, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 4278.95, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 4.84, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 39, \"denominator\": 806}, \"option_id\": \"ad_51@scope_1444\", \""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4983,
+    "output": 80,
+    "thinking": 646,
+    "cached_input": 2003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "d": 921.05,
+      "op": "net_value",
+      "c": 0,
+      "a": 260,
+      "b": 18
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "b": 25,
+      "c": 0,
+      "a": 208,
+      "d": 921.05,
+      "op": "net_value"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "d": 921.05,
+    "op": "net_value",
+    "c": 0,
+    "a": 260,
+    "b": 18
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": 3758.95, \"exact\": \"75179/20\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 25,
+    "c": 0,
+    "a": 208,
+    "d": 921.05,
+    "op": "net_value"
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"net_value\", \"value\": 4278.95, \"exact\": \"85579/20\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5785,
+    "output": 66,
+    "thinking": 166,
+    "cached_input": 2003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 921.05,
+      "op": "rate",
+      "a": 3758.95
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate",
+      "a": 4278.95,
+      "b": 921.05
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 921.05,
+    "op": "rate",
+    "a": 3758.95
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 408.12, \"exact\": \"578300/1417\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate",
+    "a": 4278.95,
+    "b": 921.05
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 464.57, \"exact\": \"658300/1417\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6109,
+    "output": 40,
+    "thinking": 81,
+    "cached_input": 4000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_51@scope_1444",
+       "ad_50@scope_1444"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_51@scope_1444",
+     "ad_50@scope_1444"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_51@scope_1444\", \"ad_50@scope_1444\"], \"not_funded\": [{\"option_id\": \"ad_50@scope_1444\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_1444\", \"allocation_usd\": 125, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6358,
+    "output": 365,
+    "thinking": 461,
+    "cached_input": 3997
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 125,
+        "scope_id": "scope_1444",
+        "ad_variant_id": "ad_51"
+       }
+      ],
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5146",
+        "detail": "ad_51 achieved $4,278.95 net value with 208 qualifying outcomes and a late gift delivery rate of 4.84% (below the 8% limit)"
+       },
+       {
+        "detail": "ad_50 achieved $3,758.95 net value with 260 qualifying outcomes and a late gift delivery rate of 4.29%",
+        "source_id": "outcome-report_5144"
+       },
+       {
+        "detail": "ad_51 late gift delivery rate secondary report 2466 meets limit",
+        "source_id": "secondary-report_2466"
+       }
+      ],
+      "rationale": "Ad_51 should lead the $125 block for Barnes & Noble because it delivers the highest net value per dollar of spend ($464.57 per dollar, total net value $4,278.95) compared to ad_50 ($408.12 per dollar, total net value $3,758.95). Both products meet the service limit with late delivery rates well below the 8% maximum (4.84% for ad_51 and 4.29% for ad_50). Ad_50 is not funded due to budget constraints after fully funding ad_51.",
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 125,
+      "scope_id": "scope_1444",
+      "ad_variant_id": "ad_51"
+     }
+    ],
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5146",
+      "detail": "ad_51 achieved $4,278.95 net value with 208 qualifying outcomes and a late gift delivery rate of 4.84% (below the 8% limit)"
+     },
+     {
+      "detail": "ad_50 achieved $3,758.95 net value with 260 qualifying outcomes and a late gift delivery rate of 4.29%",
+      "source_id": "outcome-report_5144"
+     },
+     {
+      "detail": "ad_51 late gift delivery rate secondary report 2466 meets limit",
+      "source_id": "secondary-report_2466"
+     }
+    ],
+    "rationale": "Ad_51 should lead the $125 block for Barnes & Noble because it delivers the highest net value per dollar of spend ($464.57 per dollar, total net value $4,278.95) compared to ad_50 ($408.12 per dollar, total net value $3,758.95). Both products meet the service limit with late delivery rates well below the 8% maximum (4.84% for ad_51 and 4.29% for ad_50). Ad_50 is not funded due to budget constraints after fully funding ad_51.",
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_569",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":260,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3758.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.29,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":36,\"denominator\":840}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":4278.95,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.84,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":39,\"denominator\":806}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_569\",\"detail\":\"Budget $125; objective net_value; late_gift_delivery_rate <= 8%; evidence cutoff 2026-12-16.\"},{\"source_id\":\"scope_1444\",\"detail\":\"Eligible scope in Northeast (Gift shoppers browsing the Calico Critters playsets); spend cap $125.\"},{\"source_id\":\"outcome-report_5144\",\"detail\":\"ad_50 in Northeast: 260 retained_eligible_playset_order (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_2465\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 36 of 840 over 3 days.\"},{\"source_id\":\"outcome-report_5146\",\"detail\":\"ad_51 in Northeast: 208 retained_eligible_playset_order (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_2466\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 39 of 806 over 3 days.\"},{\"source_id\":\"delivery_2455\",\"detail\":\"ad_51 ran in Northeast on 2026-12-03: $921.05 spent, 80,201 impressions, 2,496 clicks.\"}]",
+  "rationale": "Ad_51 should lead the $125 block for Barnes & Noble because it delivers the highest net value per dollar of spend ($464.57 per dollar, total net value $4,278.95) compared to ad_50 ($408.12 per dollar, total net value $3,758.95). Both products meet the service limit with late delivery rates well below the 8% maximum (4.84% for ad_51 and 4.29% for ad_50). Ad_50 is not funded due to budget constraints after fully funding ad_51."
+ }
+}

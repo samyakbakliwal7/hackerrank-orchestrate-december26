@@ -1,0 +1,406 @@
+{
+ "case_id": "case_34",
+ "setup": "B",
+ "model": "gemini-4-hydrogen",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 10,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 28106,
+  "cached_input": 12610,
+  "output": 1369,
+  "thinking": 2645,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.05429,
+ "seconds": 27.4,
+ "hidden_rules": {
+  "asks_for": [
+   "creative_recommendation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3143,
+    "output": 40,
+    "thinking": 204,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_125\", \"blockers\": [\"scope_cap_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_125\"}, \"spend_usd\": 54, \"qualifying_outcomes\": 9, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 7.14, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 42}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"scope_cap_zero\"], \"delivery_ids\": [\"delivery_520\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1040\"], \"secondary\": [\"secondary-report_581\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_34\", \"campaign_id\": \"campaign_03\", \"question\": \"Seattle has already assigned the Starbucks spend. Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector. Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle. Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.\", \"as_of\": \"2026-06-15\", \"decision_deadline\": \"2026-06-17\", \"budget_usd\": 0, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_fulfilled_attributed_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"seven_day_uninstall_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"creative_recommendation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/starbucks.md\", \"text\": \"# Sta"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4225,
+    "output": 62,
+    "thinking": 72,
+    "cached_input": 1094
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_520"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13"
+     }
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_520"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_520\", \"ad_id\": \"ad_13\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_443\", \"start_ms\": 0, \"end_ms\": 3000, \"window\": \"00:00–00:03\", \"playbacks_at_start\": 980, \"playbacks_at_end\": 598, \"retention_pct\": 61.02, \"cta_clicks\": 7, \"cta_clicks_per_100_playbacks_at_start\": 0.71, \"reported_on\": \"2026-06-07\"}, {\"segment_report_id\": \"video-segment_444\", \"start_ms\": 3000, \"end_ms\": 4000, \"window\": \"00:03–00:04\", \"playbacks_at_start\": 598, \"playbacks_at_end\": 549, \"retention_pct\": 91.81, \"cta_clicks\": 11, \"cta_clicks_per_100_playbacks_at_start\": 1.84, \"reported_on\": \"2026-06-07\"}, {\"segment_report_id\": \"video-segment_473\", \"start_ms\": 4000, \"end_ms\": 7800, \"window\": \"00:04–00:07.8\", \"playbacks_at_start\": 549, \"playbacks_at_end\": 301, \"retention_pct\": 54.83, \"cta_clicks\": 29, \"cta_clicks_per_100_playbacks_at_start\": 5.28, \"reported_on\": \"2026-06-07\"}, {\"segment_report_id\": \"video-segment_474\", \"start_ms\": 7800, \"end_ms\": 10005, \"window\": \"00:07.8–00:10.005\", \"playbacks_at_start\": 301, \"playbacks_at_end\": 244, \"retention_pct\": 81.06, \"cta_clicks\": 6, \"cta_clicks_per_100_playbacks_at_start\": 1.9"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A short vertical video starting with a smiling woman in a green sweater inside a car holding a green iced Starbucks drink. It cuts to a close-up of a person in a denim jacket outdoors holding a smartphone and car keys, followed by a close-up of bubbly coffee crema overlaid with a mobile app pickup-time selection interface.\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break? We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3–6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"Download the app and join\", \"At participating stores. Restrictions apply. See starbucks.com/rewards/terms for details.\"], \"spoken_or_audio\": \"Upbeat funky instrumental music plays throughout, indicated by the on-screen caption [FUNKY MUSIC];"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_125\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"Seattle\", \"audience\": \"new eligible iPhone customers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_13\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5639,
+    "output": 120,
+    "thinking": 113,
+    "cached_input": 2911
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "start_ms": 0,
+      "ad_id": "ad_13",
+      "end_ms": 3000
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13",
+      "start_ms": 3000,
+      "end_ms": 4000
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13",
+      "end_ms": 7800,
+      "start_ms": 4000
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "start_ms": 0,
+    "ad_id": "ad_13",
+    "end_ms": 3000
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A smiling woman in a green knit sweater with green nail polish sits inside a vehicle holding out a clear plastic cup of an iced green Starbucks beverage. The scene then cuts to an outdoor close-up of a hand with matching green nail polish, wearing a denim jacket, holding a smartphone and car keys.\", \"on_screen_text\": [\"STARBUCKS' REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead\", \"in the app\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks iced green beverage and Starbucks Rewards app\", \"call_to_action_shown\": \"Order ahead in the app\", \"notable_details\": [\"Starbucks Siren logo visible on the clear plastic cup\", \"STARBUCKS' REWARDS branding displayed at the top center\", \"On-screen caption '[FUNKY MUSIC]' displayed at the top right\", \"Language: English\", \"Beverag"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13",
+    "start_ms": 3000,
+    "end_ms": 4000
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"Close-up outdoor shot of a person wearing a denim jacket, holding a smartphone and car keys in their hand against a blurred background of sky and trees.\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"[FUNKY MUSIC]\", \"Order ahead\", \"in the app\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks Rewards and mobile app ordering\", \"call_to_action_shown\": \"Order ahead in the app\", \"notable_details\": [\"Brand text 'STARBUCKS® REWARDS' appears at the top\", \"Closed caption '[FUNKY MUSIC]' appears in the top right corner\", \"English language\"], \"window\": \"00:03–00:04\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13",
+    "end_ms": 7800,
+    "start_ms": 4000
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A close-up of swirling coffee crema with bubbles serves as the background while text and app UI elements for selecting a pickup time appear in the center, expand into a time-slot dropdown, and then disappear to reveal fine print at the bottom.\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"[FUNKY MUSIC]\", \"Pick the time that works for you\", \"Pickup time\", \"3–6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See starbucks.com/rewards/terms for details.\"], \"spoken_or_audio\": \"Funky music (indicated by on-screen caption)\", \"product_or_offer_shown\": \"Starbucks Rewards pickup time scheduling feature\", \"call_to_action_shown\": null, \"notable_details\": [\"Brand: Starbucks Rewards\", \"URL: starbucks.com/rewards/terms\", \"Language: English\", \"UI dem"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7064,
+    "output": 25,
+    "thinking": 614,
+    "cached_input": 3590
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_520"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_520"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_520\", \"ad_id\": \"ad_13\", \"scope_id\": \"scope_125\", \"delivery_date\": \"2026-06-05\", \"impressions\": 6000, \"clicks\": 150, \"interactions\": 195, \"video_starts\": 980, \"spend_usd\": 54.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1039\", \"event\": \"attributed_new_install\", \"stage\": \"funnel\", \"count\": 42, \"reported_on\": \"2026-06-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1040\", \"event\": \"first_fulfilled_attributed_app_order\", \"stage\": \"outcome\", \"count\": 9, \"reported_on\": \"2026-06-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_581\", \"metric\": \"seven_day_uninstall_rate\", \"numerator\": 3, \"denominator\": 42, \"window_days\": 7, \"reported_on\": \"2026-06-15\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 8035,
+    "output": 1122,
+    "thinking": 1642,
+    "cached_input": 5015
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "element": "Opening video segment (00:00–00:03)",
+        "ad_variant_id": "ad_13",
+        "proposed_change": "Move the mobile app pickup-time selector UI ('ASAP in 3-6 mins' and scheduled 5-minute windows like '11:10-11:15') from 00:04–00:07.8 into the 00:00–00:03 opening so viewers see the scheduling feature immediately.",
+        "reason": "In delivery_520, 00:00–00:03 (video-segment_443) earns 0.71 CTA clicks per 100 playbacks at start (7/980, 61.02% retention), whereas the later pickup-time selector at 00:04–00:07.8 (video-segment_473) earns 5.28 CTA clicks per 100 playbacks at start (29/549, 54.83% retention).",
+        "reference": "00:00–00:03",
+        "source_id": "video-segment_443"
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "Opening 00:00–00:03 hook (move pickup-time selector UI from 00:04–00:07.8 into 00:00–00:03)"
+        ],
+        "status": "proposed",
+        "comparison_id": null,
+        "decision_rule": "Switch if cost per first_fulfilled_attributed_app_order improves over $6.00 (9 fulfilled orders on $54 spend) and seven_day_uninstall_rate stays <= 10% (currently 7.14%, 3/42) after both arms settle.",
+        "arms": [
+         "control_ad_13",
+         "opening_pickup_selector_variant"
+        ],
+        "finding": null,
+        "held_fixed": [
+         "Ad copy",
+         "CTA (Install Now)",
+         "Starbucks Rewards header and audio",
+         "Remainder of video after 00:03",
+         "Audience and scope (scope_125: Seattle 18+ new eligible iPhone customers on Facebook feed)"
+        ]
+       }
+      ],
+      "rationale": "No new spend is allocated ($0 budget and scope_125 has a $0 cap). In delivery_520, ad_13 delivered $6.00 cost per first_fulfilled_attributed_app_order (9/$54) and 7.14% seven_day_uninstall_rate (3/42, within <=10%), but its 00:00–00:03 opening drew 0.71 CTA clicks per 100 playbacks at start (7/980) versus 5.28 (29/549) at the 00:04–00:07.8 pickup-time selector. We propose testing the pickup-time selector in 00:00–00:03 and switching if cost per fulfilled first paid order from new attributed installs improves while 7-day uninstalls stay <=10%.",
+      "allocations": [],
+      "evidence_refs": [
+       {
+        "source_id": "video-segment_443",
+        "detail": "00:00–00:03 opening of ad_13 in delivery_520: 980 playbacks at start, 598 at end (61.02% retention), 7 CTA clicks, 0.71 CTA clicks per 100 playbacks at start."
+       },
+       {
+        "detail": "00:04–00:07.8 pickup-time selector of ad_13 in delivery_520: 549 playbacks at start, 301 at end (54.83% retention), 29 CTA clicks, 5.28 CTA clicks per 100 playbacks at start.",
+        "source_id": "video-segment_473"
+       },
+       {
+        "source_id": "delivery_520",
+        "detail": "Seattle delivery for ad_13 in scope_125: $54 spend, 980 video starts, 150 clicks."
+       },
+       {
+        "source_id": "outcome-report_1040",
+        "detail": "Confirmed 9 first_fulfilled_attributed_app_order outcomes on $54 spend ($6.00 cost_per_outcome)."
+       },
+       {
+        "detail": "Confirmed seven_day_uninstall_rate of 7.14% (3/42), meeting the <= 10% limit.",
+        "source_id": "secondary-report_581"
+       },
+       {
+        "detail": "Seattle 18+ new eligible iPhone customers on Facebook feed; max_spend_usd is 0 (scope_cap_zero).",
+        "source_id": "scope_125"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "element": "Opening video segment (00:00–00:03)",
+      "ad_variant_id": "ad_13",
+      "proposed_change": "Move the mobile app pickup-time selector UI ('ASAP in 3-6 mins' and scheduled 5-minute windows like '11:10-11:15') from 00:04–00:07.8 into the 00:00–00:03 opening so viewers see the scheduling feature immediately.",
+      "reason": "In delivery_520, 00:00–00:03 (video-segment_443) earns 0.71 CTA clicks per 100 playbacks at start (7/980, 61.02% retention), whereas the later pickup-time selector at 00:04–00:07.8 (video-segment_473) earns 5.28 CTA clicks per 100 playbacks at start (29/549, 54.83% retention).",
+      "reference": "00:00–00:03",
+      "source_id": "video-segment_443"
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "Opening 00:00–00:03 hook (move pickup-time selector UI from 00:04–00:07.8 into 00:00–00:03)"
+      ],
+      "status": "proposed",
+      "comparison_id": null,
+      "decision_rule": "Switch if cost per first_fulfilled_attributed_app_order improves over $6.00 (9 fulfilled orders on $54 spend) and seven_day_uninstall_rate stays <= 10% (currently 7.14%, 3/42) after both arms settle.",
+      "arms": [
+       "control_ad_13",
+       "opening_pickup_selector_variant"
+      ],
+      "finding": null,
+      "held_fixed": [
+       "Ad copy",
+       "CTA (Install Now)",
+       "Starbucks Rewards header and audio",
+       "Remainder of video after 00:03",
+       "Audience and scope (scope_125: Seattle 18+ new eligible iPhone customers on Facebook feed)"
+      ]
+     }
+    ],
+    "rationale": "No new spend is allocated ($0 budget and scope_125 has a $0 cap). In delivery_520, ad_13 delivered $6.00 cost per first_fulfilled_attributed_app_order (9/$54) and 7.14% seven_day_uninstall_rate (3/42, within <=10%), but its 00:00–00:03 opening drew 0.71 CTA clicks per 100 playbacks at start (7/980) versus 5.28 (29/549) at the 00:04–00:07.8 pickup-time selector. We propose testing the pickup-time selector in 00:00–00:03 and switching if cost per fulfilled first paid order from new attributed installs improves while 7-day uninstalls stay <=10%.",
+    "allocations": [],
+    "evidence_refs": [
+     {
+      "source_id": "video-segment_443",
+      "detail": "00:00–00:03 opening of ad_13 in delivery_520: 980 playbacks at start, 598 at end (61.02% retention), 7 CTA clicks, 0.71 CTA clicks per 100 playbacks at start."
+     },
+     {
+      "detail": "00:04–00:07.8 pickup-time selector of ad_13 in delivery_520: 549 playbacks at start, 301 at end (54.83% retention), 29 CTA clicks, 5.28 CTA clicks per 100 playbacks at start.",
+      "source_id": "video-segment_473"
+     },
+     {
+      "source_id": "delivery_520",
+      "detail": "Seattle delivery for ad_13 in scope_125: $54 spend, 980 video starts, 150 clicks."
+     },
+     {
+      "source_id": "outcome-report_1040",
+      "detail": "Confirmed 9 first_fulfilled_attributed_app_order outcomes on $54 spend ($6.00 cost_per_outcome)."
+     },
+     {
+      "detail": "Confirmed seven_day_uninstall_rate of 7.14% (3/42), meeting the <= 10% limit.",
+      "source_id": "secondary-report_581"
+     },
+     {
+      "detail": "Seattle 18+ new eligible iPhone customers on Facebook feed; max_spend_usd is 0 (scope_cap_zero).",
+      "source_id": "scope_125"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_34",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_125\"},\"spend_usd\":54,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":42}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"Opening video segment (00:00–00:03)\",\"proposed_change\":\"Move the mobile app pickup-time selector UI ('ASAP in 3-6 mins' and scheduled 5-minute windows like '11:10-11:15') from 00:04–00:07.8 into the 00:00–00:03 opening so viewers see the scheduling feature immediately.\",\"reference\":\"00:00–00:03\",\"reason\":\"In delivery_520, 00:00–00:03 (video-segment_443) earns 0.71 CTA clicks per 100 playbacks at start (7/980, 61.02% retention), whereas the later pickup-time selector at 00:04–00:07.8 (video-segment_473) earns 5.28 CTA clicks per 100 playbacks at start (29/549, 54.83% retention).\",\"source_id\":\"video-segment_443\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_ad_13\",\"opening_pickup_selector_variant\"],\"varied\":[\"Opening 00:00–00:03 hook (move pickup-time selector UI from 00:04–00:07.8 into 00:00–00:03)\"],\"held_fixed\":[\"Ad copy\",\"CTA (Install Now)\",\"Starbucks Rewards header and audio\",\"Remainder of video after 00:03\",\"Audience and scope (scope_125: Seattle 18+ new eligible iPhone customers on Facebook feed)\"],\"decision_rule\":\"Switch if cost per first_fulfilled_attributed_app_order improves over $6.00 (9 fulfilled orders on $54 spend) and seven_day_uninstall_rate stays <= 10% (currently 7.14%, 3/42) after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_34\",\"detail\":\"Budget $0; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-15.\"},{\"source_id\":\"scope_125\",\"detail\":\"Eligible scope in Seattle (new eligible iPhone customers); spend cap $0.\"},{\"source_id\":\"outcome-report_1040\",\"detail\":\"ad_13 in Seattle: 9 first_fulfilled_attributed_app_order (reported 2026-06-13).\"},{\"source_id\":\"secondary-report_581\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 3 of 42 over 7 days.\"},{\"source_id\":\"video-segment_443\",\"detail\":\"00:00–00:03 opening of ad_13 in delivery_520: 980 playbacks at start, 598 at end (61.02% retention), 7 CTA clicks, 0.71 CTA clicks per 100 playbacks at start.\"},{\"source_id\":\"video-segment_473\",\"detail\":\"00:04–00:07.8 pickup-time selector of ad_13 in delivery_520: 549 playbacks at start, 301 at end (54.83% retention), 29 CTA clicks, 5.28 CTA clicks per 100 playbacks at start.\"},{\"source_id\":\"delivery_520\",\"detail\":\"Seattle delivery for ad_13 in scope_125: $54 spend, 980 video starts, 150 clicks.\"}]",
+  "rationale": "No new spend is allocated ($0 budget and scope_125 has a $0 cap). In delivery_520, ad_13 delivered $6.00 cost per first_fulfilled_attributed_app_order (9/$54) and 7.14% seven_day_uninstall_rate (3/42, within <=10%), but its 00:00–00:03 opening drew 0.71 CTA clicks per 100 playbacks at start (7/980) versus 5.28 (29/549) at the 00:04–00:07.8 pickup-time selector. We propose testing the pickup-time selector in 00:00–00:03 and switching if cost per fulfilled first paid order from new attributed installs improves while 7-day uninstalls stay <=10%."
+ }
+}

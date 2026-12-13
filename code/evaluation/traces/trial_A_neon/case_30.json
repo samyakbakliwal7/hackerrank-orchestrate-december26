@@ -1,0 +1,410 @@
+{
+ "case_id": "case_30",
+ "model": "gemini-4-neon",
+ "effort": "MEDIUM",
+ "route": "escalated: creative_recommendation, test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 11,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 34007,
+  "cached_input": 20207,
+  "output": 1362,
+  "thinking": 4297,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.12932,
+ "seconds": 0.1,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 3145,
+    "output": 52,
+    "thinking": 322,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_71\", \"allocation_usd\": 71, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_137\", \"scope_id\": \"scope_27\", \"allocation_usd\": 81, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 36, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_137\", \"scope_id\": \"scope_71\", \"reason\": \"no_room_scope_cap\"}, {\"ad_variant_id\": \"ad_138\", \"scope_id\": \"scope_27\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_27\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_27\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_71\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_138\", \"scope_id\": \"scope_71\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_03\"}, \"spend_usd\": 55, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.12, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"unit\": \"percent\", \"value\": 3.7, \"status\": \"confirmed\", \"limit\": 16.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 27}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\"], \"delivery_ids\": [\"delivery_498\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_996\"], \"secondary\": [\"secondary-report_557\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_03\"}, \"spend_usd\": 75, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.57, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"starter_review_test_failure_rate\", \"unit\": \"percent\", \"value\": 4.55, \"status\": \"confirmed\", \"limit\": 16.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 22}, \"eligible_scope\": false, \"fundable\": "
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_30\", \"campaign_id\": \"campaign_29\", \"question\": \"Cursor wants a Northeast and West Coast booking before the current review window ends. Find a contrasting pair of clearing ads at market level. Then write a testable sentence that tells developers when to run the starter tests and specify the qualifying review result that would justify switching the copy. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.\", \"as_of\": \"2026-10-21\", \"decision_deadline\": \"2026-10-24\", \"budget_usd\": 188, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_submitted_review_of_passing_agent_change\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"starter_review_test_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 16.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_brief"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_03\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"SG\", \"region\": \"Singapore\", \"audience\": \"internal developer-tooling and platform engineering teams\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-SG\", \"age_band\": \"25–49\", \"ads_delivered\": [\"ad_135\", \"ad_136\", \"ad_137\", \"ad_138\"]}, {\"scope_id\": \"scope_27\", \"eligible\": true, \"max_spend_usd\": 81.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"eligible developers using the starter repo\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_135\", \"ad_136\", \"ad_137\", \"ad_138\"]}, {\"scope_id\": \"scope_71\", \"eligible\": true, \"max_spend_usd\": 71.0, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"eligible developers using the starter repo\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_135\", \"ad_136\", \"ad_137\", \"ad_138\"]}, {\"scope_id\": \"scope_116\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"DE\", \"region\": \"Munich\", \"audience\": \"s"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 8261,
+    "output": 111,
+    "thinking": 713,
+    "cached_input": 3146
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_135"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_137"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_136"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_138"
+     }
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_135"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_135\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"cta\": \"Open the starter exercise\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"media\": [{\"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"scene\": \"Two men in an office setting with a chalkboard and framed art in the background. The first man asks a question, and the second man, seated at a wooden table with a MacBook in front of him, responds while gesturing. The video ends with a white screen displaying an animated black cube logo and the brand name CURSOR.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"Man 1: So agents can now use a computer. Uh, what changes? Man 2: You do a lot of uh firing tasks off. So instead of planning uh the work that you're going to do in sort of smaller chunks, you can just do more, and you can fire these tasks off, and we'll have like four of these running, we'll split it across different models, and when they come back, they're coming back with a demo. So"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_137"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_137\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/cursor/demo-first-review-1533986461599660.mp4\"], \"media\": [{\"media_path\": \"media/cursor/demo-first-review-1533986461599660.mp4\", \"media_type\": \"video\", \"scene\": \"A man in a dark blue sweater sits at a wooden desk in front of a black Apple MacBook, speaking to the camera. The background features a chalkboard with diagrams, framed pictures, and a plant. The video alternates between a medium shot and a close-up of the man before transitioning to an animated logo on a light background.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"One of the really cool things that we found and use a lot internally, having multiple agents run on a single prompt. Where before, if you have a bunch of agents go work on a single prompt, they'd come back with, you know, four times the code. And you just had to review a lot more code, and it was not that helpful, or not that enjoyable. Now, they can come back with working prototypes and demos of their work, and so you can really quickly mov"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_136"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_136\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/cursor/demo-first-review-1533986461599660.mp4\"], \"media\": [{\"media_path\": \"media/cursor/demo-first-review-1533986461599660.mp4\", \"media_type\": \"video\", \"scene\": \"A man in a dark blue sweater sits at a wooden desk in front of a black Apple MacBook, speaking to the camera. The background features a chalkboard with diagrams, framed pictures, and a plant. The video alternates between a medium shot and a close-up of the man before transitioning to an animated logo on a light background.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"One of the really cool things that we found and use a lot internally, having multiple agents run on a single prompt. Where before, if you have a bunch of agents go work on a single prompt, they'd come back with, you know, four times the code. And you just had to review a lot more code, and it was not that helpful, or not that enjoyable. Now, they can come back with working prototypes and demos of their work"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_138"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_138\", \"brand\": \"Cursor\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"media\": [{\"media_path\": \"media/cursor/review-agent-work-faster-1594766782215046.mp4\", \"media_type\": \"video\", \"scene\": \"Two men in an office setting with a chalkboard and framed art in the background. The first man asks a question, and the second man, seated at a wooden table with a MacBook in front of him, responds while gesturing. The video ends with a white screen displaying an animated black cube logo and the brand name CURSOR.\", \"on_screen_text\": [\"CURSOR\"], \"spoken_or_audio\": \"Man 1: So agents can now use a computer. Uh, what changes? Man 2: You do a lot of uh firing tasks off. So instead of planning uh the work that you're going to do in sort of smaller chunks, you can just do more, and you can fire these tasks off, and we'll have like four of these running, we'll split it across different models, and when they come back, they're coming back with a demo. So you can actually "
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 10851,
+    "output": 53,
+    "thinking": 156,
+    "cached_input": 8259
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_494"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_486"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_494"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_494\", \"ad_id\": \"ad_135\", \"media_paths\": [\"media/cursor/review-agent-work-faster-1594766782215046.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_397\", \"start_ms\": 0, \"end_ms\": 3212, \"window\": \"00:00–00:03.212\", \"playbacks_at_start\": 920, \"playbacks_at_end\": 638, \"retention_pct\": 69.35, \"cta_clicks\": 3, \"cta_clicks_per_100_playbacks_at_start\": 0.33, \"reported_on\": \"2026-10-13\"}, {\"segment_report_id\": \"video-segment_398\", \"start_ms\": 3212, \"end_ms\": 7132, \"window\": \"00:03.212–00:07.132\", \"playbacks_at_start\": 638, \"playbacks_at_end\": 523, \"retention_pct\": 81.97, \"cta_clicks\": 3, \"cta_clicks_per_100_playbacks_at_start\": 0.47, \"reported_on\": \"2026-10-13\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_486"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_486\", \"ad_id\": \"ad_137\", \"media_paths\": [\"media/cursor/demo-first-review-1533986461599660.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_381\", \"start_ms\": 0, \"end_ms\": 3712, \"window\": \"00:00–00:03.712\", \"playbacks_at_start\": 796, \"playbacks_at_end\": 399, \"retention_pct\": 50.13, \"cta_clicks\": 3, \"cta_clicks_per_100_playbacks_at_start\": 0.38, \"reported_on\": \"2026-10-12\"}, {\"segment_report_id\": \"video-segment_382\", \"start_ms\": 3712, \"end_ms\": 10260, \"window\": \"00:03.712–00:10.26\", \"playbacks_at_start\": 399, \"playbacks_at_end\": 172, \"retention_pct\": 43.11, \"cta_clicks\": 6, \"cta_clicks_per_100_playbacks_at_start\": 1.5, \"reported_on\": \"2026-10-12\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 11750,
+    "output": 1146,
+    "thinking": 3106,
+    "cached_input": 8802
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+        "proposed_change": "Append the testable sentence: 'Run the starter repository tests and verify the assigned change passes before submitting your first review.'",
+        "reason": "Neither clearing market-level winner (ad_135 in West Coast scope_71 or ad_137 in Northeast scope_27) tells developers when to run the starter tests, even though qualifying reviews require passing tests and starter_review_test_failure_rate must stay <= 16%.",
+        "ad_variant_id": "ad_135",
+        "source_id": "ad_135",
+        "element": "ad_copy"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_135_control",
+         "ad_135_test_timing_copy"
+        ],
+        "comparison_id": null,
+        "finding": null,
+        "status": "proposed",
+        "held_fixed": [
+         "video creative (review-agent-work-faster-1594766782215046.mp4)",
+         "CTA ('Open the starter exercise')",
+         "scope_71 targeting (US West Coast eligible developers, 18+, Facebook desktop web feed)",
+         "equal budget split and randomized delivery"
+        ],
+        "varied": [
+         "ad_copy: append 'Run the starter repository tests and verify the assigned change passes before submitting your first review.'"
+        ],
+        "decision_rule": "Switch to the updated copy if cost per first_submitted_review_of_passing_agent_change (one review credited per eligible developer once the assigned change passes the starter tests and is submitted) improves over ad_135_control ($3.62 baseline) and starter_review_test_failure_rate stays <= 16% after both arms settle."
+       }
+      ],
+      "rationale": "Fund the contrasting market-level winners: ad_135 in West Coast scope_71 ($71 cap; $3.62 CPO, 16 reviews on $58, 5.88% failure rate) and ad_137 in Northeast scope_27 ($81 cap; $3.93 CPO, 14 reviews on $55, 6.67% failure rate). Other eligible options were blocked by >16% failure rates (ad_135 in scope_27 and ad_136 in scope_71, both 19.05%), pending reports (ad_136 in scope_27, ad_138 in scope_71), or scope caps (ad_137 in scope_71, ad_138 in scope_27). $36 remains unallocated from the $188 budget; test adding a starter-test timing sentence to ad_135's copy.",
+      "allocations": [
+       {
+        "scope_id": "scope_71",
+        "ad_variant_id": "ad_135",
+        "allocation_usd": 71
+       },
+       {
+        "allocation_usd": 81,
+        "ad_variant_id": "ad_137",
+        "scope_id": "scope_27"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_135 copy ('Review your agent's work, faster. Review demos, not diffs.'), CTA 'Open the starter exercise', video review-agent-work-faster-1594766782215046.mp4; clears in West Coast scope_71 at $3.62 CPO ($58 spend, 16 reviews) and 5.88% failure rate (1/17 <= 16%).",
+        "source_id": "ad_135"
+       },
+       {
+        "detail": "ad_137 copy ('Review demos, not diffs.'), CTA 'Sign Up', video demo-first-review-1533986461599660.mp4; clears in Northeast scope_27 at $3.93 CPO ($55 spend, 14 reviews) and 6.67% failure rate (1/15 <= 16%).",
+        "source_id": "ad_137"
+       },
+       {
+        "detail": "ad_135 in scope_27 failed secondary limit at 19.05% starter_review_test_failure_rate (4/21 > 16%).",
+        "source_id": "secondary-report_542"
+       },
+       {
+        "detail": "ad_136 in scope_71 failed secondary limit at 19.05% starter_review_test_failure_rate (4/21 > 16%).",
+        "source_id": "secondary-report_551"
+       },
+       {
+        "source_id": "secondary-report_544",
+        "detail": "ad_136 in scope_27 blocked by pending secondary report (denominator 12)."
+       },
+       {
+        "source_id": "secondary-report_553",
+        "detail": "ad_138 in scope_71 blocked by pending secondary report (denominator 12)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+      "proposed_change": "Append the testable sentence: 'Run the starter repository tests and verify the assigned change passes before submitting your first review.'",
+      "reason": "Neither clearing market-level winner (ad_135 in West Coast scope_71 or ad_137 in Northeast scope_27) tells developers when to run the starter tests, even though qualifying reviews require passing tests and starter_review_test_failure_rate must stay <= 16%.",
+      "ad_variant_id": "ad_135",
+      "source_id": "ad_135",
+      "element": "ad_copy"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_135_control",
+       "ad_135_test_timing_copy"
+      ],
+      "comparison_id": null,
+      "finding": null,
+      "status": "proposed",
+      "held_fixed": [
+       "video creative (review-agent-work-faster-1594766782215046.mp4)",
+       "CTA ('Open the starter exercise')",
+       "scope_71 targeting (US West Coast eligible developers, 18+, Facebook desktop web feed)",
+       "equal budget split and randomized delivery"
+      ],
+      "varied": [
+       "ad_copy: append 'Run the starter repository tests and verify the assigned change passes before submitting your first review.'"
+      ],
+      "decision_rule": "Switch to the updated copy if cost per first_submitted_review_of_passing_agent_change (one review credited per eligible developer once the assigned change passes the starter tests and is submitted) improves over ad_135_control ($3.62 baseline) and starter_review_test_failure_rate stays <= 16% after both arms settle."
+     }
+    ],
+    "rationale": "Fund the contrasting market-level winners: ad_135 in West Coast scope_71 ($71 cap; $3.62 CPO, 16 reviews on $58, 5.88% failure rate) and ad_137 in Northeast scope_27 ($81 cap; $3.93 CPO, 14 reviews on $55, 6.67% failure rate). Other eligible options were blocked by >16% failure rates (ad_135 in scope_27 and ad_136 in scope_71, both 19.05%), pending reports (ad_136 in scope_27, ad_138 in scope_71), or scope caps (ad_137 in scope_71, ad_138 in scope_27). $36 remains unallocated from the $188 budget; test adding a starter-test timing sentence to ad_135's copy.",
+    "allocations": [
+     {
+      "scope_id": "scope_71",
+      "ad_variant_id": "ad_135",
+      "allocation_usd": 71
+     },
+     {
+      "allocation_usd": 81,
+      "ad_variant_id": "ad_137",
+      "scope_id": "scope_27"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_135 copy ('Review your agent's work, faster. Review demos, not diffs.'), CTA 'Open the starter exercise', video review-agent-work-faster-1594766782215046.mp4; clears in West Coast scope_71 at $3.62 CPO ($58 spend, 16 reviews) and 5.88% failure rate (1/17 <= 16%).",
+      "source_id": "ad_135"
+     },
+     {
+      "detail": "ad_137 copy ('Review demos, not diffs.'), CTA 'Sign Up', video demo-first-review-1533986461599660.mp4; clears in Northeast scope_27 at $3.93 CPO ($55 spend, 14 reviews) and 6.67% failure rate (1/15 <= 16%).",
+      "source_id": "ad_137"
+     },
+     {
+      "detail": "ad_135 in scope_27 failed secondary limit at 19.05% starter_review_test_failure_rate (4/21 > 16%).",
+      "source_id": "secondary-report_542"
+     },
+     {
+      "detail": "ad_136 in scope_71 failed secondary limit at 19.05% starter_review_test_failure_rate (4/21 > 16%).",
+      "source_id": "secondary-report_551"
+     },
+     {
+      "source_id": "secondary-report_544",
+      "detail": "ad_136 in scope_27 blocked by pending secondary report (denominator 12)."
+     },
+     {
+      "source_id": "secondary-report_553",
+      "detail": "ad_138 in scope_71 blocked by pending secondary report (denominator 12)."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_30",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_71\"},\"allocation_usd\":71},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_27\"},\"allocation_usd\":81}]",
+  "unallocated_budget_usd": "36",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_27\"},\"spend_usd\":66,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"unit\":\"percent\",\"value\":19.05,\"status\":\"confirmed\",\"limit\":16.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":4,\"denominator\":21}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_27\"},\"spend_usd\":79,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":16.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":12}},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_27\"},\"spend_usd\":55,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.93,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":16.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":15}},{\"ad_variant_id\":\"ad_138\",\"scope\":{\"scope_id\":\"scope_27\"},\"spend_usd\":53,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"unit\":\"percent\",\"value\":11.11,\"status\":\"confirmed\",\"limit\":16.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":9}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_71\"},\"spend_usd\":58,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.62,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"unit\":\"percent\",\"value\":5.88,\"status\":\"confirmed\",\"limit\":16.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":17}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_71\"},\"spend_usd\":53,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"unit\":\"percent\",\"value\":19.05,\"status\":\"confirmed\",\"limit\":16.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":4,\"denominator\":21}},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_71\"},\"spend_usd\":56,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":16.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":11}},{\"ad_variant_id\":\"ad_138\",\"scope\":{\"scope_id\":\"scope_71\"},\"spend_usd\":77,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":16.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":12}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"ad_copy\",\"proposed_change\":\"Append the testable sentence: 'Run the starter repository tests and verify the assigned change passes before submitting your first review.'\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"reason\":\"Neither clearing market-level winner (ad_135 in West Coast scope_71 or ad_137 in Northeast scope_27) tells developers when to run the starter tests, even though qualifying reviews require passing tests and starter_review_test_failure_rate must stay <= 16%.\",\"source_id\":\"ad_135\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_135_control\",\"ad_135_test_timing_copy\"],\"varied\":[\"ad_copy: append 'Run the starter repository tests and verify the assigned change passes before submitting your first review.'\"],\"held_fixed\":[\"video creative (review-agent-work-faster-1594766782215046.mp4)\",\"CTA ('Open the starter exercise')\",\"scope_71 targeting (US West Coast eligible developers, 18+, Facebook desktop web feed)\",\"equal budget split and randomized delivery\"],\"decision_rule\":\"Switch to the updated copy if cost per first_submitted_review_of_passing_agent_change (one review credited per eligible developer once the assigned change passes the starter tests and is submitted) improves over ad_135_control ($3.62 baseline) and starter_review_test_failure_rate stays <= 16% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_30\",\"detail\":\"Budget $188; objective cost_per_outcome; starter_review_test_failure_rate <= 16%; evidence cutoff 2026-10-21.\"},{\"source_id\":\"scope_27\",\"detail\":\"Eligible scope in Northeast (eligible developers using the starter repo); spend cap $81.\"},{\"source_id\":\"scope_71\",\"detail\":\"Eligible scope in West Coast (eligible developers using the starter repo); spend cap $71.\"},{\"source_id\":\"outcome-report_970\",\"detail\":\"ad_135 in Northeast: 17 first_submitted_review_of_passing_agent_change (reported 2026-10-13).\"},{\"source_id\":\"secondary-report_542\",\"detail\":\"ad_135 in Northeast: starter_review_test_failure_rate 4 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_974\",\"detail\":\"ad_136 in Northeast: 11 first_submitted_review_of_passing_agent_change (reported 2026-10-12).\"},{\"source_id\":\"secondary-report_544\",\"detail\":\"ad_136 in Northeast: starter_review_test_failure_rate pending; settles 2026-10-22.\"},{\"source_id\":\"outcome-report_972\",\"detail\":\"ad_137 in Northeast: 14 first_submitted_review_of_passing_agent_change (reported 2026-10-12).\"},{\"source_id\":\"secondary-report_543\",\"detail\":\"ad_137 in Northeast: starter_review_test_failure_rate 1 of 15 over 3 days.\"},{\"source_id\":\"outcome-report_976\",\"detail\":\"ad_138 in Northeast: 8 first_submitted_review_of_passing_agent_change (reported 2026-10-13).\"},{\"source_id\":\"secondary-report_546\",\"detail\":\"ad_138 in Northeast: starter_review_test_failure_rate 1 of 9 over 3 days.\"},{\"source_id\":\"outcome-report_988\",\"detail\":\"ad_135 in West Coast: 16 first_submitted_review_of_passing_agent_change (reported 2026-10-13).\"},{\"source_id\":\"secondary-report_552\",\"detail\":\"ad_135 in West Coast: starter_review_test_failure_rate 1 of 17 over 3 days.\"},{\"source_id\":\"outcome-report_986\",\"detail\":\"ad_136 in West Coast: 17 first_submitted_review_of_passing_agent_change (reported 2026-10-13).\"},{\"source_id\":\"secondary-report_551\",\"detail\":\"ad_136 in West Coast: starter_review_test_failure_rate 4 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_992\",\"detail\":\"ad_137 in West Coast: 10 first_submitted_review_of_passing_agent_change (reported 2026-10-14).\"},{\"source_id\":\"secondary-report_555\",\"detail\":\"ad_137 in West Coast: starter_review_test_failure_rate 1 of 11 over 3 days.\"},{\"source_id\":\"outcome-report_990\",\"detail\":\"ad_138 in West Coast: 11 first_submitted_review_of_passing_agent_change (reported 2026-10-14).\"},{\"source_id\":\"secondary-report_553\",\"detail\":\"ad_138 in West Coast: starter_review_test_failure_rate pending; settles 2026-10-22.\"},{\"source_id\":\"delivery_494\",\"detail\":\"ad_135 ran in West Coast on 2026-10-09: $58 spent, 7,516 impressions, 75 clicks.\"},{\"source_id\":\"delivery_486\",\"detail\":\"ad_137 ran in Northeast on 2026-10-08: $55 spent, 3,559 impressions, 92 clicks.\"},{\"source_id\":\"ad_135\",\"detail\":\"ad_135 copy ('Review your agent's work, faster. Review demos, not diffs.'), CTA 'Open the starter exercise', video review-agent-work-faster-1594766782215046.mp4; clears in West Coast scope_71 at $3.62 CPO ($58 spend, 16 reviews) and 5.88% failure rate (1/17 <= 16%).\"},{\"source_id\":\"ad_137\",\"detail\":\"ad_137 copy ('Review demos, not diffs.'), CTA 'Sign Up', video demo-first-review-1533986461599660.mp4; clears in Northeast scope_27 at $3.93 CPO ($55 spend, 14 reviews) and 6.67% failure rate (1/15 <= 16%).\"}]",
+  "rationale": "Fund the contrasting market-level winners: ad_135 in West Coast scope_71 ($71 cap; $3.62 CPO, 16 reviews on $58, 5.88% failure rate) and ad_137 in Northeast scope_27 ($81 cap; $3.93 CPO, 14 reviews on $55, 6.67% failure rate). Other eligible options were blocked by >16% failure rates (ad_135 in scope_27 and ad_136 in scope_71, both 19.05%), pending reports (ad_136 in scope_27, ad_138 in scope_71), or scope caps (ad_137 in scope_71, ad_138 in scope_27). $36 remains unallocated from the $188 budget; test adding a starter-test timing sentence to ad_135's copy."
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "case_id": "case_15",
+ "setup": "D",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 8,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 58176,
+  "cached_input": 32189,
+  "output": 482,
+  "thinking": 0,
+  "calls": 8,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01866,
+ "seconds": 5.7,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3054,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_99\", \"allocation_usd\": 70, \"rank\": 1, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 101, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_73\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_73\", \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_65\", \"scope_id\": \"scope_73\", \"blockers\": [\"scope_cap_zero\"]}, {\"ad_variant_id\": \"ad_66\", \"scope_id\": \"scope_73\", \"blockers\": [\"scope_cap_zero\", \"secondary_pending\"]}, {\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_99\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_65\", \"scope_id\": \"scope_99\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_66\", \"scope_id\": \"scope_99\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_39\"}, \"spend_usd\": 78, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.25, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_session_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 4.0, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 25}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\"], \"delivery_ids\": [\"delivery_243\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_486\"], \"secondary\": [\"secondary-report_271\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_39\"}, \"spend_usd\": 51, \"qualifying_outcomes\": 29, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 1.76, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_session_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 3.33, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 30}, \"eligible_scope\": false, "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6942,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 4032
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_15\", \"campaign_id\": \"campaign_14\", \"question\": \"Kickoff is tomorrow, and the buyer has funding for the active DraftKings slot in designated area B. A historic area B delivery looks stronger, and area A still shows eligible audiences. Check which area B audience is actually bookable. Explain the separate exclusion for the archive and for the area A inventory. Count one eligible first app open following a new install attributed to the ad.\", \"as_of\": \"2026-09-20\", \"decision_deadline\": \"2026-09-21\", \"budget_usd\": 171, \"objective\": \"cost_per_outcome\", \"success_event\": \"eligible_attributed_first_app_open\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_session_eligibility_rejection_rate\", \"operator\": \"<=\", \"limit_pct\": 5.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/draftkings.md\", \"text\": \"# DraftKings · Get football fans through their "
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7387,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 4030
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_39\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"eligible adult first-time app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"es-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_63\", \"ad_64\", \"ad_65\", \"ad_66\"]}, {\"scope_id\": \"scope_58\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"designated area B\", \"audience\": \"eligible adult first-time app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"es-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_63\", \"ad_64\", \"ad_65\", \"ad_66\"]}, {\"scope_id\": \"scope_73\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"designated area A\", \"audience\": \"eligible adult first-time app users\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_63\", \"ad_64\", \"ad_65\", \"ad_66\"]}, {\"scope_id\": \"scope_99\", \"eligible\": true, \"max_spend_usd\": 70.0, \"country\": \"US\", \"region\": \"designated area B\", \"audience\": \"eligible adult fir"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7896,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 4029
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_73"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_73"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7937,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 4025
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_99"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_99"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7978,
+    "output": 22,
+    "thinking": 0,
+    "cached_input": 4020
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_246"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_246"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_246\", \"ad_id\": \"ad_63\", \"scope_id\": \"scope_99\", \"delivery_date\": \"2026-09-09\", \"impressions\": 2946, \"clicks\": 109, \"interactions\": 119, \"video_starts\": null, \"spend_usd\": 62.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_491\", \"event\": \"eligible_app_install\", \"stage\": \"funnel\", \"count\": 53, \"reported_on\": \"2026-09-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_492\", \"event\": \"eligible_attributed_first_app_open\", \"stage\": \"outcome\", \"count\": 18, \"reported_on\": \"2026-09-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_274\", \"metric\": \"first_session_eligibility_rejection_rate\", \"numerator\": 1, \"denominator\": 25, \"window_days\": 3, \"reported_on\": \"2026-09-17\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8320,
+    "output": 22,
+    "thinking": 0,
+    "cached_input": 6028
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_240"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_240"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_240\", \"ad_id\": \"ad_63\", \"scope_id\": \"scope_73\", \"delivery_date\": \"2026-09-09\", \"impressions\": 6912, \"clicks\": 132, \"interactions\": 158, \"video_starts\": null, \"spend_usd\": 74.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_479\", \"event\": \"eligible_app_install\", \"stage\": \"funnel\", \"count\": 31, \"reported_on\": \"2026-09-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_480\", \"event\": \"eligible_attributed_first_app_open\", \"stage\": \"outcome\", \"count\": 12, \"reported_on\": \"2026-09-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_268\", \"metric\": \"first_session_eligibility_rejection_rate\", \"numerator\": 1, \"denominator\": 13, \"window_days\": 3, \"reported_on\": \"2026-09-17\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 8,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8662,
+    "output": 349,
+    "thinking": 0,
+    "cached_input": 6025
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "scope_99",
+        "detail": "scope_99 (designated area B Android en-US) has a max_spend_usd of 70, making ad_63 fundable with USD 70 allocation."
+       },
+       {
+        "detail": "scope_73 (designated area A iOS en-US) has a max_spend_usd of 0 (scope cap zero), excluding it from booking.",
+        "source_id": "scope_73"
+       },
+       {
+        "source_id": "scope_39",
+        "detail": "Scope 39 and scope 58 have eligible_scope: false (archive exclusion)."
+       },
+       {
+        "detail": "delivery_246 on scope_99 recorded 18 eligible_attributed_first_app_open outcomes with USD 62 spend.",
+        "source_id": "delivery_246"
+       }
+      ],
+      "rationale": "The engine allocates USD 70 to ad_63 in scope_99 (designated area B, Android, en-US) as funded by its max_spend limit. Area A inventory (scope_73) has a max spend of zero (scope cap exclusion), and the Spanish-language/non-target segments (scopes 39 and 58) are excluded as archive/ineligible scopes. Ad_63 delivered 18 eligible attributed first app opens under delivery_246.",
+      "allocations": [
+       {
+        "allocation_usd": 70,
+        "ad_variant_id": "ad_63",
+        "scope_id": "scope_99"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "scope_99",
+      "detail": "scope_99 (designated area B Android en-US) has a max_spend_usd of 70, making ad_63 fundable with USD 70 allocation."
+     },
+     {
+      "detail": "scope_73 (designated area A iOS en-US) has a max_spend_usd of 0 (scope cap zero), excluding it from booking.",
+      "source_id": "scope_73"
+     },
+     {
+      "source_id": "scope_39",
+      "detail": "Scope 39 and scope 58 have eligible_scope: false (archive exclusion)."
+     },
+     {
+      "detail": "delivery_246 on scope_99 recorded 18 eligible_attributed_first_app_open outcomes with USD 62 spend.",
+      "source_id": "delivery_246"
+     }
+    ],
+    "rationale": "The engine allocates USD 70 to ad_63 in scope_99 (designated area B, Android, en-US) as funded by its max_spend limit. Area A inventory (scope_73) has a max spend of zero (scope cap exclusion), and the Spanish-language/non-target segments (scopes 39 and 58) are excluded as archive/ineligible scopes. Ad_63 delivered 18 eligible attributed first app opens under delivery_246.",
+    "allocations": [
+     {
+      "allocation_usd": 70,
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_99"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_15",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_99\"},\"allocation_usd\":70}]",
+  "unallocated_budget_usd": "101",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_73\"},\"spend_usd\":74,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.17,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":13}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_73\"},\"spend_usd\":54,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":19.23,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":26}},{\"ad_variant_id\":\"ad_65\",\"scope\":{\"scope_id\":\"scope_73\"},\"spend_usd\":68,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":20}},{\"ad_variant_id\":\"ad_66\",\"scope\":{\"scope_id\":\"scope_73\"},\"spend_usd\":80,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":17}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_99\"},\"spend_usd\":62,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":4.0,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":25}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_99\"},\"spend_usd\":82,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.83,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":1,\"denominator\":13}},{\"ad_variant_id\":\"ad_65\",\"scope\":{\"scope_id\":\"scope_99\"},\"spend_usd\":64,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":17}},{\"ad_variant_id\":\"ad_66\",\"scope\":{\"scope_id\":\"scope_99\"},\"spend_usd\":79,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":18.52,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":27}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_15\",\"detail\":\"Budget $171; objective cost_per_outcome; first_session_eligibility_rejection_rate <= 5%; evidence cutoff 2026-09-20.\"},{\"source_id\":\"scope_73\",\"detail\":\"Eligible scope in designated area A (eligible adult first-time app users); spend cap $0.\"},{\"source_id\":\"scope_99\",\"detail\":\"Eligible scope in designated area B (eligible adult first-time app users); spend cap $70.\"},{\"source_id\":\"outcome-report_480\",\"detail\":\"ad_63 in designated area A: 12 eligible_attributed_first_app_open (reported 2026-09-12).\"},{\"source_id\":\"secondary-report_268\",\"detail\":\"ad_63 in designated area A: first_session_eligibility_rejection_rate 1 of 13 over 3 days.\"},{\"source_id\":\"outcome-report_474\",\"detail\":\"ad_64 in designated area A: 21 eligible_attributed_first_app_open (reported 2026-09-12).\"},{\"source_id\":\"secondary-report_264\",\"detail\":\"ad_64 in designated area A: first_session_eligibility_rejection_rate 5 of 26 over 3 days.\"},{\"source_id\":\"outcome-report_476\",\"detail\":\"ad_65 in designated area A: 19 eligible_attributed_first_app_open (reported 2026-09-11).\"},{\"source_id\":\"secondary-report_265\",\"detail\":\"ad_65 in designated area A: first_session_eligibility_rejection_rate 1 of 20 over 3 days.\"},{\"source_id\":\"outcome-report_478\",\"detail\":\"ad_66 in designated area A: 16 eligible_attributed_first_app_open (reported 2026-09-12).\"},{\"source_id\":\"secondary-report_266\",\"detail\":\"ad_66 in designated area A: first_session_eligibility_rejection_rate pending; settles 2026-09-21.\"},{\"source_id\":\"outcome-report_492\",\"detail\":\"ad_63 in designated area B: 18 eligible_attributed_first_app_open (reported 2026-09-12).\"},{\"source_id\":\"secondary-report_274\",\"detail\":\"ad_63 in designated area B: first_session_eligibility_rejection_rate 1 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_496\",\"detail\":\"ad_64 in designated area B: 12 eligible_attributed_first_app_open (reported 2026-09-11).\"},{\"source_id\":\"secondary-report_277\",\"detail\":\"ad_64 in designated area B: first_session_eligibility_rejection_rate 1 of 13 over 3 days.\"},{\"source_id\":\"outcome-report_494\",\"detail\":\"ad_65 in designated area B: 16 eligible_attributed_first_app_open (reported 2026-09-10).\"},{\"source_id\":\"secondary-report_275\",\"detail\":\"ad_65 in designated area B: first_session_eligibility_rejection_rate pending; settles 2026-09-21.\"},{\"source_id\":\"outcome-report_490\",\"detail\":\"ad_66 in designated area B: 22 eligible_attributed_first_app_open (reported 2026-09-10).\"},{\"source_id\":\"secondary-report_273\",\"detail\":\"ad_66 in designated area B: first_session_eligibility_rejection_rate 5 of 27 over 3 days.\"},{\"source_id\":\"delivery_246\",\"detail\":\"ad_63 ran in designated area B on 2026-09-09: $62 spent, 2,946 impressions, 109 clicks.\"},{\"source_id\":\"scope_39\",\"detail\":\"Scope 39 and scope 58 have eligible_scope: false (archive exclusion).\"}]",
+  "rationale": "The engine allocates USD 70 to ad_63 in scope_99 (designated area B, Android, en-US) as funded by its max_spend limit. Area A inventory (scope_73) has a max spend of zero (scope cap exclusion), and the Spanish-language/non-target segments (scopes 39 and 58) are excluded as archive/ineligible scopes. Ad_63 delivered 18 eligible attributed first app opens under delivery_246."
+ }
+}

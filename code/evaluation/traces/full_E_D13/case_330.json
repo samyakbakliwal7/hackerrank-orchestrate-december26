@@ -1,0 +1,374 @@
+{
+ "case_id": "case_330",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 30407,
+   "cached_input": 15870,
+   "output": 804,
+   "thinking": 1987
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 30407,
+  "cached_input": 15870,
+  "output": 804,
+  "thinking": 1987,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.0161,
+ "seconds": 7.3,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3685,
+    "output": 22,
+    "thinking": 93,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_330\", \"campaign_id\": \"campaign_04\", \"question\": \"The latest performance deck credits one creative for confirmed free-gift claims. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.\", \"as_of\": \"2026-12-10\", \"decision_deadline\": \"2026-12-12\", \"budget_usd\": 135, \"objective\": \"cost_per_outcome\", \"success_event\": \"confirmed_eligible_gift_claim\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"rejected_eligible_area_claim_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/cadbury.md\", \"text\": \"# Cadbury · Secret Santa Postal Service\\n\\n- **Campaign ID** `campaign_04`\\n\\n## What the campaign is about\\n\\nHelp "
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_848\"}, \"spend_usd\": 905.5, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"unit\": \"percent\", \"value\": 4.08, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 20, \"denominator\": 490}, \"option_id\": \"ad_21@scope_848\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1613\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_278\", \"max_spend_usd\": 67.0, \"effective_on\": \"2026-12-09\", \"reason\": \"Placement approval for this variant and segment.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3392\"], \"secondary\": [\"secondary-report_1682\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_848\"}, \"spend_usd\": 905.5, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 11.32, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"unit\": \"percent\", \""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5160,
+    "output": 51,
+    "thinking": 535,
+    "cached_input": 2843
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_21@scope_848",
+       "ad_23@scope_848",
+       "ad_23@scope_849"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_21@scope_848",
+     "ad_23@scope_848",
+     "ad_23@scope_849"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_21@scope_848\", \"ad_23@scope_848\", \"ad_23@scope_849\"], \"not_funded\": [{\"option_id\": \"ad_23@scope_848\", \"reason\": \"no_room_scope_cap\"}], \"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope_id\": \"scope_848\", \"allocation_usd\": 67, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_23\", \"scope_id\": \"scope_849\", \"allocation_usd\": 35, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 33}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5929,
+    "output": 69,
+    "thinking": 494,
+    "cached_input": 3497
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1613"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1614"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1615"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1613"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1613\", \"ad_id\": \"ad_21\", \"scope_id\": \"scope_848\", \"delivery_date\": \"2026-11-25\", \"impressions\": 83427, \"clicks\": 2044, \"interactions\": 2863, \"video_starts\": 13370, \"spend_usd\": 905.5}, \"outcome_reports\": [{\"report_id\": \"outcome-report_3391\", \"event\": \"gift_claim_started\", \"stage\": \"funnel\", \"count\": 490, \"reported_on\": \"2026-11-26\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_3392\", \"event\": \"confirmed_eligible_gift_claim\", \"stage\": \"outcome\", \"count\": 140, \"reported_on\": \"2026-11-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1682\", \"metric\": \"rejected_eligible_area_claim_rate\", \"numerator\": 20, \"denominator\": 490, \"window_days\": 3, \"reported_on\": \"2026-11-30\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1614"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1614\", \"ad_id\": \"ad_23\", \"scope_id\": \"scope_848\", \"delivery_date\": \"2026-11-25\", \"impressions\": 89282, \"clicks\": 3168, \"interactions\": 4005, \"video_starts\": 17440, \"spend_usd\": 905.5}, \"outcome_reports\": [{\"report_id\": \"outcome-report_3393\", \"event\": \"gift_claim_started\", \"stage\": \"funnel\", \"count\": 760, \"reported_on\": \"2026-11-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_3394\", \"event\": \"confirmed_eligible_gift_claim\", \"stage\": \"outcome\", \"count\": 80, \"reported_on\": \"2026-11-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_3397\", \"event\": \"planning_deck_credited_outcomes\", \"stage\": \"funnel\", \"count\": 140, \"reported_on\": \"2026-12-04\", \"settles_on\": null, \"measurement_definition\": \"Planning deck labels this result as ad_23 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": [{\"report_id\": \""
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1615"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1615\", \"ad_id\": \"ad_23\", \"scope_id\": \"scope_849\", \"delivery_date\": \"2026-11-25\", \"impressions\": 77257, \"clicks\": 1885, \"interactions\": 2314, \"video_starts\": 12290, \"spend_usd\": 962.1}, \"outcome_reports\": [{\"report_id\": \"outcome-report_3395\", \"event\": \"gift_claim_started\", \"stage\": \"funnel\", \"count\": 490, \"reported_on\": \"2026-11-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_3396\", \"event\": \"confirmed_eligible_gift_claim\", \"stage\": \"outcome\", \"count\": 50, \"reported_on\": \"2026-11-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1684\", \"metric\": \"rejected_eligible_area_claim_rate\", \"numerator\": 30, \"denominator\": 490, \"window_days\": 3, \"reported_on\": \"2026-12-02\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7626,
+    "output": 70,
+    "thinking": 35,
+    "cached_input": 3923
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_21",
+      "scope_id": "scope_848"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_23",
+      "scope_id": "scope_848"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_21",
+    "scope_id": "scope_848"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_278\", \"ad_id\": \"ad_21\", \"scope_id\": \"scope_848\", \"max_spend_usd\": 67.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-09\", \"reported_on\": \"2026-12-09\", \"in_force\": true, \"reason\": \"Placement approval for this variant and segment.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_23",
+    "scope_id": "scope_848"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_279\", \"ad_id\": \"ad_23\", \"scope_id\": \"scope_848\", \"max_spend_usd\": 67.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-09\", \"reported_on\": \"2026-12-09\", \"in_force\": true, \"reason\": \"Placement approval for this variant and segment.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8007,
+    "output": 592,
+    "thinking": 830,
+    "cached_input": 5607
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_3392",
+        "detail": "ad_21 in scope_848 generated 140 confirmed gift claims at $6.47 cost per outcome"
+       },
+       {
+        "source_id": "secondary-report_1682",
+        "detail": "ad_21 in scope_848 achieved 4.08% rejected claim rate meeting secondary limit"
+       },
+       {
+        "detail": "ad_23 in scope_849 generated 50 confirmed gift claims at $19.24 cost per outcome",
+        "source_id": "outcome-report_3396"
+       },
+       {
+        "source_id": "secondary-report_1684",
+        "detail": "ad_23 in scope_849 achieved 6.12% rejected claim rate meeting secondary limit"
+       },
+       {
+        "source_id": "outcome-report_3394",
+        "detail": "ad_23 in scope_848 generated 80 confirmed gift claims at $11.32 cost per outcome"
+       },
+       {
+        "detail": "ad_23 in scope_848 achieved 5.26% rejected claim rate meeting secondary limit",
+        "source_id": "secondary-report_1683"
+       },
+       {
+        "source_id": "ad-limit_278",
+        "detail": "ad_21 in scope_848 spend cap is $67"
+       },
+       {
+        "source_id": "ad-limit_279",
+        "detail": "ad_23 in scope_848 spend cap is $67"
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_21",
+        "allocation_usd": 67,
+        "scope_id": "scope_848"
+       },
+       {
+        "scope_id": "scope_849",
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_23"
+       }
+      ],
+      "rationale": "We funded ad_21 in scope_848 ($67) and ad_23 in scope_849 ($35) based on lowest cost per outcome and available scope room. Ad_21 achieved a cost per outcome of $6.47 with 140 outcomes, while ad_23 achieved $19.24 with 50 outcomes in scope_849. Ad_23 in scope_848 ($11.32 cost per outcome, 80 outcomes) was not funded because scope_848's $67 cap was fully used by ad_21. There is $33 of unallocated budget."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3392",
+      "detail": "ad_21 in scope_848 generated 140 confirmed gift claims at $6.47 cost per outcome"
+     },
+     {
+      "source_id": "secondary-report_1682",
+      "detail": "ad_21 in scope_848 achieved 4.08% rejected claim rate meeting secondary limit"
+     },
+     {
+      "detail": "ad_23 in scope_849 generated 50 confirmed gift claims at $19.24 cost per outcome",
+      "source_id": "outcome-report_3396"
+     },
+     {
+      "source_id": "secondary-report_1684",
+      "detail": "ad_23 in scope_849 achieved 6.12% rejected claim rate meeting secondary limit"
+     },
+     {
+      "source_id": "outcome-report_3394",
+      "detail": "ad_23 in scope_848 generated 80 confirmed gift claims at $11.32 cost per outcome"
+     },
+     {
+      "detail": "ad_23 in scope_848 achieved 5.26% rejected claim rate meeting secondary limit",
+      "source_id": "secondary-report_1683"
+     },
+     {
+      "source_id": "ad-limit_278",
+      "detail": "ad_21 in scope_848 spend cap is $67"
+     },
+     {
+      "source_id": "ad-limit_279",
+      "detail": "ad_23 in scope_848 spend cap is $67"
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_21",
+      "allocation_usd": 67,
+      "scope_id": "scope_848"
+     },
+     {
+      "scope_id": "scope_849",
+      "allocation_usd": 35,
+      "ad_variant_id": "ad_23"
+     }
+    ],
+    "rationale": "We funded ad_21 in scope_848 ($67) and ad_23 in scope_849 ($35) based on lowest cost per outcome and available scope room. Ad_21 achieved a cost per outcome of $6.47 with 140 outcomes, while ad_23 achieved $19.24 with 50 outcomes in scope_849. Ad_23 in scope_848 ($11.32 cost per outcome, 80 outcomes) was not funded because scope_848's $67 cap was fully used by ad_21. There is $33 of unallocated budget."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_330",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"allocation_usd\":67},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": "33",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":4.08,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":490}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":760}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"spend_usd\":962.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":19.24,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"unit\":\"percent\",\"value\":6.12,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":490}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_330\",\"detail\":\"Budget $135; objective cost_per_outcome; rejected_eligible_area_claim_rate <= 8%; evidence cutoff 2026-12-10.\"},{\"source_id\":\"scope_848\",\"detail\":\"Eligible scope in Greater London (Gift shoppers who opened the Secret Santa poster map); spend cap $67.\"},{\"source_id\":\"scope_849\",\"detail\":\"Eligible scope in West Midlands (Gift shoppers who opened the Secret Santa poster map); spend cap $35.\"},{\"source_id\":\"outcome-report_3392\",\"detail\":\"ad_21 in Greater London: 140 confirmed_eligible_gift_claim (reported 2026-11-28).\"},{\"source_id\":\"secondary-report_1682\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 20 of 490 over 3 days.\"},{\"source_id\":\"ad-limit_278\",\"detail\":\"ad_21 in Greater London limited to $67 from 2026-12-09: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3394\",\"detail\":\"ad_23 in Greater London: 80 confirmed_eligible_gift_claim (reported 2026-11-28).\"},{\"source_id\":\"secondary-report_1683\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 40 of 760 over 3 days.\"},{\"source_id\":\"ad-limit_279\",\"detail\":\"ad_23 in Greater London limited to $67 from 2026-12-09: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3396\",\"detail\":\"ad_23 in West Midlands: 50 confirmed_eligible_gift_claim (reported 2026-11-28).\"},{\"source_id\":\"secondary-report_1684\",\"detail\":\"ad_23 in West Midlands: rejected_eligible_area_claim_rate 30 of 490 over 3 days.\"},{\"source_id\":\"delivery_1613\",\"detail\":\"ad_21 ran in Greater London on 2026-11-25: $905.5 spent, 83,427 impressions, 2,044 clicks.\"},{\"source_id\":\"delivery_1615\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-25: $962.1 spent, 77,257 impressions, 1,885 clicks.\"}]",
+  "rationale": "We funded ad_21 in scope_848 ($67) and ad_23 in scope_849 ($35) based on lowest cost per outcome and available scope room. Ad_21 achieved a cost per outcome of $6.47 with 140 outcomes, while ad_23 achieved $19.24 with 50 outcomes in scope_849. Ad_23 in scope_848 ($11.32 cost per outcome, 80 outcomes) was not funded because scope_848's $67 cap was fully used by ad_21. There is $33 of unallocated budget."
+ }
+}

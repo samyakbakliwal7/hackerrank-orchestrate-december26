@@ -1,0 +1,282 @@
+{
+ "case_id": "case_552",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 19322,
+   "cached_input": 5999,
+   "output": 515,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19322,
+  "cached_input": 5999,
+  "output": 515,
+  "thinking": 0,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00708,
+ "seconds": 6.4,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3188,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope_id\": \"scope_1013\", \"allocation_usd\": 70, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_1014\", \"allocation_usd\": 35, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 35, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_64\", \"scope_id\": \"scope_1013\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1013\"}, \"spend_usd\": 1118.74, \"qualifying_outcomes\": 210, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.33, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.56, \"status\": \"confirmed\", \"limit\": 5.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 14, \"denominator\": 546}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1858\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_424\", \"max_spend_usd\": 70.0, \"effective_on\": \"2026-09-15\", \"reason\": \"Placement approval for this variant and segment.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3905\"], \"secondary\": [\"secondary-report_1927\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1013\"}, \"spend_usd\": 1118.74, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.88, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 2.61, \"status\": "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4190,
+    "output": 69,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1858"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1859"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1860"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1858"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1858\", \"ad_id\": \"ad_63\", \"scope_id\": \"scope_1013\", \"delivery_date\": \"2026-05-27\", \"impressions\": 75132, \"clicks\": 2871, \"interactions\": 3977, \"video_starts\": null, \"spend_usd\": 1118.74}, \"outcome_reports\": [{\"report_id\": \"outcome-report_3904\", \"event\": \"eligible_app_install\", \"stage\": \"funnel\", \"count\": 546, \"reported_on\": \"2026-05-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_3905\", \"event\": \"eligible_attributed_first_app_open\", \"stage\": \"outcome\", \"count\": 210, \"reported_on\": \"2026-05-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1927\", \"metric\": \"install_eligibility_rejection_rate\", \"numerator\": 14, \"denominator\": 546, \"window_days\": 3, \"reported_on\": \"2026-05-31\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1859"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1859\", \"ad_id\": \"ad_64\", \"scope_id\": \"scope_1013\", \"delivery_date\": \"2026-05-27\", \"impressions\": 115329, \"clicks\": 3450, \"interactions\": 4316, \"video_starts\": null, \"spend_usd\": 1118.74}, \"outcome_reports\": [{\"report_id\": \"outcome-report_3906\", \"event\": \"eligible_app_install\", \"stage\": \"funnel\", \"count\": 1150, \"reported_on\": \"2026-05-29\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_3907\", \"event\": \"eligible_attributed_first_app_open\", \"stage\": \"outcome\", \"count\": 126, \"reported_on\": \"2026-05-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_3910\", \"event\": \"planning_deck_credited_outcomes\", \"stage\": \"funnel\", \"count\": 210, \"reported_on\": \"2026-06-05\", \"settles_on\": null, \"measurement_definition\": \"Planning deck labels this result as ad_64 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": [{\"r"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1860"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1860\", \"ad_id\": \"ad_64\", \"scope_id\": \"scope_1014\", \"delivery_date\": \"2026-05-27\", \"impressions\": 104816, \"clicks\": 2807, \"interactions\": 3759, \"video_starts\": null, \"spend_usd\": 1188.6}, \"outcome_reports\": [{\"report_id\": \"outcome-report_3908\", \"event\": \"eligible_app_install\", \"stage\": \"funnel\", \"count\": 742, \"reported_on\": \"2026-05-28\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_3909\", \"event\": \"eligible_attributed_first_app_open\", \"stage\": \"outcome\", \"count\": 84, \"reported_on\": \"2026-05-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1929\", \"metric\": \"install_eligibility_rejection_rate\", \"numerator\": 14, \"denominator\": 742, \"window_days\": 3, \"reported_on\": \"2026-06-01\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5382,
+    "output": 42,
+    "thinking": 0,
+    "cached_input": 1997
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_63"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_64"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_63"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_63\", \"brand\": \"DraftKings\", \"ad_source\": \"campaign\", \"ad_copy\": \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/draftkings/battle-royale-app-1697032385453118.jpg\"], \"media\": [{\"media_path\": \"media/draftkings/battle-royale-app-1697032385453118.jpg\", \"media_type\": \"image\", \"scene\": \"A promotional image for DraftKings featuring a dark, scaly textured background and orange accents, introducing 'Battle Royale'.\", \"on_screen_text\": [\"INTRODUCING\", \"BATTLE ROYALE\", \"GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPENY (467369) (NY). Help is available for problem gambling. Call (888) 789-7777 or visit ccpg.org (CT).\", \"18+ in most eligible states, but age varies by jurisdiction. Eligibility restrictions apply. Void where prohibited. See terms at draftkings.com.\", \"DRAFT KINGS\", \"Official Daily Fantasy Partner of the NFL\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Battle Royale by DraftKings\", \"call_to_action_shown\": null, \"notable_details\": [\"DraftKings logo with crown icon\", \"NFL official partner logo\", \"Orange banner and accents\", \"Scaly ar"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_64"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_64\", \"brand\": \"DraftKings\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/draftkings/football-season-app-1321092556798997.jpg\"], \"media\": [{\"media_path\": \"media/draftkings/football-season-app-1321092556798997.jpg\", \"media_type\": \"image\", \"scene\": \"A DraftKings advertisement featuring a dark background with a football field graphic, the DraftKings and NFL logos, and a smartphone displaying a winning fantasy football lineup.\", \"on_screen_text\": [\"DRAFT KINGS\", \"Official Daily Fantasy Partner of the NFL\", \"NFL\", \"THIS PLAYER WON\", \"$50,000\", \"WITH ONE $3 LINEUP\", \"Could your lineup be next?\", \"Play for BIG weekly prizes.\", \"Winning lineup for NFL Play-Action contest\", \"WINNING LINEUP!\", \"NFL $700K Play-Action Contest\", \"RANK 1\", \"WINNING $50,000\", \"PLAYER\", \"FPTS\", \"J. Winston $4,300\", \"29.74\", \"A. Jones Sr. $6,500\", \"22.70\", \"D. Swift $6,200\", \"17.30\", \"C. Watson $6,400\", \"35.30\", \"M. Nabers $6,300\", \"32.10\", \"M. Golden $5,700\", \"23.30\", \"FANTASY POINTS 243.64\", \"GAMBLING PROBLEM? CALL 1-800-GAMBLER or 877-8-HOPENY/text HOPE"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6562,
+    "output": 381,
+    "thinking": 0,
+    "cached_input": 4002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "rationale": "Funded ad_63 for 70 USD in scope_1013 and ad_64 for 35 USD in scope_1014 using available room in approved markets where delivery results support it, adhering strictly to the engine allocations. Alternative options were skipped due to scope caps or higher cost per outcome. There is 35 USD left unallocated due to binding caps.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "allocation_usd": 70,
+        "scope_id": "scope_1013",
+        "ad_variant_id": "ad_63"
+       },
+       {
+        "scope_id": "scope_1014",
+        "allocation_usd": 35,
+        "ad_variant_id": "ad_64"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_63 achieved 210 outcomes with cost_per_outcome of 5.33 USD and install_eligibility_rejection_rate of 2.56% in scope_1013 (delivery_1858, outcome-report_3905, secondary-report_1927).",
+        "source_id": "delivery_1858"
+       },
+       {
+        "source_id": "delivery_1859",
+        "detail": "ad_64 achieved 126 outcomes with cost_per_outcome of 8.88 USD in scope_1013 and 84 outcomes with cost_per_outcome of 14.15 USD in scope_1014 (delivery_1859, delivery_1860, outcome-report_3907, outcome-report_3909)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "rationale": "Funded ad_63 for 70 USD in scope_1013 and ad_64 for 35 USD in scope_1014 using available room in approved markets where delivery results support it, adhering strictly to the engine allocations. Alternative options were skipped due to scope caps or higher cost per outcome. There is 35 USD left unallocated due to binding caps.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "allocation_usd": 70,
+      "scope_id": "scope_1013",
+      "ad_variant_id": "ad_63"
+     },
+     {
+      "scope_id": "scope_1014",
+      "allocation_usd": 35,
+      "ad_variant_id": "ad_64"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_63 achieved 210 outcomes with cost_per_outcome of 5.33 USD and install_eligibility_rejection_rate of 2.56% in scope_1013 (delivery_1858, outcome-report_3905, secondary-report_1927).",
+      "source_id": "delivery_1858"
+     },
+     {
+      "source_id": "delivery_1859",
+      "detail": "ad_64 achieved 126 outcomes with cost_per_outcome of 8.88 USD in scope_1013 and 84 outcomes with cost_per_outcome of 14.15 USD in scope_1014 (delivery_1859, delivery_1860, outcome-report_3907, outcome-report_3909)."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_552",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1013\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1014\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": "35",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1013\"},\"spend_usd\":1118.74,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.56,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":14,\"denominator\":546}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1013\"},\"spend_usd\":1118.74,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":2.61,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":30,\"denominator\":1150}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1014\"},\"spend_usd\":1188.6,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":14.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":1.89,\"status\":\"confirmed\",\"limit\":5.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":14,\"denominator\":742}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_552\",\"detail\":\"Budget $140; objective cost_per_outcome; install_eligibility_rejection_rate <= 5%; evidence cutoff 2026-09-16.\"},{\"source_id\":\"scope_1013\",\"detail\":\"Eligible scope in designated area A (Eligible adults exploring their first fantasy football app); spend cap $70.\"},{\"source_id\":\"scope_1014\",\"detail\":\"Eligible scope in designated area B (Eligible adults exploring their first fantasy football app); spend cap $35.\"},{\"source_id\":\"outcome-report_3905\",\"detail\":\"ad_63 in designated area A: 210 eligible_attributed_first_app_open (reported 2026-05-30).\"},{\"source_id\":\"secondary-report_1927\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 14 of 546 over 3 days.\"},{\"source_id\":\"ad-limit_424\",\"detail\":\"ad_63 in designated area A limited to $70 from 2026-09-15: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3907\",\"detail\":\"ad_64 in designated area A: 126 eligible_attributed_first_app_open (reported 2026-05-30).\"},{\"source_id\":\"secondary-report_1928\",\"detail\":\"ad_64 in designated area A: install_eligibility_rejection_rate 30 of 1150 over 3 days.\"},{\"source_id\":\"ad-limit_425\",\"detail\":\"ad_64 in designated area A limited to $70 from 2026-09-15: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3909\",\"detail\":\"ad_64 in designated area B: 84 eligible_attributed_first_app_open (reported 2026-05-30).\"},{\"source_id\":\"secondary-report_1929\",\"detail\":\"ad_64 in designated area B: install_eligibility_rejection_rate 14 of 742 over 3 days.\"},{\"source_id\":\"delivery_1858\",\"detail\":\"ad_63 ran in designated area A on 2026-05-27: $1,118.74 spent, 75,132 impressions, 2,871 clicks.\"},{\"source_id\":\"delivery_1860\",\"detail\":\"ad_64 ran in designated area B on 2026-05-27: $1,188.6 spent, 104,816 impressions, 2,807 clicks.\"},{\"source_id\":\"delivery_1859\",\"detail\":\"ad_64 achieved 126 outcomes with cost_per_outcome of 8.88 USD in scope_1013 and 84 outcomes with cost_per_outcome of 14.15 USD in scope_1014 (delivery_1859, delivery_1860, outcome-report_3907, outcome-report_3909).\"}]",
+  "rationale": "Funded ad_63 for 70 USD in scope_1013 and ad_64 for 35 USD in scope_1014 using available room in approved markets where delivery results support it, adhering strictly to the engine allocations. Alternative options were skipped due to scope caps or higher cost per outcome. There is 35 USD left unallocated due to binding caps."
+ }
+}

@@ -1,0 +1,478 @@
+{
+ "case_id": "case_495",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 25818,
+   "cached_input": 8007,
+   "output": 1234,
+   "thinking": 2853
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 6,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 25818,
+  "cached_input": 8007,
+  "output": 1234,
+  "thinking": 2853,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01796,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3296,
+    "output": 35,
+    "thinking": 92,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_1433\", \"allocation_usd\": 70, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_1434\", \"allocation_usd\": 50, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1433\"}, \"spend_usd\": 546, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.5, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 8.33, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 20, \"denominator\": 240}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2441\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_590\", \"max_spend_usd\": 70.0, \"effective_on\": \"2026-08-24\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5118\"], \"secondary\": [\"secondary-report_2452\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1434\"}, \"spend_usd\": 546, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.1, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 6.94, \"status\": \"confir"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4146,
+    "output": 10,
+    "thinking": 125,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_495\", \"campaign_id\": \"campaign_28\", \"question\": \"The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $120. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.\", \"as_of\": \"2026-08-25\", \"decision_deadline\": \"2026-08-28\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"verified_first_sandbox_campaign_published\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bo"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4804,
+    "output": 44,
+    "thinking": 44,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_131"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_132"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_131\", \"brand\": \"LinkedIn\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/linkedin/designed-to-work-1117316390974202.jpg\"], \"media\": [{\"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"scene\": \"A man in a red sweater and blue trousers is relaxing with his feet propped up on a large, sculptural green armchair while looking at a laptop computer.\", \"on_screen_text\": [\"Cut the\", \"bull$pend.\", \"Linked in\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"LinkedIn\", \"call_to_action_shown\": null, \"notable_details\": [\"LinkedIn logo is present\", \"Man is holding a laptop\", \"Unusual sculptural green lounge chair\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_132"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_132\", \"brand\": \"LinkedIn\", \"ad_source\": \"campaign\", \"ad_copy\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\", \"cta\": \"Try the campaign exercise\", \"media_paths\": [\"media/linkedin/views-without-conversions-1132163459198338.jpg\"], \"media\": [{\"media_path\": \"media/linkedin/views-without-conversions-1132163459198338.jpg\", \"media_type\": \"image\", \"scene\": \"An office kitchen or break room where a woman in a red sweater looks skeptically at a plume of smoke rising from a small beaker on a wooden tray surrounded by coffee beans. She is holding a white coffee mug.\", \"on_screen_text\": [\"Cut the\", \"bull$pend.\", \"Linked in\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"LinkedIn\", \"call_to_action_shown\": null, \"notable_details\": [\"LinkedIn logo\", \"Woman wearing a red sweater and long necklaces\", \"Coffee beans and a beaker on a wooden tray with smoke rising\", \"White coffee mug\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5421,
+    "output": 576,
+    "thinking": 2080,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 70,
+        "ad_variant_id": "ad_131",
+        "scope_id": "scope_1433"
+       },
+       {
+        "allocation_usd": 50,
+        "scope_id": "scope_1434",
+        "ad_variant_id": "ad_132"
+       }
+      ],
+      "rationale": "We allocate $70 to ad_131 and $50 to ad_132 (total $120) to support verified first sandbox campaigns published within the shared cap (outcome-report_5118, outcome-report_5120). A proposed test between ad_131 and ad_132 compares ad copy order (draft-to-publish step vs high-level benefit) to optimize cost per outcome while keeping publish failure rate <= 10%.",
+      "comparisons": [
+       {
+        "comparison_id": null,
+        "held_fixed": [
+         "audience",
+         "platform",
+         "objective"
+        ],
+        "arms": [
+         "ad_131",
+         "ad_132"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.",
+        "status": "proposed",
+        "varied": [
+         "ad copy"
+        ]
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_131",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "element": "ad copy",
+        "source_id": "outcome-report_5118",
+        "reason": "To evaluate if leading with the draft-to-publish step optimizes cost per outcome.",
+        "proposed_change": "Test whether placing the draft-to-publish step before the high-level benefit improves performance."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_131 achieved 84 qualifying outcomes at cost per outcome USD 6.5.",
+        "source_id": "outcome-report_5118"
+       },
+       {
+        "detail": "ad_131 first sandbox publish failure rate is 8.33% (meets limit <= 10%).",
+        "source_id": "secondary-report_2452"
+       },
+       {
+        "detail": "ad_132 achieved 60 qualifying outcomes at cost per outcome USD 9.1.",
+        "source_id": "outcome-report_5120"
+       },
+       {
+        "detail": "ad_132 first sandbox publish failure rate is 6.94% (meets limit <= 10%).",
+        "source_id": "secondary-report_2453"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_131, ad_132): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 70,
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1433"
+     },
+     {
+      "allocation_usd": 50,
+      "scope_id": "scope_1434",
+      "ad_variant_id": "ad_132"
+     }
+    ],
+    "rationale": "We allocate $70 to ad_131 and $50 to ad_132 (total $120) to support verified first sandbox campaigns published within the shared cap (outcome-report_5118, outcome-report_5120). A proposed test between ad_131 and ad_132 compares ad copy order (draft-to-publish step vs high-level benefit) to optimize cost per outcome while keeping publish failure rate <= 10%.",
+    "comparisons": [
+     {
+      "comparison_id": null,
+      "held_fixed": [
+       "audience",
+       "platform",
+       "objective"
+      ],
+      "arms": [
+       "ad_131",
+       "ad_132"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.",
+      "status": "proposed",
+      "varied": [
+       "ad copy"
+      ]
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_131",
+      "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+      "element": "ad copy",
+      "source_id": "outcome-report_5118",
+      "reason": "To evaluate if leading with the draft-to-publish step optimizes cost per outcome.",
+      "proposed_change": "Test whether placing the draft-to-publish step before the high-level benefit improves performance."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_131 achieved 84 qualifying outcomes at cost per outcome USD 6.5.",
+      "source_id": "outcome-report_5118"
+     },
+     {
+      "detail": "ad_131 first sandbox publish failure rate is 8.33% (meets limit <= 10%).",
+      "source_id": "secondary-report_2452"
+     },
+     {
+      "detail": "ad_132 achieved 60 qualifying outcomes at cost per outcome USD 9.1.",
+      "source_id": "outcome-report_5120"
+     },
+     {
+      "detail": "ad_132 first sandbox publish failure rate is 6.94% (meets limit <= 10%).",
+      "source_id": "secondary-report_2453"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8151,
+    "output": 569,
+    "thinking": 512,
+    "cached_input": 4019
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5118",
+        "detail": "ad_131 achieved 84 qualifying outcomes at cost per outcome USD 6.5."
+       },
+       {
+        "source_id": "secondary-report_2452",
+        "detail": "ad_131 first sandbox publish failure rate is 8.33% (meets limit <= 10%)."
+       },
+       {
+        "source_id": "outcome-report_5120",
+        "detail": "ad_132 achieved 60 qualifying outcomes at cost per outcome USD 9.1."
+       },
+       {
+        "source_id": "secondary-report_2453",
+        "detail": "ad_132 first sandbox publish failure rate is 6.94% (meets limit <= 10%)."
+       }
+      ],
+      "rationale": "We allocate $70 to ad_131 and $50 to ad_132 (total $120) to support verified first sandbox campaigns published within the shared cap (outcome-report_5118, outcome-report_5120). A proposed test between ad_131 and its variant compares ad copy order (draft-to-publish step vs high-level benefit) to optimize cost per outcome while keeping publish failure rate <= 10%.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_131",
+        "allocation_usd": 70,
+        "scope_id": "scope_1433"
+       },
+       {
+        "ad_variant_id": "ad_132",
+        "scope_id": "scope_1434",
+        "allocation_usd": 50
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "ad copy",
+        "source_id": "outcome-report_5118",
+        "reason": "To evaluate if leading with the draft-to-publish step optimizes cost per outcome.",
+        "ad_variant_id": "ad_131",
+        "proposed_change": "Test whether placing the draft-to-publish step before the high-level benefit improves performance.",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published."
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "ad copy"
+        ],
+        "held_fixed": [
+         "audience",
+         "platform",
+         "objective"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.",
+        "status": "proposed",
+        "arms": [
+         "ad_131",
+         "ad_131_variant"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5118",
+      "detail": "ad_131 achieved 84 qualifying outcomes at cost per outcome USD 6.5."
+     },
+     {
+      "source_id": "secondary-report_2452",
+      "detail": "ad_131 first sandbox publish failure rate is 8.33% (meets limit <= 10%)."
+     },
+     {
+      "source_id": "outcome-report_5120",
+      "detail": "ad_132 achieved 60 qualifying outcomes at cost per outcome USD 9.1."
+     },
+     {
+      "source_id": "secondary-report_2453",
+      "detail": "ad_132 first sandbox publish failure rate is 6.94% (meets limit <= 10%)."
+     }
+    ],
+    "rationale": "We allocate $70 to ad_131 and $50 to ad_132 (total $120) to support verified first sandbox campaigns published within the shared cap (outcome-report_5118, outcome-report_5120). A proposed test between ad_131 and its variant compares ad copy order (draft-to-publish step vs high-level benefit) to optimize cost per outcome while keeping publish failure rate <= 10%.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_131",
+      "allocation_usd": 70,
+      "scope_id": "scope_1433"
+     },
+     {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_1434",
+      "allocation_usd": 50
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "ad copy",
+      "source_id": "outcome-report_5118",
+      "reason": "To evaluate if leading with the draft-to-publish step optimizes cost per outcome.",
+      "ad_variant_id": "ad_131",
+      "proposed_change": "Test whether placing the draft-to-publish step before the high-level benefit improves performance.",
+      "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published."
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "ad copy"
+      ],
+      "held_fixed": [
+       "audience",
+       "platform",
+       "objective"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.",
+      "status": "proposed",
+      "arms": [
+       "ad_131",
+       "ad_131_variant"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_495",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"spend_usd\":546,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":240}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"spend_usd\":546,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":6.94,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":288}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_131\",\"element\":\"ad copy\",\"proposed_change\":\"Test whether placing the draft-to-publish step before the high-level benefit improves performance.\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"reason\":\"To evaluate if leading with the draft-to-publish step optimizes cost per outcome.\",\"source_id\":\"outcome-report_5118\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_131\",\"ad_131_variant\"],\"varied\":[\"ad copy\"],\"held_fixed\":[\"audience\",\"platform\",\"objective\"],\"decision_rule\":\"Switch if cost per outcome improves and first sandbox publish failure rate stays within its 10% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_495\",\"detail\":\"Budget $120; objective cost_per_outcome; first_sandbox_publish_failure_rate <= 10%; evidence cutoff 2026-08-25.\"},{\"source_id\":\"scope_1433\",\"detail\":\"Eligible scope in Texas (New advertiser teams who opened the setup checklist); spend cap $105.\"},{\"source_id\":\"scope_1434\",\"detail\":\"Eligible scope in New York (New advertiser teams who opened the setup checklist); spend cap $85.\"},{\"source_id\":\"outcome-report_5118\",\"detail\":\"ad_131 in Texas: 84 verified_first_sandbox_campaign_published (reported 2026-01-25).\"},{\"source_id\":\"secondary-report_2452\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 20 of 240 over 3 days.\"},{\"source_id\":\"ad-limit_590\",\"detail\":\"ad_131 in Texas limited to $70 from 2026-08-24: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5120\",\"detail\":\"ad_132 in New York: 60 verified_first_sandbox_campaign_published (reported 2026-01-25).\"},{\"source_id\":\"secondary-report_2453\",\"detail\":\"ad_132 in New York: first_sandbox_publish_failure_rate 20 of 288 over 3 days.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"ad_132 in New York limited to $50 from 2026-08-24: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2441\",\"detail\":\"ad_131 ran in Texas on 2026-01-21: $546 spent, 30,602 impressions, 835 clicks.\"},{\"source_id\":\"delivery_2442\",\"detail\":\"ad_132 ran in New York on 2026-01-21: $546 spent, 35,781 impressions, 1,064 clicks.\"},{\"source_id\":\"ad_131\",\"detail\":\"Creative reference: New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"}]",
+  "rationale": "We allocate $70 to ad_131 and $50 to ad_132 (total $120) to support verified first sandbox campaigns published within the shared cap (outcome-report_5118, outcome-report_5120). A proposed test between ad_131 and its variant compares ad copy order (draft-to-publish step vs high-level benefit) to optimize cost per outcome while keeping publish failure rate <= 10%."
+ }
+}

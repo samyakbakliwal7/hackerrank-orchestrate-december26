@@ -1,0 +1,183 @@
+{
+ "case_id": "case_81",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11370,
+   "cached_input": 0,
+   "output": 215,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11370,
+  "cached_input": 0,
+  "output": 215,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00395,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 10,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 10 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3196,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_355\", \"allocation_usd\": 155, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_355\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {\"min_outcomes\": \"10\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_355\"}, \"spend_usd\": 96.14, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 785.86, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 72}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_853\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1720\"], \"secondary\": [\"secondary-report_922\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_355\"}, \"spend_usd\": 96.14, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 407.86, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 5.83, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 6, \"denominator\": 103}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"deliv"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3855,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_81\", \"campaign_id\": \"campaign_26\", \"question\": \"Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.\", \"as_of\": \"2026-06-17\", \"decision_deadline\": \"2026-06-20\", \"budget_usd\": 155, \"objective\": \"net_value\", \"success_event\": \"retained_eligible_coastal_collection_order\", \"outcome_value_usd\": 42.0, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"coastal_collection_return_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 10, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 10 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/bose.md\", \"text\": \"# Bose · Sell the Bose Coastal Collection before it se"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4319,
+    "output": 182,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 155,
+        "scope_id": "scope_355",
+        "ad_variant_id": "ad_123"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1720",
+        "detail": "ad_123 has 21 confirmed outcomes and meets the return rate limit (5.56% <= 8%)"
+       }
+      ],
+      "rationale": "We can commit the remaining $155 to ad_123 in scope_355 because it has 21 confirmed outcomes (exceeding the requirement of 10) and meets the return rate limit at 5.56%. ad_124 is skipped due to budget limits. All funds are allocated with no unallocated budget remaining."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 155,
+      "scope_id": "scope_355",
+      "ad_variant_id": "ad_123"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1720",
+      "detail": "ad_123 has 21 confirmed outcomes and meets the return rate limit (5.56% <= 8%)"
+     }
+    ],
+    "rationale": "We can commit the remaining $155 to ad_123 in scope_355 because it has 21 confirmed outcomes (exceeding the requirement of 10) and meets the return rate limit at 5.56%. ad_124 is skipped due to budget limits. All funds are allocated with no unallocated budget remaining."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_81",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_355\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_355\"},\"spend_usd\":96.14,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":785.86,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":72}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_355\"},\"spend_usd\":96.14,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":407.86,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.83,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":6,\"denominator\":103}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_81\",\"detail\":\"Budget $155; objective net_value; coastal_collection_return_rate <= 8%; evidence cutoff 2026-06-17.\"},{\"source_id\":\"scope_355\",\"detail\":\"Eligible scope in New York (Bose shoppers who saved a Coastal Collection color); spend cap $155.\"},{\"source_id\":\"outcome-report_1720\",\"detail\":\"ad_123 in New York: 21 retained_eligible_coastal_collection_order (reported 2026-06-17).\"},{\"source_id\":\"secondary-report_922\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 4 of 72 over 7 days.\"},{\"source_id\":\"outcome-report_1718\",\"detail\":\"ad_124 in New York: 12 retained_eligible_coastal_collection_order (reported 2026-06-14).\"},{\"source_id\":\"secondary-report_923\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 6 of 103 over 7 days.\"},{\"source_id\":\"ad-limit_75\",\"detail\":\"ad_124 in New York limited to $77 from 2026-06-16: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_853\",\"detail\":\"ad_123 ran in New York on 2026-06-06: $96.14 spent, 5,749 impressions, 231 clicks.\"}]",
+  "rationale": "We can commit the remaining $155 to ad_123 in scope_355 because it has 21 confirmed outcomes (exceeding the requirement of 10) and meets the return rate limit at 5.56%. ad_124 is skipped due to budget limits. All funds are allocated with no unallocated budget remaining."
+ }
+}

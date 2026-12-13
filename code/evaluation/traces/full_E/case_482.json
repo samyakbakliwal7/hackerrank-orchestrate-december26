@@ -1,0 +1,426 @@
+{
+ "case_id": "case_482",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 28153,
+   "cached_input": 9158,
+   "output": 720,
+   "thinking": 2228
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 11,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 28153,
+  "cached_input": 9158,
+  "output": 720,
+  "thinking": 2228,
+  "calls": 0,
+  "cache_hits": 6
+ },
+ "cost_usd": 0.01582,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3226,
+    "output": 45,
+    "thinking": 248,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "market_us"
+     }
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_574\", \"allocation_usd\": 67, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 68, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_574\", \"blockers\": [\"primary_unavailable\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "market_us"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: market_us is not a scope of this case\"}"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3683,
+    "output": 10,
+    "thinking": 15,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_574\", \"eligible\": true, \"max_spend_usd\": 135.0, \"country\": \"US\", \"region\": \"Los Angeles\", \"audience\": \"Nearby tea shoppers who checked the pickup menu\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_101\", \"ad_102\"]}, {\"scope_id\": \"scope_575\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Orange County\", \"audience\": \"Nearby tea shoppers who checked the pickup menu\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"tablet\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_102\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3942,
+    "output": 24,
+    "thinking": 14,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_574"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_574"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_574\"}, \"spend_usd\": 540, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 11.25, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.94, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 303}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1188\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_113\", \"max_spend_usd\": 67.0, \"effective_on\": \"2026-07-21\", \"reason\": \"Current approved ceiling for this delivery line.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2482\"], \"secondary\": [\"secondary-report_1257\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_574\"}, \"spend_usd\": 454.72, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"l"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4494,
+    "output": 92,
+    "thinking": 64,
+    "cached_input": 2157
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1187"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1188"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_102",
+      "scope_id": "scope_574"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_482\", \"campaign_id\": \"campaign_22\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\", \"as_of\": \"2026-07-22\", \"decision_deadline\": \"2026-07-24\", \"budget_usd\": 135, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/chagee.md\", \"text\": \""
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1187"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1187\", \"ad_id\": \"ad_102\", \"scope_id\": \"scope_574\", \"delivery_date\": \"2026-07-07\", \"impressions\": 28926, \"clicks\": 616, \"interactions\": 783, \"video_starts\": null, \"spend_usd\": 454.72}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2480\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 324, \"reported_on\": \"2026-07-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2483\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-07-19\", \"settles_on\": \"2026-07-21\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2484\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": 0, \"reported_on\": \"2026-07-21\", \"settles_on\": null, \"measurement_definition\": \"Final unique qualifying outcomes after reconciliation.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_2487\", \"event\": \"dashboard_display_count\", \"stage"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1188"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1188\", \"ad_id\": \"ad_101\", \"scope_id\": \"scope_574\", \"delivery_date\": \"2026-07-07\", \"impressions\": 43700, \"clicks\": 655, \"interactions\": 818, \"video_starts\": null, \"spend_usd\": 540.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2481\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 303, \"reported_on\": \"2026-07-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2482\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": 48, \"reported_on\": \"2026-07-14\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1257\", \"metric\": \"paid_pickup_cancellation_rate\", \"numerator\": 18, \"denominator\": 303, \"window_days\": 3, \"reported_on\": \"2026-07-14\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_102",
+    "scope_id": "scope_574"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6007,
+    "output": 44,
+    "thinking": 29,
+    "cached_input": 2985
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_101\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for CHAGEE showcasing two versions of a tea'ramisu Matcha Latte drink against a light textured background with a polaroid-style image in the center.\", \"on_screen_text\": [\"CHAGEE\", \"1 tea'ramisu Matcha Latte\", \"(earthy, creamy, smooth)\", \"1\", \"tiramisu base\", \"Matcha tea base\", \"2\", \"silky cap\", \"2 tea'ramisu Matcha Latte with Cap\", \"(layered, creamy, indulgent)\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap by CHAGEE\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top\", \"Two drinks displayed in a polaroid frame\", \"Handwritten-style annotations pointing to drink ingredients such as tiramisu base, Matcha tea base, and silky cap\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_102\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for a milk tea beverage by CHAGEE, featuring a polaroid-style image of the drink with handwritten-style annotations pointing out its ingredients and qualities.\", \"on_screen_text\": [\"CHAGEE\", \"layered, creamy, indulgent\", \"silky cap & cocoa dusting\", \"CHAGEE\", \"tiramisu base\", \"Da Hong Pao tea\", \"tearamisu Da Hong Pao Milk tea with cap\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tearamisu Da Hong Pao Milk tea with Cap by CHAGEE\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top\", \"Polaroid photo style presentation\", \"Handwritten-style font annotations pointing to specific parts of the drink\", \"Cup features the CHAGEE brand name\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6801,
+    "output": 505,
+    "thinking": 1858,
+    "cached_input": 4016
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_574",
+        "allocation_usd": 67,
+        "ad_variant_id": "ad_101"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Revise creative image to improve engagement following zero settled orders.",
+        "reference": "tearamisu Da Hong Pao Milk tea with cap",
+        "ad_variant_id": "ad_102",
+        "element": "media",
+        "reason": "Current cohort settled count is zero, prompting a follow-up creative test.",
+        "source_id": "outcome-report_2484"
+       }
+      ],
+      "rationale": "We commit USD 67 to ad_101 in scope_574 because it delivered 48 qualifying outcomes at a cost of USD 11.25 while meeting the cancellation rate limit of 5.94%. Ad_102 is not funded as its primary outcome is unavailable with a settled count of zero. USD 68 remains unallocated.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_2484",
+        "detail": "Settled count for ad_102 is 0 fulfilled paid featured tiramisu drink orders."
+       },
+       {
+        "source_id": "outcome-report_2482",
+        "detail": "Settled count for ad_101 is 48 fulfilled paid featured tiramisu drink orders."
+       },
+       {
+        "source_id": "secondary-report_1256",
+        "detail": "Paid pickup cancellation rate for ad_102 is 5.56% (denominator 324, numerator 18)."
+       },
+       {
+        "source_id": "secondary-report_1257",
+        "detail": "Paid pickup cancellation rate for ad_101 is 5.94% (denominator 303, numerator 18)."
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "proposed",
+        "arms": [
+         "ad_102",
+         "ad_102_revised"
+        ],
+        "comparison_id": null,
+        "varied": [
+         "media"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and paid_pickup_cancellation_rate stays within 8% after both arms settle.",
+        "held_fixed": [
+         "ad_copy",
+         "audience"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_574",
+      "allocation_usd": 67,
+      "ad_variant_id": "ad_101"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Revise creative image to improve engagement following zero settled orders.",
+      "reference": "tearamisu Da Hong Pao Milk tea with cap",
+      "ad_variant_id": "ad_102",
+      "element": "media",
+      "reason": "Current cohort settled count is zero, prompting a follow-up creative test.",
+      "source_id": "outcome-report_2484"
+     }
+    ],
+    "rationale": "We commit USD 67 to ad_101 in scope_574 because it delivered 48 qualifying outcomes at a cost of USD 11.25 while meeting the cancellation rate limit of 5.94%. Ad_102 is not funded as its primary outcome is unavailable with a settled count of zero. USD 68 remains unallocated.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_2484",
+      "detail": "Settled count for ad_102 is 0 fulfilled paid featured tiramisu drink orders."
+     },
+     {
+      "source_id": "outcome-report_2482",
+      "detail": "Settled count for ad_101 is 48 fulfilled paid featured tiramisu drink orders."
+     },
+     {
+      "source_id": "secondary-report_1256",
+      "detail": "Paid pickup cancellation rate for ad_102 is 5.56% (denominator 324, numerator 18)."
+     },
+     {
+      "source_id": "secondary-report_1257",
+      "detail": "Paid pickup cancellation rate for ad_101 is 5.94% (denominator 303, numerator 18)."
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "arms": [
+       "ad_102",
+       "ad_102_revised"
+      ],
+      "comparison_id": null,
+      "varied": [
+       "media"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and paid_pickup_cancellation_rate stays within 8% after both arms settle.",
+      "held_fixed": [
+       "ad_copy",
+       "audience"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_482",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": "68",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":540,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.25,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.94,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":303}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":454.72,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":324}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"media\",\"proposed_change\":\"Revise creative image to improve engagement following zero settled orders.\",\"reference\":\"tearamisu Da Hong Pao Milk tea with cap\",\"reason\":\"Current cohort settled count is zero, prompting a follow-up creative test.\",\"source_id\":\"outcome-report_2484\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102\",\"ad_102_revised\"],\"varied\":[\"media\"],\"held_fixed\":[\"ad_copy\",\"audience\"],\"decision_rule\":\"Switch if cost per outcome improves and paid_pickup_cancellation_rate stays within 8% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_482\",\"detail\":\"Budget $135; objective cost_per_outcome; paid_pickup_cancellation_rate <= 8%; evidence cutoff 2026-07-22.\"},{\"source_id\":\"scope_574\",\"detail\":\"Eligible scope in Los Angeles (Nearby tea shoppers who checked the pickup menu); spend cap $135.\"},{\"source_id\":\"outcome-report_2482\",\"detail\":\"ad_101 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-14).\"},{\"source_id\":\"secondary-report_1257\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 18 of 303 over 3 days.\"},{\"source_id\":\"ad-limit_113\",\"detail\":\"ad_101 in Los Angeles limited to $67 from 2026-07-21: Current approved ceiling for this delivery line.\"},{\"source_id\":\"outcome-report_2484\",\"detail\":\"ad_102 in Los Angeles: 0 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-21).\"},{\"source_id\":\"secondary-report_1256\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 18 of 324 over 3 days.\"},{\"source_id\":\"delivery_1188\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-07: $540 spent, 43,700 impressions, 655 clicks.\"},{\"source_id\":\"ad_102\",\"detail\":\"Creative reference: tearamisu Da Hong Pao Milk tea with cap\"}]",
+  "rationale": "We commit USD 67 to ad_101 in scope_574 because it delivered 48 qualifying outcomes at a cost of USD 11.25 while meeting the cancellation rate limit of 5.94%. Ad_102 is not funded as its primary outcome is unavailable with a settled count of zero. USD 68 remains unallocated."
+ }
+}

@@ -1,0 +1,923 @@
+{
+ "case_id": "case_264",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 7,
+   "tool_calls": 11,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "the proposed test compares different ads (ad_24, ad_25): test one change to one ad (its current version against the changed version), holding everything else fixed"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "the creative recommendation must target a funded ad or the ad in your proposed test (ad_24, ad_25); you targeted null",
+      "creative recommendation names null, which is not an ad of this case",
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 49297,
+   "cached_input": 29725,
+   "output": 1454,
+   "thinking": 3506
+  },
+  "gemini-4-hydrogen": {
+   "input": 15135,
+   "cached_input": 4934,
+   "output": 897,
+   "thinking": 1085
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 64432,
+  "cached_input": 34659,
+  "output": 2351,
+  "thinking": 4591,
+  "calls": 10,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.05773,
+ "seconds": 29.6,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3784,
+    "output": 44,
+    "thinking": 54,
+    "cached_input": 1680
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_264\", \"campaign_id\": \"campaign_05\", \"question\": \"The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $140. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\", \"as_of\": \"2026-02-18\", \"decision_deadline\": \"2026-02-21\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"unique_confirmed_intended_guide_download\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"failed_guide_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blo"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1400\", \"eligible\": true, \"max_spend_usd\": 115.0, \"country\": \"US\", \"region\": \"United States\", \"audience\": \"API owners who visited the governance guide page\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_24\"]}, {\"scope_id\": \"scope_1401\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"CA\", \"region\": \"Canada\", \"audience\": \"API owners who visited the governance guide page\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-CA\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_25\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_1400\"}, \"spend_usd\": 336.12, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.6, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 4.6, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 261}, \"option_id\": \"ad_24@scope_1400\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2400\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_526\", \"max_spend_usd\": 80.0, \"effective_on\": \"2026-02-17\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5036\"], \"secondary\": [\"secondary-report_2411\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_1401\"}, \"spend_usd\": 336.12, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 5.68"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5311,
+    "output": 92,
+    "thinking": 195,
+    "cached_input": 2000
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1400"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1401"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_24"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_25"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1400"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_525\", \"ad_id\": \"ad_24\", \"scope_id\": \"scope_1400\", \"max_spend_usd\": 92.0, \"remaining_capacity\": null, \"effective_on\": \"2026-02-11\", \"reported_on\": \"2026-02-11\", \"in_force\": false, \"reason\": \"Earlier provisional allocation limit.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": false, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_526\", \"ad_id\": \"ad_24\", \"scope_id\": \"scope_1400\", \"max_spend_usd\": 80.0, \"remaining_capacity\": null, \"effective_on\": \"2026-02-17\", \"reported_on\": \"2026-02-17\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_528\", \"ad_id\": \"ad_24\", \"scope_id\": \"scope_1400\", \"max_spend_usd\": 140.0, \"remaining_capacity\": null, \"effective_on\": \"2026-02-22\", \"reported_on\": \"2026-02-18\", \"in_force\": false, \"reason\": \"Next allocation window after the current booking closes.\", \"note_facts\": {\"c"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1401"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_527\", \"ad_id\": \"ad_25\", \"scope_id\": \"scope_1401\", \"max_spend_usd\": 60.0, \"remaining_capacity\": null, \"effective_on\": \"2026-02-17\", \"reported_on\": \"2026-02-17\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_24"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_24\", \"brand\": \"Postman\", \"ad_source\": \"campaign\", \"ad_copy\": \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\", \"cta\": \"Download\", \"media_paths\": [\"media/postman/api-platform-guide-908447204974668.jpg\"], \"media\": [{\"media_path\": \"media/postman/api-platform-guide-908447204974668.jpg\", \"media_type\": \"image\", \"scene\": \"A digital advertisement for Postman, featuring a guide about API platform engineering against a soft peach gradient background.\", \"on_screen_text\": [\"POSTMAN\", \"A faster way to tame API sprawl.\", \"Platform engineering tips for a growing API footprint.\", \"Read the guide\", \"POSTMAN\", \"API Platform Engineering: From API Sprawl to Governed by Default\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"API Platform Engineering: From API Sprawl to Governed by Default guide\", \"call_to_action_shown\": \"Read the guide\", \"notable_details\": [\"Postman logo in the top left and on the guide cover\", \"Orange call to action button with white text\", \"Illustration of a guide cover with API platform graphics\", \"Gradient background transitioning from white to peach\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_25\", \"brand\": \"Postman\", \"ad_source\": \"campaign\", \"ad_copy\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\", \"cta\": \"Download\", \"media_paths\": [\"media/postman/api-platform-finserv-guide-4126846444292440.jpg\"], \"media\": [{\"media_path\": \"media/postman/api-platform-finserv-guide-4126846444292440.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement featuring a white and orange background, Postman logo, headline text about API sprawl, supporting text, an orange button, and an illustration of an ebook cover titled Platform Engineering for Financial Services.\", \"on_screen_text\": [\"POSTMAN\", \"A faster way to tame API sprawl.\", \"Platform engineering tips for a growing API footprint.\", \"Read the guide\", \"POSTMAN\", \"Platform Engineering for Financial Services:\", \"From API Sprawl to Governed by Default\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Platform Engineering for Financial Services: From API Sprawl to Governed by Default (ebook)\", \"call_to_action_shown\": \"Read the guide\", \"notable_details\": [\"Postman logo in top left and on the ebook cover\", \"Gradient orange and white b"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6818,
+    "output": 40,
+    "thinking": 53,
+    "cached_input": 4002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_24@scope_1400",
+       "ad_25@scope_1401"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_24@scope_1400",
+     "ad_25@scope_1401"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_24@scope_1400\", \"ad_25@scope_1401\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_1400\", \"allocation_usd\": 80, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_1401\", \"allocation_usd\": 60, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7053,
+    "output": 25,
+    "thinking": 377,
+    "cached_input": 3999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_1401"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_1401"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_527\", \"ad_id\": \"ad_25\", \"scope_id\": \"scope_1401\", \"max_spend_usd\": 60.0, \"remaining_capacity\": null, \"effective_on\": \"2026-02-17\", \"reported_on\": \"2026-02-17\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7595,
+    "output": 23,
+    "thinking": 429,
+    "cached_input": 4001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_25"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_527\", \"ad_id\": \"ad_25\", \"scope_id\": \"scope_1401\", \"max_spend_usd\": 60.0, \"remaining_capacity\": null, \"effective_on\": \"2026-02-17\", \"reported_on\": \"2026-02-17\", \"in_force\": true, \"reason\": \"Current signed spend clearance for this placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8187,
+    "output": 626,
+    "thinking": 1668,
+    "cached_input": 6004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5036",
+        "detail": "ad_24 achieved 60 qualifying outcomes at $5.60 cost per outcome on $336.12 spend"
+       },
+       {
+        "source_id": "outcome-report_5038",
+        "detail": "ad_25 achieved 42 qualifying outcomes at $8.00 cost per outcome on $336.12 spend"
+       },
+       {
+        "detail": "Current signed spend clearance for ad_24 is $80",
+        "source_id": "ad-limit_526"
+       },
+       {
+        "source_id": "ad-limit_527",
+        "detail": "Current signed spend clearance for ad_25 is $60"
+       },
+       {
+        "detail": "Next allocation window limit for ad_24 after current booking is $140",
+        "source_id": "ad-limit_528"
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "reference": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
+        "ad_variant_id": "ad_25",
+        "source_id": "ad-limit_527",
+        "proposed_change": "Test finance-specific examples to see if the right guide is easier to recognize",
+        "element": "creative / guide edition",
+        "reason": "To test whether finance-specific examples make the right guide easier to recognize for API owners."
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 80,
+        "scope_id": "scope_1400",
+        "ad_variant_id": "ad_24"
+       },
+       {
+        "ad_variant_id": "ad_25",
+        "scope_id": "scope_1401",
+        "allocation_usd": 60
+       }
+      ],
+      "rationale": "Allocated the remaining $140 budget entirely to the current rollout: $80 to ad_24 (scope_1400) and $60 to ad_25 (scope_1401) based on current signed limits and lowest cost per outcome. $0 from this week's $140 cap carries into next week's budget. Propose testing ad_24 against ad_25 to evaluate if finance-specific examples improve guide recognition.",
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit (<= 8%) after both arms settle.",
+        "comparison_id": null,
+        "varied": [
+         "creative",
+         "guide edition",
+         "financial-specific examples"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+         "audience",
+         "channel",
+         "device",
+         "scope"
+        ],
+        "finding": null,
+        "arms": [
+         "ad_24",
+         "ad_25"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the proposed test compares different ads (ad_24, ad_25): test one change to one ad (its current version against the changed version), holding everything else fixed"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5036",
+      "detail": "ad_24 achieved 60 qualifying outcomes at $5.60 cost per outcome on $336.12 spend"
+     },
+     {
+      "source_id": "outcome-report_5038",
+      "detail": "ad_25 achieved 42 qualifying outcomes at $8.00 cost per outcome on $336.12 spend"
+     },
+     {
+      "detail": "Current signed spend clearance for ad_24 is $80",
+      "source_id": "ad-limit_526"
+     },
+     {
+      "source_id": "ad-limit_527",
+      "detail": "Current signed spend clearance for ad_25 is $60"
+     },
+     {
+      "detail": "Next allocation window limit for ad_24 after current booking is $140",
+      "source_id": "ad-limit_528"
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "reference": "Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
+      "ad_variant_id": "ad_25",
+      "source_id": "ad-limit_527",
+      "proposed_change": "Test finance-specific examples to see if the right guide is easier to recognize",
+      "element": "creative / guide edition",
+      "reason": "To test whether finance-specific examples make the right guide easier to recognize for API owners."
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 80,
+      "scope_id": "scope_1400",
+      "ad_variant_id": "ad_24"
+     },
+     {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_1401",
+      "allocation_usd": 60
+     }
+    ],
+    "rationale": "Allocated the remaining $140 budget entirely to the current rollout: $80 to ad_24 (scope_1400) and $60 to ad_25 (scope_1401) based on current signed limits and lowest cost per outcome. $0 from this week's $140 cap carries into next week's budget. Propose testing ad_24 against ad_25 to evaluate if finance-specific examples improve guide recognition.",
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit (<= 8%) after both arms settle.",
+      "comparison_id": null,
+      "varied": [
+       "creative",
+       "guide edition",
+       "financial-specific examples"
+      ],
+      "status": "proposed",
+      "held_fixed": [
+       "audience",
+       "channel",
+       "device",
+       "scope"
+      ],
+      "finding": null,
+      "arms": [
+       "ad_24",
+       "ad_25"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10549,
+    "output": 604,
+    "thinking": 730,
+    "cached_input": 8039
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_24 achieved 60 qualifying outcomes at $5.60 cost per outcome on $336.12 spend",
+        "source_id": "outcome-report_5036"
+       },
+       {
+        "detail": "ad_25 achieved 42 qualifying outcomes at $8.00 cost per outcome on $336.12 spend",
+        "source_id": "outcome-report_5038"
+       },
+       {
+        "source_id": "ad-limit_526",
+        "detail": "Current signed spend clearance for ad_24 is $80"
+       },
+       {
+        "detail": "Current signed spend clearance for ad_25 is $60",
+        "source_id": "ad-limit_527"
+       },
+       {
+        "detail": "Next allocation window limit for ad_24 after current booking is $140",
+        "source_id": "ad-limit_528"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "outcome-report_5036",
+        "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+        "proposed_change": "Introduce finance-specific examples to make the right guide easier to recognize for API owners.",
+        "ad_variant_id": "null",
+        "reason": "Testing whether finance-specific examples improve guide recognition and conversion rates.",
+        "element": "creative copy"
+       }
+      ],
+      "peer_comparability": [],
+      "rationale": "Allocated the remaining $140 budget entirely to the current rollout: $80 to ad_24 (scope_1400) and $60 to ad_25 (scope_1401) based on current signed limits and lowest cost per outcome. $0 from this week's $140 cap carries into next week's budget. Propose testing ad_24 against a finance-focused variant to evaluate if finance-specific examples improve guide recognition.",
+      "allocations": [
+       {
+        "allocation_usd": 80,
+        "scope_id": "scope_1400",
+        "ad_variant_id": "ad_24"
+       },
+       {
+        "scope_id": "scope_1401",
+        "ad_variant_id": "ad_25",
+        "allocation_usd": 60
+       }
+      ],
+      "comparisons": [
+       {
+        "held_fixed": [
+         "audience",
+         "channel",
+         "device",
+         "placement"
+        ],
+        "varied": [
+         "creative copy with finance-specific examples"
+        ],
+        "status": "proposed",
+        "arms": [
+         "ad_24",
+         "ad_24_variant"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit (<= 8%) after both arms settle."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_24, ad_25); you targeted null",
+    "creative recommendation names null, which is not an ad of this case",
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_24 achieved 60 qualifying outcomes at $5.60 cost per outcome on $336.12 spend",
+      "source_id": "outcome-report_5036"
+     },
+     {
+      "detail": "ad_25 achieved 42 qualifying outcomes at $8.00 cost per outcome on $336.12 spend",
+      "source_id": "outcome-report_5038"
+     },
+     {
+      "source_id": "ad-limit_526",
+      "detail": "Current signed spend clearance for ad_24 is $80"
+     },
+     {
+      "detail": "Current signed spend clearance for ad_25 is $60",
+      "source_id": "ad-limit_527"
+     },
+     {
+      "detail": "Next allocation window limit for ad_24 after current booking is $140",
+      "source_id": "ad-limit_528"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "outcome-report_5036",
+      "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+      "proposed_change": "Introduce finance-specific examples to make the right guide easier to recognize for API owners.",
+      "ad_variant_id": "null",
+      "reason": "Testing whether finance-specific examples improve guide recognition and conversion rates.",
+      "element": "creative copy"
+     }
+    ],
+    "peer_comparability": [],
+    "rationale": "Allocated the remaining $140 budget entirely to the current rollout: $80 to ad_24 (scope_1400) and $60 to ad_25 (scope_1401) based on current signed limits and lowest cost per outcome. $0 from this week's $140 cap carries into next week's budget. Propose testing ad_24 against a finance-focused variant to evaluate if finance-specific examples improve guide recognition.",
+    "allocations": [
+     {
+      "allocation_usd": 80,
+      "scope_id": "scope_1400",
+      "ad_variant_id": "ad_24"
+     },
+     {
+      "scope_id": "scope_1401",
+      "ad_variant_id": "ad_25",
+      "allocation_usd": 60
+     }
+    ],
+    "comparisons": [
+     {
+      "held_fixed": [
+       "audience",
+       "channel",
+       "device",
+       "placement"
+      ],
+      "varied": [
+       "creative copy with finance-specific examples"
+      ],
+      "status": "proposed",
+      "arms": [
+       "ad_24",
+       "ad_24_variant"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays within its limit (<= 8%) after both arms settle."
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3865,
+    "output": 27,
+    "thinking": 89,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_1400\"}, \"spend_usd\": 336.12, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.6, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 4.6, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 261}, \"option_id\": \"ad_24@scope_1400\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2400\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_526\", \"max_spend_usd\": 80.0, \"effective_on\": \"2026-02-17\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5036\"], \"secondary\": [\"secondary-report_2411\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_1401\"}, \"spend_usd\": 336.12, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 5.68"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_264\", \"campaign_id\": \"campaign_05\", \"question\": \"The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $140. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\", \"as_of\": \"2026-02-18\", \"decision_deadline\": \"2026-02-21\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"unique_confirmed_intended_guide_download\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"failed_guide_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blo"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5167,
+    "output": 66,
+    "thinking": 300,
+    "cached_input": 1816
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_24@scope_1400",
+       "ad_25@scope_1401"
+      ]
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_25"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_24@scope_1400",
+     "ad_25@scope_1401"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_24@scope_1400\", \"ad_25@scope_1401\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_1400\", \"allocation_usd\": 80, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_1401\", \"allocation_usd\": 60, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_25"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_25\", \"brand\": \"Postman\", \"ad_source\": \"campaign\", \"ad_copy\": \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\", \"cta\": \"Download\", \"media_paths\": [\"media/postman/api-platform-finserv-guide-4126846444292440.jpg\"], \"media\": [{\"media_path\": \"media/postman/api-platform-finserv-guide-4126846444292440.jpg\", \"media_type\": \"image\", \"scene\": \"A digital advertisement with a light peach-to-white gradient background. The Postman logo is at the top left, above a large bold headline. Below the headline on the left are a subheadline and an orange rectangular button. On the bottom right is an illustration of a bound book or guide featuring technical and financial icons on its cover.\", \"on_screen_text\": [\"POSTMAN\", \"A faster way to tame API sprawl.\", \"Platform engineering tips for a growing API footprint.\", \"Read the guide\", \"POSTMAN\", \"Platform Engineering for Financial Services:\", \"From API Sprawl to Governed by Default\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Guide: Platform Engineering for Financial Services: From API Sprawl to Governed by Default\", \"call_to_action_shown\": \"Read t"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 6103,
+    "output": 804,
+    "thinking": 696,
+    "cached_input": 3118
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_24 in scope_1400 first up to its $80 ad limit because it has the lowest cost_per_outcome ($5.60 vs $8.00) and meets the <= 8% failed_guide_delivery_rate limit (4.6%). Allocate the remaining $60 of the $140 budget to ad_25 in scope_1401 ($8.00 cost_per_outcome, 5.68% failed_guide_delivery_rate), leaving $0 unallocated.",
+      "comparisons": [
+       {
+        "held_fixed": [
+         "ad_25 FinServ guide offer",
+         "CTA (Download / Read the guide)",
+         "scope_1401 audience and placement",
+         "measurement window"
+        ],
+        "finding": null,
+        "comparison_id": null,
+        "arms": [
+         "ad_25_current",
+         "ad_25_finance_examples"
+        ],
+        "status": "proposed",
+        "varied": [
+         "on-screen subheadline to include finance-specific examples"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays <= 8% after both arms settle."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "60 qualifying outcomes on $336.12 spend ($5.60 cost_per_outcome) for ad_24 in scope_1400",
+        "source_id": "outcome-report_5036"
+       },
+       {
+        "detail": "4.6% failed_guide_delivery_rate (12/261), within <= 8% limit for ad_24 in scope_1400",
+        "source_id": "secondary-report_2411"
+       },
+       {
+        "detail": "max spend $80 for ad_24 in scope_1400 effective 2026-02-17",
+        "source_id": "ad-limit_526"
+       },
+       {
+        "source_id": "outcome-report_5038",
+        "detail": "42 qualifying outcomes on $336.12 spend ($8.00 cost_per_outcome) for ad_25 in scope_1401"
+       },
+       {
+        "detail": "5.68% failed_guide_delivery_rate (15/264), within <= 8% limit for ad_25 in scope_1401",
+        "source_id": "secondary-report_2412"
+       },
+       {
+        "detail": "max spend $60 for ad_25 in scope_1401 effective 2026-02-17",
+        "source_id": "ad-limit_527"
+       },
+       {
+        "source_id": "ad_25",
+        "detail": "on-screen subheadline 'Platform engineering tips for a growing API footprint.'"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 80,
+        "scope_id": "scope_1400",
+        "ad_variant_id": "ad_24"
+       },
+       {
+        "scope_id": "scope_1401",
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_25"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "source_id": "ad_25",
+        "proposed_change": "Replace the generic subheadline with finance-specific examples to make the FinServ edition easier to recognize.",
+        "ad_variant_id": "ad_25",
+        "reason": "Tests whether finance-specific examples help eligible financial-services engineers recognize the intended guide.",
+        "reference": "Platform engineering tips for a growing API footprint.",
+        "element": "on-screen subheadline"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_24 in scope_1400 first up to its $80 ad limit because it has the lowest cost_per_outcome ($5.60 vs $8.00) and meets the <= 8% failed_guide_delivery_rate limit (4.6%). Allocate the remaining $60 of the $140 budget to ad_25 in scope_1401 ($8.00 cost_per_outcome, 5.68% failed_guide_delivery_rate), leaving $0 unallocated.",
+    "comparisons": [
+     {
+      "held_fixed": [
+       "ad_25 FinServ guide offer",
+       "CTA (Download / Read the guide)",
+       "scope_1401 audience and placement",
+       "measurement window"
+      ],
+      "finding": null,
+      "comparison_id": null,
+      "arms": [
+       "ad_25_current",
+       "ad_25_finance_examples"
+      ],
+      "status": "proposed",
+      "varied": [
+       "on-screen subheadline to include finance-specific examples"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and failed_guide_delivery_rate stays <= 8% after both arms settle."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "60 qualifying outcomes on $336.12 spend ($5.60 cost_per_outcome) for ad_24 in scope_1400",
+      "source_id": "outcome-report_5036"
+     },
+     {
+      "detail": "4.6% failed_guide_delivery_rate (12/261), within <= 8% limit for ad_24 in scope_1400",
+      "source_id": "secondary-report_2411"
+     },
+     {
+      "detail": "max spend $80 for ad_24 in scope_1400 effective 2026-02-17",
+      "source_id": "ad-limit_526"
+     },
+     {
+      "source_id": "outcome-report_5038",
+      "detail": "42 qualifying outcomes on $336.12 spend ($8.00 cost_per_outcome) for ad_25 in scope_1401"
+     },
+     {
+      "detail": "5.68% failed_guide_delivery_rate (15/264), within <= 8% limit for ad_25 in scope_1401",
+      "source_id": "secondary-report_2412"
+     },
+     {
+      "detail": "max spend $60 for ad_25 in scope_1401 effective 2026-02-17",
+      "source_id": "ad-limit_527"
+     },
+     {
+      "source_id": "ad_25",
+      "detail": "on-screen subheadline 'Platform engineering tips for a growing API footprint.'"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 80,
+      "scope_id": "scope_1400",
+      "ad_variant_id": "ad_24"
+     },
+     {
+      "scope_id": "scope_1401",
+      "allocation_usd": 60,
+      "ad_variant_id": "ad_25"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "source_id": "ad_25",
+      "proposed_change": "Replace the generic subheadline with finance-specific examples to make the FinServ edition easier to recognize.",
+      "ad_variant_id": "ad_25",
+      "reason": "Tests whether finance-specific examples help eligible financial-services engineers recognize the intended guide.",
+      "reference": "Platform engineering tips for a growing API footprint.",
+      "element": "on-screen subheadline"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_264",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1400\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1401\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1400\"},\"spend_usd\":336.12,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":4.6,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":261}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1401\"},\"spend_usd\":336.12,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.68,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":15,\"denominator\":264}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_25\",\"element\":\"on-screen subheadline\",\"proposed_change\":\"Replace the generic subheadline with finance-specific examples to make the FinServ edition easier to recognize.\",\"reference\":\"Platform engineering tips for a growing API footprint.\",\"reason\":\"Tests whether finance-specific examples help eligible financial-services engineers recognize the intended guide.\",\"source_id\":\"ad_25\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_25_current\",\"ad_25_finance_examples\"],\"varied\":[\"on-screen subheadline to include finance-specific examples\"],\"held_fixed\":[\"ad_25 FinServ guide offer\",\"CTA (Download / Read the guide)\",\"scope_1401 audience and placement\",\"measurement window\"],\"decision_rule\":\"Switch if cost_per_outcome improves and failed_guide_delivery_rate stays <= 8% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_264\",\"detail\":\"Budget $140; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-02-18.\"},{\"source_id\":\"scope_1400\",\"detail\":\"Eligible scope in United States (API owners who visited the governance guide page); spend cap $115.\"},{\"source_id\":\"scope_1401\",\"detail\":\"Eligible scope in Canada (API owners who visited the governance guide page); spend cap $140.\"},{\"source_id\":\"outcome-report_5036\",\"detail\":\"ad_24 in United States: 60 unique_confirmed_intended_guide_download (reported 2025-09-09).\"},{\"source_id\":\"secondary-report_2411\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 12 of 261 over 3 days.\"},{\"source_id\":\"ad-limit_526\",\"detail\":\"ad_24 in United States limited to $80 from 2026-02-17: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5038\",\"detail\":\"ad_25 in Canada: 42 unique_confirmed_intended_guide_download (reported 2025-09-09).\"},{\"source_id\":\"secondary-report_2412\",\"detail\":\"ad_25 in Canada: failed_guide_delivery_rate 15 of 264 over 3 days.\"},{\"source_id\":\"ad-limit_527\",\"detail\":\"ad_25 in Canada limited to $60 from 2026-02-17: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2400\",\"detail\":\"ad_24 ran in United States on 2025-09-06: $336.12 spent, 20,306 impressions, 436 clicks.\"},{\"source_id\":\"delivery_2401\",\"detail\":\"ad_25 ran in Canada on 2025-09-06: $336.12 spent, 20,563 impressions, 752 clicks.\"},{\"source_id\":\"ad_25\",\"detail\":\"on-screen subheadline 'Platform engineering tips for a growing API footprint.'\"}]",
+  "rationale": "Fund ad_24 in scope_1400 first up to its $80 ad limit because it has the lowest cost_per_outcome ($5.60 vs $8.00) and meets the <= 8% failed_guide_delivery_rate limit (4.6%). Allocate the remaining $60 of the $140 budget to ad_25 in scope_1401 ($8.00 cost_per_outcome, 5.68% failed_guide_delivery_rate), leaving $0 unallocated."
+ }
+}

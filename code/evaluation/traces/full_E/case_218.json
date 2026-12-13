@@ -1,0 +1,183 @@
+{
+ "case_id": "case_218",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7797,
+   "cached_input": 0,
+   "output": 243,
+   "thinking": 127
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7797,
+  "cached_input": 0,
+  "output": 243,
+  "thinking": 127,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00326,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3164,
+    "output": 43,
+    "thinking": 44,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_429\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_429\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_429\"}, \"spend_usd\": 691.2, \"qualifying_outcomes\": 136, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.08, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 73, \"denominator\": 730}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_967\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1981\"], \"secondary\": [\"secondary-report_1036\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_429\"}, \"spend_usd\": 691.2, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.2, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 64, \"denominator\": 800}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"d"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_429\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"First-order shoppers comparing evening delivery slots\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_81\", \"ad_82\"]}, {\"scope_id\": \"scope_430\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"First-order shoppers comparing evening delivery slots\", \"platform\": \"Instagram\", \"channel\": \"instagram_reels\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_81\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_218\", \"campaign_id\": \"campaign_18\", \"question\": \"Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.\", \"as_of\": \"2026-07-05\", \"decision_deadline\": \"2026-07-09\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/amazon.md\", \"text\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## What the campaign is about\\n\\nGet shoppers who are new to Amazon Grocery to place and receive their first grocery order in eligible delivery ZIP codes in Atlanta "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4633,
+    "output": 200,
+    "thinking": 83,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "rationale": "Ad 81 is funded with the next $160 in scope_429 because it achieves a lower cost per fulfilled first grocery order ($5.08) than ad 82 ($7.20) while meeting the substitution rate limit of 10%. Ad 82 is skipped due to budget limits.",
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1981",
+        "detail": "ad_81 achieved cost per outcome of 5.08 USD with 136 qualifying outcomes and substitution rate of 10% meeting the limit"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "scope_id": "scope_429",
+        "ad_allocation_usd": 160,
+        "ad_variant_id": "ad_81"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "rationale": "Ad 81 is funded with the next $160 in scope_429 because it achieves a lower cost per fulfilled first grocery order ($5.08) than ad 82 ($7.20) while meeting the substitution rate limit of 10%. Ad 82 is skipped due to budget limits.",
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1981",
+      "detail": "ad_81 achieved cost per outcome of 5.08 USD with 136 qualifying outcomes and substitution rate of 10% meeting the limit"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "scope_id": "scope_429",
+      "ad_allocation_usd": 160,
+      "ad_variant_id": "ad_81"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_218",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_429\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_429\"},\"spend_usd\":691.2,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.08,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":73,\"denominator\":730}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_429\"},\"spend_usd\":691.2,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.2,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":64,\"denominator\":800}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_218\",\"detail\":\"Budget $160; objective cost_per_outcome; substitution_rate <= 10%; evidence cutoff 2026-07-05.\"},{\"source_id\":\"scope_429\",\"detail\":\"Eligible scope in Atlanta (First-order shoppers comparing evening delivery slots); spend cap $160.\"},{\"source_id\":\"outcome-report_1981\",\"detail\":\"ad_81 in Atlanta: 136 fulfilled_eligible_first_grocery_order (reported 2026-06-20).\"},{\"source_id\":\"secondary-report_1036\",\"detail\":\"ad_81 in Atlanta: substitution_rate 73 of 730 over 3 days.\"},{\"source_id\":\"outcome-report_1983\",\"detail\":\"ad_82 in Atlanta: 96 fulfilled_eligible_first_grocery_order (reported 2026-06-20).\"},{\"source_id\":\"secondary-report_1037\",\"detail\":\"ad_82 in Atlanta: substitution_rate 64 of 800 over 3 days.\"},{\"source_id\":\"delivery_967\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-16: $691.2 spent, 62,768 impressions, 2,149 clicks.\"}]",
+  "rationale": "Ad 81 is funded with the next $160 in scope_429 because it achieves a lower cost per fulfilled first grocery order ($5.08) than ad 82 ($7.20) while meeting the substitution rate limit of 10%. Ad 82 is skipped due to budget limits."
+ }
+}

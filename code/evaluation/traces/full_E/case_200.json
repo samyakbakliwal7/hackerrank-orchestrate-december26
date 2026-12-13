@@ -1,0 +1,475 @@
+{
+ "case_id": "case_200",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 32323,
+   "cached_input": 9501,
+   "output": 1630,
+   "thinking": 2338
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 6,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 32323,
+  "cached_input": 9501,
+  "output": 1630,
+  "thinking": 2338,
+  "calls": 1,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01962,
+ "seconds": 2.7,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3169,
+    "output": 35,
+    "thinking": 33,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_200\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_170\", \"scope_id\": \"scope_200\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_200\"}, \"spend_usd\": 790.32, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.13, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 8.85, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 678}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_634\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1324\"], \"secondary\": [\"secondary-report_727\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_170\", \"scope\": {\"scope_id\": \"scope_200\"}, \"spend_usd\": 790.32, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.99, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 528}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_pendi"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_200\", \"arms\": {\"arm_01\": [\"delivery_634\"], \"arm_02\": [\"delivery_635\"]}, \"reported_on\": \"2026-07-02\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4083,
+    "output": 26,
+    "thinking": 50,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_200"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_200"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_200\", \"reported_on\": \"2026-07-02\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_634\"], \"pooled\": false, \"ad_id\": \"ad_81\", \"scope_ids\": [\"scope_200\"], \"assignment_method\": \"Amazon ran this ad in Atlanta on 2026-06-19. Arm A drew its control group at random from “New Amazon Grocery customers checking ZIP-code delivery”.\", \"changed_element\": \"This is the Amazon control in Atlanta. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…” The button reads “Shop Now”.\", \"held_fixed\": \"The Amazon control ran on Instagram feed in Atlanta on 2026-06-19. Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\", \"spend_usd\": 790.32, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.13, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 8.85, \"status\": \"confirmed\", \"numerator\": 60, \"denominator\": 678, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5060,
+    "output": 22,
+    "thinking": 38,
+    "cached_input": 2995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_170"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_170"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_170\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check grocery delivery for your ZIP code before building a basket.\\nPlanning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her house where Amazon grocery bags are waiting on the porch, then she is inside with kids eating food around a table, and finally an Amazon grocery bag filled with fresh produce is shown on a table.\", \"on_screen_text\": [\"amazon grocery\", \"amazon\", \"Low prices, every day.\", \"amazon grocery\", \"Spend less. Smile more.\"], \"spoken_or_audio\": \"With Amazon Grocery, you can finally spend less on all those vultures who eat your food. Like your kids, and a bunch of other people's kids. No, Caprisun? Uh, no. So spend less on your groceries with Amazon.\", \"product_or_offer_shown\": \"Amazon Grocery\", \"call_to_action_shown\": \"Spend less.\", \"notable_details\": [\"Amazon logo and branding\", \"Smartphone display"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5511,
+    "output": 21,
+    "thinking": 13,
+    "cached_input": 2995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_81"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_81"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_81\", \"brand\": \"Amazon\", \"ad_source\": \"campaign\", \"ad_copy\": \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\"], \"media\": [{\"media_path\": \"media/amazon/grocery-feeding-a-household-1075967455322605.mp4\", \"media_type\": \"video\", \"scene\": \"A woman walks out of her house where Amazon grocery bags are waiting on the porch, then she is inside with kids eating food around a table, and finally an Amazon grocery bag filled with fresh produce is shown on a table.\", \"on_screen_text\": [\"amazon grocery\", \"amazon\", \"Low prices, every day.\", \"amazon grocery\", \"Spend less. Smile more.\"], \"spoken_or_audio\": \"With Amazon Grocery, you can finally spend less on all those vultures who eat your food. Like your kids, and a bunch of other people's kids. No, Caprisun? Uh, no. So spend less on your groceries with Amazon.\", \"product_or_offer_shown\": \"Amazon Grocery\", \"call_to_action_shown\": \"Spend less.\", \"notable_details\": [\"Amazon logo and branding\", \"Smartphone displaying the Amazon app\", \"Grocery bags with 'amazon grocery' logo\", \"Fres"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5922,
+    "output": 770,
+    "thinking": 1816,
+    "cached_input": 3511
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "source_id": "secondary-report_728",
+        "ad_variant_id": "ad_170",
+        "proposed_change": "Add opening line: 'Check grocery delivery for your ZIP code before building a basket.'",
+        "element": "Ad copy",
+        "reason": "Arm 2 achieved a lower cost per outcome ($5.99 vs $10.13) and higher qualifying outcomes (132 vs 78), but cannot be deployed yet because the secondary substitution rate report is pending.",
+        "reference": "Check grocery delivery for your ZIP code before building a basket.\nPlanning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code."
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "Arm 1 (ad_81) achieved 78 qualifying outcomes at $10.13 cost per outcome ($790.32 spend) with a confirmed secondary substitution rate of 8.85% (60/678), meeting the <=10% limit. Arm 2 (ad_170) achieved 132 qualifying outcomes at $5.99 cost per outcome ($790.32 spend), but its secondary substitution rate is pending. Because Arm 2's secondary metric is pending, the team cannot apply the proposed creative edit before the next flight.",
+        "comparison_id": "ab-test_200",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": "Platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend, and audience eligibility",
+        "status": "analyzed",
+        "varied": "Added opening ad copy line"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "A/B comparison ab-test_200 between arm_01 (ad_81) and arm_02 (ad_170).",
+        "source_id": "ab-test_200"
+       },
+       {
+        "detail": "Arm 1 (ad_81) outcomes: 78 qualifying outcomes, cost per outcome $10.13, spend $790.32.",
+        "source_id": "outcome-report_1324"
+       },
+       {
+        "detail": "Arm 2 (ad_170) outcomes: 132 qualifying outcomes, cost per outcome $5.99, spend $790.32.",
+        "source_id": "outcome-report_1326"
+       },
+       {
+        "source_id": "secondary-report_727",
+        "detail": "Arm 1 (ad_81) substitution rate: 8.85% (60/678), confirmed, meeting <=10% limit."
+       },
+       {
+        "detail": "Arm 2 (ad_170) substitution rate is pending.",
+        "source_id": "secondary-report_728"
+       }
+      ],
+      "rationale": "Funded ad_81 with $160.00 in scope_200 because it is confirmed and meets the secondary limit. Alternative ad_170 achieved 132 outcomes at $5.99 cost per outcome but is blocked due to a pending secondary substitution rate report. Therefore, the team cannot apply the proposed creative edit yet.",
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "scope_id": "scope_200",
+        "ad_variant_id": "ad_81"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_81); you targeted ad_170"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "source_id": "secondary-report_728",
+      "ad_variant_id": "ad_170",
+      "proposed_change": "Add opening line: 'Check grocery delivery for your ZIP code before building a basket.'",
+      "element": "Ad copy",
+      "reason": "Arm 2 achieved a lower cost per outcome ($5.99 vs $10.13) and higher qualifying outcomes (132 vs 78), but cannot be deployed yet because the secondary substitution rate report is pending.",
+      "reference": "Check grocery delivery for your ZIP code before building a basket.\nPlanning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code."
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "Arm 1 (ad_81) achieved 78 qualifying outcomes at $10.13 cost per outcome ($790.32 spend) with a confirmed secondary substitution rate of 8.85% (60/678), meeting the <=10% limit. Arm 2 (ad_170) achieved 132 qualifying outcomes at $5.99 cost per outcome ($790.32 spend), but its secondary substitution rate is pending. Because Arm 2's secondary metric is pending, the team cannot apply the proposed creative edit before the next flight.",
+      "comparison_id": "ab-test_200",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": "Platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend, and audience eligibility",
+      "status": "analyzed",
+      "varied": "Added opening ad copy line"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "A/B comparison ab-test_200 between arm_01 (ad_81) and arm_02 (ad_170).",
+      "source_id": "ab-test_200"
+     },
+     {
+      "detail": "Arm 1 (ad_81) outcomes: 78 qualifying outcomes, cost per outcome $10.13, spend $790.32.",
+      "source_id": "outcome-report_1324"
+     },
+     {
+      "detail": "Arm 2 (ad_170) outcomes: 132 qualifying outcomes, cost per outcome $5.99, spend $790.32.",
+      "source_id": "outcome-report_1326"
+     },
+     {
+      "source_id": "secondary-report_727",
+      "detail": "Arm 1 (ad_81) substitution rate: 8.85% (60/678), confirmed, meeting <=10% limit."
+     },
+     {
+      "detail": "Arm 2 (ad_170) substitution rate is pending.",
+      "source_id": "secondary-report_728"
+     }
+    ],
+    "rationale": "Funded ad_81 with $160.00 in scope_200 because it is confirmed and meets the secondary limit. Alternative ad_170 achieved 132 outcomes at $5.99 cost per outcome but is blocked due to a pending secondary substitution rate report. Therefore, the team cannot apply the proposed creative edit yet.",
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "scope_id": "scope_200",
+      "ad_variant_id": "ad_81"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8578,
+    "output": 756,
+    "thinking": 388,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_81",
+        "scope_id": "scope_200"
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "ab-test_200",
+        "detail": "A/B comparison ab-test_200 between arm_01 (ad_81) and arm_02 (ad_170)."
+       },
+       {
+        "source_id": "outcome-report_1324",
+        "detail": "Arm 1 (ad_81) outcomes: 78 qualifying outcomes, cost per outcome $10.13, spend $790.32."
+       },
+       {
+        "source_id": "outcome-report_1326",
+        "detail": "Arm 2 (ad_170) outcomes: 132 qualifying outcomes, cost per outcome $5.99, spend $790.32."
+       },
+       {
+        "detail": "Arm 1 (ad_81) substitution rate: 8.85% (60/678), confirmed, meeting <=10% limit.",
+        "source_id": "secondary-report_727"
+       },
+       {
+        "detail": "Arm 2 (ad_170) substitution rate is pending.",
+        "source_id": "secondary-report_728"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "Ad copy",
+        "proposed_change": "Add opening line: 'Check grocery delivery for your ZIP code before building a basket.'",
+        "source_id": "secondary-report_728",
+        "ad_variant_id": "ad_81",
+        "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+        "reason": "Arm 2 achieved a lower cost per outcome ($5.99 vs $10.13) and higher qualifying outcomes (132 vs 78), but cannot be deployed yet because the secondary substitution rate report is pending."
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "Arm 1 (ad_81) achieved 78 qualifying outcomes at $10.13 cost per outcome ($790.32 spend) with a confirmed secondary substitution rate of 8.85% (60/678), meeting the <=10% limit. Arm 2 (ad_170) achieved 132 qualifying outcomes at $5.99 cost per outcome ($790.32 spend), but its secondary substitution rate is pending. Because Arm 2's secondary metric is pending, the team cannot apply the proposed creative edit before the next flight.",
+        "comparison_id": "ab-test_200",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "held_fixed": "Platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend, and audience eligibility",
+        "status": "analyzed",
+        "varied": "Added opening ad copy line"
+       }
+      ],
+      "rationale": "Funded ad_81 with $160.00 in scope_200 because it is confirmed and meets the secondary limit. Alternative ad_170 achieved 132 outcomes at $5.99 cost per outcome but is blocked due to a pending secondary substitution rate report. Therefore, the team cannot apply the proposed creative edit yet."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "allocation_usd": 160,
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_200"
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "ab-test_200",
+      "detail": "A/B comparison ab-test_200 between arm_01 (ad_81) and arm_02 (ad_170)."
+     },
+     {
+      "source_id": "outcome-report_1324",
+      "detail": "Arm 1 (ad_81) outcomes: 78 qualifying outcomes, cost per outcome $10.13, spend $790.32."
+     },
+     {
+      "source_id": "outcome-report_1326",
+      "detail": "Arm 2 (ad_170) outcomes: 132 qualifying outcomes, cost per outcome $5.99, spend $790.32."
+     },
+     {
+      "detail": "Arm 1 (ad_81) substitution rate: 8.85% (60/678), confirmed, meeting <=10% limit.",
+      "source_id": "secondary-report_727"
+     },
+     {
+      "detail": "Arm 2 (ad_170) substitution rate is pending.",
+      "source_id": "secondary-report_728"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "Ad copy",
+      "proposed_change": "Add opening line: 'Check grocery delivery for your ZIP code before building a basket.'",
+      "source_id": "secondary-report_728",
+      "ad_variant_id": "ad_81",
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "reason": "Arm 2 achieved a lower cost per outcome ($5.99 vs $10.13) and higher qualifying outcomes (132 vs 78), but cannot be deployed yet because the secondary substitution rate report is pending."
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "Arm 1 (ad_81) achieved 78 qualifying outcomes at $10.13 cost per outcome ($790.32 spend) with a confirmed secondary substitution rate of 8.85% (60/678), meeting the <=10% limit. Arm 2 (ad_170) achieved 132 qualifying outcomes at $5.99 cost per outcome ($790.32 spend), but its secondary substitution rate is pending. Because Arm 2's secondary metric is pending, the team cannot apply the proposed creative edit before the next flight.",
+      "comparison_id": "ab-test_200",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "held_fixed": "Platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend, and audience eligibility",
+      "status": "analyzed",
+      "varied": "Added opening ad copy line"
+     }
+    ],
+    "rationale": "Funded ad_81 with $160.00 in scope_200 because it is confirmed and meets the secondary limit. Alternative ad_170 achieved 132 outcomes at $5.99 cost per outcome but is blocked due to a pending secondary substitution rate report. Therefore, the team cannot apply the proposed creative edit yet."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_200",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.13,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8.85,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":678}},{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.99,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":528}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_81\",\"element\":\"Ad copy\",\"proposed_change\":\"Add opening line: 'Check grocery delivery for your ZIP code before building a basket.'\",\"reference\":\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\"reason\":\"Arm 2 achieved a lower cost per outcome ($5.99 vs $10.13) and higher qualifying outcomes (132 vs 78), but cannot be deployed yet because the secondary substitution rate report is pending.\",\"source_id\":\"secondary-report_728\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_200\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening ad copy line\"],\"held_fixed\":[\"Platform, placement, delivery dates, media asset, offer, original body copy, CTA label, total arm spend, and audience eligibility\"],\"finding\":\"Arm 1 (ad_81) achieved 78 qualifying outcomes at $10.13 cost per outcome ($790.32 spend) with a confirmed secondary substitution rate of 8.85% (60/678), meeting the <=10% limit. Arm 2 (ad_170) achieved 132 qualifying outcomes at $5.99 cost per outcome ($790.32 spend), but its secondary substitution rate is pending. Because Arm 2's secondary metric is pending, the team cannot apply the proposed creative edit before the next flight.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_200\",\"detail\":\"Budget $160; objective cost_per_outcome; substitution_rate <= 10%; evidence cutoff 2026-07-04.\"},{\"source_id\":\"scope_200\",\"detail\":\"Eligible scope in Atlanta (New Amazon Grocery customers checking ZIP-code delivery); spend cap $160.\"},{\"source_id\":\"outcome-report_1324\",\"detail\":\"ad_81 in Atlanta: 78 fulfilled_eligible_first_grocery_order (reported 2026-06-27).\"},{\"source_id\":\"secondary-report_727\",\"detail\":\"ad_81 in Atlanta: substitution_rate 60 of 678 over 3 days.\"},{\"source_id\":\"outcome-report_1326\",\"detail\":\"ad_170 in Atlanta: 132 fulfilled_eligible_first_grocery_order (reported 2026-06-27).\"},{\"source_id\":\"secondary-report_728\",\"detail\":\"ad_170 in Atlanta: substitution_rate pending; settles 2026-07-09.\"},{\"source_id\":\"delivery_634\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-19: $790.32 spent, 46,948 impressions, 2,055 clicks.\"},{\"source_id\":\"ab-test_200\",\"detail\":\"A/B comparison ab-test_200 between arm_01 (ad_81) and arm_02 (ad_170).\"},{\"source_id\":\"ad_81\",\"detail\":\"Creative reference: Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\"}]",
+  "rationale": "Funded ad_81 with $160.00 in scope_200 because it is confirmed and meets the secondary limit. Alternative ad_170 achieved 132 outcomes at $5.99 cost per outcome but is blocked due to a pending secondary substitution rate report. Therefore, the team cannot apply the proposed creative edit yet."
+ }
+}

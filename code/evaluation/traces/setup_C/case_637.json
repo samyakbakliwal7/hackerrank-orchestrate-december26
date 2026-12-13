@@ -1,0 +1,347 @@
+{
+ "case_id": "case_637",
+ "setup": "C",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 22749,
+  "cached_input": 5987,
+  "output": 669,
+  "thinking": 1671,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01267,
+ "seconds": 8.3,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": {
+   "media_per_arm_usd": 25.0,
+   "arm_count": 2,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "test_scope_id": null
+  },
+  "booking_menu": null,
+  "supporting_quotes": [
+   "two-arm verification-message test",
+   "$25-per-arm minimum"
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3131,
+    "output": 35,
+    "thinking": 98,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope_id\": \"scope_328\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 30, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_142\", \"scope_id\": \"scope_328\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_328\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.21, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 5.0, \"status\": \"confirmed\", \"limit\": 6.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 20}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_812\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_70\", \"max_spend_usd\": 120.0, \"effective_on\": \"2026-11-22\", \"reason\": \"Signed Northeast rollout clearance for the workflow-led ad.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1624\"], \"secondary\": [\"secondary-report_881\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_142\", \"scope\": {\"scope_id\": \"scope_328\"}, \"spend_usd\": 80, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.64, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent\", \"value\": 8.33, \"status\": \"confi"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3909,
+    "output": 10,
+    "thinking": 160,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_637\", \"campaign_id\": \"campaign_30\", \"question\": \"Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Compare the mature workflow results and protect the verification limit. Then sketch the two-arm verification-message test, find what each arm could afford with the current balance, and calculate the shortfall against the $25-per-arm minimum. For the booked ad, count one first workflow with verified output after an attributed new installation.\", \"as_of\": \"2026-11-22\", \"decision_deadline\": \"2026-11-25\", \"budget_usd\": 150, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_verified_assigned_workflow_after_install\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"workflow_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 6.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"what_if_calculation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": {\"media_per_arm_usd\": 25.0, \"arm_count\": 2, \"on"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4585,
+    "output": 27,
+    "thinking": 153,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "estimate_test",
+     "args": {
+      "arm_count": 2,
+      "media_per_arm_usd": 25
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {
+    "arm_count": 2,
+    "media_per_arm_usd": 25
+   },
+   "ok": true,
+   "result_preview": "{\"estimated_cost_usd\": 50, \"available_for_test_usd\": 30, \"fits_budget\": false, \"arms\": 2, \"basis\": \"2 arms x $25 media + $0 one-time fees; available = budget left after the recommended rollout\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4833,
+    "output": 44,
+    "thinking": 674,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_812"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_813"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_812"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_812\", \"ad_id\": \"ad_139\", \"scope_id\": \"scope_328\", \"delivery_date\": \"2026-11-13\", \"impressions\": 6200, \"clicks\": 176, \"interactions\": 207, \"video_starts\": 860, \"spend_usd\": 80.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1623\", \"event\": \"copilot_app_installed\", \"stage\": \"funnel\", \"count\": 41, \"reported_on\": \"2026-11-14\", \"settles_on\": null, \"measurement_definition\": \"Attributed new Copilot app installations.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1624\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 19, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"measurement_definition\": \"A first assigned workflow completed after an attributed new install and verified against the exercise output.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_881\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 1, \"denominator\": 20, \"window_days\": 6, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_813"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_813\", \"ad_id\": \"ad_142\", \"scope_id\": \"scope_328\", \"delivery_date\": \"2026-11-13\", \"impressions\": 6600, \"clicks\": 246, \"interactions\": 277, \"video_starts\": 860, \"spend_usd\": 80.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1625\", \"event\": \"copilot_app_installed\", \"stage\": \"funnel\", \"count\": 57, \"reported_on\": \"2026-11-14\", \"settles_on\": null, \"measurement_definition\": \"Attributed new Copilot app installations.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1626\", \"event\": \"first_verified_assigned_workflow_after_install\", \"stage\": \"outcome\", \"count\": 22, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"measurement_definition\": \"A first assigned workflow completed after an attributed new install and verified against the exercise output.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_882\", \"metric\": \"workflow_verification_failure_rate\", \"numerator\": 2, \"denominator\": 24, \"window_days\": 6, \"reported_on\": \"2026-11-19\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6291,
+    "output": 553,
+    "thinking": 586,
+    "cached_input": 3996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_139",
+        "scope_id": "scope_328",
+        "allocation_usd": 120
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Refine verification failure messaging to reduce failure rate below the 6% limit.",
+        "reason": "Ad_142 has a lower cost per outcome ($3.64) but fails the verification failure rate limit (8.33%).",
+        "element": "verification message copy",
+        "source_id": "secondary-report_882",
+        "reference": "secondary-report_882",
+        "ad_variant_id": "ad_142"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_139",
+         "ad_142"
+        ],
+        "held_fixed": [
+         "audience",
+         "scope_id",
+         "placement"
+        ],
+        "comparison_id": null,
+        "status": "proposed",
+        "decision_rule": "Switch if cost per first verified completed workflow improves and workflow verification failure rate stays within its 6% limit after both arms settle.",
+        "varied": [
+         "verification message copy"
+        ],
+        "finding": null
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1624",
+        "detail": "Ad_139 allocated $120 up to the ad limit ad-limit_70, achieving 19 outcomes at $4.21 cost per outcome and a 5% verification failure rate."
+       },
+       {
+        "source_id": "secondary-report_882",
+        "detail": "Ad_142 achieved 22 outcomes at $3.64 cost per outcome but was blocked due to an 8.33% verification failure rate exceeding the 6% limit."
+       },
+       {
+        "detail": "The proposed two-arm test requires $50 ($25 per arm), but only $30 remains unallocated, leaving a $20 shortfall.",
+        "source_id": "delivery_812"
+       }
+      ],
+      "rationale": "Ad_139 is fully funded at $120 up to the signed cap (ad-limit_70), meeting the 6% verification limit with a 5% failure rate and 19 outcomes. Ad_142 is blocked due to an 8.33% verification failure rate. The remaining $30 budget allows $15 per arm, creating a $20 shortfall against the $50 minimum test requirement ($25 per arm for 2 arms).",
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_328",
+      "allocation_usd": 120
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Refine verification failure messaging to reduce failure rate below the 6% limit.",
+      "reason": "Ad_142 has a lower cost per outcome ($3.64) but fails the verification failure rate limit (8.33%).",
+      "element": "verification message copy",
+      "source_id": "secondary-report_882",
+      "reference": "secondary-report_882",
+      "ad_variant_id": "ad_142"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_139",
+       "ad_142"
+      ],
+      "held_fixed": [
+       "audience",
+       "scope_id",
+       "placement"
+      ],
+      "comparison_id": null,
+      "status": "proposed",
+      "decision_rule": "Switch if cost per first verified completed workflow improves and workflow verification failure rate stays within its 6% limit after both arms settle.",
+      "varied": [
+       "verification message copy"
+      ],
+      "finding": null
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1624",
+      "detail": "Ad_139 allocated $120 up to the ad limit ad-limit_70, achieving 19 outcomes at $4.21 cost per outcome and a 5% verification failure rate."
+     },
+     {
+      "source_id": "secondary-report_882",
+      "detail": "Ad_142 achieved 22 outcomes at $3.64 cost per outcome but was blocked due to an 8.33% verification failure rate exceeding the 6% limit."
+     },
+     {
+      "detail": "The proposed two-arm test requires $50 ($25 per arm), but only $30 remains unallocated, leaving a $20 shortfall.",
+      "source_id": "delivery_812"
+     }
+    ],
+    "rationale": "Ad_139 is fully funded at $120 up to the signed cap (ad-limit_70), meeting the 6% verification limit with a 5% failure rate and 19 outcomes. Ad_142 is blocked due to an 8.33% verification failure rate. The remaining $30 budget allows $15 per arm, creating a $20 shortfall against the $50 minimum test requirement ($25 per arm for 2 arms).",
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_637",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_328\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "30",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_328\"},\"spend_usd\":80,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.21,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":20}},{\"ad_variant_id\":\"ad_142\",\"scope\":{\"scope_id\":\"scope_328\"},\"spend_usd\":80,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"limit\":6.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":2,\"denominator\":24}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_142\",\"element\":\"verification message copy\",\"proposed_change\":\"Refine verification failure messaging to reduce failure rate below the 6% limit.\",\"reference\":\"secondary-report_882\",\"reason\":\"Ad_142 has a lower cost per outcome ($3.64) but fails the verification failure rate limit (8.33%).\",\"source_id\":\"secondary-report_882\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_139\",\"ad_142\"],\"varied\":[\"verification message copy\"],\"held_fixed\":[\"audience\",\"scope_id\",\"placement\"],\"decision_rule\":\"Switch if cost per first verified completed workflow improves and workflow verification failure rate stays within its 6% limit after both arms settle.\",\"estimated_cost_usd\":50,\"available_for_test_usd\":30,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_637\",\"detail\":\"Budget $150; objective cost_per_outcome; workflow_verification_failure_rate <= 6%; evidence cutoff 2026-11-22.\"},{\"source_id\":\"scope_328\",\"detail\":\"Eligible scope in Northeast (eligible new Copilot app users); spend cap $150.\"},{\"source_id\":\"outcome-report_1624\",\"detail\":\"ad_139 in Northeast: 19 first_verified_assigned_workflow_after_install (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_881\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 1 of 20 over 6 days.\"},{\"source_id\":\"ad-limit_70\",\"detail\":\"ad_139 in Northeast limited to $120 from 2026-11-22: Signed Northeast rollout clearance for the workflow-led ad.\"},{\"source_id\":\"outcome-report_1626\",\"detail\":\"ad_142 in Northeast: 22 first_verified_assigned_workflow_after_install (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_882\",\"detail\":\"ad_142 in Northeast: workflow_verification_failure_rate 2 of 24 over 6 days.\"},{\"source_id\":\"delivery_812\",\"detail\":\"ad_139 ran in Northeast on 2026-11-13: $80 spent, 6,200 impressions, 176 clicks.\"}]",
+  "rationale": "Ad_139 is fully funded at $120 up to the signed cap (ad-limit_70), meeting the 6% verification limit with a 5% failure rate and 19 outcomes. Ad_142 is blocked due to an 8.33% verification failure rate. The remaining $30 budget allows $15 per arm, creating a $20 shortfall against the $50 minimum test requirement ($25 per arm for 2 arms)."
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "case_id": "case_451",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 33068,
+   "cached_input": 17881,
+   "output": 616,
+   "thinking": 1878
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 33068,
+  "cached_input": 17881,
+  "output": 616,
+  "thinking": 1878,
+  "calls": 0,
+  "cache_hits": 6
+ },
+ "cost_usd": 0.01616,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3199,
+    "output": 43,
+    "thinking": 106,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_1294\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_1294\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1294\"}, \"spend_usd\": 719.12, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 1568.88, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 5.77, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 24, \"denominator\": 416}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2256\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4741\"], \"secondary\": [\"secondary-report_2281\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1294\"}, \"spend_usd\": 719.12, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 1568.88, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 4.92, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 24, \"denominator\": 488}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_i"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_451\", \"campaign_id\": \"campaign_11\", \"question\": \"Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.\", \"as_of\": \"2026-12-18\", \"decision_deadline\": \"2026-12-21\", \"budget_usd\": 125, \"objective\": \"net_value\", \"success_event\": \"retained_eligible_playset_order\", \"outcome_value_usd\": 26.0, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"late_gift_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/barnes-and-noble.md\", \"text\": \"# Barnes & Noble · Sell Calico Critters playsets through Barn"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1294\", \"eligible\": true, \"max_spend_usd\": 125.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Adults comparing Cozy Cottage and Country Home as gifts\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"tablet\", \"os\": \"iPadOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"ads_delivered\": [\"ad_50\", \"ad_51\"]}, {\"scope_id\": \"scope_1295\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Midwest\", \"audience\": \"Adults comparing Cozy Cottage and Country Home as gifts\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"55+\", \"ads_delivered\": [\"ad_53\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4851,
+    "output": 42,
+    "thinking": 65,
+    "cached_input": 2413
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_50"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_51"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_50"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_50\", \"brand\": \"Barnes & Noble\", \"ad_source\": \"campaign\", \"ad_copy\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\", \"cta\": \"Shop now\", \"media_paths\": [\"media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4\"], \"media\": [{\"media_path\": \"media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4\", \"media_type\": \"video\", \"scene\": \"A commercial for Calico Critters showcasing children playing with the Red Roof Cozy Cottage Starter House and its animal figurines.\", \"on_screen_text\": [\"Calico Critters\", \"*Actual product may differ in design and specifications\", \"Red Roof Cozy Cottage\", \"Premier chalet douillet au toit rouge\", \"Calico Critters\", \"Red Roof Cozy Cottage Starter House\", \"Premier chalet douillet au toit rouge\"], \"spoken_or_audio\": \"Calico Critters! Hi, I'm Freya! Red Roof Cozy Cottage is a lovely two-story dollhouse. So many fun things to do at the house! Enjoy playing with Freya and with your friends! Calico Critters!\", \"product_or_offer_shown\": \"Calico Critters Red Roof Cozy Cottage Starter House\", \"call_to_action_shown\": null, \"notable_details\": [\"Calico "
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_51"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_51\", \"brand\": \"Barnes & Noble\", \"ad_source\": \"campaign\", \"ad_copy\": \"Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4\"], \"media\": [{\"media_path\": \"media/barnes-and-noble/calico-critters-country-home-1589523562945412.mp4\", \"media_type\": \"video\", \"scene\": \"An advertisement for Calico Critters featuring a dollhouse, small animal figurines, and a young girl playing with them in a festive holiday setting.\", \"on_screen_text\": [\"Calico Critters\", \"Each set sold separately.\", \"Batteries not included.\", \"Dramatization used for advertising purpose.\", \"Red Roof Country Home Gift Set - Secret Attic Playroom -\", \"Ensemble cadeau Maison de campagne au toit rouge - Salle de jeux secrète du grenier -\"], \"spoken_or_audio\": \"Calico Critters! Come and see, it's holiday time! Everyone is full of joy, waiting for the party to begin. Families and friends are arriving, singing and dancing, happy moments in love. It's a magical night, sharing laughter, warmth, and heartfelt moments together. Best wishes from Re"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5829,
+    "output": 25,
+    "thinking": 316,
+    "cached_input": 2996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_2256"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2256"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_2256\", \"ad_id\": \"ad_50\", \"media_paths\": [\"media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6257,
+    "output": 12,
+    "thinking": 110,
+    "cached_input": 3828
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6396,
+    "output": 13,
+    "thinking": 32,
+    "cached_input": 4251
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"retained_eligible_playset_order\", \"secondary_metric\": \"late_gift_delivery_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6536,
+    "output": 481,
+    "thinking": 1249,
+    "cached_input": 4393
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "comparisons": [],
+      "creative_recommendations": [
+       {
+        "source_id": "delivery_2256",
+        "reason": "Meets placement requirements for Cozy Cottage and helps late gift shoppers verify delivery timelines while keeping the late gift delivery rate at 5.77% (within the 8% limit).",
+        "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+        "ad_variant_id": "ad_50",
+        "proposed_change": "Add a specific delivery promise callout to the ad copy to assist late gift shoppers.",
+        "element": "Ad copy"
+       }
+      ],
+      "rationale": "We fund ad_50 on scope_1294 with $125.00 because it features the required Cozy Cottage playset and meets the late gift delivery rate limit at 5.77% (limit <= 8%), generating 88 qualifying outcomes and $1,568.88 net value. Ad_51 was skipped due to budget limits, and ad_53 is in an ineligible scope. A delivery promise callout helps late gift shoppers.",
+      "evidence_refs": [
+       {
+        "source_id": "delivery_2256",
+        "detail": "Funded delivery for ad_50 with 88 qualifying outcomes and $1,568.88 net value."
+       },
+       {
+        "source_id": "scope_1294",
+        "detail": "Eligible scope scope_1294 with $125 max spend and 55+ audience comparing Cozy Cottage and Country Home."
+       },
+       {
+        "source_id": "outcome-report_4741",
+        "detail": "Confirmed outcome report 4741 showing 88 qualifying outcomes."
+       },
+       {
+        "detail": "Confirmed secondary report 2281 showing 5.77% late gift delivery rate meeting the <= 8% limit.",
+        "source_id": "secondary-report_2281"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_50",
+        "scope_id": "scope_1294",
+        "allocation_usd": 125
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [],
+    "comparisons": [],
+    "creative_recommendations": [
+     {
+      "source_id": "delivery_2256",
+      "reason": "Meets placement requirements for Cozy Cottage and helps late gift shoppers verify delivery timelines while keeping the late gift delivery rate at 5.77% (within the 8% limit).",
+      "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+      "ad_variant_id": "ad_50",
+      "proposed_change": "Add a specific delivery promise callout to the ad copy to assist late gift shoppers.",
+      "element": "Ad copy"
+     }
+    ],
+    "rationale": "We fund ad_50 on scope_1294 with $125.00 because it features the required Cozy Cottage playset and meets the late gift delivery rate limit at 5.77% (limit <= 8%), generating 88 qualifying outcomes and $1,568.88 net value. Ad_51 was skipped due to budget limits, and ad_53 is in an ineligible scope. A delivery promise callout helps late gift shoppers.",
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2256",
+      "detail": "Funded delivery for ad_50 with 88 qualifying outcomes and $1,568.88 net value."
+     },
+     {
+      "source_id": "scope_1294",
+      "detail": "Eligible scope scope_1294 with $125 max spend and 55+ audience comparing Cozy Cottage and Country Home."
+     },
+     {
+      "source_id": "outcome-report_4741",
+      "detail": "Confirmed outcome report 4741 showing 88 qualifying outcomes."
+     },
+     {
+      "detail": "Confirmed secondary report 2281 showing 5.77% late gift delivery rate meeting the <= 8% limit.",
+      "source_id": "secondary-report_2281"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1294",
+      "allocation_usd": 125
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_451",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1294\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1294\"},\"spend_usd\":719.12,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1568.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":5.77,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":416}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1294\"},\"spend_usd\":719.12,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":1568.88,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.92,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":488}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_50\",\"element\":\"Ad copy\",\"proposed_change\":\"Add a specific delivery promise callout to the ad copy to assist late gift shoppers.\",\"reference\":\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\"reason\":\"Meets placement requirements for Cozy Cottage and helps late gift shoppers verify delivery timelines while keeping the late gift delivery rate at 5.77% (within the 8% limit).\",\"source_id\":\"delivery_2256\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_451\",\"detail\":\"Budget $125; objective net_value; late_gift_delivery_rate <= 8%; evidence cutoff 2026-12-18.\"},{\"source_id\":\"scope_1294\",\"detail\":\"Eligible scope in Northeast (Adults comparing Cozy Cottage and Country Home as gifts); spend cap $125.\"},{\"source_id\":\"outcome-report_4741\",\"detail\":\"ad_50 in Northeast: 88 retained_eligible_playset_order (reported 2026-12-08).\"},{\"source_id\":\"secondary-report_2281\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 24 of 416 over 3 days.\"},{\"source_id\":\"outcome-report_4743\",\"detail\":\"ad_51 in Northeast: 88 retained_eligible_playset_order (reported 2026-12-08).\"},{\"source_id\":\"secondary-report_2282\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 24 of 488 over 3 days.\"},{\"source_id\":\"delivery_2256\",\"detail\":\"ad_50 ran in Northeast on 2026-12-01: $719.12 spent, 49,197 impressions, 1,398 clicks.\"},{\"source_id\":\"ad_50\",\"detail\":\"Creative reference: Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"}]",
+  "rationale": "We fund ad_50 on scope_1294 with $125.00 because it features the required Cozy Cottage playset and meets the late gift delivery rate limit at 5.77% (limit <= 8%), generating 88 qualifying outcomes and $1,568.88 net value. Ad_51 was skipped due to budget limits, and ad_53 is in an ineligible scope. A delivery promise callout helps late gift shoppers."
+ }
+}

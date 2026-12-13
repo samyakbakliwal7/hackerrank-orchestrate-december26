@@ -1,0 +1,263 @@
+{
+ "case_id": "case_217",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 19543,
+   "cached_input": 5988,
+   "output": 393,
+   "thinking": 2320
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19543,
+  "cached_input": 5988,
+  "output": 393,
+  "thinking": 2320,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01265,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3195,
+    "output": 46,
+    "thinking": 134,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_217\", \"campaign_id\": \"campaign_28\", \"question\": \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2089 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.\", \"as_of\": \"2026-08-29\", \"decision_deadline\": \"2026-09-01\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"verified_first_sandbox_campaign_published\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/linkedin.md\", \"text\": \"# LinkedIn · Get B2B marketers to launch their first LinkedIn ad\\n\\n- **Campaign ID** `campai"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope_id\": \"scope_1172\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_1172\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1171\"}, \"spend_usd\": 488.16, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"unavailable\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": null}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"primary_unavailable\", \"secondary_unavailable\"], \"delivery_ids\": [\"delivery_2089\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [], \"secondary\": [], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"spend_usd\": 516.88, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.18, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 8.33, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 16, \"denominator\": 192}, "
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"verified_first_sandbox_campaign_published\", \"secondary_metric\": \"first_sandbox_publish_failure_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4886,
+    "output": 45,
+    "thinking": 132,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2089"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_131"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2089"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2089\", \"ad_id\": \"ad_131\", \"scope_id\": \"scope_1171\", \"delivery_date\": \"2026-07-28\", \"impressions\": 43884, \"clicks\": 1012, \"interactions\": 1400, \"video_starts\": null, \"spend_usd\": 488.16}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4389\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 1012, \"reported_on\": \"2026-07-29\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reporting window 2026-07-22 through 2026-07-28.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_131"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_131\", \"brand\": \"LinkedIn\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/linkedin/designed-to-work-1117316390974202.jpg\"], \"media\": [{\"media_path\": \"media/linkedin/designed-to-work-1117316390974202.jpg\", \"media_type\": \"image\", \"scene\": \"A man in a red sweater and blue trousers is relaxing with his feet propped up on a large, sculptural green armchair while looking at a laptop computer.\", \"on_screen_text\": [\"Cut the\", \"bull$pend.\", \"Linked in\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"LinkedIn\", \"call_to_action_shown\": null, \"notable_details\": [\"LinkedIn logo is present\", \"Man is holding a laptop\", \"Unusual sculptural green lounge chair\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5534,
+    "output": 10,
+    "thinking": 57,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1171\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"New advertiser teams preparing a first sandbox campaign\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_131\"]}, {\"scope_id\": \"scope_1172\", \"eligible\": true, \"max_spend_usd\": 120.0, \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"New advertiser teams preparing a first sandbox campaign\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_131\", \"ad_132\"]}, {\"scope_id\": \"scope_1173\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"New York\", \"audience\": \"New advertiser teams preparing a first sandbox campaign\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_132\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5928,
+    "output": 292,
+    "thinking": 1997,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Delivery 2089 tracked outbound clicks (1,012 clicks) in ineligible scope_1171 rather than verified first sandbox campaigns published.",
+        "source_id": "delivery_2089"
+       },
+       {
+        "detail": "Delivery 2086 achieved 72 qualifying outcomes at $7.18 cost per outcome with an 8.33% failure rate in eligible scope_1172.",
+        "source_id": "delivery_2086"
+       }
+      ],
+      "rationale": "We allocate USD 120.00 to ad_131 in eligible scope_1172, where it achieved a confirmed cost per outcome of USD 7.18 and an 8.33% failure rate (meeting the <=10% secondary limit). Delivery 2089 is not a usable benchmark because it measured outbound clicks in an ineligible scope rather than the required success event. Alternative ad_132 in scope_1172 was skipped due to budget limits.",
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "scope_id": "scope_1172",
+        "allocation_usd": 120,
+        "ad_variant_id": "ad_131"
+       }
+      ],
+      "creative_recommendations": [],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Delivery 2089 tracked outbound clicks (1,012 clicks) in ineligible scope_1171 rather than verified first sandbox campaigns published.",
+      "source_id": "delivery_2089"
+     },
+     {
+      "detail": "Delivery 2086 achieved 72 qualifying outcomes at $7.18 cost per outcome with an 8.33% failure rate in eligible scope_1172.",
+      "source_id": "delivery_2086"
+     }
+    ],
+    "rationale": "We allocate USD 120.00 to ad_131 in eligible scope_1172, where it achieved a confirmed cost per outcome of USD 7.18 and an 8.33% failure rate (meeting the <=10% secondary limit). Delivery 2089 is not a usable benchmark because it measured outbound clicks in an ineligible scope rather than the required success event. Alternative ad_132 in scope_1172 was skipped due to budget limits.",
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "scope_id": "scope_1172",
+      "allocation_usd": 120,
+      "ad_variant_id": "ad_131"
+     }
+    ],
+    "creative_recommendations": [],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_217",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":16,\"denominator\":192}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.23,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":16,\"denominator\":208}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_217\",\"detail\":\"Budget $120; objective cost_per_outcome; first_sandbox_publish_failure_rate <= 10%; evidence cutoff 2026-08-29.\"},{\"source_id\":\"scope_1172\",\"detail\":\"Eligible scope in Texas (New advertiser teams preparing a first sandbox campaign); spend cap $120.\"},{\"source_id\":\"outcome-report_4383\",\"detail\":\"ad_131 in Texas: 72 verified_first_sandbox_campaign_published (reported 2026-08-22).\"},{\"source_id\":\"secondary-report_2137\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 16 of 192 over 3 days.\"},{\"source_id\":\"outcome-report_4385\",\"detail\":\"ad_132 in Texas: 56 verified_first_sandbox_campaign_published (reported 2026-08-22).\"},{\"source_id\":\"secondary-report_2138\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 16 of 208 over 3 days.\"},{\"source_id\":\"delivery_2086\",\"detail\":\"ad_131 ran in Texas on 2026-08-18: $516.88 spent, 41,460 impressions, 576 clicks.\"},{\"source_id\":\"delivery_2089\",\"detail\":\"Delivery 2089 tracked outbound clicks (1,012 clicks) in ineligible scope_1171 rather than verified first sandbox campaigns published.\"}]",
+  "rationale": "We allocate USD 120.00 to ad_131 in eligible scope_1172, where it achieved a confirmed cost per outcome of USD 7.18 and an 8.33% failure rate (meeting the <=10% secondary limit). Delivery 2089 is not a usable benchmark because it measured outbound clicks in an ineligible scope rather than the required success event. Alternative ad_132 in scope_1172 was skipped due to budget limits."
+ }
+}

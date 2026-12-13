@@ -1,0 +1,167 @@
+{
+ "case_id": "case_148",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7061,
+   "cached_input": 0,
+   "output": 273,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7061,
+  "cached_input": 0,
+  "output": 273,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.0028,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3164,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_722\", \"allocation_usd\": 60, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 60, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_721\", \"blockers\": [\"ad_limit_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_721\"}, \"spend_usd\": 496.85, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.52, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 324}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"ad_limit_zero\"], \"delivery_ids\": [\"delivery_1412\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_181\", \"max_spend_usd\": 0.0, \"effective_on\": \"2026-08-19\", \"reason\": \"Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2973\"], \"secondary\": [\"secondary-report_1481\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_722\"}, \"spend_usd\": 496.85, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.28, \"status\": \"confirmed\"}, \"secondary\": {\"name\""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3897,
+    "output": 250,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "detail": "ad_47 funded with 60.00 USD under scope_722, hitting max_spend_usd 60 limit",
+        "source_id": "ad-limit_183"
+       },
+       {
+        "detail": "ad_46 has max_spend_usd 0 limit (ad_limit_zero)",
+        "source_id": "ad-limit_181"
+       }
+      ],
+      "rationale": "We allocate 60.00 USD to ad_47 under scope_722, which is the maximum approved backup capacity of 60.00 USD under ad-limit_183. Ad_46 under scope_721 is blocked by an ad limit of zero (ad-limit_181), leaving 60.00 USD unallocated out of the 120.00 USD budget.",
+      "allocations": [
+       {
+        "scope_id": "scope_722",
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_47"
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "detail": "ad_47 funded with 60.00 USD under scope_722, hitting max_spend_usd 60 limit",
+      "source_id": "ad-limit_183"
+     },
+     {
+      "detail": "ad_46 has max_spend_usd 0 limit (ad_limit_zero)",
+      "source_id": "ad-limit_181"
+     }
+    ],
+    "rationale": "We allocate 60.00 USD to ad_47 under scope_722, which is the maximum approved backup capacity of 60.00 USD under ad-limit_183. Ad_46 under scope_721 is blocked by an ad limit of zero (ad-limit_181), leaving 60.00 USD unallocated out of the 120.00 USD budget.",
+    "allocations": [
+     {
+      "scope_id": "scope_722",
+      "allocation_usd": 60,
+      "ad_variant_id": "ad_47"
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_148",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": "60",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_721\"},\"spend_usd\":496.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.52,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":324}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"spend_usd\":496.85,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.73,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":22,\"denominator\":384}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_148\",\"detail\":\"Budget $120; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-08-20.\"},{\"source_id\":\"scope_721\",\"detail\":\"Eligible scope in Northeast (Data center planners comparing power and rack requirements); spend cap $80.\"},{\"source_id\":\"scope_722\",\"detail\":\"Eligible scope in West Coast (Data center planners comparing power and rack requirements); spend cap $95.\"},{\"source_id\":\"outcome-report_2973\",\"detail\":\"ad_46 in Northeast: 90 unique_confirmed_ai_factory_guide_download (reported 2025-12-11).\"},{\"source_id\":\"secondary-report_1481\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 18 of 324 over 3 days.\"},{\"source_id\":\"ad-limit_181\",\"detail\":\"ad_46 in Northeast limited to $0 from 2026-08-19: Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_2975\",\"detail\":\"ad_47 in West Coast: 60 unique_confirmed_ai_factory_guide_download (reported 2025-12-11).\"},{\"source_id\":\"secondary-report_1482\",\"detail\":\"ad_47 in West Coast: failed_guide_delivery_rate 22 of 384 over 3 days.\"},{\"source_id\":\"ad-limit_183\",\"detail\":\"ad_47 in West Coast limited to $60 from 2026-08-19: Approved local backup capacity.\"},{\"source_id\":\"delivery_1413\",\"detail\":\"ad_47 ran in West Coast on 2025-12-08: $496.85 spent, 32,390 impressions, 1,045 clicks.\"}]",
+  "rationale": "We allocate 60.00 USD to ad_47 under scope_722, which is the maximum approved backup capacity of 60.00 USD under ad-limit_183. Ad_46 under scope_721 is blocked by an ad limit of zero (ad-limit_181), leaving 60.00 USD unallocated out of the 120.00 USD budget."
+ }
+}

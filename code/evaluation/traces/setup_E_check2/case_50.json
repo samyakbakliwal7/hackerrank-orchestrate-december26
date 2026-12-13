@@ -1,0 +1,1229 @@
+{
+ "case_id": "case_50",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 6,
+   "tool_calls": 9,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source (video segment or ad) cited in evidence_refs"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "schema: ('comparisons', 0, 'comparison_id'): Field required"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 36897,
+   "cached_input": 16016,
+   "output": 1513,
+   "thinking": 2372
+  },
+  "gemini-4-hydrogen": {
+   "input": 28433,
+   "cached_input": 12780,
+   "output": 2702,
+   "thinking": 1354
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 4,
+ "gate_attempts": 3,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 65330,
+  "cached_input": 28796,
+  "output": 4215,
+  "thinking": 3726,
+  "calls": 11,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.07564,
+ "seconds": 41.9,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": {
+   "media_per_arm_usd": null,
+   "arm_count": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-01-31",
+   "test_scope_id": "scope_287"
+  },
+  "booking_menu": null,
+  "supporting_quotes": [
+   "IKEA wants a New York City test",
+   "decide whether both arms can report by January 31."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3281,
+    "output": 55,
+    "thinking": 40,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_287\", \"allocation_usd\": 47, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_288\", \"allocation_usd\": 68, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 51, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_287\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_287\"}, \"spend_usd\": 91, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.33, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 8.33, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 48}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_750\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_10\", \"max_spend_usd\": 47.0, \"effective_on\": \"2026-01-26\", \"reason\": \"Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outco"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_50\", \"campaign_id\": \"campaign_01\", \"question\": \"IKEA wants a New York City test that surfaces the eligible dresser model check before people request a free kit. Reserve the supported rollout in New York City and Chicago first. Use the signed New York placement quote to price the test and decide whether both arms can report by January 31. Count each eligible anchoring-kit request once after fulfillment confirms it.\", \"as_of\": \"2026-01-27\", \"decision_deadline\": \"2026-01-30\", \"budget_usd\": 166, \"objective\": \"cost_per_outcome\", \"success_event\": \"confirmed_eligible_kit_request\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"kit_eligibility_rejection_rate\", \"operator\": \"<=\", \"limit_pct\": 12.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": {\"media_per_arm_usd\": null, \"arm_count\": null, \"one_time_fees_usd\": null, \"result_needed_by\": \"2026-01-31\", \"test_scope_id\": \"scope_287\"}, \"booking_menu\": null, \"supporting_quotes\": "
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_287\", \"eligible\": true, \"max_spend_usd\": 99.0, \"country\": \"US\", \"region\": \"New York City\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_01\", \"ad_05\"]}, {\"scope_id\": \"scope_288\", \"eligible\": true, \"max_spend_usd\": 68.0, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"eligible dresser owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_05\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5099,
+    "output": 56,
+    "thinking": 244,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "estimate_test",
+     "args": {
+      "result_needed_by": "2026-01-31",
+      "media_per_arm_usd": 22,
+      "arm_count": 2,
+      "one_time_fees_usd": 6
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {
+    "result_needed_by": "2026-01-31",
+    "media_per_arm_usd": 22,
+    "arm_count": 2,
+    "one_time_fees_usd": 6
+   },
+   "ok": true,
+   "result_preview": "{\"estimated_cost_usd\": 50, \"available_for_test_usd\": 51, \"fits_budget\": true, \"arms\": 2, \"inputs\": {\"media_per_arm_usd\": 22, \"arm_count\": 2, \"one_time_fees_usd\": 6}, \"basis\": \"2 arms x $22 media + $6 one-time fees; available = budget left after the recommended rollout\", \"result_needed_by\": \"2026-01-31\", \"earliest_result_date\": \"2026-01-31\", \"fits_deadline\": true, \"timing_basis\": \"start the day after as_of; delivery plus reporting takes 3 days, the slowest settled result among this case's eligible deliveries (delivery date to settled outcome and secondary reports)\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5585,
+    "output": 42,
+    "thinking": 133,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_01"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_05"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_01\", \"brand\": \"IKEA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ikea/free-kit-family-context-1336231831609815.jpg\"], \"media\": [{\"media_path\": \"media/ikea/free-kit-family-context-1336231831609815.jpg\", \"media_type\": \"image\", \"scene\": \"An older woman stands in the foreground with her arms crossed, holding a power drill. Behind her, a white chest of drawers and a small child playing with colorful blocks on the floor are visible.\", \"on_screen_text\": [\"Anchoring furniture\", \"keeps homes safer\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": null, \"call_to_action_shown\": null, \"notable_details\": [\"Woman wearing a red cardigan over a floral top\", \"Holding a black and orange power drill\", \"Child playing with wooden blocks in the background\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_05"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_05\", \"brand\": \"IKEA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\"], \"media\": [{\"media_path\": \"media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg\", \"media_type\": \"image\", \"scene\": \"A woman stands beside a white chest of drawers that is tilting forward precariously, with its drawers pulled open and items spilling out. The setting is a minimalist studio with a grey floor and light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"White chest of drawers\", \"call_to_action_shown\": null, \"notable_details\": [\"A woman wearing a red cardigan, floral top, and burgundy pants.\", \"A chest of drawers tilting dangerously forward with open drawers.\", \"Items inside and on top of the drawers including a stuffed animal, lamp, and picture frame.\", \"The woman is gesturing towards the tipping furniture with her hand.\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6345,
+    "output": 26,
+    "thinking": 1157,
+    "cached_input": 3994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 68,
+      "a": 47,
+      "op": "net_value"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 68,
+    "a": 47,
+    "op": "net_value"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"unsupported operand type(s) for -: 'Fraction' and 'NoneType'\"}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7559,
+    "output": 658,
+    "thinking": 759,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "element": "ad copy",
+        "source_id": "ad_01",
+        "proposed_change": "Surface the eligible dresser model check prominently before kit request",
+        "ad_variant_id": "ad_01",
+        "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+        "reason": "Aligns with IKEA's request to surface eligible dresser model check before kit requests, testing if pre-screening improves eligibility and reduces rejection rates."
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Signed placement clearance limiting ad_01 in scope_287 to $47, media floor $22 per arm, $6 setup fee.",
+        "source_id": "ad-limit_10"
+       },
+       {
+        "detail": "New York City scope funded with $47 for ad_01.",
+        "source_id": "scope_287"
+       },
+       {
+        "detail": "Chicago scope funded with $68 for ad_05.",
+        "source_id": "scope_288"
+       },
+       {
+        "detail": "ad_01 delivery in scope_287 achieving 21 outcomes at $4.33 cost per outcome with 8.33% rejection rate.",
+        "source_id": "delivery_750"
+       },
+       {
+        "source_id": "delivery_751",
+        "detail": "ad_05 delivery in scope_288 achieving 15 outcomes at $6.07 cost per outcome with 8.89% rejection rate."
+       }
+      ],
+      "comparisons": [
+       {
+        "comparison_id": null,
+        "arms": [
+         "ad_01",
+         "ad_01_modified"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within its limit (<= 12%) after both arms settle.",
+        "finding": null,
+        "status": "proposed",
+        "varied": [
+         "eligible dresser model check placement"
+        ],
+        "held_fixed": [
+         "targeting",
+         "media",
+         "CTA",
+         "budget per arm"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_287",
+        "ad_variant_id": "ad_01",
+        "allocation_usd": 47
+       },
+       {
+        "ad_variant_id": "ad_05",
+        "allocation_usd": 68,
+        "scope_id": "scope_288"
+       }
+      ],
+      "rationale": "Funded the supported rollouts in New York City (scope_287, $47 for ad_01) and Chicago (scope_288, $68 for ad_05) based on engine allocations and secondary limit compliance. The remaining $51 of the $166 budget fully funds the $50 NYC test ($22 per arm across 2 arms plus $6 setup fee), meeting the January 31 result deadline. Alternative ad_05 in New York was blocked due to failing the 12% secondary rejection rate limit.",
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source (video segment or ad) cited in evidence_refs"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "element": "ad copy",
+      "source_id": "ad_01",
+      "proposed_change": "Surface the eligible dresser model check prominently before kit request",
+      "ad_variant_id": "ad_01",
+      "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+      "reason": "Aligns with IKEA's request to surface eligible dresser model check before kit requests, testing if pre-screening improves eligibility and reduces rejection rates."
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Signed placement clearance limiting ad_01 in scope_287 to $47, media floor $22 per arm, $6 setup fee.",
+      "source_id": "ad-limit_10"
+     },
+     {
+      "detail": "New York City scope funded with $47 for ad_01.",
+      "source_id": "scope_287"
+     },
+     {
+      "detail": "Chicago scope funded with $68 for ad_05.",
+      "source_id": "scope_288"
+     },
+     {
+      "detail": "ad_01 delivery in scope_287 achieving 21 outcomes at $4.33 cost per outcome with 8.33% rejection rate.",
+      "source_id": "delivery_750"
+     },
+     {
+      "source_id": "delivery_751",
+      "detail": "ad_05 delivery in scope_288 achieving 15 outcomes at $6.07 cost per outcome with 8.89% rejection rate."
+     }
+    ],
+    "comparisons": [
+     {
+      "comparison_id": null,
+      "arms": [
+       "ad_01",
+       "ad_01_modified"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within its limit (<= 12%) after both arms settle.",
+      "finding": null,
+      "status": "proposed",
+      "varied": [
+       "eligible dresser model check placement"
+      ],
+      "held_fixed": [
+       "targeting",
+       "media",
+       "CTA",
+       "budget per arm"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_287",
+      "ad_variant_id": "ad_01",
+      "allocation_usd": 47
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "allocation_usd": 68,
+      "scope_id": "scope_288"
+     }
+    ],
+    "rationale": "Funded the supported rollouts in New York City (scope_287, $47 for ad_01) and Chicago (scope_288, $68 for ad_05) based on engine allocations and secondary limit compliance. The remaining $51 of the $166 budget fully funds the $50 NYC test ($22 per arm across 2 arms plus $6 setup fee), meeting the January 31 result deadline. Alternative ad_05 in New York was blocked due to failing the 12% secondary rejection rate limit.",
+    "peer_comparability": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 9028,
+    "output": 676,
+    "thinking": 39,
+    "cached_input": 6022
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within its limit (<= 12%) after both arms settle.",
+        "varied": [
+         "eligible dresser model check placement"
+        ],
+        "arms": [
+         "ad_01",
+         "ad_01_modified"
+        ],
+        "held_fixed": [
+         "targeting",
+         "media",
+         "CTA",
+         "budget per arm"
+        ],
+        "status": "proposed"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Signed placement clearance limiting ad_01 in scope_287 to $47, media floor $22 per arm, $6 setup fee.",
+        "source_id": "ad-limit_10"
+       },
+       {
+        "source_id": "scope_287",
+        "detail": "New York City scope funded with $47 for ad_01."
+       },
+       {
+        "detail": "Chicago scope funded with $68 for ad_05.",
+        "source_id": "scope_288"
+       },
+       {
+        "detail": "ad_01 delivery in scope_287 achieving 21 outcomes at $4.33 cost per outcome with 8.33% rejection rate.",
+        "source_id": "delivery_750"
+       },
+       {
+        "source_id": "delivery_751",
+        "detail": "ad_05 delivery in scope_288 achieving 15 outcomes at $6.07 cost per outcome with 8.89% rejection rate."
+       },
+       {
+        "source_id": "ad_01",
+        "detail": "ad_01 ad copy referencing eligible dresser model check."
+       }
+      ],
+      "rationale": "Funded the supported rollouts in New York City (scope_287, $47 for ad_01) and Chicago (scope_288, $68 for ad_05) based on engine allocations and secondary limit compliance. The remaining $51 of the $166 budget fully funds the $50 NYC test ($22 per arm across 2 arms plus $6 setup fee), meeting the January 31 result deadline. Alternative ad_05 in New York was blocked due to failing the 12% secondary rejection rate limit.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_01",
+        "scope_id": "scope_287",
+        "allocation_usd": 47
+       },
+       {
+        "scope_id": "scope_288",
+        "allocation_usd": 68,
+        "ad_variant_id": "ad_05"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "Aligns with IKEA's request to surface eligible dresser model check before kit requests, testing if pre-screening improves eligibility and reduces rejection rates.",
+        "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+        "element": "ad copy",
+        "ad_variant_id": "ad_01",
+        "source_id": "ad_01",
+        "proposed_change": "Surface the eligible dresser model check prominently before kit request"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "schema: ('comparisons', 0, 'comparison_id'): Field required"
+   ],
+   "submission": {
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within its limit (<= 12%) after both arms settle.",
+      "varied": [
+       "eligible dresser model check placement"
+      ],
+      "arms": [
+       "ad_01",
+       "ad_01_modified"
+      ],
+      "held_fixed": [
+       "targeting",
+       "media",
+       "CTA",
+       "budget per arm"
+      ],
+      "status": "proposed"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Signed placement clearance limiting ad_01 in scope_287 to $47, media floor $22 per arm, $6 setup fee.",
+      "source_id": "ad-limit_10"
+     },
+     {
+      "source_id": "scope_287",
+      "detail": "New York City scope funded with $47 for ad_01."
+     },
+     {
+      "detail": "Chicago scope funded with $68 for ad_05.",
+      "source_id": "scope_288"
+     },
+     {
+      "detail": "ad_01 delivery in scope_287 achieving 21 outcomes at $4.33 cost per outcome with 8.33% rejection rate.",
+      "source_id": "delivery_750"
+     },
+     {
+      "source_id": "delivery_751",
+      "detail": "ad_05 delivery in scope_288 achieving 15 outcomes at $6.07 cost per outcome with 8.89% rejection rate."
+     },
+     {
+      "source_id": "ad_01",
+      "detail": "ad_01 ad copy referencing eligible dresser model check."
+     }
+    ],
+    "rationale": "Funded the supported rollouts in New York City (scope_287, $47 for ad_01) and Chicago (scope_288, $68 for ad_05) based on engine allocations and secondary limit compliance. The remaining $51 of the $166 budget fully funds the $50 NYC test ($22 per arm across 2 arms plus $6 setup fee), meeting the January 31 result deadline. Alternative ad_05 in New York was blocked due to failing the 12% secondary rejection rate limit.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_287",
+      "allocation_usd": 47
+     },
+     {
+      "scope_id": "scope_288",
+      "allocation_usd": 68,
+      "ad_variant_id": "ad_05"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "Aligns with IKEA's request to surface eligible dresser model check before kit requests, testing if pre-screening improves eligibility and reduces rejection rates.",
+      "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+      "element": "ad copy",
+      "ad_variant_id": "ad_01",
+      "source_id": "ad_01",
+      "proposed_change": "Surface the eligible dresser model check prominently before kit request"
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3363,
+    "output": 28,
+    "thinking": 106,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope_id\": \"scope_287\", \"allocation_usd\": 47, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_288\", \"allocation_usd\": 68, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 51, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_287\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_287\"}, \"spend_usd\": 91, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.33, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_rejection_rate\", \"unit\": \"percent\", \"value\": 8.33, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 48}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_750\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_10\", \"max_spend_usd\": 47.0, \"effective_on\": \"2026-01-26\", \"reason\": \"Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outco"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4483,
+    "output": 82,
+    "thinking": 311,
+    "cached_input": 1314
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "estimate_test",
+     "args": {
+      "media_per_arm_usd": 22,
+      "arm_count": 2,
+      "result_needed_by": "2026-01-31",
+      "one_time_fees_usd": 6
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_01"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "estimate_test",
+   "args": {
+    "media_per_arm_usd": 22,
+    "arm_count": 2,
+    "result_needed_by": "2026-01-31",
+    "one_time_fees_usd": 6
+   },
+   "ok": true,
+   "result_preview": "{\"estimated_cost_usd\": 50, \"available_for_test_usd\": 51, \"fits_budget\": true, \"arms\": 2, \"inputs\": {\"media_per_arm_usd\": 22, \"arm_count\": 2, \"one_time_fees_usd\": 6}, \"basis\": \"2 arms x $22 media + $6 one-time fees; available = budget left after the recommended rollout\", \"result_needed_by\": \"2026-01-31\", \"earliest_result_date\": \"2026-01-31\", \"fits_deadline\": true, \"timing_basis\": \"start the day after as_of; delivery plus reporting takes 3 days, the slowest settled result among this case's eligible deliveries (delivery date to settled outcome and secondary reports)\"}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_01"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_01\", \"brand\": \"IKEA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/ikea/free-kit-family-context-1336231831609815.jpg\"], \"media\": [{\"media_path\": \"media/ikea/free-kit-family-context-1336231831609815.jpg\", \"media_type\": \"image\", \"scene\": \"A woman in a red cardigan over a floral top and brown pants stands in the foreground with her arms crossed, holding a black cordless drill. Behind her, a young child sits on the floor playing with colorful wooden blocks in front of a white chest of drawers with a lit lamp on top, against a plain light gray wall.\", \"on_screen_text\": [\"Anchoring furniture\", \"keeps homes safer\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": null, \"call_to_action_shown\": null, \"notable_details\": [\"Language: English\", \"No brand logo, price, or URL is visible\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5343,
+    "output": 846,
+    "thinking": 898,
+    "cached_input": 3076
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Signed NYC placement quote: $47 max spend for ad_01; test slot Jan 28, $22/arm media, $6 setup, 15 recipients/arm (18/arm/day = 1 delivery day + 2 review days = Jan 31).",
+        "source_id": "ad-limit_10"
+       },
+       {
+        "source_id": "outcome-report_1499",
+        "detail": "ad_01 in scope_287: $91 spend, 21 confirmed_eligible_kit_request, $4.33 cost_per_outcome."
+       },
+       {
+        "source_id": "secondary-report_819",
+        "detail": "ad_01 in scope_287: 4/48 (8.33%) kit_eligibility_rejection_rate, within <= 12% limit."
+       },
+       {
+        "detail": "ad_05 in scope_288: $91 spend, 15 confirmed_eligible_kit_request, $6.07 cost_per_outcome.",
+        "source_id": "outcome-report_1501"
+       },
+       {
+        "detail": "ad_05 in scope_288: 4/45 (8.89%) kit_eligibility_rejection_rate, within <= 12% limit.",
+        "source_id": "secondary-report_820"
+       },
+       {
+        "detail": "ad_05 in scope_287 blocked: 8/56 (14.29%) kit_eligibility_rejection_rate fails <= 12% limit.",
+        "source_id": "secondary-report_821"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_287",
+        "ad_variant_id": "ad_01",
+        "allocation_usd": 47
+       },
+       {
+        "ad_variant_id": "ad_05",
+        "scope_id": "scope_288",
+        "allocation_usd": 68
+       }
+      ],
+      "comparisons": [
+       {
+        "comparison_id": null,
+        "held_fixed": [
+         "ad_copy",
+         "cta",
+         "image",
+         "scope_287"
+        ],
+        "arms": [
+         "ad_01_current",
+         "ad_01_model_check_text"
+        ],
+        "status": "proposed",
+        "finding": null,
+        "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within <= 12% after both arms settle.",
+        "varied": [
+         "on_screen_text"
+        ]
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "on_screen_text",
+        "reason": "Surfaces the eligible dresser model check upfront to keep kit_eligibility_rejection_rate within the 12% limit",
+        "reference": "Anchoring furniture keeps homes safer",
+        "ad_variant_id": "ad_01",
+        "source_id": "ad_01",
+        "proposed_change": "Surface the eligible dresser model check in the on-screen text before people request a free kit (e.g., 'Check your eligible dresser model first')"
+       }
+      ],
+      "rationale": "Fund ad_01 in scope_287 ($47, ad-limit_10 cap; $4.33 cost_per_outcome, 8.33% rejection rate) and ad_05 in scope_288 ($68, scope_cap; $6.07 cost_per_outcome, 8.89% rejection rate). ad_05 in scope_287 is blocked because its 14.29% rejection rate fails the 12% limit. This leaves $51 unallocated, which covers the $50 NYC test ($22/arm + $6 setup) starting Jan 28 and reporting by Jan 31."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source (video segment or ad) cited in evidence_refs"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Signed NYC placement quote: $47 max spend for ad_01; test slot Jan 28, $22/arm media, $6 setup, 15 recipients/arm (18/arm/day = 1 delivery day + 2 review days = Jan 31).",
+      "source_id": "ad-limit_10"
+     },
+     {
+      "source_id": "outcome-report_1499",
+      "detail": "ad_01 in scope_287: $91 spend, 21 confirmed_eligible_kit_request, $4.33 cost_per_outcome."
+     },
+     {
+      "source_id": "secondary-report_819",
+      "detail": "ad_01 in scope_287: 4/48 (8.33%) kit_eligibility_rejection_rate, within <= 12% limit."
+     },
+     {
+      "detail": "ad_05 in scope_288: $91 spend, 15 confirmed_eligible_kit_request, $6.07 cost_per_outcome.",
+      "source_id": "outcome-report_1501"
+     },
+     {
+      "detail": "ad_05 in scope_288: 4/45 (8.89%) kit_eligibility_rejection_rate, within <= 12% limit.",
+      "source_id": "secondary-report_820"
+     },
+     {
+      "detail": "ad_05 in scope_287 blocked: 8/56 (14.29%) kit_eligibility_rejection_rate fails <= 12% limit.",
+      "source_id": "secondary-report_821"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_287",
+      "ad_variant_id": "ad_01",
+      "allocation_usd": 47
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_288",
+      "allocation_usd": 68
+     }
+    ],
+    "comparisons": [
+     {
+      "comparison_id": null,
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "image",
+       "scope_287"
+      ],
+      "arms": [
+       "ad_01_current",
+       "ad_01_model_check_text"
+      ],
+      "status": "proposed",
+      "finding": null,
+      "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within <= 12% after both arms settle.",
+      "varied": [
+       "on_screen_text"
+      ]
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "on_screen_text",
+      "reason": "Surfaces the eligible dresser model check upfront to keep kit_eligibility_rejection_rate within the 12% limit",
+      "reference": "Anchoring furniture keeps homes safer",
+      "ad_variant_id": "ad_01",
+      "source_id": "ad_01",
+      "proposed_change": "Surface the eligible dresser model check in the on-screen text before people request a free kit (e.g., 'Check your eligible dresser model first')"
+     }
+    ],
+    "rationale": "Fund ad_01 in scope_287 ($47, ad-limit_10 cap; $4.33 cost_per_outcome, 8.33% rejection rate) and ad_05 in scope_288 ($68, scope_cap; $6.07 cost_per_outcome, 8.89% rejection rate). ad_05 in scope_287 is blocked because its 14.29% rejection rate fails the 12% limit. This leaves $51 unallocated, which covers the $50 NYC test ($22/arm + $6 setup) starting Jan 28 and reporting by Jan 31."
+   }
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7145,
+    "output": 870,
+    "thinking": 21,
+    "cached_input": 3294
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "ad_variant_id": "ad_01",
+        "allocation_usd": 47,
+        "scope_id": "scope_287"
+       },
+       {
+        "ad_variant_id": "ad_05",
+        "allocation_usd": 68,
+        "scope_id": "scope_288"
+       }
+      ],
+      "rationale": "Fund ad_01 in scope_287 ($47, ad-limit_10 cap; $4.33 cost_per_outcome, 8.33% rejection rate) and ad_05 in scope_288 ($68, scope_cap; $6.07 cost_per_outcome, 8.89% rejection rate). ad_05 in scope_287 is blocked because its 14.29% rejection rate fails the 12% limit. This leaves $51 unallocated, which covers the $50 NYC test ($22/arm + $6 setup) starting Jan 28 and reporting by Jan 31.",
+      "evidence_refs": [
+       {
+        "source_id": "ad_01",
+        "detail": "ad_01 creative on-screen text: 'Anchoring furniture keeps homes safer'."
+       },
+       {
+        "source_id": "ad-limit_10",
+        "detail": "Signed NYC placement quote: $47 max spend for ad_01; test slot Jan 28, $22/arm media, $6 setup, 15 recipients/arm (18/arm/day = 1 delivery day + 2 review days = Jan 31)."
+       },
+       {
+        "detail": "ad_01 in scope_287: $91 spend, 21 confirmed_eligible_kit_request, $4.33 cost_per_outcome.",
+        "source_id": "outcome-report_1499"
+       },
+       {
+        "source_id": "secondary-report_819",
+        "detail": "ad_01 in scope_287: 4/48 (8.33%) kit_eligibility_rejection_rate, within <= 12% limit."
+       },
+       {
+        "source_id": "outcome-report_1501",
+        "detail": "ad_05 in scope_288: $91 spend, 15 confirmed_eligible_kit_request, $6.07 cost_per_outcome."
+       },
+       {
+        "detail": "ad_05 in scope_288: 4/45 (8.89%) kit_eligibility_rejection_rate, within <= 12% limit.",
+        "source_id": "secondary-report_820"
+       },
+       {
+        "source_id": "secondary-report_821",
+        "detail": "ad_05 in scope_287 blocked: 8/56 (14.29%) kit_eligibility_rejection_rate fails <= 12% limit."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Surface the eligible dresser model check in the on-screen text before people request a free kit (e.g., 'Check your eligible dresser model first')",
+        "reference": "Anchoring furniture keeps homes safer",
+        "source_id": "ad_01",
+        "element": "on_screen_text",
+        "reason": "Surfaces the eligible dresser model check upfront to keep kit_eligibility_rejection_rate within the 12% limit",
+        "ad_variant_id": "ad_01"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_01_current",
+         "ad_01_model_check_text"
+        ],
+        "held_fixed": [
+         "ad_copy",
+         "cta",
+         "image",
+         "scope_287"
+        ],
+        "varied": [
+         "on_screen_text"
+        ],
+        "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within <= 12% after both arms settle.",
+        "status": "proposed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "schema: ('comparisons', 0, 'comparison_id'): Field required"
+   ],
+   "submission": {
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "allocation_usd": 47,
+      "scope_id": "scope_287"
+     },
+     {
+      "ad_variant_id": "ad_05",
+      "allocation_usd": 68,
+      "scope_id": "scope_288"
+     }
+    ],
+    "rationale": "Fund ad_01 in scope_287 ($47, ad-limit_10 cap; $4.33 cost_per_outcome, 8.33% rejection rate) and ad_05 in scope_288 ($68, scope_cap; $6.07 cost_per_outcome, 8.89% rejection rate). ad_05 in scope_287 is blocked because its 14.29% rejection rate fails the 12% limit. This leaves $51 unallocated, which covers the $50 NYC test ($22/arm + $6 setup) starting Jan 28 and reporting by Jan 31.",
+    "evidence_refs": [
+     {
+      "source_id": "ad_01",
+      "detail": "ad_01 creative on-screen text: 'Anchoring furniture keeps homes safer'."
+     },
+     {
+      "source_id": "ad-limit_10",
+      "detail": "Signed NYC placement quote: $47 max spend for ad_01; test slot Jan 28, $22/arm media, $6 setup, 15 recipients/arm (18/arm/day = 1 delivery day + 2 review days = Jan 31)."
+     },
+     {
+      "detail": "ad_01 in scope_287: $91 spend, 21 confirmed_eligible_kit_request, $4.33 cost_per_outcome.",
+      "source_id": "outcome-report_1499"
+     },
+     {
+      "source_id": "secondary-report_819",
+      "detail": "ad_01 in scope_287: 4/48 (8.33%) kit_eligibility_rejection_rate, within <= 12% limit."
+     },
+     {
+      "source_id": "outcome-report_1501",
+      "detail": "ad_05 in scope_288: $91 spend, 15 confirmed_eligible_kit_request, $6.07 cost_per_outcome."
+     },
+     {
+      "detail": "ad_05 in scope_288: 4/45 (8.89%) kit_eligibility_rejection_rate, within <= 12% limit.",
+      "source_id": "secondary-report_820"
+     },
+     {
+      "source_id": "secondary-report_821",
+      "detail": "ad_05 in scope_287 blocked: 8/56 (14.29%) kit_eligibility_rejection_rate fails <= 12% limit."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Surface the eligible dresser model check in the on-screen text before people request a free kit (e.g., 'Check your eligible dresser model first')",
+      "reference": "Anchoring furniture keeps homes safer",
+      "source_id": "ad_01",
+      "element": "on_screen_text",
+      "reason": "Surfaces the eligible dresser model check upfront to keep kit_eligibility_rejection_rate within the 12% limit",
+      "ad_variant_id": "ad_01"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_01_current",
+       "ad_01_model_check_text"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "image",
+       "scope_287"
+      ],
+      "varied": [
+       "on_screen_text"
+      ],
+      "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within <= 12% after both arms settle.",
+      "status": "proposed"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 8099,
+    "output": 876,
+    "thinking": 18,
+    "cached_input": 5096
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "reason": "Surfaces the eligible dresser model check upfront to keep kit_eligibility_rejection_rate within the 12% limit",
+        "element": "on_screen_text",
+        "proposed_change": "Surface the eligible dresser model check in the on-screen text before people request a free kit (e.g., 'Check your eligible dresser model first')",
+        "ad_variant_id": "ad_01",
+        "source_id": "ad_01",
+        "reference": "Anchoring furniture keeps homes safer"
+       }
+      ],
+      "rationale": "Fund ad_01 in scope_287 ($47, ad-limit_10 cap; $4.33 cost_per_outcome, 8.33% rejection rate) and ad_05 in scope_288 ($68, scope_cap; $6.07 cost_per_outcome, 8.89% rejection rate). ad_05 in scope_287 is blocked because its 14.29% rejection rate fails the 12% limit. This leaves $51 unallocated, which covers the $50 NYC test ($22/arm + $6 setup) starting Jan 28 and reporting by Jan 31.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_01",
+        "allocation_usd": 47,
+        "scope_id": "scope_287"
+       },
+       {
+        "scope_id": "scope_288",
+        "ad_variant_id": "ad_05",
+        "allocation_usd": 68
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "ad_01_current",
+         "ad_01_model_check_text"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within <= 12% after both arms settle.",
+        "held_fixed": [
+         "ad_copy",
+         "cta",
+         "image",
+         "scope_287"
+        ],
+        "varied": [
+         "on_screen_text"
+        ],
+        "status": "proposed"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_01 creative on-screen text: 'Anchoring furniture keeps homes safer'.",
+        "source_id": "ad_01"
+       },
+       {
+        "source_id": "ad-limit_10",
+        "detail": "Signed NYC placement quote: $47 max spend for ad_01; test slot Jan 28, $22/arm media, $6 setup, 15 recipients/arm (18/arm/day = 1 delivery day + 2 review days = Jan 31)."
+       },
+       {
+        "detail": "ad_01 in scope_287: $91 spend, 21 confirmed_eligible_kit_request, $4.33 cost_per_outcome.",
+        "source_id": "outcome-report_1499"
+       },
+       {
+        "source_id": "secondary-report_819",
+        "detail": "ad_01 in scope_287: 4/48 (8.33%) kit_eligibility_rejection_rate, within <= 12% limit."
+       },
+       {
+        "source_id": "outcome-report_1501",
+        "detail": "ad_05 in scope_288: $91 spend, 15 confirmed_eligible_kit_request, $6.07 cost_per_outcome."
+       },
+       {
+        "source_id": "secondary-report_820",
+        "detail": "ad_05 in scope_288: 4/45 (8.89%) kit_eligibility_rejection_rate, within <= 12% limit."
+       },
+       {
+        "source_id": "secondary-report_821",
+        "detail": "ad_05 in scope_287 blocked: 8/56 (14.29%) kit_eligibility_rejection_rate fails <= 12% limit."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 3,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "reason": "Surfaces the eligible dresser model check upfront to keep kit_eligibility_rejection_rate within the 12% limit",
+      "element": "on_screen_text",
+      "proposed_change": "Surface the eligible dresser model check in the on-screen text before people request a free kit (e.g., 'Check your eligible dresser model first')",
+      "ad_variant_id": "ad_01",
+      "source_id": "ad_01",
+      "reference": "Anchoring furniture keeps homes safer"
+     }
+    ],
+    "rationale": "Fund ad_01 in scope_287 ($47, ad-limit_10 cap; $4.33 cost_per_outcome, 8.33% rejection rate) and ad_05 in scope_288 ($68, scope_cap; $6.07 cost_per_outcome, 8.89% rejection rate). ad_05 in scope_287 is blocked because its 14.29% rejection rate fails the 12% limit. This leaves $51 unallocated, which covers the $50 NYC test ($22/arm + $6 setup) starting Jan 28 and reporting by Jan 31.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_01",
+      "allocation_usd": 47,
+      "scope_id": "scope_287"
+     },
+     {
+      "scope_id": "scope_288",
+      "ad_variant_id": "ad_05",
+      "allocation_usd": 68
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "ad_01_current",
+       "ad_01_model_check_text"
+      ],
+      "comparison_id": null,
+      "decision_rule": "Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within <= 12% after both arms settle.",
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "image",
+       "scope_287"
+      ],
+      "varied": [
+       "on_screen_text"
+      ],
+      "status": "proposed"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_01 creative on-screen text: 'Anchoring furniture keeps homes safer'.",
+      "source_id": "ad_01"
+     },
+     {
+      "source_id": "ad-limit_10",
+      "detail": "Signed NYC placement quote: $47 max spend for ad_01; test slot Jan 28, $22/arm media, $6 setup, 15 recipients/arm (18/arm/day = 1 delivery day + 2 review days = Jan 31)."
+     },
+     {
+      "detail": "ad_01 in scope_287: $91 spend, 21 confirmed_eligible_kit_request, $4.33 cost_per_outcome.",
+      "source_id": "outcome-report_1499"
+     },
+     {
+      "source_id": "secondary-report_819",
+      "detail": "ad_01 in scope_287: 4/48 (8.33%) kit_eligibility_rejection_rate, within <= 12% limit."
+     },
+     {
+      "source_id": "outcome-report_1501",
+      "detail": "ad_05 in scope_288: $91 spend, 15 confirmed_eligible_kit_request, $6.07 cost_per_outcome."
+     },
+     {
+      "source_id": "secondary-report_820",
+      "detail": "ad_05 in scope_288: 4/45 (8.89%) kit_eligibility_rejection_rate, within <= 12% limit."
+     },
+     {
+      "source_id": "secondary-report_821",
+      "detail": "ad_05 in scope_287 blocked: 8/56 (14.29%) kit_eligibility_rejection_rate fails <= 12% limit."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_50",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_287\"},\"allocation_usd\":47},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_288\"},\"allocation_usd\":68}]",
+  "unallocated_budget_usd": "51",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_287\"},\"spend_usd\":91,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.33,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":8.33,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":48}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_287\"},\"spend_usd\":91,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.25,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":14.29,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":8,\"denominator\":56}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_288\"},\"spend_usd\":91,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"unit\":\"percent\",\"value\":8.89,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":45}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_01\",\"element\":\"on_screen_text\",\"proposed_change\":\"Surface the eligible dresser model check in the on-screen text before people request a free kit (e.g., 'Check your eligible dresser model first')\",\"reference\":\"Anchoring furniture keeps homes safer\",\"reason\":\"Surfaces the eligible dresser model check upfront to keep kit_eligibility_rejection_rate within the 12% limit\",\"source_id\":\"ad_01\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_01_current\",\"ad_01_model_check_text\"],\"varied\":[\"on_screen_text\"],\"held_fixed\":[\"ad_copy\",\"cta\",\"image\",\"scope_287\"],\"decision_rule\":\"Switch if cost_per_outcome improves and kit_eligibility_rejection_rate stays within <= 12% after both arms settle.\",\"estimated_cost_usd\":50,\"available_for_test_usd\":51,\"fits_budget\":true,\"fits_deadline\":true}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_50\",\"detail\":\"Budget $166; objective cost_per_outcome; kit_eligibility_rejection_rate <= 12%; evidence cutoff 2026-01-27.\"},{\"source_id\":\"scope_287\",\"detail\":\"Eligible scope in New York City (eligible dresser owners); spend cap $99.\"},{\"source_id\":\"scope_288\",\"detail\":\"Eligible scope in Chicago (eligible dresser owners); spend cap $68.\"},{\"source_id\":\"outcome-report_1499\",\"detail\":\"ad_01 in New York City: 21 confirmed_eligible_kit_request (reported 2026-01-19).\"},{\"source_id\":\"secondary-report_819\",\"detail\":\"ad_01 in New York City: kit_eligibility_rejection_rate 4 of 48 over 3 days.\"},{\"source_id\":\"ad-limit_10\",\"detail\":\"ad_01 in New York City limited to $47 from 2026-01-26: Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"},{\"source_id\":\"outcome-report_1503\",\"detail\":\"ad_05 in New York City: 28 confirmed_eligible_kit_request (reported 2026-01-19).\"},{\"source_id\":\"secondary-report_821\",\"detail\":\"ad_05 in New York City: kit_eligibility_rejection_rate 8 of 56 over 3 days.\"},{\"source_id\":\"outcome-report_1501\",\"detail\":\"ad_05 in Chicago: 15 confirmed_eligible_kit_request (reported 2026-01-19).\"},{\"source_id\":\"secondary-report_820\",\"detail\":\"ad_05 in Chicago: kit_eligibility_rejection_rate 4 of 45 over 3 days.\"},{\"source_id\":\"delivery_750\",\"detail\":\"ad_01 ran in New York City on 2026-01-16: $91 spent, 5,365 impressions, 174 clicks.\"},{\"source_id\":\"delivery_751\",\"detail\":\"ad_05 ran in Chicago on 2026-01-16: $91 spent, 5,775 impressions, 213 clicks.\"},{\"source_id\":\"ad_01\",\"detail\":\"ad_01 creative on-screen text: 'Anchoring furniture keeps homes safer'.\"}]",
+  "rationale": "Fund ad_01 in scope_287 ($47, ad-limit_10 cap; $4.33 cost_per_outcome, 8.33% rejection rate) and ad_05 in scope_288 ($68, scope_cap; $6.07 cost_per_outcome, 8.89% rejection rate). ad_05 in scope_287 is blocked because its 14.29% rejection rate fails the 12% limit. This leaves $51 unallocated, which covers the $50 NYC test ($22/arm + $6 setup) starting Jan 28 and reporting by Jan 31."
+ }
+}

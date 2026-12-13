@@ -1,0 +1,408 @@
+{
+ "case_id": "case_307",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 39217,
+   "cached_input": 20073,
+   "output": 777,
+   "thinking": 2561
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 39217,
+  "cached_input": 20073,
+  "output": 777,
+  "thinking": 2561,
+  "calls": 6,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02011,
+ "seconds": 9.8,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": true,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Book at most one complete block at its signed amount.",
+   "No partial blocks.",
+   "Round the projected count down to a whole outcome."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3764,
+    "output": 32,
+    "thinking": 79,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_307\", \"campaign_id\": \"campaign_09\", \"question\": \"The California Fold8 client is measured on retained switcher households this time. Choose one of the two current fixed media bookings and estimate the number of kept orders it can deliver. Credit the first paid and fulfilled eligible Fold8 switcher order per household after its return window closes. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-03-26\", \"decision_deadline\": \"2026-03-29\", \"budget_usd\": 160, \"objective\": \"max_confirmed_outcomes\", \"success_event\": \"retained_eligible_fold8_switcher_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_fold8_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": 1, \"whole_blocks_only\": true, \"projection_rounding\": \"down\", \"secon"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_480\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Phone switchers checking whether their chats and photos will transfer\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_41\", \"ad_42\"]}, {\"scope_id\": \"scope_481\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"KR\", \"region\": \"Seoul\", \"audience\": \"Phone switchers checking whether their chats and photos will transfer\", \"platform\": \"YouTube\", \"channel\": \"youtube_in_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"35-54\", \"ads_delivered\": [\"ad_41\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_480\"}, \"spend_usd\": 1041.5, \"qualifying_outcomes\": 190, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"unit\": \"count\", \"value\": 190, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 7.63, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 81, \"denominator\": 1062}, \"projection\": {\"block_usd\": 75, \"projected_outcomes\": 13, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"75 / 1041.5 x 190 = 13.682, rounded down to 13\"}, \"option_id\": \"ad_41@scope_480\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1045\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_716\", \"max_spend_usd\": 75.0, \"effective_on\": \"2026-03-25\", \"reason\": \"Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2161\"], \"secondary\": [\"secondary-report_1114\"], \"secondary_pending_passed_over"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5721,
+    "output": 38,
+    "thinking": 684,
+    "cached_input": 2006
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_42@scope_480",
+       "ad_41@scope_480"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_42@scope_480",
+     "ad_41@scope_480"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_42@scope_480\", \"ad_41@scope_480\"], \"not_funded\": [{\"option_id\": \"ad_41@scope_480\", \"reason\": \"max_bookings_1_reached\"}], \"allocations\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_480\", \"allocation_usd\": 151, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 9}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6571,
+    "output": 38,
+    "thinking": 145,
+    "cached_input": 4017
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_41@scope_480",
+       "ad_42@scope_480"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_41@scope_480",
+     "ad_42@scope_480"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_41@scope_480\", \"ad_42@scope_480\"], \"not_funded\": [{\"option_id\": \"ad_42@scope_480\", \"reason\": \"max_bookings_1_reached\"}], \"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_480\", \"allocation_usd\": 75, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 85}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6882,
+    "output": 46,
+    "thinking": 201,
+    "cached_input": 4015
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1045"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1046"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1045"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1045\", \"ad_id\": \"ad_41\", \"scope_id\": \"scope_480\", \"delivery_date\": \"2026-03-12\", \"impressions\": 98907, \"clicks\": 2633, \"interactions\": 3577, \"video_starts\": 13450, \"spend_usd\": 1041.5}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2160\", \"event\": \"featured_fold8_order_placed\", \"stage\": \"funnel\", \"count\": 1062, \"reported_on\": \"2026-03-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2161\", \"event\": \"retained_eligible_fold8_switcher_order\", \"stage\": \"outcome\", \"count\": 190, \"reported_on\": \"2026-03-23\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1114\", \"metric\": \"eligible_fold8_return_rate\", \"numerator\": 81, \"denominator\": 1062, \"window_days\": 7, \"reported_on\": \"2026-03-22\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1046"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1046\", \"ad_id\": \"ad_42\", \"scope_id\": \"scope_480\", \"delivery_date\": \"2026-03-12\", \"impressions\": 94006, \"clicks\": 3290, \"interactions\": 4193, \"video_starts\": 35780, \"spend_usd\": 1041.5}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2162\", \"event\": \"featured_fold8_order_placed\", \"stage\": \"funnel\", \"count\": 810, \"reported_on\": \"2026-03-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2163\", \"event\": \"retained_eligible_fold8_switcher_order\", \"stage\": \"outcome\", \"count\": 130, \"reported_on\": \"2026-03-23\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1115\", \"metric\": \"eligible_fold8_return_rate\", \"numerator\": 60, \"denominator\": 810, \"window_days\": 7, \"reported_on\": \"2026-03-22\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7825,
+    "output": 70,
+    "thinking": 28,
+    "cached_input": 4015
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_480",
+      "ad_id": "ad_41"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "ad_id": "ad_42",
+      "scope_id": "scope_480"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_480",
+    "ad_id": "ad_41"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_717\", \"ad_id\": \"ad_41\", \"scope_id\": \"scope_480\", \"max_spend_usd\": 81.0, \"remaining_capacity\": null, \"effective_on\": \"2026-03-23\", \"reported_on\": \"2026-03-23\", \"in_force\": false, \"reason\": \"Earlier provisional booking quote. The signed quote supersedes it.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": false, \"supporting_quote\": null}}, {\"limit_id\": \"ad-limit_716\", \"ad_id\": \"ad_41\", \"scope_id\": \"scope_480\", \"max_spend_usd\": 75.0, \"remaining_capacity\": null, \"effective_on\": \"2026-03-25\", \"reported_on\": \"2026-03-25\", \"in_force\": true, \"reason\": \"Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": true, \"approved_for_current_booking\": true, \"supporting_quote\": \"Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm tes"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "ad_id": "ad_42",
+    "scope_id": "scope_480"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_718\", \"ad_id\": \"ad_42\", \"scope_id\": \"scope_480\", \"max_spend_usd\": 151.0, \"remaining_capacity\": null, \"effective_on\": \"2026-03-25\", \"reported_on\": \"2026-03-25\", \"in_force\": true, \"reason\": \"Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": true, \"approved_for_current_booking\": true, \"supporting_quote\": \"Signed indivisible booking\"}}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8454,
+    "output": 553,
+    "thinking": 1424,
+    "cached_input": 6020
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We funded ad_42 in scope_480 with a $151 block allocation because it delivers 18 projected outcomes (151 / 1041.5 x 130 = 18.848, rounded down), outranking ad_41's 13 projected outcomes. Both ads satisfy the secondary eligible return rate limit of <= 10%. Ad_41 was not funded due to the max booking limit of one, leaving $9 unallocated from the $160 budget.",
+      "creative_recommendations": [],
+      "peer_comparability": [],
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_allocation_usd": 151,
+        "scope_id": "scope_480",
+        "ad_variant_id": "ad_42",
+        "allocation_usd": 151
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_718",
+        "detail": "Signed indivisible booking quote of $151 for ad_42 in scope_480."
+       },
+       {
+        "source_id": "delivery_1046",
+        "detail": "Historical spend of $1041.5 for ad_42 delivery_1046."
+       },
+       {
+        "source_id": "outcome-report_2163",
+        "detail": "130 historical qualifying outcomes for ad_42."
+       },
+       {
+        "source_id": "secondary-report_1115",
+        "detail": "Eligible Fold8 return rate of 7.41% for ad_42, meeting the <= 10% limit."
+       },
+       {
+        "detail": "Signed indivisible booking quote of $75 for ad_41 in scope_480.",
+        "source_id": "ad-limit_716"
+       },
+       {
+        "detail": "Historical spend of $1041.5 for ad_41 delivery_1045.",
+        "source_id": "delivery_1045"
+       },
+       {
+        "source_id": "outcome-report_2161",
+        "detail": "190 historical qualifying outcomes for ad_41."
+       },
+       {
+        "source_id": "secondary-report_1114",
+        "detail": "Eligible Fold8 return rate of 7.63% for ad_41, meeting the <= 10% limit."
+       },
+       {
+        "source_id": "case_307",
+        "detail": "Total budget of $160 and objective max_confirmed_outcomes."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We funded ad_42 in scope_480 with a $151 block allocation because it delivers 18 projected outcomes (151 / 1041.5 x 130 = 18.848, rounded down), outranking ad_41's 13 projected outcomes. Both ads satisfy the secondary eligible return rate limit of <= 10%. Ad_41 was not funded due to the max booking limit of one, leaving $9 unallocated from the $160 budget.",
+    "creative_recommendations": [],
+    "peer_comparability": [],
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_allocation_usd": 151,
+      "scope_id": "scope_480",
+      "ad_variant_id": "ad_42",
+      "allocation_usd": 151
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_718",
+      "detail": "Signed indivisible booking quote of $151 for ad_42 in scope_480."
+     },
+     {
+      "source_id": "delivery_1046",
+      "detail": "Historical spend of $1041.5 for ad_42 delivery_1046."
+     },
+     {
+      "source_id": "outcome-report_2163",
+      "detail": "130 historical qualifying outcomes for ad_42."
+     },
+     {
+      "source_id": "secondary-report_1115",
+      "detail": "Eligible Fold8 return rate of 7.41% for ad_42, meeting the <= 10% limit."
+     },
+     {
+      "detail": "Signed indivisible booking quote of $75 for ad_41 in scope_480.",
+      "source_id": "ad-limit_716"
+     },
+     {
+      "detail": "Historical spend of $1041.5 for ad_41 delivery_1045.",
+      "source_id": "delivery_1045"
+     },
+     {
+      "source_id": "outcome-report_2161",
+      "detail": "190 historical qualifying outcomes for ad_41."
+     },
+     {
+      "source_id": "secondary-report_1114",
+      "detail": "Eligible Fold8 return rate of 7.63% for ad_41, meeting the <= 10% limit."
+     },
+     {
+      "source_id": "case_307",
+      "detail": "Total budget of $160 and objective max_confirmed_outcomes."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_307",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_480\"},\"allocation_usd\":151}]",
+  "unallocated_budget_usd": "9",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_480\"},\"spend_usd\":1041.5,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":190,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.63,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":81,\"denominator\":1062},\"projection\":{\"block_usd\":75,\"projected_outcomes\":13,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"75 / 1041.5 x 190 = 13.682, rounded down to 13\"}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_480\"},\"spend_usd\":1041.5,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"unit\":\"count\",\"value\":130,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.41,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":810},\"projection\":{\"block_usd\":151,\"projected_outcomes\":18,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"151 / 1041.5 x 130 = 18.848, rounded down to 18\"}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_307\",\"detail\":\"Budget $160; objective max_confirmed_outcomes; eligible_fold8_return_rate <= 10%; evidence cutoff 2026-03-26.\"},{\"source_id\":\"scope_480\",\"detail\":\"Eligible scope in California (Phone switchers checking whether their chats and photos will transfer); spend cap $160.\"},{\"source_id\":\"outcome-report_2161\",\"detail\":\"ad_41 in California: 190 retained_eligible_fold8_switcher_order (reported 2026-03-23).\"},{\"source_id\":\"secondary-report_1114\",\"detail\":\"ad_41 in California: eligible_fold8_return_rate 81 of 1062 over 7 days.\"},{\"source_id\":\"ad-limit_716\",\"detail\":\"ad_41 in California limited to $75 from 2026-03-25: Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_2163\",\"detail\":\"ad_42 in California: 130 retained_eligible_fold8_switcher_order (reported 2026-03-23).\"},{\"source_id\":\"secondary-report_1115\",\"detail\":\"ad_42 in California: eligible_fold8_return_rate 60 of 810 over 7 days.\"},{\"source_id\":\"ad-limit_718\",\"detail\":\"ad_42 in California limited to $151 from 2026-03-25: Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"delivery_1046\",\"detail\":\"ad_42 ran in California on 2026-03-12: $1,041.5 spent, 94,006 impressions, 3,290 clicks.\"},{\"source_id\":\"delivery_1045\",\"detail\":\"Historical spend of $1041.5 for ad_41 delivery_1045.\"}]",
+  "rationale": "We funded ad_42 in scope_480 with a $151 block allocation because it delivers 18 projected outcomes (151 / 1041.5 x 130 = 18.848, rounded down), outranking ad_41's 13 projected outcomes. Both ads satisfy the secondary eligible return rate limit of <= 10%. Ad_41 was not funded due to the max booking limit of one, leaving $9 unallocated from the $160 budget."
+ }
+}

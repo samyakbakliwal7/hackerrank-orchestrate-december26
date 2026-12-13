@@ -1,0 +1,276 @@
+{
+ "case_id": "case_44",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 16789,
+   "cached_input": 1987,
+   "output": 395,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 6,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 16789,
+  "cached_input": 1987,
+  "output": 395,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00602,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [
+   {
+    "ad_id": "ad_50",
+    "value_usd": 22.0,
+    "effective_on": "2026-12-15"
+   },
+   {
+    "ad_id": "ad_51",
+    "value_usd": 25.0,
+    "effective_on": "2026-12-15"
+   }
+  ],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3322,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope_id\": \"scope_1380\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_51\", \"scope_id\": \"scope_1380\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {\"unit_value_by_ad\": \"{'ad_50': 22.0, 'ad_51': 25.0}\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1380\"}, \"spend_usd\": 775.1, \"qualifying_outcomes\": 200, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3624.9, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 4.29, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 18, \"denominator\": 420}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2374\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4984\"], \"secondary\": [\"secondary-report_2385\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1380\"}, \"spend_usd\": 775.1, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 3224.9, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"value\": 4.84, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 24, \"denominator\": 496}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3953,
+    "output": 46,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2374"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2375"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2374"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2374\", \"ad_id\": \"ad_50\", \"scope_id\": \"scope_1380\", \"delivery_date\": \"2026-12-02\", \"impressions\": 61271, \"clicks\": 1947, \"interactions\": 2719, \"video_starts\": 11610, \"spend_usd\": 775.1}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4983\", \"event\": \"playset_order_placed\", \"stage\": \"funnel\", \"count\": 420, \"reported_on\": \"2026-12-03\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4984\", \"event\": \"retained_eligible_playset_order\", \"stage\": \"outcome\", \"count\": 200, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2385\", \"metric\": \"late_gift_delivery_rate\", \"numerator\": 18, \"denominator\": 420, \"window_days\": 3, \"reported_on\": \"2026-12-05\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2375"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2375\", \"ad_id\": \"ad_51\", \"scope_id\": \"scope_1380\", \"delivery_date\": \"2026-12-02\", \"impressions\": 58277, \"clicks\": 1984, \"interactions\": 2591, \"video_starts\": 24840, \"spend_usd\": 775.1}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4985\", \"event\": \"playset_order_placed\", \"stage\": \"funnel\", \"count\": 496, \"reported_on\": \"2026-12-05\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4986\", \"event\": \"retained_eligible_playset_order\", \"stage\": \"outcome\", \"count\": 160, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2386\", \"metric\": \"late_gift_delivery_rate\", \"numerator\": 24, \"denominator\": 496, \"window_days\": 3, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4683,
+    "output": 70,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "a": 3624.9,
+      "op": "cost_per_outcome",
+      "b": 775.1
+     }
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 3224.9,
+      "op": "cost_per_outcome",
+      "b": 775.1
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 3624.9,
+    "op": "cost_per_outcome",
+    "b": 775.1
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 4.68, \"exact\": \"36249/7751\"}"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 3224.9,
+    "op": "cost_per_outcome",
+    "b": 775.1
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"cost_per_outcome\", \"value\": 4.16, \"exact\": \"32249/7751\"}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4831,
+    "output": 256,
+    "thinking": 0,
+    "cached_input": 1987
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_50 has net_value 3624.9 USD with 200 qualifying outcomes and 775.1 USD spend",
+        "source_id": "delivery_2374"
+       },
+       {
+        "detail": "ad_51 has net_value 3224.9 USD with 160 qualifying outcomes and 775.1 USD spend",
+        "source_id": "delivery_2375"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_50",
+        "scope_id": "scope_1380",
+        "allocation_usd": 125
+       }
+      ],
+      "comparisons": [],
+      "rationale": "The engine proposes funding ad_50 with the $125 block in scope_1380 because ad_50 generates higher net value ($3624.90 vs $3224.90) and more qualifying retained orders (200 vs 160) while maintaining the late gift delivery rate limit (4.29% <= 8%). ad_51 is skipped due to budget limits."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_50 has net_value 3624.9 USD with 200 qualifying outcomes and 775.1 USD spend",
+      "source_id": "delivery_2374"
+     },
+     {
+      "detail": "ad_51 has net_value 3224.9 USD with 160 qualifying outcomes and 775.1 USD spend",
+      "source_id": "delivery_2375"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1380",
+      "allocation_usd": 125
+     }
+    ],
+    "comparisons": [],
+    "rationale": "The engine proposes funding ad_50 with the $125 block in scope_1380 because ad_50 generates higher net value ($3624.90 vs $3224.90) and more qualifying retained orders (200 vs 160) while maintaining the late gift delivery rate limit (4.29% <= 8%). ad_51 is skipped due to budget limits."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_44",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1380\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1380\"},\"spend_usd\":775.1,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3624.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.29,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":420}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1380\"},\"spend_usd\":775.1,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":3224.9,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"value\":4.84,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":24,\"denominator\":496}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_44\",\"detail\":\"Budget $125; objective net_value; late_gift_delivery_rate <= 8%; evidence cutoff 2026-12-16.\"},{\"source_id\":\"scope_1380\",\"detail\":\"Eligible scope in Northeast (Gift shoppers browsing the Calico Critters playsets); spend cap $125.\"},{\"source_id\":\"outcome-report_4984\",\"detail\":\"ad_50 in Northeast: 200 retained_eligible_playset_order (reported 2026-12-09).\"},{\"source_id\":\"secondary-report_2385\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 18 of 420 over 3 days.\"},{\"source_id\":\"outcome-report_4986\",\"detail\":\"ad_51 in Northeast: 160 retained_eligible_playset_order (reported 2026-12-09).\"},{\"source_id\":\"secondary-report_2386\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 24 of 496 over 3 days.\"},{\"source_id\":\"delivery_2374\",\"detail\":\"ad_50 ran in Northeast on 2026-12-02: $775.1 spent, 61,271 impressions, 1,947 clicks.\"},{\"source_id\":\"delivery_2375\",\"detail\":\"ad_51 has net_value 3224.9 USD with 160 qualifying outcomes and 775.1 USD spend\"}]",
+  "rationale": "The engine proposes funding ad_50 with the $125 block in scope_1380 because ad_50 generates higher net value ($3624.90 vs $3224.90) and more qualifying retained orders (200 vs 160) while maintaining the late gift delivery rate limit (4.29% <= 8%). ad_51 is skipped due to budget limits."
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "case_id": "case_554",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 19933,
+   "cached_input": 6010,
+   "output": 392,
+   "thinking": 1150
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19933,
+  "cached_input": 6010,
+  "output": 392,
+  "thinking": 1150,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00983,
+ "seconds": 5.6,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3664,
+    "output": 22,
+    "thinking": 99,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_554\", \"campaign_id\": \"campaign_24\", \"question\": \"The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.\", \"as_of\": \"2026-02-06\", \"decision_deadline\": \"2026-02-09\", \"budget_usd\": 145, \"objective\": \"cost_per_outcome\", \"success_event\": \"verified_first_published_working_project\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"post_publish_verification_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/lovable.md\", \"text\": \"# Lovable · Get first-time builders to publish a working project\\n\\n- **Campaign ID** `campaign_24`\\n\\n## What the campaign is about\\n\\nHelp first-time builders in the US Northeast and on the West Coast publish a working Lovable pro"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_617\"}, \"spend_usd\": 689.76, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.18, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.29, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 63, \"denominator\": 864}, \"option_id\": \"ad_113@scope_617\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1254\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2633\"], \"secondary\": [\"secondary-report_1323\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_617\"}, \"spend_usd\": 689.76, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.79, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 84, \"denominator\": 12"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4924,
+    "output": 40,
+    "thinking": 293,
+    "cached_input": 2003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_114@scope_617",
+       "ad_113@scope_617"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_114@scope_617",
+     "ad_113@scope_617"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_114@scope_617\", \"ad_113@scope_617\"], \"not_funded\": [{\"option_id\": \"ad_113@scope_617\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_617\", \"allocation_usd\": 145, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5385,
+    "output": 23,
+    "thinking": 205,
+    "cached_input": 2003
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1255"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1255"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1255\", \"ad_id\": \"ad_114\", \"scope_id\": \"scope_617\", \"delivery_date\": \"2025-05-31\", \"impressions\": 71553, \"clicks\": 2128, \"interactions\": 2829, \"video_starts\": 22620, \"spend_usd\": 689.76}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2631\", \"event\": \"starter_project_created\", \"stage\": \"funnel\", \"count\": 1200, \"reported_on\": \"2025-06-02\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2632\", \"event\": \"verified_first_published_working_project\", \"stage\": \"outcome\", \"count\": 144, \"reported_on\": \"2025-06-04\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1324\", \"metric\": \"post_publish_verification_failure_rate\", \"numerator\": 84, \"denominator\": 1200, \"window_days\": 3, \"reported_on\": \"2025-06-03\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5960,
+    "output": 307,
+    "thinking": 553,
+    "cached_input": 2004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "peer_comparability": [],
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "detail": "1200 starter projects created in outcome-report_2631",
+        "source_id": "outcome-report_2631"
+       },
+       {
+        "detail": "144 verified first published working projects at $4.79 cost per outcome",
+        "source_id": "outcome-report_2632"
+       },
+       {
+        "detail": "Post-publish verification failure rate of 7% meeting the <= 10% limit",
+        "source_id": "secondary-report_1324"
+       },
+       {
+        "detail": "Delivery 1255 for ad_114 on scope_617",
+        "source_id": "delivery_1255"
+       }
+      ],
+      "rationale": "The next $145 is allocated entirely to ad_114 on scope_617, which achieved the lowest cost per outcome at $4.79. Starter projects created (1,200) and final verified projects (144) differ because creation is an earlier funnel stage before publication and verification. Ad_114 successfully meets the secondary verification failure rate limit at 7%.",
+      "allocations": [
+       {
+        "scope_id": "scope_617",
+        "ad_variant_id": "ad_114",
+        "allocation_usd": 145
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "peer_comparability": [],
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "detail": "1200 starter projects created in outcome-report_2631",
+      "source_id": "outcome-report_2631"
+     },
+     {
+      "detail": "144 verified first published working projects at $4.79 cost per outcome",
+      "source_id": "outcome-report_2632"
+     },
+     {
+      "detail": "Post-publish verification failure rate of 7% meeting the <= 10% limit",
+      "source_id": "secondary-report_1324"
+     },
+     {
+      "detail": "Delivery 1255 for ad_114 on scope_617",
+      "source_id": "delivery_1255"
+     }
+    ],
+    "rationale": "The next $145 is allocated entirely to ad_114 on scope_617, which achieved the lowest cost per outcome at $4.79. Starter projects created (1,200) and final verified projects (144) differ because creation is an earlier funnel stage before publication and verification. Ad_114 successfully meets the secondary verification failure rate limit at 7%.",
+    "allocations": [
+     {
+      "scope_id": "scope_617",
+      "ad_variant_id": "ad_114",
+      "allocation_usd": 145
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_554",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_617\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_617\"},\"spend_usd\":689.76,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.29,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":63,\"denominator\":864}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_617\"},\"spend_usd\":689.76,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":84,\"denominator\":1200}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_554\",\"detail\":\"Budget $145; objective cost_per_outcome; post_publish_verification_failure_rate <= 10%; evidence cutoff 2026-02-06.\"},{\"source_id\":\"scope_617\",\"detail\":\"Eligible scope in Northeast (New Lovable users with a draft they have yet to publish); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2633\",\"detail\":\"ad_113 in Northeast: 96 verified_first_published_working_project (reported 2025-06-10).\"},{\"source_id\":\"secondary-report_1323\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 63 of 864 over 3 days.\"},{\"source_id\":\"outcome-report_2632\",\"detail\":\"ad_114 in Northeast: 144 verified_first_published_working_project (reported 2025-06-04).\"},{\"source_id\":\"secondary-report_1324\",\"detail\":\"ad_114 in Northeast: post_publish_verification_failure_rate 84 of 1200 over 3 days.\"},{\"source_id\":\"delivery_1255\",\"detail\":\"ad_114 ran in Northeast on 2025-05-31: $689.76 spent, 71,553 impressions, 2,128 clicks.\"},{\"source_id\":\"outcome-report_2631\",\"detail\":\"1200 starter projects created in outcome-report_2631\"}]",
+  "rationale": "The next $145 is allocated entirely to ad_114 on scope_617, which achieved the lowest cost per outcome at $4.79. Starter projects created (1,200) and final verified projects (144) differ because creation is an earlier funnel stage before publication and verification. Ad_114 successfully meets the secondary verification failure rate limit at 7%."
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "case_id": "case_548",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11532,
+   "cached_input": 1993,
+   "output": 354,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11532,
+  "cached_input": 1993,
+  "output": 354,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00434,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3167,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope_id\": \"scope_609\", \"allocation_usd\": 145, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_114\", \"scope_id\": \"scope_609\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_609\"}, \"spend_usd\": 638.8, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.55, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.29, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 35, \"denominator\": 480}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1242\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2604\"], \"secondary\": [\"secondary-report_1311\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_609\"}, \"spend_usd\": 638.8, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.32, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"unit\": \"percent\", \"value\": 7.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 70, \"denominator\": 1000}, \"eligible_scope\": true, \"fund"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3999,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1242"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1242"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1242\", \"ad_id\": \"ad_113\", \"scope_id\": \"scope_609\", \"delivery_date\": \"2026-01-26\", \"impressions\": 37995, \"clicks\": 1149, \"interactions\": 1628, \"video_starts\": 12300, \"spend_usd\": 638.8}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2603\", \"event\": \"starter_project_created\", \"stage\": \"funnel\", \"count\": 480, \"reported_on\": \"2026-01-29\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2604\", \"event\": \"verified_first_published_working_project\", \"stage\": \"outcome\", \"count\": 180, \"reported_on\": \"2026-01-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1311\", \"metric\": \"post_publish_verification_failure_rate\", \"numerator\": 35, \"denominator\": 480, \"window_days\": 3, \"reported_on\": \"2026-01-29\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4366,
+    "output": 308,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "The next $145 goes to ad_113 in scope_609 because it achieves a lower cost per outcome ($3.55) while successfully meeting the secondary post-publish verification failure rate limit (7.29% vs 10% limit). Starter projects created (480) and final verified outcomes (180) differ because verification requires the project URL and workflow to be fully checked. Ad_114 is skipped due to budget limits.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_113",
+        "allocation_usd": 145,
+        "scope_id": "scope_609"
+       }
+      ],
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "detail": "ad_113 spent 638.8 USD with 180 verified first published working projects at 3.55 USD per outcome, meeting the secondary limit of 7.29% post-publish verification failure rate (limit 10%) under delivery_1242",
+        "source_id": "delivery_1242"
+       },
+       {
+        "detail": "outcome-report_2603 reports 480 starter projects created, while outcome-report_2604 reports 180 verified first published working projects under delivery_1242",
+        "source_id": "outcome-report_2604"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "The next $145 goes to ad_113 in scope_609 because it achieves a lower cost per outcome ($3.55) while successfully meeting the secondary post-publish verification failure rate limit (7.29% vs 10% limit). Starter projects created (480) and final verified outcomes (180) differ because verification requires the project URL and workflow to be fully checked. Ad_114 is skipped due to budget limits.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_113",
+      "allocation_usd": 145,
+      "scope_id": "scope_609"
+     }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "detail": "ad_113 spent 638.8 USD with 180 verified first published working projects at 3.55 USD per outcome, meeting the secondary limit of 7.29% post-publish verification failure rate (limit 10%) under delivery_1242",
+      "source_id": "delivery_1242"
+     },
+     {
+      "detail": "outcome-report_2603 reports 480 starter projects created, while outcome-report_2604 reports 180 verified first published working projects under delivery_1242",
+      "source_id": "outcome-report_2604"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_548",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_609\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_609\"},\"spend_usd\":638.8,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.29,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":480}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_609\"},\"spend_usd\":638.8,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.32,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"unit\":\"percent\",\"value\":7.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":70,\"denominator\":1000}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_548\",\"detail\":\"Budget $145; objective cost_per_outcome; post_publish_verification_failure_rate <= 10%; evidence cutoff 2026-02-06.\"},{\"source_id\":\"scope_609\",\"detail\":\"Eligible scope in Northeast (New Lovable users with a draft they have yet to publish); no scope-level spend cap.\"},{\"source_id\":\"outcome-report_2604\",\"detail\":\"ad_113 in Northeast: 180 verified_first_published_working_project (reported 2026-01-30).\"},{\"source_id\":\"secondary-report_1311\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 35 of 480 over 3 days.\"},{\"source_id\":\"outcome-report_2606\",\"detail\":\"ad_114 in Northeast: 120 verified_first_published_working_project (reported 2026-01-30).\"},{\"source_id\":\"secondary-report_1312\",\"detail\":\"ad_114 in Northeast: post_publish_verification_failure_rate 70 of 1000 over 3 days.\"},{\"source_id\":\"delivery_1242\",\"detail\":\"ad_113 ran in Northeast on 2026-01-26: $638.8 spent, 37,995 impressions, 1,149 clicks.\"}]",
+  "rationale": "The next $145 goes to ad_113 in scope_609 because it achieves a lower cost per outcome ($3.55) while successfully meeting the secondary post-publish verification failure rate limit (7.29% vs 10% limit). Starter projects created (480) and final verified outcomes (180) differ because verification requires the project URL and workflow to be fully checked. Ad_114 is skipped due to budget limits."
+ }
+}

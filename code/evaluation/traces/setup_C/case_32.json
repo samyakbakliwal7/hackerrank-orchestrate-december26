@@ -1,0 +1,333 @@
+{
+ "case_id": "case_32",
+ "setup": "C",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 6,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 12531,
+  "cached_input": 0,
+  "output": 819,
+  "thinking": 2436,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.0119,
+ "seconds": 11.1,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3063,
+    "output": 35,
+    "thinking": 95,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_123\", \"allocation_usd\": 40, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_123\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_123\"}, \"spend_usd\": 36, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 3.0, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 3, \"denominator\": 100}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_518\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1036\"], \"secondary\": [\"secondary-report_579\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_123\"}, \"spend_usd\": 36, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 2.0, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 2, \"denominator\": 100}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delive"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_32\", \"arms\": {\"arm_01\": [\"delivery_517\"], \"arm_02\": [\"delivery_518\"]}, \"reported_on\": \"2026-07-12\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3815,
+    "output": 69,
+    "thinking": 152,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_32"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_32"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_32\", \"reported_on\": \"2026-07-12\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_517\"], \"pooled\": false, \"ad_id\": \"ad_102\", \"scope_ids\": [\"scope_123\"], \"assignment_method\": \"Arm A drew its control group at random from “adults in participating shops’ pickup areas”. CHAGEE ran this ad in Los Angeles on 2026-07-02.\", \"changed_element\": \"This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. The product image changed in both cup composition and featured flavor.\", \"held_fixed\": \"Both arms shared audience, placement, caption, and total arm spend. The CHAGEE control ran on Facebook feed in Los Angeles on 2026-07-02.\", \"spend_usd\": 36, \"qualifying_outcomes\": 18, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 2.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 2.0, \"status\": \"confirmed\", \"numerator\": 2, \"denominator\": 100, \"operator\": \"<=\", \"limit\": 8.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1034\"], \"secondary\": [\"seconda"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_101\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for CHAGEE featuring two versions of a tea'ramisu Matcha Latte, displayed as a photo inside a frame against a textured light grey background.\", \"on_screen_text\": [\"CHAGEE\", \"1 tea'ramisu Matcha Latte\", \"(earthy, creamy, smooth)\", \"tiramisu base\", \"Matcha tea base\", \"silky cap\", \"2 tea'ramisu Matcha Latte with Cap\", \"(layered, creamy, indulgent)\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap by CHAGEE\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top center\", \"Photo frame showing two cups of matcha lattes with labels indicating components like tiramisu base, matcha tea base, and silky cap\", \"Handwritten-style script for descriptions and labels\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_102\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for a milk tea drink featuring polaroid-style photos of the drink and tea texture against a light textured background.\", \"on_screen_text\": [\"CHAGEE\", \"layered, creamy, indulgent\", \"silky cap & cocoa dusting\", \"CHAGEE\", \"tiramisu base\", \"Da Hong Pao tea\", \"tearamisu Da Hong Pao Milk tea with Cap\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Tearamisu Da Hong Pao Milk tea with Cap\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at top center\", \"Polaroid photo showing the CHAGEE cup with cocoa dusting\", \"Polaroid photo showing Da Hong Pao tea texture\", \"Handwritten-style annotations pointing to ingredients and features\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5653,
+    "output": 715,
+    "thinking": 2189,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_102",
+        "reason": "The finished test varied both cup composition and featured flavor simultaneously, so a follow-up is needed to isolate the single-cup framing claim.",
+        "proposed_change": "Test single-cup framing against two-cup framing while holding the featured flavor constant.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "source_id": "ab-test_32",
+        "element": "product image"
+       }
+      ],
+      "rationale": "Fund ad_102 with $40 as it achieved 18 outcomes at $36 spend versus 12 for ad_101, both meeting the 8% cancellation limit. The finished test varied both cup composition and featured flavor simultaneously, so a follow-up test holding flavor constant is proposed to isolate the single-cup framing claim.",
+      "allocations": [
+       {
+        "scope_id": "scope_123",
+        "allocation_usd": 40,
+        "ad_variant_id": "ad_102"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Finished test comparison ab-test_32 showing Arm A (ad_102) with 18 outcomes at $36 spend (2% cancellation) and Arm B (ad_101) with 12 outcomes at $36 spend (3% cancellation).",
+        "source_id": "ab-test_32"
+       },
+       {
+        "detail": "Delivery 517 (Arm A) achieved 18 outcomes at $36 spend.",
+        "source_id": "delivery_517"
+       },
+       {
+        "source_id": "delivery_518",
+        "detail": "Delivery 518 (Arm B) achieved 12 outcomes at $36 spend."
+       }
+      ],
+      "comparisons": [
+       {
+        "held_fixed": [
+         "audience",
+         "placement",
+         "caption",
+         "total arm spend"
+        ],
+        "comparison_id": "ab-test_32",
+        "finding": "Arm A (ad_102) achieved 18 outcomes at $36 spend with a 2% cancellation rate (2/100). Arm B (ad_101) achieved 12 outcomes at $36 spend with a 3% cancellation rate (3/100). Both arms met the secondary cancellation limit of <=8%. Neither arm is pending. Arm A outperformed Arm B by 6 outcomes at equal spend, so ad_102 is selected for the existing $40 budget.",
+        "decision_rule": null,
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "product image (cup composition and featured flavor)"
+        ],
+        "status": "analyzed"
+       },
+       {
+        "held_fixed": [
+         "featured flavor",
+         "audience",
+         "placement",
+         "caption"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and paid pickup cancellation rate stays within the 8% limit after both arms settle.",
+        "status": "proposed",
+        "comparison_id": null,
+        "finding": null,
+        "varied": [
+         "cup composition"
+        ],
+        "arms": [
+         "single_cup_arm",
+         "two_cup_arm"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_102",
+      "reason": "The finished test varied both cup composition and featured flavor simultaneously, so a follow-up is needed to isolate the single-cup framing claim.",
+      "proposed_change": "Test single-cup framing against two-cup framing while holding the featured flavor constant.",
+      "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "source_id": "ab-test_32",
+      "element": "product image"
+     }
+    ],
+    "rationale": "Fund ad_102 with $40 as it achieved 18 outcomes at $36 spend versus 12 for ad_101, both meeting the 8% cancellation limit. The finished test varied both cup composition and featured flavor simultaneously, so a follow-up test holding flavor constant is proposed to isolate the single-cup framing claim.",
+    "allocations": [
+     {
+      "scope_id": "scope_123",
+      "allocation_usd": 40,
+      "ad_variant_id": "ad_102"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Finished test comparison ab-test_32 showing Arm A (ad_102) with 18 outcomes at $36 spend (2% cancellation) and Arm B (ad_101) with 12 outcomes at $36 spend (3% cancellation).",
+      "source_id": "ab-test_32"
+     },
+     {
+      "detail": "Delivery 517 (Arm A) achieved 18 outcomes at $36 spend.",
+      "source_id": "delivery_517"
+     },
+     {
+      "source_id": "delivery_518",
+      "detail": "Delivery 518 (Arm B) achieved 12 outcomes at $36 spend."
+     }
+    ],
+    "comparisons": [
+     {
+      "held_fixed": [
+       "audience",
+       "placement",
+       "caption",
+       "total arm spend"
+      ],
+      "comparison_id": "ab-test_32",
+      "finding": "Arm A (ad_102) achieved 18 outcomes at $36 spend with a 2% cancellation rate (2/100). Arm B (ad_101) achieved 12 outcomes at $36 spend with a 3% cancellation rate (3/100). Both arms met the secondary cancellation limit of <=8%. Neither arm is pending. Arm A outperformed Arm B by 6 outcomes at equal spend, so ad_102 is selected for the existing $40 budget.",
+      "decision_rule": null,
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "product image (cup composition and featured flavor)"
+      ],
+      "status": "analyzed"
+     },
+     {
+      "held_fixed": [
+       "featured flavor",
+       "audience",
+       "placement",
+       "caption"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and paid pickup cancellation rate stays within the 8% limit after both arms settle.",
+      "status": "proposed",
+      "comparison_id": null,
+      "finding": null,
+      "varied": [
+       "cup composition"
+      ],
+      "arms": [
+       "single_cup_arm",
+       "two_cup_arm"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_32",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_123\"},\"allocation_usd\":40}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_123\"},\"spend_usd\":36,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":3.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":3,\"denominator\":100}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_123\"},\"spend_usd\":36,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":2.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":2,\"denominator\":100}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"product image\",\"proposed_change\":\"Test single-cup framing against two-cup framing while holding the featured flavor constant.\",\"reference\":\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\"reason\":\"The finished test varied both cup composition and featured flavor simultaneously, so a follow-up is needed to isolate the single-cup framing claim.\",\"source_id\":\"ab-test_32\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_32\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"product image (cup composition and featured flavor)\"],\"held_fixed\":[\"audience\",\"placement\",\"caption\",\"total arm spend\"],\"finding\":\"Arm A (ad_102) achieved 18 outcomes at $36 spend with a 2% cancellation rate (2/100). Arm B (ad_101) achieved 12 outcomes at $36 spend with a 3% cancellation rate (3/100). Both arms met the secondary cancellation limit of <=8%. Neither arm is pending. Arm A outperformed Arm B by 6 outcomes at equal spend, so ad_102 is selected for the existing $40 budget.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"single_cup_arm\",\"two_cup_arm\"],\"varied\":[\"cup composition\"],\"held_fixed\":[\"featured flavor\",\"audience\",\"placement\",\"caption\"],\"decision_rule\":\"Switch if cost per outcome improves and paid pickup cancellation rate stays within the 8% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_32\",\"detail\":\"Budget $40; objective cost_per_outcome; paid_pickup_cancellation_rate <= 8%; evidence cutoff 2026-07-12.\"},{\"source_id\":\"scope_123\",\"detail\":\"Eligible scope in Los Angeles (adults in participating shops’ pickup areas); spend cap $40.\"},{\"source_id\":\"outcome-report_1036\",\"detail\":\"ad_101 in Los Angeles: 12 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-10).\"},{\"source_id\":\"secondary-report_579\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 3 of 100 over 3 days.\"},{\"source_id\":\"outcome-report_1034\",\"detail\":\"ad_102 in Los Angeles: 18 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-10).\"},{\"source_id\":\"secondary-report_578\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 2 of 100 over 3 days.\"},{\"source_id\":\"delivery_517\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-02: $36 spent, 6,000 impressions, 150 clicks.\"},{\"source_id\":\"ab-test_32\",\"detail\":\"Finished test comparison ab-test_32 showing Arm A (ad_102) with 18 outcomes at $36 spend (2% cancellation) and Arm B (ad_101) with 12 outcomes at $36 spend (3% cancellation).\"},{\"source_id\":\"delivery_518\",\"detail\":\"Delivery 518 (Arm B) achieved 12 outcomes at $36 spend.\"}]",
+  "rationale": "Fund ad_102 with $40 as it achieved 18 outcomes at $36 spend versus 12 for ad_101, both meeting the 8% cancellation limit. The finished test varied both cup composition and featured flavor simultaneously, so a follow-up test holding flavor constant is proposed to isolate the single-cup framing claim."
+ }
+}

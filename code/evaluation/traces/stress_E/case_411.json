@@ -1,0 +1,385 @@
+{
+ "case_id": "case_411",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 24944,
+   "cached_input": 5994,
+   "output": 1005,
+   "thinking": 3128
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 24944,
+  "cached_input": 5994,
+  "output": 1005,
+  "thinking": 3128,
+  "calls": 5,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01782,
+ "seconds": 11.6,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3188,
+    "output": 35,
+    "thinking": 45,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_171\", \"scope_id\": \"scope_202\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_202\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_202\"}, \"spend_usd\": 640.8, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 7.63, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 9.09, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 660}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_637\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1330\"], \"secondary\": [\"secondary-report_731\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_171\", \"scope\": {\"scope_id\": \"scope_202\"}, \"spend_usd\": 640.8, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.81, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 9.09, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 66, \"denominator\": 726}, \"eligible_scope\": true, \"fundable\": true, \""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_411\", \"arms\": {\"arm_01\": [\"delivery_637\"], \"arm_02\": [\"delivery_638\"]}, \"reported_on\": \"2026-07-26\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4143,
+    "output": 26,
+    "thinking": 142,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_411"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_411"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_411\", \"reported_on\": \"2026-07-26\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_637\"], \"pooled\": false, \"ad_id\": \"ad_85\", \"scope_ids\": [\"scope_202\"], \"assignment_method\": \"Arm A drew its control group at random from “New Flipkart app shoppers checking PIN-code delivery”. Flipkart ran this ad in Hyderabad on 2026-07-17.\", \"changed_element\": \"This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Flipkart control ran on Google display in Hyderabad on 2026-07-17.\", \"spend_usd\": 640.8, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.63, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 9.09, \"status\": \"confirmed\", \"numerator\": 60, \"denominator\": 660, \"operator\": \"<=\", \"limit\": 10.0, \"meets_lim"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5255,
+    "output": 43,
+    "thinking": 36,
+    "cached_input": 1999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_85"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_171"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_85\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [\"NIKE\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh and text logo on the left chest\", \"Polo collar with buttons\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_171"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_171\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check delivery for your PIN code before browsing the first-order offer.\\nNew to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [\"NIKE\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh and text logo on the left chest\", \"Polo collar with buttons\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5820,
+    "output": 20,
+    "thinking": 51,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_202\", \"eligible\": true, \"max_spend_usd\": 120.0, \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"New Flipkart app shoppers checking PIN-code delivery\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_85\", \"ad_171\"]}, {\"scope_id\": \"scope_203\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"IN\", \"region\": \"Pune\", \"audience\": \"New Flipkart app shoppers checking PIN-code delivery\", \"platform\": \"Google Ads\", \"channel\": \"google_display\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"25-34\", \"ads_delivered\": [\"ad_86\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_411\", \"campaign_id\": \"campaign_19\", \"question\": \"The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.\", \"as_of\": \"2026-11-20\", \"decision_deadline\": \"2026-11-23\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_paid_delivered_eligible_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/flipkart.md\", \"text\": \"# Flipkart · Turn a Flipkart app visit into a first order\\n\\n- **Campaign ID** `campaign_19`\\n\\n## What the campaign is about\\n\\nGet eligible new Flipkart shoppers "
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6538,
+    "output": 881,
+    "thinking": 2854,
+    "cached_input": 3995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_171",
+        "allocation_usd": 120,
+        "scope_id": "scope_202"
+       }
+      ],
+      "comparisons": [
+       {
+        "status": "analyzed",
+        "varied": [
+         "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+        "finding": "Arm A (ad_85) spent USD 640.80 with 84 qualifying outcomes at USD 7.63 per outcome and a 9.09% secondary failure rate (60/660). Arm B (ad_171) spent USD 640.80 with 168 qualifying outcomes at USD 3.81 per outcome and a 9.09% secondary failure rate (66/726). Both met the <= 10% failure rate limit. Arm B's opening line edit successfully doubled outcomes and halved cost per outcome. Nothing is pending. This changes our recommendation to fund ad_171.",
+        "comparison_id": "ab-test_411",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ]
+       },
+       {
+        "comparison_id": null,
+        "status": "proposed",
+        "arms": [
+         "ad_171",
+         "ad_171_cta_variant"
+        ],
+        "held_fixed": [
+         "Ad copy, media asset, target audience, platform, placement, and delivery scope 202."
+        ],
+        "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate stays <= 10% after both arms settle.",
+        "varied": [
+         "Call to Action (CTA)"
+        ]
+       }
+      ],
+      "rationale": "We allocate the full USD 120 budget to ad_171 in scope 202 because Arm B's creative edit (adding an opening PIN-code delivery line) halved the cost per outcome to USD 3.81 (from USD 7.63) while maintaining a 9.09% failure rate within the 10% limit. Alternative ad_85 was skipped due to budget limits, and scope 203 was not eligible. No budget is unallocated.",
+      "evidence_refs": [
+       {
+        "detail": "Completed A/B test comparing ad_85 (Arm A) and ad_171 (Arm B).",
+        "source_id": "ab-test_411"
+       },
+       {
+        "source_id": "outcome-report_1332",
+        "detail": "Arm B (ad_171) achieved 168 qualifying outcomes at USD 3.81 cost per outcome."
+       },
+       {
+        "source_id": "secondary-report_732",
+        "detail": "Arm B (ad_171) recorded a 9.09% delivery failure rate (66/726), meeting the <= 10% limit."
+       },
+       {
+        "source_id": "scope_202",
+        "detail": "Eligible scope where ad_171 is funded with USD 120."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "proposed_change": "Retain the added opening line ('Check delivery for your PIN code before browsing the first-order offer.') and repeat it on ad_171 in eligible scope 202.",
+        "ad_variant_id": "ad_171",
+        "element": "ad copy",
+        "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+        "source_id": "ab-test_411",
+        "reason": "Arm B (ad_171) achieved 168 outcomes at USD 3.81 per outcome versus Arm A's 84 outcomes at USD 7.63 per outcome, while keeping the delivery failure rate at 9.09% (meeting the <= 10% limit)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_171",
+      "allocation_usd": 120,
+      "scope_id": "scope_202"
+     }
+    ],
+    "comparisons": [
+     {
+      "status": "analyzed",
+      "varied": [
+       "Added an opening line to the existing ad copy"
+      ],
+      "held_fixed": "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.",
+      "finding": "Arm A (ad_85) spent USD 640.80 with 84 qualifying outcomes at USD 7.63 per outcome and a 9.09% secondary failure rate (60/660). Arm B (ad_171) spent USD 640.80 with 168 qualifying outcomes at USD 3.81 per outcome and a 9.09% secondary failure rate (66/726). Both met the <= 10% failure rate limit. Arm B's opening line edit successfully doubled outcomes and halved cost per outcome. Nothing is pending. This changes our recommendation to fund ad_171.",
+      "comparison_id": "ab-test_411",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ]
+     },
+     {
+      "comparison_id": null,
+      "status": "proposed",
+      "arms": [
+       "ad_171",
+       "ad_171_cta_variant"
+      ],
+      "held_fixed": [
+       "Ad copy, media asset, target audience, platform, placement, and delivery scope 202."
+      ],
+      "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate stays <= 10% after both arms settle.",
+      "varied": [
+       "Call to Action (CTA)"
+      ]
+     }
+    ],
+    "rationale": "We allocate the full USD 120 budget to ad_171 in scope 202 because Arm B's creative edit (adding an opening PIN-code delivery line) halved the cost per outcome to USD 3.81 (from USD 7.63) while maintaining a 9.09% failure rate within the 10% limit. Alternative ad_85 was skipped due to budget limits, and scope 203 was not eligible. No budget is unallocated.",
+    "evidence_refs": [
+     {
+      "detail": "Completed A/B test comparing ad_85 (Arm A) and ad_171 (Arm B).",
+      "source_id": "ab-test_411"
+     },
+     {
+      "source_id": "outcome-report_1332",
+      "detail": "Arm B (ad_171) achieved 168 qualifying outcomes at USD 3.81 cost per outcome."
+     },
+     {
+      "source_id": "secondary-report_732",
+      "detail": "Arm B (ad_171) recorded a 9.09% delivery failure rate (66/726), meeting the <= 10% limit."
+     },
+     {
+      "source_id": "scope_202",
+      "detail": "Eligible scope where ad_171 is funded with USD 120."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "proposed_change": "Retain the added opening line ('Check delivery for your PIN code before browsing the first-order offer.') and repeat it on ad_171 in eligible scope 202.",
+      "ad_variant_id": "ad_171",
+      "element": "ad copy",
+      "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+      "source_id": "ab-test_411",
+      "reason": "Arm B (ad_171) achieved 168 outcomes at USD 3.81 per outcome versus Arm A's 84 outcomes at USD 7.63 per outcome, while keeping the delivery failure rate at 9.09% (meeting the <= 10% limit)."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_411",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.63,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":660}},{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.81,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":9.09,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":66,\"denominator\":726}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_171\",\"element\":\"ad copy\",\"proposed_change\":\"Retain the added opening line ('Check delivery for your PIN code before browsing the first-order offer.') and repeat it on ad_171 in eligible scope 202.\",\"reference\":\"Check delivery for your PIN code before browsing the first-order offer.\",\"reason\":\"Arm B (ad_171) achieved 168 outcomes at USD 3.81 per outcome versus Arm A's 84 outcomes at USD 7.63 per outcome, while keeping the delivery failure rate at 9.09% (meeting the <= 10% limit).\",\"source_id\":\"ab-test_411\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_411\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend.\"],\"finding\":\"Arm A (ad_85) spent USD 640.80 with 84 qualifying outcomes at USD 7.63 per outcome and a 9.09% secondary failure rate (60/660). Arm B (ad_171) spent USD 640.80 with 168 qualifying outcomes at USD 3.81 per outcome and a 9.09% secondary failure rate (66/726). Both met the <= 10% failure rate limit. Arm B's opening line edit successfully doubled outcomes and halved cost per outcome. Nothing is pending. This changes our recommendation to fund ad_171.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_171\",\"ad_171_cta_variant\"],\"varied\":[\"Call to Action (CTA)\"],\"held_fixed\":[\"Ad copy, media asset, target audience, platform, placement, and delivery scope 202.\"],\"decision_rule\":\"Switch if cost per outcome improves and first order delivery failure rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_411\",\"detail\":\"Budget $120; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-20.\"},{\"source_id\":\"scope_202\",\"detail\":\"Eligible scope in Hyderabad (New Flipkart app shoppers checking PIN-code delivery); spend cap $120.\"},{\"source_id\":\"outcome-report_1330\",\"detail\":\"ad_85 in Hyderabad: 84 first_paid_delivered_eligible_app_order (reported 2026-07-22).\"},{\"source_id\":\"secondary-report_731\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 60 of 660 over 3 days.\"},{\"source_id\":\"outcome-report_1332\",\"detail\":\"ad_171 in Hyderabad: 168 first_paid_delivered_eligible_app_order (reported 2026-07-22).\"},{\"source_id\":\"secondary-report_732\",\"detail\":\"ad_171 in Hyderabad: first_order_delivery_failure_rate 66 of 726 over 3 days.\"},{\"source_id\":\"delivery_638\",\"detail\":\"ad_171 ran in Hyderabad on 2026-07-17: $640.8 spent, 122,936 impressions, 3,044 clicks.\"},{\"source_id\":\"ab-test_411\",\"detail\":\"Completed A/B test comparing ad_85 (Arm A) and ad_171 (Arm B).\"},{\"source_id\":\"ad_171\",\"detail\":\"Creative reference: Check delivery for your PIN code before browsing the first-order offer.\"}]",
+  "rationale": "We allocate the full USD 120 budget to ad_171 in scope 202 because Arm B's creative edit (adding an opening PIN-code delivery line) halved the cost per outcome to USD 3.81 (from USD 7.63) while maintaining a 9.09% failure rate within the 10% limit. Alternative ad_85 was skipped due to budget limits, and scope 203 was not eligible. No budget is unallocated."
+ }
+}

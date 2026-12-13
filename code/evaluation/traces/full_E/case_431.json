@@ -1,0 +1,212 @@
+{
+ "case_id": "case_431",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 12305,
+   "cached_input": 1997,
+   "output": 356,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 12305,
+  "cached_input": 1997,
+  "output": 356,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00458,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3233,
+    "output": 24,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_550\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_550\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_550\"}, \"spend_usd\": 518.95, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"intended_audience_share_of_delivered_guides\", \"unit\": \"percent\", \"value\": 85.71, \"status\": \"confirmed\", \"limit\": 84.0, \"operator\": \">=\", \"meets_limit\": true, \"numerator\": 108, \"denominator\": 126}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1151\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2405\"], \"secondary\": [\"secondary-report_2503\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_550\"}, \"spend_usd\": 518.95, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.92, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"intended_audience_share_of_delivered_guides\", \"unit\": \"percent\", \"value\": 78.69, \"status\": \"confirmed\", \"limit\": 84.0, \"operator\": \">=\", \"meets_limit\": false, \"numerator\": 96, \"denominator\": 122}, \"eligible_scope\":"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4051,
+    "output": 46,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1151"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1152"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1151"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1151\", \"ad_id\": \"ad_24\", \"scope_id\": \"scope_550\", \"delivery_date\": \"2026-01-08\", \"impressions\": 33863, \"clicks\": 1661, \"interactions\": 1982, \"video_starts\": null, \"spend_usd\": 518.95}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2401\", \"event\": \"guide_form_submitted\", \"stage\": \"funnel\", \"count\": 500, \"reported_on\": \"2026-01-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2402\", \"event\": \"unique_confirmed_intended_guide_download\", \"stage\": \"outcome\", \"count\": 105, \"reported_on\": \"2026-01-11\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2405\", \"event\": \"unique_confirmed_intended_guide_download\", \"stage\": \"outcome\", \"count\": 55, \"reported_on\": \"2026-01-18\", \"settles_on\": null, \"measurement_definition\": \"Signed review replacing the cumulative snapshot. Exclusions include wrong PDF edition, failed delivery, or repeat download.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1220\", \"metric\": \"faile"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1152"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1152\", \"ad_id\": \"ad_25\", \"scope_id\": \"scope_550\", \"delivery_date\": \"2026-01-08\", \"impressions\": 29228, \"clicks\": 824, \"interactions\": 1045, \"video_starts\": null, \"spend_usd\": 518.95}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2403\", \"event\": \"guide_form_submitted\", \"stage\": \"funnel\", \"count\": 261, \"reported_on\": \"2026-01-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2404\", \"event\": \"unique_confirmed_intended_guide_download\", \"stage\": \"outcome\", \"count\": 75, \"reported_on\": \"2026-01-11\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1221\", \"metric\": \"failed_guide_delivery_rate\", \"numerator\": 15, \"denominator\": 261, \"window_days\": 3, \"reported_on\": \"2026-01-14\", \"settles_on\": null, \"used_for_secondary\": false, \"pending_passed_over\": false}, {\"report_id\": \"secondary-report_2504\", \"metric\": \"intended_audience_share_of_delivered_guides\", \"numerator\": 96, \"denominator\": 122, \"window_days\": 7, \"reported_on\": \"2026-02-19\", \"settles_on\": "
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5021,
+    "output": 286,
+    "thinking": 0,
+    "cached_input": 1997
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_24 has primary cost per outcome 9.44 USD and secondary intended audience share 85.71% (108/126), meeting the >= 84% limit in scope_550",
+        "source_id": "outcome-report_2405"
+       },
+       {
+        "detail": "ad_25 fails secondary limit with 78.69% (96/122) in scope_550",
+        "source_id": "secondary-report_2504"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_550",
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_24"
+       }
+      ],
+      "rationale": "Ad ad_24 is funded with $140.00 in scope_550 because it passes the floor with an audited intended audience share of 85.71% (108/126) and cost per outcome of $9.44. Ad ad_25 is blocked because its audited intended audience share is 78.69% (96/122), failing the >= 84% secondary limit.",
+      "creative_recommendations": [],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_24 has primary cost per outcome 9.44 USD and secondary intended audience share 85.71% (108/126), meeting the >= 84% limit in scope_550",
+      "source_id": "outcome-report_2405"
+     },
+     {
+      "detail": "ad_25 fails secondary limit with 78.69% (96/122) in scope_550",
+      "source_id": "secondary-report_2504"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_550",
+      "allocation_usd": 140,
+      "ad_variant_id": "ad_24"
+     }
+    ],
+    "rationale": "Ad ad_24 is funded with $140.00 in scope_550 because it passes the floor with an audited intended audience share of 85.71% (108/126) and cost per outcome of $9.44. Ad ad_25 is blocked because its audited intended audience share is 78.69% (96/122), failing the >= 84% secondary limit.",
+    "creative_recommendations": [],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_431",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_550\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_550\"},\"spend_usd\":518.95,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"unit\":\"percent\",\"value\":85.71,\"status\":\"confirmed\",\"limit\":84.0,\"operator\":\">=\",\"meets_limit\":true,\"numerator\":108,\"denominator\":126}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_550\"},\"spend_usd\":518.95,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"unit\":\"percent\",\"value\":78.69,\"status\":\"confirmed\",\"limit\":84.0,\"operator\":\">=\",\"meets_limit\":false,\"numerator\":96,\"denominator\":122}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_431\",\"detail\":\"Budget $140; objective cost_per_outcome; intended_audience_share_of_delivered_guides >= 84%; evidence cutoff 2026-02-20.\"},{\"source_id\":\"scope_550\",\"detail\":\"Eligible scope in United States (API architects comparing ways to manage duplicate services); spend cap $140.\"},{\"source_id\":\"outcome-report_2405\",\"detail\":\"ad_24 in United States: 55 unique_confirmed_intended_guide_download (reported 2026-01-18).\"},{\"source_id\":\"secondary-report_2503\",\"detail\":\"ad_24 in United States: intended_audience_share_of_delivered_guides 108 of 126 over 7 days.\"},{\"source_id\":\"outcome-report_2404\",\"detail\":\"ad_25 in United States: 75 unique_confirmed_intended_guide_download (reported 2026-01-11).\"},{\"source_id\":\"secondary-report_2504\",\"detail\":\"ad_25 in United States: intended_audience_share_of_delivered_guides 96 of 122 over 7 days.\"},{\"source_id\":\"delivery_1151\",\"detail\":\"ad_24 ran in United States on 2026-01-08: $518.95 spent, 33,863 impressions, 1,661 clicks.\"}]",
+  "rationale": "Ad ad_24 is funded with $140.00 in scope_550 because it passes the floor with an audited intended audience share of 85.71% (108/126) and cost per outcome of $9.44. Ad ad_25 is blocked because its audited intended audience share is 78.69% (96/122), failing the >= 84% secondary limit."
+ }
+}

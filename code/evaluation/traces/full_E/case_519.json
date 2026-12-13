@@ -1,0 +1,215 @@
+{
+ "case_id": "case_519",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 17145,
+   "cached_input": 7313,
+   "output": 271,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 17145,
+  "cached_input": 7313,
+  "output": 271,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00582,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3166,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_984\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_986\", \"reason\": \"no_room_budget\"}], \"blocked\": [{\"ad_variant_id\": \"ad_24\", \"scope_id\": \"scope_985\", \"blockers\": [\"scope_cap_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_984\"}, \"spend_usd\": 376.56, \"qualifying_outcomes\": 138, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.73, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 6.35, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 189}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1814\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3811\"], \"secondary\": [\"secondary-report_1883\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_985\"}, \"spend_usd\": 376.56, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.18, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 19, \"denominator\": 342}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": ["
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4247,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 1862
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_984\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"US\", \"region\": \"United States\", \"audience\": \"Platform leads building a shortlist for their API catalog\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_24\"]}, {\"scope_id\": \"scope_985\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"United States\", \"audience\": \"Platform leads building a shortlist for their API catalog\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_24\"]}, {\"scope_id\": \"scope_986\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"CA\", \"region\": \"Canada\", \"audience\": \"Platform leads building a shortlist for their API catalog\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-CA\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_25\"]}, {\"scope_id\": \"scope_987\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"CA\", \"region\": \"Canada\", \"audience\": \"Platform leads building a shortlist for their API catalog"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4689,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 2458
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1814"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1814"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1814\", \"ad_id\": \"ad_24\", \"scope_id\": \"scope_984\", \"delivery_date\": \"2026-02-06\", \"impressions\": 21384, \"clicks\": 678, \"interactions\": 1049, \"video_starts\": null, \"spend_usd\": 376.56}, \"outcome_reports\": [{\"report_id\": \"outcome-report_3810\", \"event\": \"guide_form_submitted\", \"stage\": \"funnel\", \"count\": 189, \"reported_on\": \"2026-02-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_3811\", \"event\": \"unique_confirmed_intended_guide_download\", \"stage\": \"outcome\", \"count\": 138, \"reported_on\": \"2026-02-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1883\", \"metric\": \"failed_guide_delivery_rate\", \"numerator\": 12, \"denominator\": 189, \"window_days\": 3, \"reported_on\": \"2026-02-09\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5043,
+    "output": 215,
+    "thinking": 0,
+    "cached_input": 2993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "rationale": "The next spend of $140 is allocated to ad_24 on scope_984 because it is backed by the most efficient qualified delivery for unique confirmed intended guide downloads with a cost per outcome of $2.73, meeting the secondary limit of 6.35% failed guide delivery rate. Other eligible scopes either have zero spend cap or higher costs, and peer options are constrained by eligibility or budget.",
+      "allocations": [
+       {
+        "ad_variant_id": "ad_24",
+        "scope_id": "scope_984",
+        "allocation_usd": 140
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_24 on scope_984 has cost_per_outcome of $2.73 and meets the failed_guide_delivery_rate limit at 6.35%",
+        "source_id": "outcome-report_3811"
+       }
+      ],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "rationale": "The next spend of $140 is allocated to ad_24 on scope_984 because it is backed by the most efficient qualified delivery for unique confirmed intended guide downloads with a cost per outcome of $2.73, meeting the secondary limit of 6.35% failed guide delivery rate. Other eligible scopes either have zero spend cap or higher costs, and peer options are constrained by eligibility or budget.",
+    "allocations": [
+     {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_984",
+      "allocation_usd": 140
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_24 on scope_984 has cost_per_outcome of $2.73 and meets the failed_guide_delivery_rate limit at 6.35%",
+      "source_id": "outcome-report_3811"
+     }
+    ],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_519",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_984\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_984\"},\"spend_usd\":376.56,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.35,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":189}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_985\"},\"spend_usd\":376.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":19,\"denominator\":342}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_986\"},\"spend_usd\":376.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.49,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.77,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":18,\"denominator\":312}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_519\",\"detail\":\"Budget $140; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-02-21.\"},{\"source_id\":\"scope_984\",\"detail\":\"Eligible scope in United States (Platform leads building a shortlist for their API catalog); spend cap $140.\"},{\"source_id\":\"scope_985\",\"detail\":\"Eligible scope in United States (Platform leads building a shortlist for their API catalog); spend cap $0.\"},{\"source_id\":\"scope_986\",\"detail\":\"Eligible scope in Canada (Platform leads building a shortlist for their API catalog); spend cap $140.\"},{\"source_id\":\"outcome-report_3811\",\"detail\":\"ad_24 in United States: 138 unique_confirmed_intended_guide_download (reported 2026-02-09).\"},{\"source_id\":\"secondary-report_1883\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 12 of 189 over 3 days.\"},{\"source_id\":\"outcome-report_3813\",\"detail\":\"ad_24 in United States: 90 unique_confirmed_intended_guide_download (reported 2026-02-09).\"},{\"source_id\":\"secondary-report_1884\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 19 of 342 over 3 days.\"},{\"source_id\":\"outcome-report_3815\",\"detail\":\"ad_25 in Canada: 108 unique_confirmed_intended_guide_download (reported 2026-02-09).\"},{\"source_id\":\"secondary-report_1885\",\"detail\":\"ad_25 in Canada: failed_guide_delivery_rate 18 of 312 over 3 days.\"},{\"source_id\":\"delivery_1814\",\"detail\":\"ad_24 ran in United States on 2026-02-06: $376.56 spent, 21,384 impressions, 678 clicks.\"}]",
+  "rationale": "The next spend of $140 is allocated to ad_24 on scope_984 because it is backed by the most efficient qualified delivery for unique confirmed intended guide downloads with a cost per outcome of $2.73, meeting the secondary limit of 6.35% failed guide delivery rate. Other eligible scopes either have zero spend cap or higher costs, and peer options are constrained by eligibility or budget."
+ }
+}

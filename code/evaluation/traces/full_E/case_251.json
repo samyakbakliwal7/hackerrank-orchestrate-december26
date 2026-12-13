@@ -1,0 +1,380 @@
+{
+ "case_id": "case_251",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 25776,
+   "cached_input": 9988,
+   "output": 912,
+   "thinking": 877
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 5,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 25776,
+  "cached_input": 9988,
+  "output": 912,
+  "thinking": 877,
+  "calls": 0,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.01221,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3192,
+    "output": 35,
+    "thinking": 70,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_183\", \"scope_id\": \"scope_235\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_235\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_235\"}, \"spend_usd\": 596.4, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.09, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 8.79, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 40, \"denominator\": 455}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_687\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1430\"], \"secondary\": [\"secondary-report_784\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_183\", \"scope\": {\"scope_id\": \"scope_235\"}, \"spend_usd\": 596.4, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.7, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 8.77, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 35, \"denominator\": 399}, \"eligible_scope\": true, \"fundable\": true, \"blocke"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_251\", \"arms\": {\"arm_01\": [\"delivery_687\"], \"arm_02\": [\"delivery_688\"]}, \"reported_on\": \"2026-05-01\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4168,
+    "output": 70,
+    "thinking": 65,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_251"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_183"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_127"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_251"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_251\", \"reported_on\": \"2026-05-01\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_687\"], \"pooled\": false, \"ad_id\": \"ad_127\", \"scope_ids\": [\"scope_235\"], \"assignment_method\": \"Arm A drew its control group at random from “Shoppers looking for Creme Bars at participating retailers”. Hershey’s ran this ad in Northeast on 2026-04-22.\", \"changed_element\": \"This is the Hershey’s control in Northeast. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on Facebook feed in Northeast on 2026-04-22.\", \"spend_usd\": 596.4, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.09, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 8.79, \"status\": \"confirmed\", \"numerator\": 40, \"denominator\": 455, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\":"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_183"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_183\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Look for the Affogato Creme Bar in your retailer’s current stock.\\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A dynamic commercial set in a subway car and a subway platform where various people enjoy Hershey's chocolate bars and dance.\", \"on_screen_text\": [\"NEW\", \"HERSHEY'S\", \"Creme Bars\"], \"spoken_or_audio\": \"Upbeat background music with lyrics singing about how it goes.\", \"product_or_offer_shown\": \"HERSHEY'S Salted Caramel and Affogato Creme Bars\", \"call_to_action_shown\": null, \"notable_details\": [\"HERSHEY'S logo\", \"People dancing in a subway car\", \"Subway station setting\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_127"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_127\", \"brand\": \"Hershey’s\", \"ad_source\": \"campaign\", \"ad_copy\": \"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"media\": [{\"media_path\": \"media/hersheys/creme-bars-15s-1419606686685883.mp4\", \"media_type\": \"video\", \"scene\": \"A dynamic commercial set in a subway car and a subway platform where various people enjoy Hershey's chocolate bars and dance.\", \"on_screen_text\": [\"NEW\", \"HERSHEY'S\", \"Creme Bars\"], \"spoken_or_audio\": \"Upbeat background music with lyrics singing about how it goes.\", \"product_or_offer_shown\": \"HERSHEY'S Salted Caramel and Affogato Creme Bars\", \"call_to_action_shown\": null, \"notable_details\": [\"HERSHEY'S logo\", \"People dancing in a subway car\", \"Subway station setting\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5875,
+    "output": 24,
+    "thinking": 57,
+    "cached_input": 1999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_688"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_688"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_688\", \"ad_id\": \"ad_183\", \"media_paths\": [\"media/hersheys/creme-bars-15s-1419606686685883.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6037,
+    "output": 10,
+    "thinking": 24,
+    "cached_input": 3994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_251\", \"campaign_id\": \"campaign_27\", \"question\": \"Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.\", \"as_of\": \"2026-05-08\", \"decision_deadline\": \"2026-05-12\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_order_with_featured_creme_bar\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"featured_bar_substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/hersheys.md\", \"text\": \"# Hershey’s · Sell the new HERSHEY’S Creme Bars\\n\\n- **Campaign ID** `campaign_27`\\n\\n## What the campaign is about\\n\\nSell the featured Sa"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6504,
+    "output": 773,
+    "thinking": 661,
+    "cached_input": 3995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "Arm A cost per outcome was USD 6.09 with 98 outcomes and 8.79% substitution rate (40/455)",
+        "source_id": "outcome-report_1430"
+       },
+       {
+        "detail": "Arm B cost per outcome was USD 3.70 with 161 outcomes and 8.77% substitution rate (35/399)",
+        "source_id": "outcome-report_1432"
+       },
+       {
+        "source_id": "secondary-report_785",
+        "detail": "Arm B substitution rate report secondary-report_785 confirmed 8.77% (numerator 35, denominator 399) meeting the <= 10% limit"
+       },
+       {
+        "detail": "Ad variant ad_183 funded with USD 160 in scope_235 (Northeast)",
+        "source_id": "delivery_688"
+       }
+      ],
+      "comparisons": [
+       {
+        "comparison_id": "ab-test_251",
+        "varied": [
+         "opening line of ad copy"
+        ],
+        "held_fixed": [
+         "audience eligibility",
+         "platform and placement",
+         "delivery dates",
+         "media asset",
+         "offer",
+         "original body copy",
+         "CTA label",
+         "total arm spend"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm A (control, ad_127) achieved 98 outcomes at USD 6.09 cost per outcome with an 8.79% substitution rate (40/455). Arm B (treatment, ad_183) achieved 161 outcomes at USD 3.70 cost per outcome with an 8.77% substitution rate (35/399). Both arms met the secondary substitution rate limit of <= 10%. Arm B significantly improved cost per outcome and is eligible for rollout in Northeast.",
+        "decision_rule": null,
+        "status": "analyzed"
+       }
+      ],
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_183",
+        "scope_id": "scope_235",
+        "allocation_usd": 160
+       }
+      ],
+      "rationale": "The A/B test (ab-test_251) shows Arm B (ad_183) successfully reduced cost per outcome to USD 3.70 (from USD 6.09) while keeping substitution at 8.77%, well within the 10% limit. Therefore, the creative edit can be applied in Northeast, and USD 160 is allocated to ad_183 in scope_235. Alternative ad_127 was skipped due to budget limits.",
+      "creative_recommendations": [
+       {
+        "source_id": "outcome-report_1432",
+        "proposed_change": "Add opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+        "element": "Ad copy",
+        "ad_variant_id": "ad_183",
+        "reason": "Arm B lowered cost per outcome from USD 6.09 to USD 3.70 while maintaining substitution rate at 8.77% (below the 10% limit).",
+        "reference": "Look for the Affogato Creme Bar in your retailer’s current stock.\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "Arm A cost per outcome was USD 6.09 with 98 outcomes and 8.79% substitution rate (40/455)",
+      "source_id": "outcome-report_1430"
+     },
+     {
+      "detail": "Arm B cost per outcome was USD 3.70 with 161 outcomes and 8.77% substitution rate (35/399)",
+      "source_id": "outcome-report_1432"
+     },
+     {
+      "source_id": "secondary-report_785",
+      "detail": "Arm B substitution rate report secondary-report_785 confirmed 8.77% (numerator 35, denominator 399) meeting the <= 10% limit"
+     },
+     {
+      "detail": "Ad variant ad_183 funded with USD 160 in scope_235 (Northeast)",
+      "source_id": "delivery_688"
+     }
+    ],
+    "comparisons": [
+     {
+      "comparison_id": "ab-test_251",
+      "varied": [
+       "opening line of ad copy"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform and placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "CTA label",
+       "total arm spend"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm A (control, ad_127) achieved 98 outcomes at USD 6.09 cost per outcome with an 8.79% substitution rate (40/455). Arm B (treatment, ad_183) achieved 161 outcomes at USD 3.70 cost per outcome with an 8.77% substitution rate (35/399). Both arms met the secondary substitution rate limit of <= 10%. Arm B significantly improved cost per outcome and is eligible for rollout in Northeast.",
+      "decision_rule": null,
+      "status": "analyzed"
+     }
+    ],
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_183",
+      "scope_id": "scope_235",
+      "allocation_usd": 160
+     }
+    ],
+    "rationale": "The A/B test (ab-test_251) shows Arm B (ad_183) successfully reduced cost per outcome to USD 3.70 (from USD 6.09) while keeping substitution at 8.77%, well within the 10% limit. Therefore, the creative edit can be applied in Northeast, and USD 160 is allocated to ad_183 in scope_235. Alternative ad_127 was skipped due to budget limits.",
+    "creative_recommendations": [
+     {
+      "source_id": "outcome-report_1432",
+      "proposed_change": "Add opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+      "element": "Ad copy",
+      "ad_variant_id": "ad_183",
+      "reason": "Arm B lowered cost per outcome from USD 6.09 to USD 3.70 while maintaining substitution rate at 8.77% (below the 10% limit).",
+      "reference": "Look for the Affogato Creme Bar in your retailer’s current stock.\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_251",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_235\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_235\"},\"spend_usd\":596.4,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.09,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":8.79,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":40,\"denominator\":455}},{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_235\"},\"spend_usd\":596.4,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.7,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":8.77,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":399}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_183\",\"element\":\"Ad copy\",\"proposed_change\":\"Add opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'\",\"reference\":\"Look for the Affogato Creme Bar in your retailer’s current stock.\\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\"reason\":\"Arm B lowered cost per outcome from USD 6.09 to USD 3.70 while maintaining substitution rate at 8.77% (below the 10% limit).\",\"source_id\":\"outcome-report_1432\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_251\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (control, ad_127) achieved 98 outcomes at USD 6.09 cost per outcome with an 8.79% substitution rate (40/455). Arm B (treatment, ad_183) achieved 161 outcomes at USD 3.70 cost per outcome with an 8.77% substitution rate (35/399). Both arms met the secondary substitution rate limit of <= 10%. Arm B significantly improved cost per outcome and is eligible for rollout in Northeast.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_251\",\"detail\":\"Budget $160; objective cost_per_outcome; featured_bar_substitution_rate <= 10%; evidence cutoff 2026-05-08.\"},{\"source_id\":\"scope_235\",\"detail\":\"Eligible scope in Northeast (Shoppers looking for Creme Bars at participating retailers); spend cap $160.\"},{\"source_id\":\"outcome-report_1430\",\"detail\":\"ad_127 in Northeast: 98 retained_order_with_featured_creme_bar (reported 2026-04-27).\"},{\"source_id\":\"secondary-report_784\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 40 of 455 over 3 days.\"},{\"source_id\":\"outcome-report_1432\",\"detail\":\"ad_183 in Northeast: 161 retained_order_with_featured_creme_bar (reported 2026-04-27).\"},{\"source_id\":\"secondary-report_785\",\"detail\":\"ad_183 in Northeast: featured_bar_substitution_rate 35 of 399 over 3 days.\"},{\"source_id\":\"delivery_688\",\"detail\":\"ad_183 ran in Northeast on 2026-04-22: $596.4 spent, 35,724 impressions, 1,746 clicks.\"},{\"source_id\":\"ad_183\",\"detail\":\"Creative reference: Look for the Affogato Creme Bar in your retailer’s current stock.\\nPick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\"}]",
+  "rationale": "The A/B test (ab-test_251) shows Arm B (ad_183) successfully reduced cost per outcome to USD 3.70 (from USD 6.09) while keeping substitution at 8.77%, well within the 10% limit. Therefore, the creative edit can be applied in Northeast, and USD 160 is allocated to ad_183 in scope_235. Alternative ad_127 was skipped due to budget limits."
+ }
+}

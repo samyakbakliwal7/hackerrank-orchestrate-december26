@@ -1,0 +1,294 @@
+{
+ "case_id": "case_311",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 20341,
+   "cached_input": 8232,
+   "output": 492,
+   "thinking": 1026
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 20341,
+  "cached_input": 8232,
+  "output": 492,
+  "thinking": 1026,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.0099,
+ "seconds": 4.8,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 8,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 8 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3693,
+    "output": 32,
+    "thinking": 103,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_311\", \"campaign_id\": \"campaign_28\", \"question\": \"Can we commit the last $120 today? The client needs verified first sandbox campaigns published and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count each eligible organization once when its first campaign is verified as published in the sandbox.\", \"as_of\": \"2026-08-25\", \"decision_deadline\": \"2026-08-28\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"verified_first_sandbox_campaign_published\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_sandbox_publish_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 8, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 8 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/linkedin.md\", \"text\": \"# LinkedIn · Get B2B marketers to launch their firs"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_486\", \"eligible\": true, \"max_spend_usd\": 120.0, \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"Agency buyers with a first Campaign Manager draft\", \"platform\": \"LinkedIn\", \"channel\": \"linkedin_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_131\", \"ad_132\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_486\"}, \"spend_usd\": 104.7, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 7.28, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 11, \"denominator\": 151}, \"option_id\": \"ad_131@scope_486\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1054\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2183\"], \"secondary\": [\"secondary-report_1123\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_486\"}, \"spend_usd\": 104.7, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\", \"value\": 8.14, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"nu"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4945,
+    "output": 26,
+    "thinking": 266,
+    "cached_input": 1807
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_132@scope_486"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_132@scope_486"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_132@scope_486\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope_id\": \"scope_486\", \"allocation_usd\": 60, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 60}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5325,
+    "output": 82,
+    "thinking": 146,
+    "cached_input": 2942
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1054"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1055"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_486",
+      "ad_id": "ad_132"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1054"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1054\", \"ad_id\": \"ad_131\", \"scope_id\": \"scope_486\", \"delivery_date\": \"2026-08-14\", \"impressions\": 6677, \"clicks\": 187, \"interactions\": 208, \"video_starts\": null, \"spend_usd\": 104.7}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2180\", \"event\": \"sandbox_campaign_draft_created\", \"stage\": \"funnel\", \"count\": 151, \"reported_on\": \"2026-08-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2183\", \"event\": \"verified_first_sandbox_campaign_published\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-08-22\", \"settles_on\": \"2026-08-29\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1123\", \"metric\": \"first_sandbox_publish_failure_rate\", \"numerator\": 11, \"denominator\": 151, \"window_days\": 3, \"reported_on\": \"2026-08-19\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1055"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1055\", \"ad_id\": \"ad_132\", \"scope_id\": \"scope_486\", \"delivery_date\": \"2026-08-14\", \"impressions\": 8023, \"clicks\": 293, \"interactions\": 395, \"video_starts\": null, \"spend_usd\": 104.7}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2181\", \"event\": \"sandbox_campaign_draft_created\", \"stage\": \"funnel\", \"count\": 86, \"reported_on\": \"2026-08-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2182\", \"event\": \"verified_first_sandbox_campaign_published\", \"stage\": \"outcome\", \"count\": 10, \"reported_on\": \"2026-08-18\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1124\", \"metric\": \"first_sandbox_publish_failure_rate\", \"numerator\": 7, \"denominator\": 86, \"window_days\": 3, \"reported_on\": \"2026-08-21\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_486",
+    "ad_id": "ad_132"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_102\", \"ad_id\": \"ad_132\", \"scope_id\": \"scope_486\", \"max_spend_usd\": 60.0, \"remaining_capacity\": null, \"effective_on\": \"2026-08-24\", \"reported_on\": \"2026-08-24\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6378,
+    "output": 352,
+    "thinking": 511,
+    "cached_input": 3483
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_486",
+        "allocation_usd": 60,
+        "ad_variant_id": "ad_132"
+       }
+      ],
+      "rationale": "We fund ad_132 in scope_486 with $60 (the maximum allowed by ad-limit_102) because it achieved 10 verified outcomes (exceeding the 8-outcome threshold) at $10.47 per outcome with an 8.14% failure rate. Ad_131 is not fundable due to pending primary results. The remaining $60 of our $120 budget is unallocated due to the ad limit capping ad_132 at $60.",
+      "comparisons": [],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "detail": "ad_132 achieved 10 verified first sandbox campaign published outcomes on $104.7 spend",
+        "source_id": "outcome-report_2182"
+       },
+       {
+        "detail": "ad_132 secondary failure rate is 8.14% (numerator 7, denominator 86) meeting the <=10% limit",
+        "source_id": "secondary-report_1124"
+       },
+       {
+        "detail": "ad-limit_102 caps ad_132 spend at $60",
+        "source_id": "ad-limit_102"
+       },
+       {
+        "source_id": "outcome-report_2183",
+        "detail": "ad_131 primary outcomes are pending qualification review"
+       }
+      ],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_486",
+      "allocation_usd": 60,
+      "ad_variant_id": "ad_132"
+     }
+    ],
+    "rationale": "We fund ad_132 in scope_486 with $60 (the maximum allowed by ad-limit_102) because it achieved 10 verified outcomes (exceeding the 8-outcome threshold) at $10.47 per outcome with an 8.14% failure rate. Ad_131 is not fundable due to pending primary results. The remaining $60 of our $120 budget is unallocated due to the ad limit capping ad_132 at $60.",
+    "comparisons": [],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "detail": "ad_132 achieved 10 verified first sandbox campaign published outcomes on $104.7 spend",
+      "source_id": "outcome-report_2182"
+     },
+     {
+      "detail": "ad_132 secondary failure rate is 8.14% (numerator 7, denominator 86) meeting the <=10% limit",
+      "source_id": "secondary-report_1124"
+     },
+     {
+      "detail": "ad-limit_102 caps ad_132 spend at $60",
+      "source_id": "ad-limit_102"
+     },
+     {
+      "source_id": "outcome-report_2183",
+      "detail": "ad_131 primary outcomes are pending qualification review"
+     }
+    ],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_311",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_486\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": "60",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_486\"},\"spend_usd\":104.7,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":7.28,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":11,\"denominator\":151}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_486\"},\"spend_usd\":104.7,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"unit\":\"percent\",\"value\":8.14,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":7,\"denominator\":86}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_311\",\"detail\":\"Budget $120; objective cost_per_outcome; first_sandbox_publish_failure_rate <= 10%; evidence cutoff 2026-08-25.\"},{\"source_id\":\"scope_486\",\"detail\":\"Eligible scope in Texas (Agency buyers with a first Campaign Manager draft); spend cap $120.\"},{\"source_id\":\"outcome-report_2183\",\"detail\":\"ad_131 in Texas: verified_first_sandbox_campaign_published pending; settles 2026-08-29.\"},{\"source_id\":\"secondary-report_1123\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 11 of 151 over 3 days.\"},{\"source_id\":\"outcome-report_2182\",\"detail\":\"ad_132 in Texas: 10 verified_first_sandbox_campaign_published (reported 2026-08-18).\"},{\"source_id\":\"secondary-report_1124\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 7 of 86 over 3 days.\"},{\"source_id\":\"ad-limit_102\",\"detail\":\"ad_132 in Texas limited to $60 from 2026-08-24: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1055\",\"detail\":\"ad_132 ran in Texas on 2026-08-14: $104.7 spent, 8,023 impressions, 293 clicks.\"}]",
+  "rationale": "We fund ad_132 in scope_486 with $60 (the maximum allowed by ad-limit_102) because it achieved 10 verified outcomes (exceeding the 8-outcome threshold) at $10.47 per outcome with an 8.14% failure rate. Ad_131 is not fundable due to pending primary results. The remaining $60 of our $120 budget is unallocated due to the ad limit capping ad_132 at $60."
+ }
+}

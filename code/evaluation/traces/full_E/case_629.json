@@ -1,0 +1,185 @@
+{
+ "case_id": "case_629",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 7118,
+   "cached_input": 0,
+   "output": 325,
+   "thinking": 717
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 2,
+ "tool_calls": 2,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 7118,
+  "cached_input": 0,
+  "output": 325,
+  "thinking": 717,
+  "calls": 0,
+  "cache_hits": 2
+ },
+ "cost_usd": 0.00474,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3172,
+    "output": 23,
+    "thinking": 33,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_1078\", \"allocation_usd\": 77, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 78, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_1077\", \"blockers\": [\"ad_limit_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1077\"}, \"spend_usd\": 290.96, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.31, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 15.62, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 60, \"denominator\": 384}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"ad_limit_zero\"], \"delivery_ids\": [\"delivery_1955\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_484\", \"max_spend_usd\": 0.0, \"effective_on\": \"2026-04-22\", \"reason\": \"Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4109\"], \"secondary\": [\"secondary-report_2024\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_1078\"}, \"spend_usd\": 290.96, \"qualifying_outcomes\": 64, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.55, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"de"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3946,
+    "output": 302,
+    "thinking": 684,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We allocate $77.00 to ad_76 in scope_1078, reaching its approved max spend limit under ad-limit_486 (delivery_1956). Ad_75 in scope_1077 is blocked with zero spend capacity due to ad-limit_484 (delivery_1955). The remaining $78.00 of the total budget is unallocated due to these caps.",
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "scope_id": "scope_1078",
+        "ad_variant_id": "ad_76",
+        "allocation_usd": 77
+       }
+      ],
+      "comparisons": [],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_1956",
+        "detail": "Funded delivery for ad_76 with 64 qualifying outcomes."
+       },
+       {
+        "source_id": "ad-limit_486",
+        "detail": "Max spend limit of $77 for scope_1078."
+       },
+       {
+        "source_id": "delivery_1955",
+        "detail": "Delivery for ad_75 with 88 qualifying outcomes."
+       },
+       {
+        "source_id": "ad-limit_484",
+        "detail": "Max spend limit of $0 for scope_1077."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We allocate $77.00 to ad_76 in scope_1078, reaching its approved max spend limit under ad-limit_486 (delivery_1956). Ad_75 in scope_1077 is blocked with zero spend capacity due to ad-limit_484 (delivery_1955). The remaining $78.00 of the total budget is unallocated due to these caps.",
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "scope_id": "scope_1078",
+      "ad_variant_id": "ad_76",
+      "allocation_usd": 77
+     }
+    ],
+    "comparisons": [],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1956",
+      "detail": "Funded delivery for ad_76 with 64 qualifying outcomes."
+     },
+     {
+      "source_id": "ad-limit_486",
+      "detail": "Max spend limit of $77 for scope_1078."
+     },
+     {
+      "source_id": "delivery_1955",
+      "detail": "Delivery for ad_75 with 88 qualifying outcomes."
+     },
+     {
+      "source_id": "ad-limit_484",
+      "detail": "Max spend limit of $0 for scope_1077."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_629",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1078\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": "78",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1077\"},\"spend_usd\":290.96,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.31,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.62,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":60,\"denominator\":384}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1078\"},\"spend_usd\":290.96,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.55,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.07,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":44,\"denominator\":292}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_629\",\"detail\":\"Budget $155; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-23.\"},{\"source_id\":\"scope_1077\",\"detail\":\"Eligible scope in Greater London (Owner-operators looking up a participating Renault dealer); spend cap $120.\"},{\"source_id\":\"scope_1078\",\"detail\":\"Eligible scope in West Midlands (Owner-operators looking up a participating Renault dealer); spend cap $130.\"},{\"source_id\":\"outcome-report_4109\",\"detail\":\"ad_75 in Greater London: 88 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-15).\"},{\"source_id\":\"secondary-report_2024\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 60 of 384 over 3 days.\"},{\"source_id\":\"ad-limit_484\",\"detail\":\"ad_75 in Greater London limited to $0 from 2026-04-22: Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_4111\",\"detail\":\"ad_76 in West Midlands: 64 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-15).\"},{\"source_id\":\"secondary-report_2025\",\"detail\":\"ad_76 in West Midlands: dealer_no_show_rate 44 of 292 over 3 days.\"},{\"source_id\":\"ad-limit_486\",\"detail\":\"ad_76 in West Midlands limited to $77 from 2026-04-22: Approved local backup capacity.\"},{\"source_id\":\"delivery_1956\",\"detail\":\"ad_76 ran in West Midlands on 2026-04-09: $290.96 spent, 29,809 impressions, 1,027 clicks.\"},{\"source_id\":\"delivery_1955\",\"detail\":\"Delivery for ad_75 with 88 qualifying outcomes.\"}]",
+  "rationale": "We allocate $77.00 to ad_76 in scope_1078, reaching its approved max spend limit under ad-limit_486 (delivery_1956). Ad_75 in scope_1077 is blocked with zero spend capacity due to ad-limit_484 (delivery_1955). The remaining $78.00 of the total budget is unallocated due to these caps."
+ }
+}

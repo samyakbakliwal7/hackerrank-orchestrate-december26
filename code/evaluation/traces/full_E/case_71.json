@@ -1,0 +1,383 @@
+{
+ "case_id": "case_71",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 23006,
+   "cached_input": 8021,
+   "output": 962,
+   "thinking": 2559
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 23006,
+  "cached_input": 8021,
+  "output": 962,
+  "thinking": 2559,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.0157,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3287,
+    "output": 35,
+    "thinking": 79,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_201\", \"scope_id\": \"scope_1094\", \"allocation_usd\": 150, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_200\", \"scope_id\": \"scope_1094\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_200\", \"scope\": {\"scope_id\": \"scope_1094\"}, \"spend_usd\": 685.71, \"qualifying_outcomes\": 51, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 13.45, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"unit\": \"percent\", \"value\": 6.67, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 20, \"denominator\": 300}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1978\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_819\", \"max_spend_usd\": 150.0, \"effective_on\": \"2026-07-15\", \"reason\": \"Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5234\"], \"secondary\": [\"secondary-report_2044\"], \"secondary_pending_passed_over\""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_71\", \"arms\": {\"arm_01\": [\"delivery_1978\"], \"arm_02\": [\"delivery_1979\"]}, \"reported_on\": \"2026-07-15\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4548,
+    "output": 85,
+    "thinking": 282,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_71"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1978"
+     }
+    },
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_1979"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_71\", \"campaign_id\": \"campaign_25\", \"question\": \"JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.\", \"as_of\": \"2026-07-16\", \"decision_deadline\": \"2026-07-19\", \"budget_usd\": 150, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_eligible_soundgear_clips_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_soundgear_clips_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"ab_review\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": "
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_71"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_71\", \"reported_on\": \"2026-07-15\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_1978\"], \"pooled\": false, \"ad_id\": \"ad_200\", \"scope_ids\": [\"scope_1094\"], \"assignment_method\": \"Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_1978 and its ad ID.\", \"changed_element\": \"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"spend_usd\": 685.71, \"qualifying_outcomes\": 51, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 13.45, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 6.67, \"status\": \"confirmed\", \"numerator\": 20, \"denominator\": 300, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_5234\"], \"secondary\": [\"secondary-report_2044\"]}, \"ad\": {\"ad_copy\": \"See how J"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1978"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1978\", \"ad_id\": \"ad_200\", \"media_paths\": [\"media/jbl/soundgear-sisters-training-1022795287549995.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_555\", \"start_ms\": 400, \"end_ms\": 1679, \"window\": \"00:00.4–00:01.679\", \"playbacks_at_start\": 13555, \"playbacks_at_end\": 10708, \"retention_pct\": 79.0, \"cta_clicks\": 49, \"cta_clicks_per_100_playbacks_at_start\": 0.36, \"reported_on\": \"2026-07-15\"}, {\"segment_report_id\": \"video-segment_556\", \"start_ms\": 1679, \"end_ms\": 3239, \"window\": \"00:01.679–00:03.239\", \"playbacks_at_start\": 10708, \"playbacks_at_end\": 8404, \"retention_pct\": 78.48, \"cta_clicks\": 82, \"cta_clicks_per_100_playbacks_at_start\": 0.77, \"reported_on\": \"2026-07-15\"}, {\"segment_report_id\": \"video-segment_557\", \"start_ms\": 3239, \"end_ms\": 4400, \"window\": \"00:03.239–00:04.4\", \"playbacks_at_start\": 8404, \"playbacks_at_end\": 7455, \"retention_pct\": 88.71, \"cta_clicks\": 66, \"cta_clicks_per_100_playbacks_at_start\": 0.79, \"reported_on\": \"2026-07-15\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1979"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_1979\", \"ad_id\": \"ad_201\", \"media_paths\": [\"media/jbl/soundgear-sisters-training-1022795287549995.mp4\"], \"segments\": [{\"segment_report_id\": \"video-segment_558\", \"start_ms\": 31700, \"end_ms\": 33011, \"window\": \"00:31.7–00:33.011\", \"playbacks_at_start\": 14913, \"playbacks_at_end\": 11781, \"retention_pct\": 79.0, \"cta_clicks\": 47, \"cta_clicks_per_100_playbacks_at_start\": 0.32, \"reported_on\": \"2026-07-15\"}, {\"segment_report_id\": \"video-segment_559\", \"start_ms\": 33011, \"end_ms\": 34610, \"window\": \"00:33.011–00:34.61\", \"playbacks_at_start\": 11781, \"playbacks_at_end\": 9246, \"retention_pct\": 78.48, \"cta_clicks\": 78, \"cta_clicks_per_100_playbacks_at_start\": 0.66, \"reported_on\": \"2026-07-15\"}, {\"segment_report_id\": \"video-segment_560\", \"start_ms\": 34610, \"end_ms\": 35800, \"window\": \"00:34.61–00:35.8\", \"playbacks_at_start\": 9246, \"playbacks_at_end\": 8202, \"retention_pct\": 88.71, \"cta_clicks\": 63, \"cta_clicks_per_100_playbacks_at_start\": 0.68, \"reported_on\": \"2026-07-15\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7219,
+    "output": 81,
+    "thinking": 63,
+    "cached_input": 4011
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "end_ms": 4400,
+      "start_ms": 400,
+      "ad_id": "ad_200"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "start_ms": 31700,
+      "end_ms": 35800,
+      "ad_id": "ad_201"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "end_ms": 4400,
+    "start_ms": 400,
+    "ad_id": "ad_200"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_200\", \"brand\": \"JBL\", \"ad_source\": \"campaign\", \"ad_copy\": \"See how JBL Soundgear Clips sit on the ear during an everyday workout.\", \"cta\": \"Shop now\", \"media_paths\": [\"media/jbl/soundgear-sisters-training-1022795287549995.mp4\"], \"media\": [{\"media_path\": \"media/jbl/soundgear-sisters-training-1022795287549995.mp4\", \"media_type\": \"video\", \"scene\": \"A woman wearing activewear and a running vest is walking or jogging outdoors in a suburban neighborhood while talking to the camera.\", \"on_screen_text\": [\"Signed up for a 5K with my runner sister... accidentally joined training camp\"], \"spoken_or_audio\": \"wasting a lot of energy going like this. Tighten your core, shoulders back, keep your arms close to the\", \"product_or_offer_shown\": null, \"call_to_action_shown\": null, \"notable_details\": [\"Woman is holding sunglasses and a phone\", \"Running vest is worn\", \"Suburban street setting with houses and trees\"], \"window\": \"00:00.4–00:04.4\"}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "start_ms": 31700,
+    "end_ms": 35800,
+    "ad_id": "ad_201"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_201\", \"brand\": \"JBL\", \"ad_source\": \"campaign\", \"ad_copy\": \"See how JBL Soundgear Clips sit on the ear during an everyday workout.\", \"cta\": \"Shop now\", \"media_paths\": [\"media/jbl/soundgear-sisters-training-1022795287549995.mp4\"], \"media\": [{\"media_path\": \"media/jbl/soundgear-sisters-training-1022795287549995.mp4\", \"media_type\": \"video\", \"scene\": \"A group of runners on a sunny day in a street, with a dog running with them. A woman wearing running gear and open-ear earbuds is talking about the technology.\", \"on_screen_text\": [], \"spoken_or_audio\": \"open sound technology that they have on these And just so I could listen to my music, but hear everything around\", \"product_or_offer_shown\": \"Open-ear earbuds\", \"call_to_action_shown\": null, \"notable_details\": [\"Open-ear earbuds\", \"Running group with a dog\", \"Sunny outdoor setting\"], \"window\": \"00:31.7–00:35.8\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7952,
+    "output": 761,
+    "thinking": 2135,
+    "cached_input": 4010
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5235",
+        "detail": "Arm 02 (ad_201) achieved 69 qualifying outcomes at $9.94 cost per outcome with a 6.35% return rate."
+       },
+       {
+        "source_id": "outcome-report_5234",
+        "detail": "Arm 01 (ad_200) achieved 51 qualifying outcomes at $13.45 cost per outcome with a 6.67% return rate."
+       }
+      ],
+      "rationale": "USD 150 is allocated to ad_201 in scope_1094 per the engine allocation, funding the winning variant from completed trial ab-test_71 ($9.94 cost per outcome, 6.35% return rate). Ad_200 was skipped due to budget room and higher cost per outcome ($13.45). A follow-up A/B test on ad_201's ad copy is proposed.",
+      "comparisons": [
+       {
+        "varied": [
+         "Video presentation / playback window"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and return rate stays within its 10% limit after both arms settle.",
+        "comparison_id": "ab-test_71",
+        "finding": "Completed trial ab-test_71 established that Arm 02 (delivery_1979 / ad_201) achieved 69 qualifying outcomes at $9.94 cost per outcome with a 6.35% return rate (20/315), while Arm 01 (delivery_1978 / ad_200) achieved 51 qualifying outcomes at $13.45 cost per outcome with a 6.67% return rate (20/300). Both met the <=10% secondary limit. Arm 02 outperformed Arm 01 and is selected for rollout.",
+        "status": "analyzed",
+        "held_fixed": "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ]
+       },
+       {
+        "held_fixed": "Currently approved cue, audience, placement, offer, destination, and CTA.",
+        "status": "proposed",
+        "arms": [
+         "ad_201_current",
+         "ad_201_tested"
+        ],
+        "varied": [
+         "Ad copy or secondary caption element"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and return rate stays within its 10% limit after both arms settle.",
+        "finding": null,
+        "comparison_id": null
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+        "ad_variant_id": "ad_201",
+        "source_id": "secondary-report_2045",
+        "proposed_change": "Test a variation of the ad copy emphasizing all-day comfort for endurance workouts.",
+        "reason": "Ad_201 successfully won the completed trial with superior cost efficiency ($9.94 cost per outcome); testing copy refinements can further optimize performance while keeping the core asset fixed.",
+        "element": "Ad copy"
+       }
+      ],
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "scope_id": "scope_1094",
+        "allocation_usd": 150,
+        "ad_variant_id": "ad_201"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5235",
+      "detail": "Arm 02 (ad_201) achieved 69 qualifying outcomes at $9.94 cost per outcome with a 6.35% return rate."
+     },
+     {
+      "source_id": "outcome-report_5234",
+      "detail": "Arm 01 (ad_200) achieved 51 qualifying outcomes at $13.45 cost per outcome with a 6.67% return rate."
+     }
+    ],
+    "rationale": "USD 150 is allocated to ad_201 in scope_1094 per the engine allocation, funding the winning variant from completed trial ab-test_71 ($9.94 cost per outcome, 6.35% return rate). Ad_200 was skipped due to budget room and higher cost per outcome ($13.45). A follow-up A/B test on ad_201's ad copy is proposed.",
+    "comparisons": [
+     {
+      "varied": [
+       "Video presentation / playback window"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and return rate stays within its 10% limit after both arms settle.",
+      "comparison_id": "ab-test_71",
+      "finding": "Completed trial ab-test_71 established that Arm 02 (delivery_1979 / ad_201) achieved 69 qualifying outcomes at $9.94 cost per outcome with a 6.35% return rate (20/315), while Arm 01 (delivery_1978 / ad_200) achieved 51 qualifying outcomes at $13.45 cost per outcome with a 6.67% return rate (20/300). Both met the <=10% secondary limit. Arm 02 outperformed Arm 01 and is selected for rollout.",
+      "status": "analyzed",
+      "held_fixed": "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ]
+     },
+     {
+      "held_fixed": "Currently approved cue, audience, placement, offer, destination, and CTA.",
+      "status": "proposed",
+      "arms": [
+       "ad_201_current",
+       "ad_201_tested"
+      ],
+      "varied": [
+       "Ad copy or secondary caption element"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and return rate stays within its 10% limit after both arms settle.",
+      "finding": null,
+      "comparison_id": null
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+      "ad_variant_id": "ad_201",
+      "source_id": "secondary-report_2045",
+      "proposed_change": "Test a variation of the ad copy emphasizing all-day comfort for endurance workouts.",
+      "reason": "Ad_201 successfully won the completed trial with superior cost efficiency ($9.94 cost per outcome); testing copy refinements can further optimize performance while keeping the core asset fixed.",
+      "element": "Ad copy"
+     }
+    ],
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "scope_id": "scope_1094",
+      "allocation_usd": 150,
+      "ad_variant_id": "ad_201"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_71",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":13.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":300}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.94,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"value\":6.35,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":315}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"Ad copy\",\"proposed_change\":\"Test a variation of the ad copy emphasizing all-day comfort for endurance workouts.\",\"reference\":\"'See how JBL Soundgear Clips sit on the ear during an everyday workout.'\",\"reason\":\"Ad_201 successfully won the completed trial with superior cost efficiency ($9.94 cost per outcome); testing copy refinements can further optimize performance while keeping the core asset fixed.\",\"source_id\":\"secondary-report_2045\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_71\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Video presentation / playback window\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, and destination.\"],\"finding\":\"Completed trial ab-test_71 established that Arm 02 (delivery_1979 / ad_201) achieved 69 qualifying outcomes at $9.94 cost per outcome with a 6.35% return rate (20/315), while Arm 01 (delivery_1978 / ad_200) achieved 51 qualifying outcomes at $13.45 cost per outcome with a 6.67% return rate (20/300). Both met the <=10% secondary limit. Arm 02 outperformed Arm 01 and is selected for rollout.\",\"decision_rule\":\"Switch if cost per outcome improves and return rate stays within its 10% limit after both arms settle.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_201_current\",\"ad_201_tested\"],\"varied\":[\"Ad copy or secondary caption element\"],\"held_fixed\":[\"Currently approved cue, audience, placement, offer, destination, and CTA.\"],\"decision_rule\":\"Switch if cost per outcome improves and return rate stays within its 10% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_71\",\"detail\":\"Budget $150; objective cost_per_outcome; eligible_soundgear_clips_return_rate <= 10%; evidence cutoff 2026-07-16.\"},{\"source_id\":\"scope_1094\",\"detail\":\"Eligible scope in California (Shoppers comparing open-ear earbuds for calls); spend cap $150.\"},{\"source_id\":\"outcome-report_5234\",\"detail\":\"ad_200 in California: 51 retained_eligible_soundgear_clips_order (reported 2026-07-16).\"},{\"source_id\":\"secondary-report_2044\",\"detail\":\"ad_200 in California: eligible_soundgear_clips_return_rate 20 of 300 over 7 days.\"},{\"source_id\":\"ad-limit_819\",\"detail\":\"ad_200 in California limited to $150 from 2026-07-15: Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5235\",\"detail\":\"ad_201 in California: 69 retained_eligible_soundgear_clips_order (reported 2026-07-16).\"},{\"source_id\":\"secondary-report_2045\",\"detail\":\"ad_201 in California: eligible_soundgear_clips_return_rate 20 of 315 over 7 days.\"},{\"source_id\":\"ad-limit_820\",\"detail\":\"ad_201 in California limited to $150 from 2026-07-15: Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_1979\",\"detail\":\"ad_201 ran in California on 2026-06-23: $685.71 spent, 64,839 impressions, 1,576 clicks.\"},{\"source_id\":\"ad_201\",\"detail\":\"Creative reference: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'\"}]",
+  "rationale": "USD 150 is allocated to ad_201 in scope_1094 per the engine allocation, funding the winning variant from completed trial ab-test_71 ($9.94 cost per outcome, 6.35% return rate). Ad_200 was skipped due to budget room and higher cost per outcome ($13.45). A follow-up A/B test on ad_201's ad copy is proposed."
+ }
+}

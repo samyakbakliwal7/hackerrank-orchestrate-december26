@@ -1,0 +1,237 @@
+{
+ "case_id": "case_316",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 21263,
+   "cached_input": 8027,
+   "output": 383,
+   "thinking": 1513
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 21263,
+  "cached_input": 8027,
+  "output": 383,
+  "thinking": 1513,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01112,
+ "seconds": 6.3,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3663,
+    "output": 22,
+    "thinking": 105,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_316\", \"campaign_id\": \"campaign_05\", \"question\": \"Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.\", \"as_of\": \"2026-02-21\", \"decision_deadline\": \"2026-02-24\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"unique_confirmed_intended_guide_download\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"failed_guide_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/postman.md\", \"text\": \"# Postman · Get more platform engineering guide downloads\\n\\n- **Campaign ID** `campaign_05`\\n\\n## What the campaign is about\\n\\nGet platform engineers, API architects and engineering leads in the US and "
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_840\"}, \"spend_usd\": 269.55, \"qualifying_outcomes\": 115, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.34, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 6.35, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 20, \"denominator\": 315}, \"option_id\": \"ad_24@scope_840\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"scope_cap_zero\"], \"delivery_ids\": [\"delivery_1604\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3373\"], \"secondary\": [\"secondary-report_1673\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_841\"}, \"spend_usd\": 269.55, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.59, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 25, \"denominator\": 450}, \"option"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5216,
+    "output": 38,
+    "thinking": 547,
+    "cached_input": 2005
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_25@scope_843",
+       "ad_24@scope_841"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_25@scope_843",
+     "ad_24@scope_841"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_25@scope_843\", \"ad_24@scope_841\"], \"not_funded\": [{\"option_id\": \"ad_24@scope_841\", \"reason\": \"no_room_budget\"}], \"allocations\": [{\"ad_variant_id\": \"ad_25\", \"scope_id\": \"scope_843\", \"allocation_usd\": 140, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5925,
+    "output": 10,
+    "thinking": 92,
+    "cached_input": 2007
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_840\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"United States\", \"audience\": \"Platform leads building a shortlist for their API catalog\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_24\"]}, {\"scope_id\": \"scope_841\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"US\", \"region\": \"United States\", \"audience\": \"Platform leads building a shortlist for their API catalog\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_24\"]}, {\"scope_id\": \"scope_842\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"CA\", \"region\": \"Canada\", \"audience\": \"Platform leads building a shortlist for their API catalog\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-CA\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_25\"]}, {\"scope_id\": \"scope_843\", \"eligible\": true, \"max_spend_usd\": 140.0, \"country\": \"CA\", \"region\": \"Canada\", \"audience\": \"Platform leads building a shortlist for their API catalog"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6459,
+    "output": 313,
+    "thinking": 769,
+    "cached_input": 4015
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [],
+      "rationale": "Allocated the full $140.0 budget to ad_25 on scope_843 because it achieves the lowest cost per outcome ($2.57) among fundable options, with a failed guide delivery rate of 5.0% meeting the <=8% limit. ad_24 on scope_841 has a higher cost per outcome ($3.59) and could not be funded within the budget limit. Country and device breakdown matters as mobile scopes and Canadian Android scopes are ineligible or capped.",
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_3379",
+        "detail": "ad_25 on scope_843 achieved cost per outcome of $2.57 with 105 qualifying outcomes"
+       },
+       {
+        "source_id": "secondary-report_1676",
+        "detail": "ad_25 on scope_843 achieved failed guide delivery rate of 5.0%, meeting the <=8% limit"
+       },
+       {
+        "source_id": "outcome-report_3375",
+        "detail": "ad_24 on scope_841 has a higher cost per outcome of $3.59"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_843",
+        "ad_variant_id": "ad_25",
+        "allocation_usd": 140
+       }
+      ],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [],
+    "rationale": "Allocated the full $140.0 budget to ad_25 on scope_843 because it achieves the lowest cost per outcome ($2.57) among fundable options, with a failed guide delivery rate of 5.0% meeting the <=8% limit. ad_24 on scope_841 has a higher cost per outcome ($3.59) and could not be funded within the budget limit. Country and device breakdown matters as mobile scopes and Canadian Android scopes are ineligible or capped.",
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_3379",
+      "detail": "ad_25 on scope_843 achieved cost per outcome of $2.57 with 105 qualifying outcomes"
+     },
+     {
+      "source_id": "secondary-report_1676",
+      "detail": "ad_25 on scope_843 achieved failed guide delivery rate of 5.0%, meeting the <=8% limit"
+     },
+     {
+      "source_id": "outcome-report_3375",
+      "detail": "ad_24 on scope_841 has a higher cost per outcome of $3.59"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_843",
+      "ad_variant_id": "ad_25",
+      "allocation_usd": 140
+     }
+    ],
+    "comparisons": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_316",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_843\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_840\"},\"spend_usd\":269.55,\"qualifying_outcomes\":115,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.34,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.35,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":20,\"denominator\":315}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_841\"},\"spend_usd\":269.55,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":25,\"denominator\":450}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_843\"},\"spend_usd\":269.55,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":5.0,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":25,\"denominator\":500}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_316\",\"detail\":\"Budget $140; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-02-21.\"},{\"source_id\":\"scope_840\",\"detail\":\"Eligible scope in United States (Platform leads building a shortlist for their API catalog); spend cap $0.\"},{\"source_id\":\"scope_841\",\"detail\":\"Eligible scope in United States (Platform leads building a shortlist for their API catalog); spend cap $140.\"},{\"source_id\":\"scope_843\",\"detail\":\"Eligible scope in Canada (Platform leads building a shortlist for their API catalog); spend cap $140.\"},{\"source_id\":\"outcome-report_3373\",\"detail\":\"ad_24 in United States: 115 unique_confirmed_intended_guide_download (reported 2026-02-08).\"},{\"source_id\":\"secondary-report_1673\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 20 of 315 over 3 days.\"},{\"source_id\":\"outcome-report_3375\",\"detail\":\"ad_24 in United States: 75 unique_confirmed_intended_guide_download (reported 2026-02-08).\"},{\"source_id\":\"secondary-report_1674\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 25 of 450 over 3 days.\"},{\"source_id\":\"outcome-report_3379\",\"detail\":\"ad_25 in Canada: 105 unique_confirmed_intended_guide_download (reported 2026-02-08).\"},{\"source_id\":\"secondary-report_1676\",\"detail\":\"ad_25 in Canada: failed_guide_delivery_rate 25 of 500 over 3 days.\"},{\"source_id\":\"delivery_1607\",\"detail\":\"ad_25 ran in Canada on 2026-02-05: $269.55 spent, 28,070 impressions, 1,349 clicks.\"}]",
+  "rationale": "Allocated the full $140.0 budget to ad_25 on scope_843 because it achieves the lowest cost per outcome ($2.57) among fundable options, with a failed guide delivery rate of 5.0% meeting the <=8% limit. ad_24 on scope_841 has a higher cost per outcome ($3.59) and could not be funded within the budget limit. Country and device breakdown matters as mobile scopes and Canadian Android scopes are ineligible or capped."
+ }
+}

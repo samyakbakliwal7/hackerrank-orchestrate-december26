@@ -1,0 +1,452 @@
+{
+ "case_id": "case_170",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, peer_benchmark, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 50998,
+   "cached_input": 28670,
+   "output": 802,
+   "thinking": 3932
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 7,
+ "tool_calls": 11,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 50998,
+  "cached_input": 28670,
+  "output": 802,
+  "thinking": 3932,
+  "calls": 0,
+  "cache_hits": 7
+ },
+ "cost_usd": 0.02713,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3222,
+    "output": 35,
+    "thinking": 285,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_107\", \"scope_id\": \"scope_1149\", \"allocation_usd\": 140, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_108\", \"scope_id\": \"scope_1149\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_1149\"}, \"spend_usd\": 427.85, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.75, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 0, \"denominator\": 175}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2054\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4316\"], \"secondary\": [\"secondary-report_2110\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_1149\"}, \"spend_usd\": 427.85, \"qualifying_outcomes\": 70, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.11, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrouting_rate\", \"unit\": \"percent\", \"value\": 0.0, \"status\": \"confirmed\", \"limit\": 2.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 0, \"denominator\": 230}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \""
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4354,
+    "output": 10,
+    "thinking": 32,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_170\", \"campaign_id\": \"campaign_23\", \"question\": \"Can we use Square to set an engagement target for the next creative test? Which client spend still makes sense for first completed assigned test-mode checkouts? Use delivery_2057 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.\", \"as_of\": \"2026-10-25\", \"decision_deadline\": \"2026-10-28\", \"budget_usd\": 140, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_completed_assigned_test_mode_checkout\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"live_mode_misrouting_rate\", \"operator\": \"<=\", \"limit_pct\": 2.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/stripe.md\", \"text\":"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4850,
+    "output": 13,
+    "thinking": 110,
+    "cached_input": 2359
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"first_completed_assigned_test_mode_checkout\", \"secondary_metric\": \"live_mode_misrouting_rate\"}, \"peers\": [{\"ad_id\": \"ad_109\", \"brand\": \"Square\", \"ad_copy\": \"Automate billing by storing customer cards on file — which means you get paid faster. Get Square Invoices now.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/square/stored-card-invoice-workflow-1035355455972728.jpg\"], \"deliveries\": [{\"delivery_id\": \"delivery_742\", \"scope\": {\"scope_id\": \"scope_279\", \"country\": \"US\", \"region\": \"US Eastern\", \"audience\": \"eligible small merchants\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\"}, \"delivery_date\": \"2026-10-15\", \"spend_usd\": 684.27, \"impressions\": 50719, \"clicks\": 1089, \"reports\": {\"delivery\": {\"delivery_id\": \"delivery_742\", \"ad_id\": \"ad_109\", \"scope_id\": \"scope_279\", \"delivery_date\": \"2026-10-15\", \"impressions\": 50719, \"clicks\": 1089, \"interactions\": 1530, \"video_starts\": null, \"spend_usd\": 684.27}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1085\", \"event\": \"next_step_started\", \"stage\": \"funnel\", \"count\": 495, \"reported_on\": \"2026-10-18\", \"settles_on\": null, \"measurement_definition\": \"Tracked starts of the next step in the peer exercise.\""
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7923,
+    "output": 66,
+    "thinking": 92,
+    "cached_input": 4892
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_110"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_109"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_107"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_110"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_110\", \"brand\": \"Square\", \"ad_source\": \"peer\", \"ad_copy\": \"Square makes it easy to get your business set up and ready to take payments. Sign up and start selling today.\", \"cta\": \"See details\", \"media_paths\": [\"media/square/merchant-payment-setup-1430259711995845.jpg\"], \"media\": [{\"media_path\": \"media/square/merchant-payment-setup-1430259711995845.jpg\", \"media_type\": \"image\", \"scene\": \"An image showing a person holding a credit card at a counter in a cafe or bakery with food items like sandwiches on the counter, and a blurry background with workers behind the register.\", \"on_screen_text\": [\"Easy to set up.\", \"Ready to sell.\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Square point of sale hardware and setup\", \"call_to_action_shown\": null, \"notable_details\": [\"Square logo icon at the top left\", \"Food in red and white checkered paper on the counter\", \"Customer holding a white credit card\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_109"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_109\", \"brand\": \"Square\", \"ad_source\": \"peer\", \"ad_copy\": \"Automate billing by storing customer cards on file — which means you get paid faster. Get Square Invoices now.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/square/stored-card-invoice-workflow-1035355455972728.jpg\"], \"media\": [{\"media_path\": \"media/square/stored-card-invoice-workflow-1035355455972728.jpg\", \"media_type\": \"image\", \"scene\": \"An image showing a bartender or cashier in glasses smiling at customers across a bar counter, with a Square POS terminal and tablet visible.\", \"on_screen_text\": [\"Square\", \"Switch to Square and get paid faster.\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Square POS system\", \"call_to_action_shown\": \"Switch to Square\", \"notable_details\": [\"Square logo\", \"Bar setting with draft beer taps in the background\", \"Customer making a payment using a card reader\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_107"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_107\", \"brand\": \"Stripe\", \"ad_source\": \"campaign\", \"ad_copy\": \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\", \"cta\": \"Sign Up\", \"media_paths\": [\"media/stripe/share-a-payment-link-1683921193299585.mp4\"], \"media\": [{\"media_path\": \"media/stripe/share-a-payment-link-1683921193299585.mp4\", \"media_type\": \"video\", \"scene\": \"A man wearing glasses and a cap speaks directly to the camera in a room setting, interspersed with screen recordings of the Stripe dashboard, payment links, and checkout configuration screens.\", \"on_screen_text\": [\"TESTING\", \"SYSTEMS\", \"CONSULTING\", \"AND I\", \"SOMETHING\", \"HOW I\", \"STRIPE'S\", \"LINKS\", \"LIKE\", \"SECONDS.\", \"CREATE\", \"THE CLIENT\", \"PAID\", \"HERE'S\", \"EMBED\", \"ANYWHERE\", \"WEBSITE,\", \"SIGNATURE,\", \"BIOS.\", \"WHATEVER\", \"PREFER\", \"WALLETS,\", \"LOCAL\", \"METHODS.\", \"SHOWS\", \"IN\", \"REAL\", \"PAID\", \"FROM\", \"WHERE?\", \"COMPLIANCE\", \"STUFF\", \"IN.\", \"CHASING\", \"JUST\", \"THEM.\", \"PROCESSED\", \"12\", \"DIFFERENT\", \"COUNTRIES.\", \"SIMPLE\", \"WORKFLOW\", \"EACH\", \"ONE.\", \"STILL\", \"JUGGLING\", \"PAYMENT\", \"TOOLS,\", \"MAKING IT\", \"HARDER\", \"NEEDS\", \"BE.\"], \"spoken_or_audio\": \"I was testing countles"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 9358,
+    "output": 23,
+    "thinking": 493,
+    "cached_input": 5907
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2057"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2057"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2057\", \"ad_id\": \"ad_110\", \"scope_id\": \"scope_1148\", \"delivery_date\": \"2026-10-14\", \"impressions\": 63960, \"clicks\": 2140, \"interactions\": 2680, \"video_starts\": null, \"spend_usd\": 675.5}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4322\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 2140, \"reported_on\": \"2026-10-15\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reporting window 2026-10-08 through 2026-10-14.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4323\", \"event\": \"verified_first_merchant_payment\", \"stage\": \"outcome\", \"count\": 90, \"reported_on\": \"2026-10-17\", \"settles_on\": null, \"measurement_definition\": \"Square campaign outcome. A merchant received its first verified payment.\", \"trust_label\": \"official\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 10184,
+    "output": 46,
+    "thinking": 83,
+    "cached_input": 7346
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2054"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2055"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2054"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2054\", \"ad_id\": \"ad_107\", \"scope_id\": \"scope_1149\", \"delivery_date\": \"2026-10-14\", \"impressions\": 23870, \"clicks\": 530, \"interactions\": 710, \"video_starts\": 5450, \"spend_usd\": 427.85}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4321\", \"event\": \"outbound_click\", \"stage\": \"funnel\", \"count\": 530, \"reported_on\": \"2026-10-15\", \"settles_on\": null, \"measurement_definition\": \"Paid outbound clicks. Reporting window 2026-10-08 through 2026-10-14.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4315\", \"event\": \"assigned_test_checkout_started\", \"stage\": \"funnel\", \"count\": 175, \"reported_on\": \"2026-10-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4316\", \"event\": \"first_completed_assigned_test_mode_checkout\", \"stage\": \"outcome\", \"count\": 90, \"reported_on\": \"2026-10-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2110\", \"metric\": \"live_mode_misrouting_rate\", \"numerator\": 0, \"denominator\": 175, \"window_day"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2055"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2055\", \"ad_id\": \"ad_108\", \"scope_id\": \"scope_1149\", \"delivery_date\": \"2026-10-14\", \"impressions\": 27512, \"clicks\": 611, \"interactions\": 848, \"video_starts\": 6250, \"spend_usd\": 427.85}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4317\", \"event\": \"assigned_test_checkout_started\", \"stage\": \"funnel\", \"count\": 230, \"reported_on\": \"2026-10-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4318\", \"event\": \"first_completed_assigned_test_mode_checkout\", \"stage\": \"outcome\", \"count\": 70, \"reported_on\": \"2026-10-17\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2111\", \"metric\": \"live_mode_misrouting_rate\", \"numerator\": 0, \"denominator\": 230, \"window_days\": 3, \"reported_on\": \"2026-10-20\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 11107,
+    "output": 609,
+    "thinking": 2837,
+    "cached_input": 8166
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [
+       {
+        "same_goal": false,
+        "same_measurement_window": true,
+        "same_audience": true,
+        "reason": "Peer ad ad_110 measures verified first merchant payments rather than Stripe first completed test-mode checkouts, so Square engagement targets cannot be directly adopted.",
+        "peer_ad_id": "ad_110"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "Customer holding a white credit card",
+        "proposed_change": "Incorporate a physical counter and customer card transaction visual to match successful peer workflows.",
+        "ad_variant_id": "ad_107",
+        "element": "visual imagery",
+        "reason": "Inspired by peer ad ad_110's visual representation of merchant checkout setup.",
+        "source_id": "outcome-report_4323"
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "visual imagery and counter setting"
+        ],
+        "comparison_id": null,
+        "finding": null,
+        "status": "proposed",
+        "arms": [
+         "ad_107",
+         "ad_107_variant"
+        ],
+        "decision_rule": "Switch if cost per first completed assigned test-mode checkout improves and live_mode_misrouting_rate <= 2% after both arms settle.",
+        "held_fixed": [
+         "target audience",
+         "platform",
+         "CTA",
+         "destination"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1149",
+        "allocation_usd": 140,
+        "ad_variant_id": "ad_107"
+       }
+      ],
+      "rationale": "We allocate USD 140.0 to ad_107 on scope_1149, which delivered outcomes at a cost of USD 4.75 compared to ad_108's USD 6.11. Square cannot be used to set an engagement target for Stripe's test checkouts because delivery_2057 measured verified merchant payments rather than test checkouts. Unallocated budget is USD 0 as all funds are allocated to ad_107.",
+      "evidence_refs": [
+       {
+        "detail": "Delivery 2057 spend USD 675.5 with 2140 outbound clicks and 90 verified first merchant payments.",
+        "source_id": "delivery_2057"
+       },
+       {
+        "source_id": "delivery_2054",
+        "detail": "Delivery 2054 spend USD 427.85 achieved 90 first completed assigned test-mode checkouts at USD 4.75 per outcome."
+       },
+       {
+        "detail": "Delivery 2055 spend USD 427.85 achieved 70 first completed assigned test-mode checkouts at USD 6.11 per outcome.",
+        "source_id": "delivery_2055"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "peer_comparability": [
+     {
+      "same_goal": false,
+      "same_measurement_window": true,
+      "same_audience": true,
+      "reason": "Peer ad ad_110 measures verified first merchant payments rather than Stripe first completed test-mode checkouts, so Square engagement targets cannot be directly adopted.",
+      "peer_ad_id": "ad_110"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "Customer holding a white credit card",
+      "proposed_change": "Incorporate a physical counter and customer card transaction visual to match successful peer workflows.",
+      "ad_variant_id": "ad_107",
+      "element": "visual imagery",
+      "reason": "Inspired by peer ad ad_110's visual representation of merchant checkout setup.",
+      "source_id": "outcome-report_4323"
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "visual imagery and counter setting"
+      ],
+      "comparison_id": null,
+      "finding": null,
+      "status": "proposed",
+      "arms": [
+       "ad_107",
+       "ad_107_variant"
+      ],
+      "decision_rule": "Switch if cost per first completed assigned test-mode checkout improves and live_mode_misrouting_rate <= 2% after both arms settle.",
+      "held_fixed": [
+       "target audience",
+       "platform",
+       "CTA",
+       "destination"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1149",
+      "allocation_usd": 140,
+      "ad_variant_id": "ad_107"
+     }
+    ],
+    "rationale": "We allocate USD 140.0 to ad_107 on scope_1149, which delivered outcomes at a cost of USD 4.75 compared to ad_108's USD 6.11. Square cannot be used to set an engagement target for Stripe's test checkouts because delivery_2057 measured verified merchant payments rather than test checkouts. Unallocated budget is USD 0 as all funds are allocated to ad_107.",
+    "evidence_refs": [
+     {
+      "detail": "Delivery 2057 spend USD 675.5 with 2140 outbound clicks and 90 verified first merchant payments.",
+      "source_id": "delivery_2057"
+     },
+     {
+      "source_id": "delivery_2054",
+      "detail": "Delivery 2054 spend USD 427.85 achieved 90 first completed assigned test-mode checkouts at USD 4.75 per outcome."
+     },
+     {
+      "detail": "Delivery 2055 spend USD 427.85 achieved 70 first completed assigned test-mode checkouts at USD 6.11 per outcome.",
+      "source_id": "delivery_2055"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_170",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1149\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1149\"},\"spend_usd\":427.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.75,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.0,\"status\":\"confirmed\",\"limit\":2.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":0,\"denominator\":175}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1149\"},\"spend_usd\":427.85,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.11,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"unit\":\"percent\",\"value\":0.0,\"status\":\"confirmed\",\"limit\":2.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":0,\"denominator\":230}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"visual imagery\",\"proposed_change\":\"Incorporate a physical counter and customer card transaction visual to match successful peer workflows.\",\"reference\":\"Customer holding a white credit card\",\"reason\":\"Inspired by peer ad ad_110's visual representation of merchant checkout setup.\",\"source_id\":\"outcome-report_4323\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_107\",\"ad_107_variant\"],\"varied\":[\"visual imagery and counter setting\"],\"held_fixed\":[\"target audience\",\"platform\",\"CTA\",\"destination\"],\"decision_rule\":\"Switch if cost per first completed assigned test-mode checkout improves and live_mode_misrouting_rate <= 2% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_170\",\"detail\":\"Budget $140; objective cost_per_outcome; live_mode_misrouting_rate <= 2%; evidence cutoff 2026-10-25.\"},{\"source_id\":\"scope_1149\",\"detail\":\"Eligible scope in US Eastern (Merchants setting up a first test checkout); spend cap $140.\"},{\"source_id\":\"outcome-report_4316\",\"detail\":\"ad_107 in US Eastern: 90 first_completed_assigned_test_mode_checkout (reported 2026-10-17).\"},{\"source_id\":\"secondary-report_2110\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 0 of 175 over 3 days.\"},{\"source_id\":\"outcome-report_4318\",\"detail\":\"ad_108 in US Eastern: 70 first_completed_assigned_test_mode_checkout (reported 2026-10-17).\"},{\"source_id\":\"secondary-report_2111\",\"detail\":\"ad_108 in US Eastern: live_mode_misrouting_rate 0 of 230 over 3 days.\"},{\"source_id\":\"delivery_2054\",\"detail\":\"ad_107 ran in US Eastern on 2026-10-14: $427.85 spent, 23,870 impressions, 530 clicks.\"},{\"source_id\":\"delivery_2057\",\"detail\":\"Delivery 2057 spend USD 675.5 with 2140 outbound clicks and 90 verified first merchant payments.\"},{\"source_id\":\"delivery_2055\",\"detail\":\"Delivery 2055 spend USD 427.85 achieved 70 first completed assigned test-mode checkouts at USD 6.11 per outcome.\"},{\"source_id\":\"ad_107\",\"detail\":\"Creative reference: Customer holding a white credit card\"}]",
+  "rationale": "We allocate USD 140.0 to ad_107 on scope_1149, which delivered outcomes at a cost of USD 4.75 compared to ad_108's USD 6.11. Square cannot be used to set an engagement target for Stripe's test checkouts because delivery_2057 measured verified merchant payments rather than test checkouts. Unallocated budget is USD 0 as all funds are allocated to ad_107."
+ }
+}

@@ -1,0 +1,442 @@
+{
+ "case_id": "case_232",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 34951,
+   "cached_input": 18009,
+   "output": 1070,
+   "thinking": 2563
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 8,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 34951,
+  "cached_input": 18009,
+  "output": 1070,
+  "thinking": 2563,
+  "calls": 6,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01957,
+ "seconds": 10.6,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3226,
+    "output": 45,
+    "thinking": 47,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_232\", \"campaign_id\": \"campaign_22\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.\", \"as_of\": \"2026-07-22\", \"decision_deadline\": \"2026-07-24\", \"budget_usd\": 135, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"paid_pickup_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/chagee.md\", \"text\": \""
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope_id\": \"scope_440\", \"allocation_usd\": 67, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 68, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_102\", \"scope_id\": \"scope_440\", \"blockers\": [\"primary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 480.52, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 10.01, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.94, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 12, \"denominator\": 202}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_984\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_93\", \"max_spend_usd\": 67.0, \"effective_on\": \"2026-07-21\", \"reason\": \"Current approved ceiling for this delivery line.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2017\"], \"secondary\": [\"secondary-report_1053\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 404.64, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"l"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4651,
+    "output": 22,
+    "thinking": 146,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_983"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_983"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_983\", \"ad_id\": \"ad_102\", \"scope_id\": \"scope_440\", \"delivery_date\": \"2026-07-11\", \"impressions\": 33851, \"clicks\": 585, \"interactions\": 710, \"video_starts\": null, \"spend_usd\": 404.64}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2015\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 198, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2018\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-07-19\", \"settles_on\": \"2026-07-25\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_2022\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"count\": 0, \"reported_on\": \"2026-07-22\", \"settles_on\": null, \"measurement_definition\": \"Dashboard placeholder. The signed qualifying outcome report controls the decision.\", \"trust_label\": \"placeholder\", \"used_for_primary\": false}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1052\", \"metric\":"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5271,
+    "output": 44,
+    "thinking": 329,
+    "cached_input": 1996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_101"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_102"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_101"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_101\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for CHAGEE showcasing two versions of the tea'ramisu Matcha Latte, presented inside a polaroid-style frame against a textured background.\", \"on_screen_text\": [\"CHAGEE\", \"tea'ramisu Matcha Latte\", \"(earthy, creamy, smooth)\", \"tiramisu base\", \"Matcha tea base\", \"silky cap\", \"tea'ramisu Matcha Latte with Cap\", \"(layered, creamy, indulgent)\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tea'ramisu Matcha Latte and tea'ramisu Matcha Latte with Cap by CHAGEE\", \"call_to_action_shown\": null, \"notable_details\": [\"CHAGEE logo at the top with a red icon\", \"Two cups displayed: one with Matcha tea base pointing to the bottom and tiramisu base pointing to the top, the second showing a silky cap\", \"Handwritten-style annotations pointing to ingredients\", \"Numbered items 1 and 2 detailing the two"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_102"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_102\", \"brand\": \"CHAGEE\", \"ad_source\": \"campaign\", \"ad_copy\": \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\", \"cta\": null, \"media_paths\": [\"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\"], \"media\": [{\"media_path\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\", \"media_type\": \"image\", \"scene\": \"An advertisement for Chagee featuring a Chagee branded cup of milk tea in a Polaroid-style photo with handwritten-style annotations pointing to its features, alongside another smaller Polaroid showing the tea texture.\", \"on_screen_text\": [\"CHAGEE\", \"layered, creamy, indulgent\", \"silky cap & cocoa dusting\", \"CHAGEE\", \"tiramisu Base\", \"Da Hong Pao tea\", \"tearamisu Da Hong Pao\", \"Milk tea with Cap\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"tearamisu Da Hong Pao Milk tea with Cap\", \"call_to_action_shown\": null, \"notable_details\": [\"Chagee logo at the top\", \"Polaroid photo aesthetic with handwritten font labels\", \"Product features highlighted include layered creamy indulgent, silky cap & cocoa dusting, tiramisu Base, and Da Hong Pao tea\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6387,
+    "output": 22,
+    "thinking": 32,
+    "cached_input": 3999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_984"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_984"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_984\", \"ad_id\": \"ad_101\", \"scope_id\": \"scope_440\", \"delivery_date\": \"2026-07-11\", \"impressions\": 46793, \"clicks\": 636, \"interactions\": 839, \"video_starts\": null, \"spend_usd\": 480.52}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2016\", \"event\": \"featured_drink_order_placed\", \"stage\": \"funnel\", \"count\": 202, \"reported_on\": \"2026-07-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2017\", \"event\": \"fulfilled_paid_featured_tiramisu_drink_order\", \"stage\": \"outcome\", \"count\": 48, \"reported_on\": \"2026-07-14\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1053\", \"metric\": \"paid_pickup_cancellation_rate\", \"numerator\": 12, \"denominator\": 202, \"window_days\": 3, \"reported_on\": \"2026-07-14\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6777,
+    "output": 412,
+    "thinking": 1397,
+    "cached_input": 3999
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "delivery_984",
+        "detail": "Ad_101 delivered 48 fulfilled paid featured-drink orders at USD 10.01 cost per outcome with 5.94% cancellation rate under delivery_984 and outcome-report_2017."
+       },
+       {
+        "source_id": "delivery_983",
+        "detail": "Ad_102 primary report is pending settlement until 2026-07-25 under delivery_983 and outcome-report_2018."
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_440",
+        "allocation_usd": 67
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "tea'ramisu Matcha Latte with Cap",
+        "source_id": "ad_101",
+        "ad_variant_id": "ad_101",
+        "reason": "To improve conversion after initial launch performance across delivery lines.",
+        "proposed_change": "Highlight pickup shop availability and clearer flavor differentiation.",
+        "element": "on_screen_text"
+       }
+      ],
+      "comparisons": [],
+      "peer_comparability": [],
+      "rationale": "We commit USD 67.00 to ad_101 in scope_440, bounded by ad-limit_93 (delivery_984: 48 outcomes, USD 10.01 cost per outcome, 5.94% cancellation rate). Ad_102 (delivery_983) is blocked because its primary outcome report is pending settlement on 2026-07-25, so its cohort does not have a settled count of zero, and no follow-up creative test is recommended per account note. Unallocated budget is USD 68.00."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the question asks for a test: add a proposed comparison"
+   ],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "delivery_984",
+      "detail": "Ad_101 delivered 48 fulfilled paid featured-drink orders at USD 10.01 cost per outcome with 5.94% cancellation rate under delivery_984 and outcome-report_2017."
+     },
+     {
+      "source_id": "delivery_983",
+      "detail": "Ad_102 primary report is pending settlement until 2026-07-25 under delivery_983 and outcome-report_2018."
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_440",
+      "allocation_usd": 67
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "tea'ramisu Matcha Latte with Cap",
+      "source_id": "ad_101",
+      "ad_variant_id": "ad_101",
+      "reason": "To improve conversion after initial launch performance across delivery lines.",
+      "proposed_change": "Highlight pickup shop availability and clearer flavor differentiation.",
+      "element": "on_screen_text"
+     }
+    ],
+    "comparisons": [],
+    "peer_comparability": [],
+    "rationale": "We commit USD 67.00 to ad_101 in scope_440, bounded by ad-limit_93 (delivery_984: 48 outcomes, USD 10.01 cost per outcome, 5.94% cancellation rate). Ad_102 (delivery_983) is blocked because its primary outcome report is pending settlement on 2026-07-25, so its cohort does not have a settled count of zero, and no follow-up creative test is recommended per account note. Unallocated budget is USD 68.00."
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8639,
+    "output": 525,
+    "thinking": 612,
+    "cached_input": 6022
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [
+       {
+        "held_fixed": [
+         "audience",
+         "scope",
+         "budget"
+        ],
+        "status": "proposed",
+        "arms": [
+         "ad_102",
+         "ad_102_revised"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Switch if cost per outcome improves and paid pickup cancellation rate stays <= 8% after both arms settle, recommended for ad_102 only if the current cohort settles with zero qualifying outcomes.",
+        "varied": [
+         "creative visual and annotations"
+        ]
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Ad_101 delivered 48 fulfilled paid featured-drink orders at USD 10.01 cost per outcome with 5.94% cancellation rate under delivery_984 and outcome-report_2017.",
+        "source_id": "delivery_984"
+       },
+       {
+        "detail": "Ad_102 primary report is pending settlement until 2026-07-25 under delivery_983 and outcome-report_2018.",
+        "source_id": "delivery_983"
+       }
+      ],
+      "rationale": "We commit USD 67.00 to ad_101 in scope_440, bounded by ad-limit_93 (delivery_984: 48 outcomes, USD 10.01 cost per outcome, 5.94% cancellation rate). Ad_102 (delivery_983) is blocked because its primary outcome report is pending settlement on 2026-07-25, so its cohort does not have a settled count of zero yet; a follow-up creative test for ad_102 is proposed conditionally per account note. Unallocated budget is USD 68.00.",
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "element": "on_screen_text",
+        "ad_variant_id": "ad_101",
+        "source_id": "ad_101",
+        "reason": "To improve conversion after initial launch performance across delivery lines.",
+        "reference": "tea'ramisu Matcha Latte with Cap",
+        "proposed_change": "Highlight pickup shop availability and clearer flavor differentiation."
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_440",
+        "allocation_usd": 67
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [
+     {
+      "held_fixed": [
+       "audience",
+       "scope",
+       "budget"
+      ],
+      "status": "proposed",
+      "arms": [
+       "ad_102",
+       "ad_102_revised"
+      ],
+      "comparison_id": null,
+      "decision_rule": "Switch if cost per outcome improves and paid pickup cancellation rate stays <= 8% after both arms settle, recommended for ad_102 only if the current cohort settles with zero qualifying outcomes.",
+      "varied": [
+       "creative visual and annotations"
+      ]
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Ad_101 delivered 48 fulfilled paid featured-drink orders at USD 10.01 cost per outcome with 5.94% cancellation rate under delivery_984 and outcome-report_2017.",
+      "source_id": "delivery_984"
+     },
+     {
+      "detail": "Ad_102 primary report is pending settlement until 2026-07-25 under delivery_983 and outcome-report_2018.",
+      "source_id": "delivery_983"
+     }
+    ],
+    "rationale": "We commit USD 67.00 to ad_101 in scope_440, bounded by ad-limit_93 (delivery_984: 48 outcomes, USD 10.01 cost per outcome, 5.94% cancellation rate). Ad_102 (delivery_983) is blocked because its primary outcome report is pending settlement on 2026-07-25, so its cohort does not have a settled count of zero yet; a follow-up creative test for ad_102 is proposed conditionally per account note. Unallocated budget is USD 68.00.",
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "element": "on_screen_text",
+      "ad_variant_id": "ad_101",
+      "source_id": "ad_101",
+      "reason": "To improve conversion after initial launch performance across delivery lines.",
+      "reference": "tea'ramisu Matcha Latte with Cap",
+      "proposed_change": "Highlight pickup shop availability and clearer flavor differentiation."
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_440",
+      "allocation_usd": 67
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_232",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": "68",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":480.52,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":10.01,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.94,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":12,\"denominator\":202}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":404.64,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":11,\"denominator\":198}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"on_screen_text\",\"proposed_change\":\"Highlight pickup shop availability and clearer flavor differentiation.\",\"reference\":\"tea'ramisu Matcha Latte with Cap\",\"reason\":\"To improve conversion after initial launch performance across delivery lines.\",\"source_id\":\"ad_101\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102\",\"ad_102_revised\"],\"varied\":[\"creative visual and annotations\"],\"held_fixed\":[\"audience\",\"scope\",\"budget\"],\"decision_rule\":\"Switch if cost per outcome improves and paid pickup cancellation rate stays <= 8% after both arms settle, recommended for ad_102 only if the current cohort settles with zero qualifying outcomes.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_232\",\"detail\":\"Budget $135; objective cost_per_outcome; paid_pickup_cancellation_rate <= 8%; evidence cutoff 2026-07-22.\"},{\"source_id\":\"scope_440\",\"detail\":\"Eligible scope in Los Angeles (Nearby tea shoppers who checked the pickup menu); spend cap $135.\"},{\"source_id\":\"outcome-report_2017\",\"detail\":\"ad_101 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order (reported 2026-07-14).\"},{\"source_id\":\"secondary-report_1053\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 12 of 202 over 3 days.\"},{\"source_id\":\"ad-limit_93\",\"detail\":\"ad_101 in Los Angeles limited to $67 from 2026-07-21: Current approved ceiling for this delivery line.\"},{\"source_id\":\"outcome-report_2018\",\"detail\":\"ad_102 in Los Angeles: fulfilled_paid_featured_tiramisu_drink_order pending; settles 2026-07-25.\"},{\"source_id\":\"secondary-report_1052\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 11 of 198 over 3 days.\"},{\"source_id\":\"delivery_984\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-11: $480.52 spent, 46,793 impressions, 636 clicks.\"},{\"source_id\":\"delivery_983\",\"detail\":\"Ad_102 primary report is pending settlement until 2026-07-25 under delivery_983 and outcome-report_2018.\"},{\"source_id\":\"ad_101\",\"detail\":\"Creative reference: tea'ramisu Matcha Latte with Cap\"}]",
+  "rationale": "We commit USD 67.00 to ad_101 in scope_440, bounded by ad-limit_93 (delivery_984: 48 outcomes, USD 10.01 cost per outcome, 5.94% cancellation rate). Ad_102 (delivery_983) is blocked because its primary outcome report is pending settlement on 2026-07-25, so its cohort does not have a settled count of zero yet; a follow-up creative test for ad_102 is proposed conditionally per account note. Unallocated budget is USD 68.00."
+ }
+}

@@ -1,0 +1,425 @@
+{
+ "case_id": "case_455",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, placement_fit, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 32903,
+   "cached_input": 10033,
+   "output": 1063,
+   "thinking": 3928
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 9,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 32903,
+  "cached_input": 10033,
+  "output": 1063,
+  "thinking": 3928,
+  "calls": 0,
+  "cache_hits": 6
+ },
+ "cost_usd": 0.02235,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3279,
+    "output": 43,
+    "thinking": 61,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "Hyderabad"
+     }
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_216\", \"scope_id\": \"scope_1301\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_217\", \"scope_id\": \"scope_1301\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "Hyderabad"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: Hyderabad is not a scope of this case\"}"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_455\", \"arms\": {\"arm_01\": [\"delivery_2265\"], \"arm_02\": [\"delivery_2266\"]}, \"reported_on\": \"2026-11-18\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3607,
+    "output": 10,
+    "thinking": 19,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1301\", \"eligible\": true, \"max_spend_usd\": 120.0, \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"Shoppers comparing styles eligible for their first Flipkart order\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_216\", \"ad_217\"]}, {\"scope_id\": \"scope_1302\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"IN\", \"region\": \"Pune\", \"audience\": \"Shoppers comparing styles eligible for their first Flipkart order\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-IN\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_90\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3871,
+    "output": 51,
+    "thinking": 56,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_1301"
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_455"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_1301"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_216\", \"scope\": {\"scope_id\": \"scope_1301\"}, \"spend_usd\": 509.04, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 7.46, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 35, \"denominator\": 469}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2265\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_921\", \"max_spend_usd\": 120.0, \"effective_on\": \"2026-11-18\", \"reason\": \"Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5268\"], \"secondary\": [\"secondary-report_2290\"], \"secondary_pending_passed"
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_455"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_455\", \"reported_on\": \"2026-11-18\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_2265\"], \"pooled\": false, \"ad_id\": \"ad_216\", \"scope_ids\": [\"scope_1301\"], \"assignment_method\": \"Account experiment export. Owner-signed pilot audit. Eligibility was established before randomization. Subjects were assigned to mutually exclusive arms; the settlement counted each eligible event once. The delivered payload follows delivery_2265 and its ad ID.\", \"changed_element\": \"The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.\", \"held_fixed\": \"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\", \"spend_usd\": 509.04, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.47, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.46, \"status\": \"confirmed\", \"numerator\": 35, \"denominator\": 469, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_5268\"], \"secondary\": [\"secondary-report_22"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5548,
+    "output": 44,
+    "thinking": 93,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_216"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_217"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_216\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh logo and wordmark on the left chest of the polo\", \"Plain light background studio shot\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_217\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh logo and wordmark on the left chest of the polo\", \"Plain light background studio shot\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6177,
+    "output": 13,
+    "thinking": 1227,
+    "cached_input": 3990
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"first_paid_delivered_eligible_app_order\", \"secondary_metric\": \"first_order_delivery_failure_rate\"}, \"peers\": [{\"ad_id\": \"ad_88\", \"brand\": \"Meesho\", \"ad_copy\": \"Prices too good to scroll away 😎 Come back and shop your favourite items starting at just Rs.99. ✅COD ✅ Easy returns\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/meesho/returning-shopper-offer-1452758810354364.jpg\"], \"deliveries\": [{\"delivery_id\": \"delivery_734\", \"scope\": {\"scope_id\": \"scope_271\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"returning app shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\"}, \"delivery_date\": \"2026-11-12\", \"spend_usd\": 353.96, \"impressions\": 46832, \"clicks\": 1108, \"reports\": {\"delivery\": {\"delivery_id\": \"delivery_734\", \"ad_id\": \"ad_88\", \"scope_id\": \"scope_271\", \"delivery_date\": \"2026-11-12\", \"impressions\": 46832, \"clicks\": 1108, \"interactions\": 1408, \"video_starts\": null, \"spend_usd\": 353.96}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1069\", \"event\": \"next_step_started\", \"stage\": \"funnel\", \"count\": 232, \"reported_on\": \"2026-11-15\", \"settles_on\": null, \"measurement_definition\": \"Tracked starts of the next step in the peer exercise.\", "
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 10421,
+    "output": 902,
+    "thinking": 2472,
+    "cached_input": 6043
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund $120.00 to ad_216 in scope_1301 as determined by the engine. In completed comparison ab-test_455, ad_216 achieved 93 outcomes at $5.47 CPO with a 7.46% delivery failure rate (35/469), outperforming ad_217 (69 outcomes, $7.38 CPO, 7.81% failure rate). Alternative ad_217 was skipped due to budget limits. Unallocated budget is $0.00.",
+      "comparisons": [
+       {
+        "varied": [
+         "Ad copy language (English vs Telugu)"
+        ],
+        "status": "analyzed",
+        "comparison_id": "ab-test_455",
+        "held_fixed": [
+         "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, destination, CTA and image."
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "finding": "Arm 01 (ad_216, English copy) achieved spend $509.04, 93 qualifying outcomes, cost per outcome $5.47, and secondary first order delivery failure rate 7.46% (35 failures out of 469, meeting the <= 10% limit). Arm 02 (ad_217, Telugu copy) achieved spend $509.04, 69 qualifying outcomes, cost per outcome $7.38, and secondary first order delivery failure rate 7.81% (35 failures out of 448, meeting the <= 10% limit). Arm 01 outperformed Arm 02 in CPO and qualifying outcomes. Both arms met the secondary failure rate limit."
+       },
+       {
+        "held_fixed": [
+         "Currently approved cue, audience, placement, offer, destination, CTA and image (Black Nike polo shirt studio shot)."
+        ],
+        "status": "proposed",
+        "arms": [
+         "ad_216",
+         "ad_216_variant"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate stays within its limit (<= 10%) after both arms settle.",
+        "comparison_id": null,
+        "varied": [
+         "Copy phrasing / headline hook within approved English language package"
+        ]
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "Ad 216 delivered superior performance (93 outcomes at $5.47 CPO) in test ab-test_455, making it the rollout-ready baseline for a follow-up test.",
+        "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+        "proposed_change": "Test a refined callout in the English copy highlighting delivery PIN check or welcome offer.",
+        "ad_variant_id": "ad_216",
+        "element": "ad copy",
+        "source_id": "delivery_2265"
+       }
+      ],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_5268",
+        "detail": "Arm 01 (ad_216) achieved 93 qualifying outcomes at $5.47 CPO."
+       },
+       {
+        "source_id": "secondary-report_2290",
+        "detail": "Arm 01 delivery failure rate was 7.46% (35/469), meeting the <= 10% limit."
+       },
+       {
+        "detail": "Arm 02 (ad_217) achieved 69 qualifying outcomes at $7.38 CPO.",
+        "source_id": "outcome-report_5269"
+       },
+       {
+        "source_id": "secondary-report_2291",
+        "detail": "Arm 02 delivery failure rate was 7.81% (35/448), meeting the <= 10% limit."
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 120,
+        "scope_id": "scope_1301",
+        "ad_variant_id": "ad_216"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund $120.00 to ad_216 in scope_1301 as determined by the engine. In completed comparison ab-test_455, ad_216 achieved 93 outcomes at $5.47 CPO with a 7.46% delivery failure rate (35/469), outperforming ad_217 (69 outcomes, $7.38 CPO, 7.81% failure rate). Alternative ad_217 was skipped due to budget limits. Unallocated budget is $0.00.",
+    "comparisons": [
+     {
+      "varied": [
+       "Ad copy language (English vs Telugu)"
+      ],
+      "status": "analyzed",
+      "comparison_id": "ab-test_455",
+      "held_fixed": [
+       "Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, destination, CTA and image."
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "finding": "Arm 01 (ad_216, English copy) achieved spend $509.04, 93 qualifying outcomes, cost per outcome $5.47, and secondary first order delivery failure rate 7.46% (35 failures out of 469, meeting the <= 10% limit). Arm 02 (ad_217, Telugu copy) achieved spend $509.04, 69 qualifying outcomes, cost per outcome $7.38, and secondary first order delivery failure rate 7.81% (35 failures out of 448, meeting the <= 10% limit). Arm 01 outperformed Arm 02 in CPO and qualifying outcomes. Both arms met the secondary failure rate limit."
+     },
+     {
+      "held_fixed": [
+       "Currently approved cue, audience, placement, offer, destination, CTA and image (Black Nike polo shirt studio shot)."
+      ],
+      "status": "proposed",
+      "arms": [
+       "ad_216",
+       "ad_216_variant"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate stays within its limit (<= 10%) after both arms settle.",
+      "comparison_id": null,
+      "varied": [
+       "Copy phrasing / headline hook within approved English language package"
+      ]
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "Ad 216 delivered superior performance (93 outcomes at $5.47 CPO) in test ab-test_455, making it the rollout-ready baseline for a follow-up test.",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "proposed_change": "Test a refined callout in the English copy highlighting delivery PIN check or welcome offer.",
+      "ad_variant_id": "ad_216",
+      "element": "ad copy",
+      "source_id": "delivery_2265"
+     }
+    ],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_5268",
+      "detail": "Arm 01 (ad_216) achieved 93 qualifying outcomes at $5.47 CPO."
+     },
+     {
+      "source_id": "secondary-report_2290",
+      "detail": "Arm 01 delivery failure rate was 7.46% (35/469), meeting the <= 10% limit."
+     },
+     {
+      "detail": "Arm 02 (ad_217) achieved 69 qualifying outcomes at $7.38 CPO.",
+      "source_id": "outcome-report_5269"
+     },
+     {
+      "source_id": "secondary-report_2291",
+      "detail": "Arm 02 delivery failure rate was 7.81% (35/448), meeting the <= 10% limit."
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 120,
+      "scope_id": "scope_1301",
+      "ad_variant_id": "ad_216"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_455",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1301\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1301\"},\"spend_usd\":509.04,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.46,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":469}},{\"ad_variant_id\":\"ad_217\",\"scope\":{\"scope_id\":\"scope_1301\"},\"spend_usd\":509.04,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":7.38,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.81,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":35,\"denominator\":448}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_216\",\"element\":\"ad copy\",\"proposed_change\":\"Test a refined callout in the English copy highlighting delivery PIN check or welcome offer.\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"reason\":\"Ad 216 delivered superior performance (93 outcomes at $5.47 CPO) in test ab-test_455, making it the rollout-ready baseline for a follow-up test.\",\"source_id\":\"delivery_2265\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_455\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Ad copy language (English vs Telugu)\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates, qualifying cohort, offer, destination, CTA and image.\"],\"finding\":\"Arm 01 (ad_216, English copy) achieved spend $509.04, 93 qualifying outcomes, cost per outcome $5.47, and secondary first order delivery failure rate 7.46% (35 failures out of 469, meeting the <= 10% limit). Arm 02 (ad_217, Telugu copy) achieved spend $509.04, 69 qualifying outcomes, cost per outcome $7.38, and secondary first order delivery failure rate 7.81% (35 failures out of 448, meeting the <= 10% limit). Arm 01 outperformed Arm 02 in CPO and qualifying outcomes. Both arms met the secondary failure rate limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_216\",\"ad_216_variant\"],\"varied\":[\"Copy phrasing / headline hook within approved English language package\"],\"held_fixed\":[\"Currently approved cue, audience, placement, offer, destination, CTA and image (Black Nike polo shirt studio shot).\"],\"decision_rule\":\"Switch if cost per outcome improves and first order delivery failure rate stays within its limit (<= 10%) after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_455\",\"detail\":\"Budget $120; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-19.\"},{\"source_id\":\"scope_1301\",\"detail\":\"Eligible scope in Hyderabad (Shoppers comparing styles eligible for their first Flipkart order); spend cap $120.\"},{\"source_id\":\"outcome-report_5268\",\"detail\":\"ad_216 in Hyderabad: 93 first_paid_delivered_eligible_app_order (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_2290\",\"detail\":\"ad_216 in Hyderabad: first_order_delivery_failure_rate 35 of 469 over 3 days.\"},{\"source_id\":\"ad-limit_921\",\"detail\":\"ad_216 in Hyderabad limited to $120 from 2026-11-18: Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"outcome-report_5269\",\"detail\":\"ad_217 in Hyderabad: 69 first_paid_delivered_eligible_app_order (reported 2026-11-19).\"},{\"source_id\":\"secondary-report_2291\",\"detail\":\"ad_217 in Hyderabad: first_order_delivery_failure_rate 35 of 448 over 3 days.\"},{\"source_id\":\"ad-limit_922\",\"detail\":\"ad_217 in Hyderabad limited to $120 from 2026-11-18: Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2265\",\"detail\":\"ad_216 ran in Hyderabad on 2026-04-02: $509.04 spent, 83,940 impressions, 1,897 clicks.\"},{\"source_id\":\"ad_216\",\"detail\":\"Creative reference: New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"}]",
+  "rationale": "Fund $120.00 to ad_216 in scope_1301 as determined by the engine. In completed comparison ab-test_455, ad_216 achieved 93 outcomes at $5.47 CPO with a 7.46% delivery failure rate (35/469), outperforming ad_217 (69 outcomes, $7.38 CPO, 7.81% failure rate). Alternative ad_217 was skipped due to budget limits. Unallocated budget is $0.00."
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "case_id": "case_551",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 16043,
+   "cached_input": 5975,
+   "output": 381,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 4,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 16043,
+  "cached_input": 5975,
+  "output": 381,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.00577,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3187,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_613\", \"allocation_usd\": 125, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_613\", \"blockers\": [\"secondary_fails_limit\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_613\"}, \"spend_usd\": 307.74, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.66, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 13.0, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 26, \"denominator\": 200}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_1248\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2618\"], \"secondary\": [\"secondary-report_1317\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_613\"}, \"spend_usd\": 307.74, \"qualifying_outcomes\": 51, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.03, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\", \"value\": 10.0, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 26, \"denominator\": 260}, \"eligible_scope\""
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4022,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1249"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1249"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1249\", \"ad_id\": \"ad_136\", \"scope_id\": \"scope_613\", \"delivery_date\": \"2026-09-26\", \"impressions\": 21788, \"clicks\": 709, \"interactions\": 829, \"video_starts\": 9717, \"spend_usd\": 307.74}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2619\", \"event\": \"starter_review_opened\", \"stage\": \"funnel\", \"count\": 267, \"reported_on\": \"2026-09-27\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2620\", \"event\": \"first_submitted_review_of_passing_agent_change\", \"stage\": \"outcome\", \"count\": 51, \"reported_on\": \"2026-09-30\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1318\", \"metric\": \"first_exercise_test_failure_rate\", \"numerator\": 26, \"denominator\": 260, \"window_days\": 3, \"reported_on\": \"2026-10-01\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4390,
+    "output": 36,
+    "thinking": 0,
+    "cached_input": 1993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_613",
+      "ad_id": "ad_136"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_613",
+    "ad_id": "ad_136"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4444,
+    "output": 299,
+    "thinking": 0,
+    "cached_input": 1989
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Ad ad_136 is funded for $125 in scope_613 because it meets the 12% first exercise test failure rate limit (10%, 26/260) with 51 outcomes. Alternative ad_135 is blocked because its failure rate (13%) exceeds the 12% limit. There is no unallocated budget.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_613",
+        "allocation_usd": 125,
+        "ad_variant_id": "ad_136"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_1249",
+        "detail": "ad_136 meets the 12% secondary limit with 10% first exercise test failure rate (26/260) and 51 outcomes at $6.03 CPO in scope_613 (delivery_1249, secondary-report_1318, outcome-report_2620)"
+       },
+       {
+        "source_id": "secondary-report_1317",
+        "detail": "ad_135 fails the secondary limit with 13% failure rate (26/200) in scope_613 (secondary-report_1317)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Ad ad_136 is funded for $125 in scope_613 because it meets the 12% first exercise test failure rate limit (10%, 26/260) with 51 outcomes. Alternative ad_135 is blocked because its failure rate (13%) exceeds the 12% limit. There is no unallocated budget.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_613",
+      "allocation_usd": 125,
+      "ad_variant_id": "ad_136"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_1249",
+      "detail": "ad_136 meets the 12% secondary limit with 10% first exercise test failure rate (26/260) and 51 outcomes at $6.03 CPO in scope_613 (delivery_1249, secondary-report_1318, outcome-report_2620)"
+     },
+     {
+      "source_id": "secondary-report_1317",
+      "detail": "ad_135 fails the secondary limit with 13% failure rate (26/200) in scope_613 (secondary-report_1317)"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_551",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_613\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_613\"},\"spend_usd\":307.74,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.66,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":13.0,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":26,\"denominator\":200}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_613\"},\"spend_usd\":307.74,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.03,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"unit\":\"percent\",\"value\":10.0,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":26,\"denominator\":260}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_551\",\"detail\":\"Budget $125; objective cost_per_outcome; first_exercise_test_failure_rate <= 12%; evidence cutoff 2026-10-10.\"},{\"source_id\":\"scope_613\",\"detail\":\"Eligible scope in Northeast (Developers reviewing how to run the starter repo tests); spend cap $125.\"},{\"source_id\":\"outcome-report_2618\",\"detail\":\"ad_135 in Northeast: 66 first_submitted_review_of_passing_agent_change (reported 2026-09-30).\"},{\"source_id\":\"secondary-report_1317\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 26 of 200 over 3 days.\"},{\"source_id\":\"outcome-report_2620\",\"detail\":\"ad_136 in Northeast: 51 first_submitted_review_of_passing_agent_change (reported 2026-09-30).\"},{\"source_id\":\"secondary-report_1318\",\"detail\":\"ad_136 in Northeast: first_exercise_test_failure_rate 26 of 260 over 3 days.\"},{\"source_id\":\"delivery_1249\",\"detail\":\"ad_136 ran in Northeast on 2026-09-26: $307.74 spent, 21,788 impressions, 709 clicks.\"}]",
+  "rationale": "Ad ad_136 is funded for $125 in scope_613 because it meets the 12% first exercise test failure rate limit (10%, 26/260) with 51 outcomes. Alternative ad_135 is blocked because its failure rate (13%) exceeds the 12% limit. There is no unallocated budget."
+ }
+}

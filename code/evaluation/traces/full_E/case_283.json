@@ -1,0 +1,567 @@
+{
+ "case_id": "case_283",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, peer_benchmark, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 50883,
+   "cached_input": 28149,
+   "output": 1358,
+   "thinking": 3842
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 7,
+ "tool_calls": 9,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 50883,
+  "cached_input": 28149,
+  "output": 1358,
+  "thinking": 3842,
+  "calls": 0,
+  "cache_hits": 7
+ },
+ "cost_usd": 0.02826,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3226,
+    "output": 35,
+    "thinking": 94,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_1210\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_42\", \"scope_id\": \"scope_1210\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1210\"}, \"spend_usd\": 1349.4, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.92, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 7.69, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 39, \"denominator\": 507}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2140\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_4494\"], \"secondary\": [\"secondary-report_2185\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_1210\"}, \"spend_usd\": 1349.4, \"qualifying_outcomes\": 143, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 9.44, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_return_rate\", \"unit\": \"percent\", \"value\": 7.94, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 45, \"denominator\": 567}, \"eligible_scope\": true, \"fundable\": true, \"blockers"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4181,
+    "output": 23,
+    "thinking": 91,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_283\", \"campaign_id\": \"campaign_09\", \"question\": \"Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2143 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.\", \"as_of\": \"2026-03-28\", \"decision_deadline\": \"2026-03-31\", \"budget_usd\": 160, \"objective\": \"cost_per_outcome\", \"success_event\": \"retained_eligible_fold8_switcher_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"eligible_fold8_return_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"retained_eligible_fold8_switcher_order\", \"secondary_metric\": \"eligible_fold8_return_rate\"}, \"peers\": [{\"ad_id\": \"ad_44\", \"brand\": \"Google Pixel\", \"ad_copy\": \"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\", \"cta\": \"Learn more\", \"media_paths\": [\"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\"], \"deliveries\": [{\"delivery_id\": \"delivery_728\", \"scope\": {\"scope_id\": \"scope_265\", \"country\": \"US\", \"region\": \"California\", \"audience\": \"eligible Android feature explorers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\"}, \"delivery_date\": \"2026-03-19\", \"spend_usd\": 1493.52, \"impressions\": 90176, \"clicks\": 2148, \"reports\": {\"delivery\": {\"delivery_id\": \"delivery_728\", \"ad_id\": \"ad_44\", \"scope_id\": \"scope_265\", \"delivery_date\": \"2026-03-19\", \"impressions\": 90176, \"clicks\": 2148, \"interactions\": 2796, \"video_starts\": null, \"spend_usd\": 1493.52}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1057\", \"event\": \"next_step_started\", \"stage\": \"funnel\", \"count\": 492, \"reported_on\": \"2026-03-22\", \"settles_on\": null, \"measurement_definition\": \"Tracked starts of the next step in the peer exerci"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6710,
+    "output": 21,
+    "thinking": 44,
+    "cached_input": 4014
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_44"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_44"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_44\", \"brand\": \"Google Pixel\", \"ad_source\": \"peer\", \"ad_copy\": \"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\", \"cta\": \"Learn more\", \"media_paths\": [\"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\"], \"media\": [{\"media_path\": \"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\", \"media_type\": \"image\", \"scene\": \"A close-up shot of a smartwatch with a dark screen reflecting soft lights, and a WhatsApp message notification bubble overlaying the bottom part of the screen against a pinkish background.\", \"on_screen_text\": [\"You're glowing 10:01 AM\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Smartwatch\", \"call_to_action_shown\": null, \"notable_details\": [\"WhatsApp message notification design\", \"Smartwatch device\", \"Pink background\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7033,
+    "output": 42,
+    "thinking": 184,
+    "cached_input": 4012
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_41"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_42"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_41"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_41\", \"brand\": \"Samsung\", \"ad_source\": \"campaign\", \"ad_copy\": \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\"], \"media\": [{\"media_path\": \"media/samsung/fold8-keep-group-chats-1127073049896464.mp4\", \"media_type\": \"video\", \"scene\": \"A therapy or support group session where two men are sitting on a couch talking to a therapist about messaging issues, mentioning being the green bubble guy. They transition to discussing Samsung features like RCS messaging.\", \"on_screen_text\": [\"SAMSUNG presents\", \"Switch\", \"Availability of RCS and features may vary by device model, region and carrier. All members of a group chat must have RCS enabled. High-resolution transfers are limited to files of up to 100MB per transfer. For Android, requires latest version of Google Messages. For iPhone, requires iOS 26.5 or later with supported carrier. Image quality may vary. Within Google Messages, select the HD option in the image preview and choose \\\"Original quality\\\" to send higher resolution images.\", \"The all-new Galaxy Z Fold8 U"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_42"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_42\", \"brand\": \"Samsung\", \"ad_source\": \"campaign\", \"ad_copy\": \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/samsung/fold8-quick-share-2640137879781161.mp4\"], \"media\": [{\"media_path\": \"media/samsung/fold8-quick-share-2640137879781161.mp4\", \"media_type\": \"video\", \"scene\": \"An ad for Samsung featuring people discussing phone switching, specifically highlighting Quick Share compatibility with AirDrop, showing foldable Samsung smartphones.\", \"on_screen_text\": [\"SAMSUNG presents\", \"switchers\", \"Quick Share\", \"Quick Share available between select Galaxy devices and compatible Apple devices; subj. to change without notice, and provided by Google. Requires Bluetooth connection. AirDrop® is a registered trademark of Apple Inc.\", \"The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share\", \"Quick Share with anyone\", \"SAMSUNG\"], \"spoken_or_audio\": \"You're afraid of switching your phone? It's hot in here. What's the deal? I just want to be free to airdrop my friends. I want to be free to share my photos. But this has Quick Share, which is now compatible with AirDrop. Okay, I'm read"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 8220,
+    "output": 10,
+    "thinking": 742,
+    "cached_input": 6023
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1210\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"California\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_41\", \"ad_42\"]}, {\"scope_id\": \"scope_1211\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Texas\", \"audience\": \"Fold8 shoppers checking how to move photos and files\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_42\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 9201,
+    "output": 615,
+    "thinking": 2421,
+    "cached_input": 6029
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [
+       {
+        "same_goal": false,
+        "peer_ad_id": "ad_44",
+        "same_measurement_window": false,
+        "reason": "Peer ad ad_44 shares the same target audience in California Facebook feed but targets messaging feature demos rather than retained Fold8 switcher orders, so we cannot use Google Pixel engagement targets directly for our primary goal.",
+        "same_audience": true
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1210",
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_41"
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "messaging notification visual element"
+        ],
+        "held_fixed": [
+         "audience",
+         "budget",
+         "channel",
+         "platform"
+        ],
+        "decision_rule": "Switch if cost per retained Fold8 switcher order improves below USD 6.92 and eligible Fold8 return rate stays <= 10% after both arms settle.",
+        "arms": [
+         "ad_41",
+         "ad_41_modified"
+        ],
+        "status": "proposed",
+        "comparison_id": null
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_41 achieved 195 qualifying outcomes at a cost per outcome of USD 6.92",
+        "source_id": "outcome-report_4494"
+       },
+       {
+        "detail": "ad_41 return rate is 7.69%, meeting the <= 10% limit",
+        "source_id": "secondary-report_2185"
+       },
+       {
+        "source_id": "delivery_2143",
+        "detail": "Peer delivery 2143 recorded 4,140 outbound clicks and 80 completed messaging feature demos"
+       },
+       {
+        "source_id": "ad_44",
+        "detail": "Peer ad ad_44 features WhatsApp message notification design and pink background"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "WhatsApp message notification design, Smartwatch device, Pink background",
+        "element": "visual notification design",
+        "ad_variant_id": "ad_41",
+        "reason": "Borrowing engagement-driving visual cues from peer creative ad_44 can help capture attention for group chat retention.",
+        "source_id": "ad_44",
+        "proposed_change": "Add a distinct messaging notification pop-up visual element highlighting chat continuity"
+       }
+      ],
+      "rationale": "The engine funds ad_41 on scope_1210 with USD 160.0, achieving a cost per outcome of USD 6.92 and an eligible return rate of 7.69%, which meets the <= 10% secondary limit. Ad_42 was skipped due to budget limits, and its higher cost per outcome of USD 9.44 makes ad_41 the preferred choice. Peer ad ad_44 cannot set direct engagement targets because goals differ."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "creative reference text 'whatsapp message notification design, smartwatch device, pink background' is not in the ad copy or in the creative descriptions you read: quote it exactly (call inspect_creative first)"
+   ],
+   "submission": {
+    "peer_comparability": [
+     {
+      "same_goal": false,
+      "peer_ad_id": "ad_44",
+      "same_measurement_window": false,
+      "reason": "Peer ad ad_44 shares the same target audience in California Facebook feed but targets messaging feature demos rather than retained Fold8 switcher orders, so we cannot use Google Pixel engagement targets directly for our primary goal.",
+      "same_audience": true
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1210",
+      "allocation_usd": 160,
+      "ad_variant_id": "ad_41"
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "messaging notification visual element"
+      ],
+      "held_fixed": [
+       "audience",
+       "budget",
+       "channel",
+       "platform"
+      ],
+      "decision_rule": "Switch if cost per retained Fold8 switcher order improves below USD 6.92 and eligible Fold8 return rate stays <= 10% after both arms settle.",
+      "arms": [
+       "ad_41",
+       "ad_41_modified"
+      ],
+      "status": "proposed",
+      "comparison_id": null
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_41 achieved 195 qualifying outcomes at a cost per outcome of USD 6.92",
+      "source_id": "outcome-report_4494"
+     },
+     {
+      "detail": "ad_41 return rate is 7.69%, meeting the <= 10% limit",
+      "source_id": "secondary-report_2185"
+     },
+     {
+      "source_id": "delivery_2143",
+      "detail": "Peer delivery 2143 recorded 4,140 outbound clicks and 80 completed messaging feature demos"
+     },
+     {
+      "source_id": "ad_44",
+      "detail": "Peer ad ad_44 features WhatsApp message notification design and pink background"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "WhatsApp message notification design, Smartwatch device, Pink background",
+      "element": "visual notification design",
+      "ad_variant_id": "ad_41",
+      "reason": "Borrowing engagement-driving visual cues from peer creative ad_44 can help capture attention for group chat retention.",
+      "source_id": "ad_44",
+      "proposed_change": "Add a distinct messaging notification pop-up visual element highlighting chat continuity"
+     }
+    ],
+    "rationale": "The engine funds ad_41 on scope_1210 with USD 160.0, achieving a cost per outcome of USD 6.92 and an eligible return rate of 7.69%, which meets the <= 10% secondary limit. Ad_42 was skipped due to budget limits, and its higher cost per outcome of USD 9.44 makes ad_41 the preferred choice. Peer ad ad_44 cannot set direct engagement targets because goals differ."
+   }
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 12312,
+    "output": 612,
+    "thinking": 266,
+    "cached_input": 8071
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_4494",
+        "detail": "ad_41 achieved 195 qualifying outcomes at a cost per outcome of USD 6.92"
+       },
+       {
+        "detail": "ad_41 return rate is 7.69%, meeting the <= 10% limit",
+        "source_id": "secondary-report_2185"
+       },
+       {
+        "detail": "Peer delivery 2143 recorded 4,140 outbound clicks and 80 completed messaging feature demos",
+        "source_id": "delivery_2143"
+       },
+       {
+        "detail": "Peer ad ad_44 features copy about Google Messages and WhatsApp",
+        "source_id": "ad_44"
+       }
+      ],
+      "rationale": "The engine funds ad_41 on scope_1210 with USD 160.0, achieving a cost per outcome of USD 6.92 and an eligible return rate of 7.69%, which meets the <= 10% secondary limit. Ad_42 was skipped due to budget limits, and its higher cost per outcome of USD 9.44 makes ad_41 the preferred choice. Peer ad ad_44 cannot set direct engagement targets because goals differ.",
+      "creative_recommendations": [
+       {
+        "reason": "Borrowing engagement cues from peer ad_44 can help capture attention for chat retention.",
+        "reference": "Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦",
+        "ad_variant_id": "ad_41",
+        "proposed_change": "Incorporate message notification styling inspired by Google Pixel messaging features.",
+        "element": "ad copy and notification theme",
+        "source_id": "ad_44"
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "messaging notification visual element"
+        ],
+        "decision_rule": "Switch if cost per retained Fold8 switcher order improves below USD 6.92 and eligible Fold8 return rate stays <= 10% after both arms settle.",
+        "arms": [
+         "ad_41",
+         "ad_41_modified"
+        ],
+        "held_fixed": [
+         "audience",
+         "budget",
+         "channel",
+         "platform"
+        ],
+        "status": "proposed"
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_1210",
+        "allocation_usd": 160,
+        "ad_variant_id": "ad_41"
+       }
+      ],
+      "peer_comparability": [
+       {
+        "reason": "Peer ad ad_44 shares the same target audience in California Facebook feed but targets messaging feature demos rather than retained Fold8 switcher orders, so we cannot use Google Pixel engagement targets directly for our primary goal.",
+        "same_goal": false,
+        "same_measurement_window": false,
+        "same_audience": true,
+        "peer_ad_id": "ad_44"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_4494",
+      "detail": "ad_41 achieved 195 qualifying outcomes at a cost per outcome of USD 6.92"
+     },
+     {
+      "detail": "ad_41 return rate is 7.69%, meeting the <= 10% limit",
+      "source_id": "secondary-report_2185"
+     },
+     {
+      "detail": "Peer delivery 2143 recorded 4,140 outbound clicks and 80 completed messaging feature demos",
+      "source_id": "delivery_2143"
+     },
+     {
+      "detail": "Peer ad ad_44 features copy about Google Messages and WhatsApp",
+      "source_id": "ad_44"
+     }
+    ],
+    "rationale": "The engine funds ad_41 on scope_1210 with USD 160.0, achieving a cost per outcome of USD 6.92 and an eligible return rate of 7.69%, which meets the <= 10% secondary limit. Ad_42 was skipped due to budget limits, and its higher cost per outcome of USD 9.44 makes ad_41 the preferred choice. Peer ad ad_44 cannot set direct engagement targets because goals differ.",
+    "creative_recommendations": [
+     {
+      "reason": "Borrowing engagement cues from peer ad_44 can help capture attention for chat retention.",
+      "reference": "Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦",
+      "ad_variant_id": "ad_41",
+      "proposed_change": "Incorporate message notification styling inspired by Google Pixel messaging features.",
+      "element": "ad copy and notification theme",
+      "source_id": "ad_44"
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "messaging notification visual element"
+      ],
+      "decision_rule": "Switch if cost per retained Fold8 switcher order improves below USD 6.92 and eligible Fold8 return rate stays <= 10% after both arms settle.",
+      "arms": [
+       "ad_41",
+       "ad_41_modified"
+      ],
+      "held_fixed": [
+       "audience",
+       "budget",
+       "channel",
+       "platform"
+      ],
+      "status": "proposed"
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_1210",
+      "allocation_usd": 160,
+      "ad_variant_id": "ad_41"
+     }
+    ],
+    "peer_comparability": [
+     {
+      "reason": "Peer ad ad_44 shares the same target audience in California Facebook feed but targets messaging feature demos rather than retained Fold8 switcher orders, so we cannot use Google Pixel engagement targets directly for our primary goal.",
+      "same_goal": false,
+      "same_measurement_window": false,
+      "same_audience": true,
+      "peer_ad_id": "ad_44"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_283",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1210\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1210\"},\"spend_usd\":1349.4,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.92,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.69,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":39,\"denominator\":507}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1210\"},\"spend_usd\":1349.4,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.44,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"unit\":\"percent\",\"value\":7.94,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":45,\"denominator\":567}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"ad copy and notification theme\",\"proposed_change\":\"Incorporate message notification styling inspired by Google Pixel messaging features.\",\"reference\":\"Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦\",\"reason\":\"Borrowing engagement cues from peer ad_44 can help capture attention for chat retention.\",\"source_id\":\"ad_44\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_41\",\"ad_41_modified\"],\"varied\":[\"messaging notification visual element\"],\"held_fixed\":[\"audience\",\"budget\",\"channel\",\"platform\"],\"decision_rule\":\"Switch if cost per retained Fold8 switcher order improves below USD 6.92 and eligible Fold8 return rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_283\",\"detail\":\"Budget $160; objective cost_per_outcome; eligible_fold8_return_rate <= 10%; evidence cutoff 2026-03-28.\"},{\"source_id\":\"scope_1210\",\"detail\":\"Eligible scope in California (Fold8 shoppers checking how to move photos and files); spend cap $160.\"},{\"source_id\":\"outcome-report_4494\",\"detail\":\"ad_41 in California: 195 retained_eligible_fold8_switcher_order (reported 2026-03-25).\"},{\"source_id\":\"secondary-report_2185\",\"detail\":\"ad_41 in California: eligible_fold8_return_rate 39 of 507 over 7 days.\"},{\"source_id\":\"outcome-report_4496\",\"detail\":\"ad_42 in California: 143 retained_eligible_fold8_switcher_order (reported 2026-03-25).\"},{\"source_id\":\"secondary-report_2186\",\"detail\":\"ad_42 in California: eligible_fold8_return_rate 45 of 567 over 7 days.\"},{\"source_id\":\"delivery_2140\",\"detail\":\"ad_41 ran in California on 2026-03-17: $1,349.4 spent, 111,917 impressions, 2,574 clicks.\"},{\"source_id\":\"delivery_2143\",\"detail\":\"Peer delivery 2143 recorded 4,140 outbound clicks and 80 completed messaging feature demos\"},{\"source_id\":\"ad_44\",\"detail\":\"Peer ad ad_44 features copy about Google Messages and WhatsApp\"}]",
+  "rationale": "The engine funds ad_41 on scope_1210 with USD 160.0, achieving a cost per outcome of USD 6.92 and an eligible return rate of 7.69%, which meets the <= 10% secondary limit. Ad_42 was skipped due to budget limits, and its higher cost per outcome of USD 9.44 makes ad_41 the preferred choice. Peer ad ad_44 cannot set direct engagement targets because goals differ."
+ }
+}

@@ -1,0 +1,341 @@
+{
+ "case_id": "case_498",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 30556,
+   "cached_input": 9980,
+   "output": 475,
+   "thinking": 1461
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 30556,
+  "cached_input": 9980,
+  "output": 475,
+  "thinking": 1461,
+  "calls": 6,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.01401,
+ "seconds": 7.2,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 11,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 11 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3689,
+    "output": 42,
+    "thinking": 106,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_1"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_498\", \"campaign_id\": \"campaign_15\", \"question\": \"Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.\", \"as_of\": \"2026-12-16\", \"decision_deadline\": \"2026-12-19\", \"budget_usd\": 145, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_featured_multipack_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"stock_related_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": 11, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": [\"Require at least 11 confirmed outcomes before funding an unproven option.\"]}, \"brief\": {\"source\": \"campaign_briefs/red-bull.md\", \"text\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the "
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_583\", \"eligible\": true, \"max_spend_usd\": 145.0, \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Holiday hosts checking Red Bull multipack availability\", \"platform\": \"Facebook\", \"channel\": \"facebook_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"35-44\", \"ads_delivered\": [\"ad_67\", \"ad_68\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_1"
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"ToolError: scope_1 is not a scope of this case\"}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4425,
+    "output": 24,
+    "thinking": 28,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {
+      "scope_id": "scope_583"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {
+    "scope_id": "scope_583"
+   },
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_583\"}, \"spend_usd\": 111.76, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"unit\": \"percent\", \"value\": 6.25, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 5, \"denominator\": 80}, \"option_id\": \"ad_67@scope_583\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_1201\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2514\"], \"secondary\": [\"secondary-report_1270\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_583\"}, \"spend_usd\": 111.76, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.6, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"unit\": \"percent\", \"value\": 5.41, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, "
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5021,
+    "output": 25,
+    "thinking": 162,
+    "cached_input": 1997
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_68@scope_583"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_68@scope_583"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_68@scope_583\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope_id\": \"scope_583\", \"allocation_usd\": 72, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 73}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5294,
+    "output": 35,
+    "thinking": 212,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_583",
+      "ad_id": "ad_68"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_583",
+    "ad_id": "ad_68"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_115\", \"ad_id\": \"ad_68\", \"scope_id\": \"scope_583\", \"max_spend_usd\": 72.0, \"remaining_capacity\": null, \"effective_on\": \"2026-12-15\", \"reported_on\": \"2026-12-15\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5680,
+    "output": 46,
+    "thinking": 25,
+    "cached_input": 1995
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1202"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_1201"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1202"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1202\", \"ad_id\": \"ad_68\", \"scope_id\": \"scope_583\", \"delivery_date\": \"2026-12-05\", \"impressions\": 9518, \"clicks\": 259, \"interactions\": 306, \"video_starts\": 3489, \"spend_usd\": 111.76}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2512\", \"event\": \"retailer_order_started\", \"stage\": \"funnel\", \"count\": 74, \"reported_on\": \"2026-12-06\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2513\", \"event\": \"fulfilled_featured_multipack_order\", \"stage\": \"outcome\", \"count\": 13, \"reported_on\": \"2026-12-10\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1271\", \"metric\": \"stock_related_cancellation_rate\", \"numerator\": 4, \"denominator\": 74, \"window_days\": 3, \"reported_on\": \"2026-12-11\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_1201"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_1201\", \"ad_id\": \"ad_67\", \"scope_id\": \"scope_583\", \"delivery_date\": \"2026-12-05\", \"impressions\": 9745, \"clicks\": 309, \"interactions\": 371, \"video_starts\": 2277, \"spend_usd\": 111.76}, \"outcome_reports\": [{\"report_id\": \"outcome-report_2511\", \"event\": \"retailer_order_started\", \"stage\": \"funnel\", \"count\": 80, \"reported_on\": \"2026-12-08\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_2514\", \"event\": \"fulfilled_featured_multipack_order\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-12-13\", \"settles_on\": \"2026-12-20\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1270\", \"metric\": \"stock_related_cancellation_rate\", \"numerator\": 5, \"denominator\": 80, \"window_days\": 3, \"reported_on\": \"2026-12-11\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6447,
+    "output": 303,
+    "thinking": 928,
+    "cached_input": 3993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We allocate $72 to ad_68, which has 13 confirmed outcomes and meets the secondary limit, reaching its ad spend limit of $72. ad_67 is not fundable because its primary outcome is pending and below the requirement of 11 confirmed outcomes. The remaining $73 remains unallocated.",
+      "comparisons": [],
+      "evidence_refs": [
+       {
+        "detail": "Total budget USD 145 with objective cost_per_outcome and success event fulfilled_featured_multipack_order",
+        "source_id": "case_498"
+       },
+       {
+        "source_id": "ad-limit_115",
+        "detail": "Ad limit max spend USD 72 for ad_68 in scope_583"
+       },
+       {
+        "detail": "ad_68 achieved 13 confirmed outcomes with $8.60 cost per outcome and 5.41% stock-related cancellation rate",
+        "source_id": "outcome-report_2513"
+       },
+       {
+        "detail": "ad_67 primary outcome status is pending with qualification review open and unproven status",
+        "source_id": "outcome-report_2514"
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 72,
+        "scope_id": "scope_583",
+        "ad_variant_id": "ad_68"
+       }
+      ],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We allocate $72 to ad_68, which has 13 confirmed outcomes and meets the secondary limit, reaching its ad spend limit of $72. ad_67 is not fundable because its primary outcome is pending and below the requirement of 11 confirmed outcomes. The remaining $73 remains unallocated.",
+    "comparisons": [],
+    "evidence_refs": [
+     {
+      "detail": "Total budget USD 145 with objective cost_per_outcome and success event fulfilled_featured_multipack_order",
+      "source_id": "case_498"
+     },
+     {
+      "source_id": "ad-limit_115",
+      "detail": "Ad limit max spend USD 72 for ad_68 in scope_583"
+     },
+     {
+      "detail": "ad_68 achieved 13 confirmed outcomes with $8.60 cost per outcome and 5.41% stock-related cancellation rate",
+      "source_id": "outcome-report_2513"
+     },
+     {
+      "detail": "ad_67 primary outcome status is pending with qualification review open and unproven status",
+      "source_id": "outcome-report_2514"
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 72,
+      "scope_id": "scope_583",
+      "ad_variant_id": "ad_68"
+     }
+    ],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_498",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": "73",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":5,\"denominator\":80}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":5.41,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":74}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_498\",\"detail\":\"Budget $145; objective cost_per_outcome; stock_related_cancellation_rate <= 8%; evidence cutoff 2026-12-16.\"},{\"source_id\":\"scope_583\",\"detail\":\"Eligible scope in Greater London (Holiday hosts checking Red Bull multipack availability); spend cap $145.\"},{\"source_id\":\"outcome-report_2514\",\"detail\":\"ad_67 in Greater London: fulfilled_featured_multipack_order pending; settles 2026-12-20.\"},{\"source_id\":\"secondary-report_1270\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 5 of 80 over 3 days.\"},{\"source_id\":\"outcome-report_2513\",\"detail\":\"ad_68 in Greater London: 13 fulfilled_featured_multipack_order (reported 2026-12-10).\"},{\"source_id\":\"secondary-report_1271\",\"detail\":\"ad_68 in Greater London: stock_related_cancellation_rate 4 of 74 over 3 days.\"},{\"source_id\":\"ad-limit_115\",\"detail\":\"ad_68 in Greater London limited to $72 from 2026-12-15: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1202\",\"detail\":\"ad_68 ran in Greater London on 2026-12-05: $111.76 spent, 9,518 impressions, 259 clicks.\"}]",
+  "rationale": "We allocate $72 to ad_68, which has 13 confirmed outcomes and meets the secondary limit, reaching its ad spend limit of $72. ad_67 is not fundable because its primary outcome is pending and below the requirement of 11 confirmed outcomes. The remaining $73 remains unallocated."
+ }
+}

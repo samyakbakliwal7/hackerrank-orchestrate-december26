@@ -1,0 +1,187 @@
+{
+ "case_id": "case_208",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 13075,
+   "cached_input": 4002,
+   "output": 247,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 13075,
+  "cached_input": 4002,
+  "output": 247,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00454,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3182,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_28\", \"scope_id\": \"scope_766\", \"allocation_usd\": 145, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_766\", \"reason\": \"no_room_budget\"}], \"blocked\": [{\"ad_variant_id\": \"ad_28\", \"scope_id\": \"scope_767\", \"blockers\": [\"scope_cap_zero\"]}, {\"ad_variant_id\": \"ad_29\", \"scope_id\": \"scope_767\", \"blockers\": [\"scope_cap_zero\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_766\"}, \"spend_usd\": 737.16, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 5.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"unit\": \"percent\", \"value\": 5.71, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 10, \"denominator\": 175}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1484\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_3123\"], \"secondary\": [\"secondary-report_1553\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_766\"}, \"spend_usd\": 737.16, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.78, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_failure_rate\", \"unit\": \"percent\", \"value\": 7.25, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 25, \"denominator\": 345}, \"eligible_scope\": true, \"fundable\": true, \"blocker"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4762,
+    "output": 10,
+    "thinking": 0,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_766\", \"eligible\": true, \"max_spend_usd\": 145.0, \"country\": \"US\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Households pricing a switch while keeping their four phones\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_28\", \"ad_29\"]}, {\"scope_id\": \"scope_767\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"Dallas–Fort Worth\", \"audience\": \"Households pricing a switch while keeping their four phones\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"desktop\", \"os\": \"web\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_28\", \"ad_29\"]}, {\"scope_id\": \"scope_768\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Houston\", \"audience\": \"Households pricing a switch while keeping their four phones\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_28\", \"ad_29\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5131,
+    "output": 214,
+    "thinking": 0,
+    "cached_input": 2001
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ad_28 on scope_766 has cost_per_outcome of 5.58 USD, meeting secondary transfer failure rate of 5.71% <= 10%",
+        "source_id": "secondary-report_1553"
+       }
+      ],
+      "creative_recommendations": [],
+      "peer_comparability": [],
+      "rationale": "The next budget of 145.0 USD is allocated entirely to ad_28 on scope_766, as it is the most efficient qualified delivery with a cost per outcome of 5.58 USD and meeting the secondary limit of 5.71%. Scope_767 has a cap of zero, and scope_768 is not eligible.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_766",
+        "allocation_usd": 145,
+        "ad_variant_id": "ad_28"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ad_28 on scope_766 has cost_per_outcome of 5.58 USD, meeting secondary transfer failure rate of 5.71% <= 10%",
+      "source_id": "secondary-report_1553"
+     }
+    ],
+    "creative_recommendations": [],
+    "peer_comparability": [],
+    "rationale": "The next budget of 145.0 USD is allocated entirely to ad_28 on scope_766, as it is the most efficient qualified delivery with a cost per outcome of 5.58 USD and meeting the secondary limit of 5.71%. Scope_767 has a cap of zero, and scope_768 is not eligible.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_766",
+      "allocation_usd": 145,
+      "ad_variant_id": "ad_28"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_208",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_766\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_766\"},\"spend_usd\":737.16,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":5.71,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":10,\"denominator\":175}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_766\"},\"spend_usd\":737.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.25,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":25,\"denominator\":345}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_767\"},\"spend_usd\":737.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":9.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":135}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_767\"},\"spend_usd\":737.16,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"unit\":\"percent\",\"value\":7.47,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":39,\"denominator\":522}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_208\",\"detail\":\"Budget $145; objective cost_per_outcome; number_transfer_failure_rate <= 10%; evidence cutoff 2026-03-14.\"},{\"source_id\":\"scope_766\",\"detail\":\"Eligible scope in Dallas–Fort Worth (Households pricing a switch while keeping their four phones); spend cap $145.\"},{\"source_id\":\"scope_767\",\"detail\":\"Eligible scope in Dallas–Fort Worth (Households pricing a switch while keeping their four phones); spend cap $0.\"},{\"source_id\":\"outcome-report_3123\",\"detail\":\"ad_28 in Dallas–Fort Worth: 132 four_distinct_lines_active_and_ports_complete (reported 2025-10-12).\"},{\"source_id\":\"secondary-report_1553\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 10 of 175 over 3 days.\"},{\"source_id\":\"outcome-report_3125\",\"detail\":\"ad_29 in Dallas–Fort Worth: 84 four_distinct_lines_active_and_ports_complete (reported 2025-10-12).\"},{\"source_id\":\"secondary-report_1554\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 25 of 345 over 3 days.\"},{\"source_id\":\"outcome-report_3127\",\"detail\":\"ad_28 in Dallas–Fort Worth: 78 four_distinct_lines_active_and_ports_complete (reported 2025-10-12).\"},{\"source_id\":\"secondary-report_1555\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 9 of 135 over 3 days.\"},{\"source_id\":\"outcome-report_3129\",\"detail\":\"ad_29 in Dallas–Fort Worth: 156 four_distinct_lines_active_and_ports_complete (reported 2025-10-12).\"},{\"source_id\":\"secondary-report_1556\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 39 of 522 over 3 days.\"},{\"source_id\":\"delivery_1484\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2025-10-04: $737.16 spent, 33,601 impressions, 546 clicks.\"}]",
+  "rationale": "The next budget of 145.0 USD is allocated entirely to ad_28 on scope_766, as it is the most efficient qualified delivery with a cost per outcome of 5.58 USD and meeting the secondary limit of 5.71%. Scope_767 has a cap of zero, and scope_768 is not eligible."
+ }
+}

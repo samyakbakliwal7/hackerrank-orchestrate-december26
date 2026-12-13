@@ -1,0 +1,360 @@
+{
+ "case_id": "case_33",
+ "model": "gemini-4-neon",
+ "effort": "MEDIUM",
+ "route": "escalated: peer_benchmark, test_proposal",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19074,
+  "cached_input": 8408,
+  "output": 1411,
+  "thinking": 4659,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.12431,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "peer_benchmark"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 3160,
+    "output": 54,
+    "thinking": 314,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_124\", \"allocation_usd\": 50, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_124\"}, \"spend_usd\": 40, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.0, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 4.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 2, \"denominator\": 50}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_519\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1038\"], \"secondary\": [\"secondary-report_580\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"first_paid_delivered_eligible_app_order\", \"secondary_metric\": \"first_order_delivery_failure_rate\"}, \"peers\": [{\"ad_id\": \"ad_88\", \"brand\": \"Meesho\", \"ad_copy\": \"Prices too good to scroll away 😎 Come back and shop your favourite items starting at just Rs.99. ✅COD ✅ Easy returns\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/meesho/returning-shopper-offer-1452758810354364.jpg\"], \"deliveries\": [{\"delivery_id\": \"delivery_734\", \"scope\": {\"scope_id\": \"scope_271\", \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"returning app shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\"}, \"delivery_date\": \"2026-11-12\", \"spend_usd\": 353.96, \"impressions\": 46832, \"clicks\": 1108, \"reports\": {\"delivery\": {\"delivery_id\": \"delivery_734\", \"ad_id\": \"ad_88\", \"scope_id\": \"scope_271\", \"delivery_date\": \"2026-11-12\", \"impressions\": 46832, \"clicks\": 1108, \"interactions\": 1408, \"video_starts\": null, \"spend_usd\": 353.96}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1069\", \"event\": \"next_step_started\", \"stage\": \"funnel\", \"count\": 232, \"reported_on\": \"2026-11-15\", \"settles_on\": null, \"measurement_definition\": \"Tracked starts of the next step in the peer exercise.\", "
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_33\", \"campaign_id\": \"campaign_19\", \"question\": \"Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision. Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark. Propose an approved delivery-message test alongside the client-funded booking. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.\", \"as_of\": \"2026-11-18\", \"decision_deadline\": \"2026-11-21\", \"budget_usd\": 50, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_paid_delivered_eligible_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"peer_benchmark\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 7296,
+    "output": 83,
+    "thinking": 182,
+    "cached_input": 3161
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_519"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_91"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_85"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_124\", \"eligible\": true, \"max_spend_usd\": 50.0, \"country\": \"IN\", \"region\": \"Hyderabad\", \"audience\": \"eligible first-time app shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-IN\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_85\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_519"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_519\", \"ad_id\": \"ad_85\", \"scope_id\": \"scope_124\", \"delivery_date\": \"2026-11-06\", \"impressions\": 6000, \"clicks\": 150, \"interactions\": 195, \"video_starts\": null, \"spend_usd\": 40.0}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1037\", \"event\": \"first_app_order_started\", \"stage\": \"funnel\", \"count\": 50, \"reported_on\": \"2026-11-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1038\", \"event\": \"first_paid_delivered_eligible_app_order\", \"stage\": \"outcome\", \"count\": 10, \"reported_on\": \"2026-11-16\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_580\", \"metric\": \"first_order_delivery_failure_rate\", \"numerator\": 2, \"denominator\": 50, \"window_days\": 4, \"reported_on\": \"2026-11-18\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_91"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_91\", \"brand\": \"Meesho\", \"ad_source\": \"peer\", \"ad_copy\": \"Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/meesho/first-order-offer-953573607005202.jpg\"], \"media\": [{\"media_path\": \"media/meesho/first-order-offer-953573607005202.jpg\", \"media_type\": \"image\", \"scene\": \"A flat-lay product photograph on a plain white background showing a traditional outfit: a red short-sleeved blouse with gold floral embroidery on the chest, a white flared skirt with a red waistband, yellow drawstrings with red tassels, and a red and gold border along the hem, accompanied by a folded white cloth with a gold border in the upper left.\", \"on_screen_text\": [\"s-10022669\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Red embroidered blouse, white skirt with red and gold border, and a folded white cloth with gold trim.\", \"call_to_action_shown\": null, \"notable_details\": [\"Product ID 's-10022669' visible in the bottom-left corner\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_85\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A young Black man with short dreadlocks stands against a plain light-gray studio background, looking to his right with his right hand in his pocket and his left arm at his side. He is wearing a black short-sleeved polo shirt and dark shorts.\", \"on_screen_text\": [\"NIKE\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike short-sleeved polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike text and Swoosh logo on the left chest of the shirt\", \"Plain studio background\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-neon",
+   "cache_hit": true,
+   "usage": {
+    "input": 8618,
+    "output": 1274,
+    "thinking": 4163,
+    "cached_input": 5247
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "source_id": "ad_91",
+        "reason": "Peer ad_91 bundles free delivery with up to 35% off, cash-on-delivery, and easy returns and uses a non-comparable 3-day order_cancellation_rate metric, so isolating an approved delivery message on ad_85 tests the delivery angle cleanly while protecting the <= 10% first_order_delivery_failure_rate guardrail.",
+        "reference": "ad_85 copy ('New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.') vs. peer ad_91 copy ('Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns')",
+        "element": "ad_copy",
+        "ad_variant_id": "ad_85",
+        "proposed_change": "Test adding an approved Flipkart first-order delivery message in the ad copy as a single-variable test against the current PIN-code copy, without bundling unapproved incentives such as up to 35% off, cash-on-delivery, or easy returns."
+       }
+      ],
+      "comparisons": [
+       {
+        "held_fixed": [
+         "ad_85 image (black Nike polo shirt)",
+         "CTA (Shop Now)",
+         "scope_124 (Hyderabad Facebook feed, eligible first-time app shoppers, iOS mobile)",
+         "approved Flipkart first-order offer without extra bundled incentives",
+         "4-day secondary measurement window for first_order_delivery_failure_rate"
+        ],
+        "comparison_id": null,
+        "decision_rule": "Switch if cost_per_outcome improves below $4.00 and first_order_delivery_failure_rate stays <= 10% after both arms settle.",
+        "arms": [
+         "ad_85_control",
+         "ad_85_approved_delivery_message"
+        ],
+        "finding": null,
+        "status": "proposed",
+        "varied": [
+         "delivery message in ad copy (approved Flipkart first-order delivery message vs. current PIN-code delivery copy)"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_124",
+        "ad_variant_id": "ad_85",
+        "allocation_usd": 50
+       }
+      ],
+      "peer_comparability": [
+       {
+        "peer_ad_id": "ad_91",
+        "same_audience": true,
+        "reason": "Cannot set a fair benchmark: although delivery_736 (scope_273) matches Hyderabad Facebook eligible first-time app shoppers and tracks first_paid_delivered_eligible_app_order, its secondary metric is order_cancellation_rate (3/21, secondary-report_598) over a 3-day window instead of Flipkart's first_order_delivery_failure_rate over a 4-day window (secondary-report_580), and the creative bundles free delivery with up to 35% off, cash-on-delivery, and easy returns.",
+        "same_goal": false,
+        "same_measurement_window": false
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Peer Meesho first-order ad copy bundles 'up to 35% off on your first order', 'Free Delivery', 'Cash-on-delivery', and 'Easy returns' with CTA 'Shop Now' and a flat-lay image of a red embroidered blouse and white skirt (product ID s-10022669).",
+        "source_id": "ad_91"
+       },
+       {
+        "detail": "Client Flipkart ad copy invites new shoppers to check the first-order offer in the app and shop styles deliverable to their PIN code, paired with CTA 'Shop Now' and a studio photo of a black Nike polo shirt.",
+        "source_id": "ad_85"
+       },
+       {
+        "source_id": "delivery_736",
+        "detail": "Peer ad_91 Hyderabad Facebook delivery (scope_273) spent $68 for 13 first_paid_delivered_eligible_app_order (outcome-report_1074) and reported 3-day order_cancellation_rate (secondary-report_598), not Flipkart's 4-day delivery failure rate."
+       },
+       {
+        "source_id": "secondary-report_598",
+        "detail": "Peer ad_91 secondary report measures order_cancellation_rate (3/21) over window_days=3 rather than Flipkart's first_order_delivery_failure_rate over window_days=4."
+       },
+       {
+        "source_id": "outcome-report_1038",
+        "detail": "Client ad_85 (delivery_519) confirmed 10 first_paid_delivered_eligible_app_order on $40 spend ($4.00 cost per outcome)."
+       },
+       {
+        "detail": "Client ad_85 (delivery_519) confirmed first_order_delivery_failure_rate of 2/50 (4%, within <=10% limit) over window_days=4.",
+        "source_id": "secondary-report_580"
+       }
+      ],
+      "rationale": "Fund ad_85 in scope_124 for the full $50 budget ($0 unallocated), the only eligible client option, with confirmed $4.00 cost per outcome ($40 spend, 10 orders; outcome-report_1038) and 4% first-order delivery failure rate (2/50, meeting <=10%; secondary-report_580). Peer ad_91 is not a fair benchmark: it bundles up to 35% off, cash-on-delivery, and easy returns with free delivery, and tracks 3-day order_cancellation_rate instead of Flipkart's 4-day delivery failure rate. Test an approved delivery-message variant of ad_85 holding image, CTA, and scope fixed."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "source_id": "ad_91",
+      "reason": "Peer ad_91 bundles free delivery with up to 35% off, cash-on-delivery, and easy returns and uses a non-comparable 3-day order_cancellation_rate metric, so isolating an approved delivery message on ad_85 tests the delivery angle cleanly while protecting the <= 10% first_order_delivery_failure_rate guardrail.",
+      "reference": "ad_85 copy ('New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.') vs. peer ad_91 copy ('Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns')",
+      "element": "ad_copy",
+      "ad_variant_id": "ad_85",
+      "proposed_change": "Test adding an approved Flipkart first-order delivery message in the ad copy as a single-variable test against the current PIN-code copy, without bundling unapproved incentives such as up to 35% off, cash-on-delivery, or easy returns."
+     }
+    ],
+    "comparisons": [
+     {
+      "held_fixed": [
+       "ad_85 image (black Nike polo shirt)",
+       "CTA (Shop Now)",
+       "scope_124 (Hyderabad Facebook feed, eligible first-time app shoppers, iOS mobile)",
+       "approved Flipkart first-order offer without extra bundled incentives",
+       "4-day secondary measurement window for first_order_delivery_failure_rate"
+      ],
+      "comparison_id": null,
+      "decision_rule": "Switch if cost_per_outcome improves below $4.00 and first_order_delivery_failure_rate stays <= 10% after both arms settle.",
+      "arms": [
+       "ad_85_control",
+       "ad_85_approved_delivery_message"
+      ],
+      "finding": null,
+      "status": "proposed",
+      "varied": [
+       "delivery message in ad copy (approved Flipkart first-order delivery message vs. current PIN-code delivery copy)"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_124",
+      "ad_variant_id": "ad_85",
+      "allocation_usd": 50
+     }
+    ],
+    "peer_comparability": [
+     {
+      "peer_ad_id": "ad_91",
+      "same_audience": true,
+      "reason": "Cannot set a fair benchmark: although delivery_736 (scope_273) matches Hyderabad Facebook eligible first-time app shoppers and tracks first_paid_delivered_eligible_app_order, its secondary metric is order_cancellation_rate (3/21, secondary-report_598) over a 3-day window instead of Flipkart's first_order_delivery_failure_rate over a 4-day window (secondary-report_580), and the creative bundles free delivery with up to 35% off, cash-on-delivery, and easy returns.",
+      "same_goal": false,
+      "same_measurement_window": false
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Peer Meesho first-order ad copy bundles 'up to 35% off on your first order', 'Free Delivery', 'Cash-on-delivery', and 'Easy returns' with CTA 'Shop Now' and a flat-lay image of a red embroidered blouse and white skirt (product ID s-10022669).",
+      "source_id": "ad_91"
+     },
+     {
+      "detail": "Client Flipkart ad copy invites new shoppers to check the first-order offer in the app and shop styles deliverable to their PIN code, paired with CTA 'Shop Now' and a studio photo of a black Nike polo shirt.",
+      "source_id": "ad_85"
+     },
+     {
+      "source_id": "delivery_736",
+      "detail": "Peer ad_91 Hyderabad Facebook delivery (scope_273) spent $68 for 13 first_paid_delivered_eligible_app_order (outcome-report_1074) and reported 3-day order_cancellation_rate (secondary-report_598), not Flipkart's 4-day delivery failure rate."
+     },
+     {
+      "source_id": "secondary-report_598",
+      "detail": "Peer ad_91 secondary report measures order_cancellation_rate (3/21) over window_days=3 rather than Flipkart's first_order_delivery_failure_rate over window_days=4."
+     },
+     {
+      "source_id": "outcome-report_1038",
+      "detail": "Client ad_85 (delivery_519) confirmed 10 first_paid_delivered_eligible_app_order on $40 spend ($4.00 cost per outcome)."
+     },
+     {
+      "detail": "Client ad_85 (delivery_519) confirmed first_order_delivery_failure_rate of 2/50 (4%, within <=10% limit) over window_days=4.",
+      "source_id": "secondary-report_580"
+     }
+    ],
+    "rationale": "Fund ad_85 in scope_124 for the full $50 budget ($0 unallocated), the only eligible client option, with confirmed $4.00 cost per outcome ($40 spend, 10 orders; outcome-report_1038) and 4% first-order delivery failure rate (2/50, meeting <=10%; secondary-report_580). Peer ad_91 is not a fair benchmark: it bundles up to 35% off, cash-on-delivery, and easy returns with free delivery, and tracks 3-day order_cancellation_rate instead of Flipkart's 4-day delivery failure rate. Test an approved delivery-message variant of ad_85 holding image, CTA, and scope fixed."
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_33",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_124\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_124\"},\"spend_usd\":40,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":4.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":2,\"denominator\":50}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"ad_copy\",\"proposed_change\":\"Test adding an approved Flipkart first-order delivery message in the ad copy as a single-variable test against the current PIN-code copy, without bundling unapproved incentives such as up to 35% off, cash-on-delivery, or easy returns.\",\"reference\":\"ad_85 copy ('New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.') vs. peer ad_91 copy ('Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns')\",\"reason\":\"Peer ad_91 bundles free delivery with up to 35% off, cash-on-delivery, and easy returns and uses a non-comparable 3-day order_cancellation_rate metric, so isolating an approved delivery message on ad_85 tests the delivery angle cleanly while protecting the <= 10% first_order_delivery_failure_rate guardrail.\",\"source_id\":\"ad_91\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_85_control\",\"ad_85_approved_delivery_message\"],\"varied\":[\"delivery message in ad copy (approved Flipkart first-order delivery message vs. current PIN-code delivery copy)\"],\"held_fixed\":[\"ad_85 image (black Nike polo shirt)\",\"CTA (Shop Now)\",\"scope_124 (Hyderabad Facebook feed, eligible first-time app shoppers, iOS mobile)\",\"approved Flipkart first-order offer without extra bundled incentives\",\"4-day secondary measurement window for first_order_delivery_failure_rate\"],\"decision_rule\":\"Switch if cost_per_outcome improves below $4.00 and first_order_delivery_failure_rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_33\",\"detail\":\"Budget $50; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-18.\"},{\"source_id\":\"scope_124\",\"detail\":\"Eligible scope in Hyderabad (eligible first-time app shoppers); spend cap $50.\"},{\"source_id\":\"outcome-report_1038\",\"detail\":\"ad_85 in Hyderabad: 10 first_paid_delivered_eligible_app_order (reported 2026-11-16).\"},{\"source_id\":\"secondary-report_580\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 2 of 50 over 4 days.\"},{\"source_id\":\"delivery_519\",\"detail\":\"ad_85 ran in Hyderabad on 2026-11-06: $40 spent, 6,000 impressions, 150 clicks.\"},{\"source_id\":\"ad_91\",\"detail\":\"Peer Meesho first-order ad copy bundles 'up to 35% off on your first order', 'Free Delivery', 'Cash-on-delivery', and 'Easy returns' with CTA 'Shop Now' and a flat-lay image of a red embroidered blouse and white skirt (product ID s-10022669).\"},{\"source_id\":\"ad_85\",\"detail\":\"Client Flipkart ad copy invites new shoppers to check the first-order offer in the app and shop styles deliverable to their PIN code, paired with CTA 'Shop Now' and a studio photo of a black Nike polo shirt.\"},{\"source_id\":\"delivery_736\",\"detail\":\"Peer ad_91 Hyderabad Facebook delivery (scope_273) spent $68 for 13 first_paid_delivered_eligible_app_order (outcome-report_1074) and reported 3-day order_cancellation_rate (secondary-report_598), not Flipkart's 4-day delivery failure rate.\"},{\"source_id\":\"secondary-report_598\",\"detail\":\"Peer ad_91 secondary report measures order_cancellation_rate (3/21) over window_days=3 rather than Flipkart's first_order_delivery_failure_rate over window_days=4.\"}]",
+  "rationale": "Fund ad_85 in scope_124 for the full $50 budget ($0 unallocated), the only eligible client option, with confirmed $4.00 cost per outcome ($40 spend, 10 orders; outcome-report_1038) and 4% first-order delivery failure rate (2/50, meeting <=10%; secondary-report_580). Peer ad_91 is not a fair benchmark: it bundles up to 35% off, cash-on-delivery, and easy returns with free delivery, and tracks 3-day order_cancellation_rate instead of Flipkart's 4-day delivery failure rate. Test an approved delivery-message variant of ad_85 holding image, CTA, and scope fixed."
+ }
+}

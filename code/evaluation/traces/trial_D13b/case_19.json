@@ -1,0 +1,284 @@
+{
+ "case_id": "case_19",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 27515,
+   "cached_input": 10069,
+   "output": 476,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 6,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 27515,
+  "cached_input": 10069,
+  "output": 476,
+  "thinking": 0,
+  "calls": 4,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.00944,
+ "seconds": 2.8,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3567,
+    "output": 44,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "calc",
+     "args": {
+      "a": 1,
+      "op": "rate",
+      "b": 2
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_19\", \"campaign_id\": \"campaign_18\", \"question\": \"Amazon Grocery is out of Chicago delivery slots. Atlanta has one candidate with a cheaper fulfilled basket and an unfinished substitution review. Commit the dollars that can be backed now, then explain whether that pending candidate would be worth revisiting if its rate cleared. Count one paid and fulfilled first grocery order per eligible customer.\", \"as_of\": \"2026-07-07\", \"decision_deadline\": \"2026-07-10\", \"budget_usd\": 182, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 7.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"what_if_calculation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/amazon.md\", \"text\": \"# Amazon · Win the first Amazon Grocery basket\\n\\n- **Campaign ID** `campaign_18`\\n\\n## "
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_28\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.64, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 18.52, \"status\": \"confirmed\", \"limit\": 7.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 5, \"denominator\": 27}, \"option_id\": \"ad_81@scope_28\", \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"scope_cap_zero\", \"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_309\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_618\"], \"secondary\": [\"secondary-report_345\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_28\"}, \"spend_usd\": 63, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.15, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 4.76, \"status\": \"confirmed\", \"limit\": 7.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 21}, \"option_id\": \"ad_"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "a": 1,
+    "op": "rate",
+    "b": 2
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 50.0, \"exact\": \"50\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7688,
+    "output": 36,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_82@scope_74",
+       "ad_83@scope_74"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_82@scope_74",
+     "ad_83@scope_74"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_82@scope_74\", \"ad_83@scope_74\"], \"not_funded\": [{\"option_id\": \"ad_83@scope_74\", \"reason\": \"no_room_scope_cap\"}], \"allocations\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_74\", \"allocation_usd\": 81, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 101}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7849,
+    "output": 35,
+    "thinking": 0,
+    "cached_input": 4030
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate",
+      "b": 1,
+      "a": 3.18
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_28\", \"eligible\": true, \"max_spend_usd\": 0.0, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"eligible first-time Amazon Grocery shoppers\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_81\", \"ad_82\", \"ad_83\", \"ad_84\"]}, {\"scope_id\": \"scope_43\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"existing online grocery customers shopping for a repeat order\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_81\", \"ad_82\", \"ad_83\", \"ad_84\"]}, {\"scope_id\": \"scope_72\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Chicago\", \"audience\": \"existing grocery subscribers building a weekly basket\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_81\", \"ad_82\", \"ad_83\", \"ad_84\"]}, {\"scope_id\": \"scope_74\", \"eligible\": true, \"max_spend_usd\": 81.0, \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"el"
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate",
+    "b": 1,
+    "a": 3.18
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate\", \"value\": 318.0, \"exact\": \"318\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8411,
+    "output": 361,
+    "thinking": 0,
+    "cached_input": 6039
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Funded ad_82 at scope_74 with 81 USD (reaching the scope cap) because it has the lowest cost per outcome among eligible fundable options. ad_83 was not funded due to the scope cap. ad_84 was not funded because its substitution rate is pending. If ad_84 clears its substitution rate <= 7%, it would be worth revisiting because its cost per outcome of 3.18 USD is cheaper than ad_82 (3.45 USD).",
+      "creative_recommendations": [],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_604",
+        "detail": "ad_82 at scope_74 has confirmed cost per outcome of 3.45 USD and meets the substitution rate limit of 4.76% <= 7%"
+       },
+       {
+        "detail": "ad_83 at scope_74 has confirmed cost per outcome of 4.87 USD and meets the substitution rate limit of 6.25% <= 7%",
+        "source_id": "outcome-report_608"
+       },
+       {
+        "detail": "scope_74 max spend is 81 USD",
+        "source_id": "scope_74"
+       },
+       {
+        "source_id": "outcome-report_606",
+        "detail": "ad_84 at scope_74 has pending substitution rate and lower cost per outcome of 3.18 USD than funded options"
+       }
+      ],
+      "comparisons": [],
+      "allocations": [
+       {
+        "scope_id": "scope_74",
+        "ad_variant_id": "ad_82",
+        "allocation_usd": 81
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Funded ad_82 at scope_74 with 81 USD (reaching the scope cap) because it has the lowest cost per outcome among eligible fundable options. ad_83 was not funded due to the scope cap. ad_84 was not funded because its substitution rate is pending. If ad_84 clears its substitution rate <= 7%, it would be worth revisiting because its cost per outcome of 3.18 USD is cheaper than ad_82 (3.45 USD).",
+    "creative_recommendations": [],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_604",
+      "detail": "ad_82 at scope_74 has confirmed cost per outcome of 3.45 USD and meets the substitution rate limit of 4.76% <= 7%"
+     },
+     {
+      "detail": "ad_83 at scope_74 has confirmed cost per outcome of 4.87 USD and meets the substitution rate limit of 6.25% <= 7%",
+      "source_id": "outcome-report_608"
+     },
+     {
+      "detail": "scope_74 max spend is 81 USD",
+      "source_id": "scope_74"
+     },
+     {
+      "source_id": "outcome-report_606",
+      "detail": "ad_84 at scope_74 has pending substitution rate and lower cost per outcome of 3.18 USD than funded options"
+     }
+    ],
+    "comparisons": [],
+    "allocations": [
+     {
+      "scope_id": "scope_74",
+      "ad_variant_id": "ad_82",
+      "allocation_usd": 81
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_19",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_74\"},\"allocation_usd\":81}]",
+  "unallocated_budget_usd": "101",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_28\"},\"spend_usd\":58,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":18.52,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":27}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_28\"},\"spend_usd\":63,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.15,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":21}},{\"ad_variant_id\":\"ad_83\",\"scope\":{\"scope_id\":\"scope_28\"},\"spend_usd\":78,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":5.57,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":15}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_28\"},\"spend_usd\":56,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.5,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":17}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_74\"},\"spend_usd\":80,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.64,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":18.52,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":27}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_74\"},\"spend_usd\":69,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.45,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":21}},{\"ad_variant_id\":\"ad_83\",\"scope\":{\"scope_id\":\"scope_74\"},\"spend_usd\":73,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.87,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":6.25,\"status\":\"confirmed\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":16}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_74\"},\"spend_usd\":54,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.18,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":7.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":18}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_19\",\"detail\":\"Budget $182; objective cost_per_outcome; substitution_rate <= 7%; evidence cutoff 2026-07-07.\"},{\"source_id\":\"scope_28\",\"detail\":\"Eligible scope in Chicago (eligible first-time Amazon Grocery shoppers); spend cap $0.\"},{\"source_id\":\"scope_74\",\"detail\":\"Eligible scope in Atlanta (eligible first-time Amazon Grocery shoppers); spend cap $81.\"},{\"source_id\":\"outcome-report_618\",\"detail\":\"ad_81 in Chicago: 22 fulfilled_eligible_first_grocery_order (reported 2026-06-28).\"},{\"source_id\":\"secondary-report_345\",\"detail\":\"ad_81 in Chicago: substitution_rate 5 of 27 over 3 days.\"},{\"source_id\":\"outcome-report_620\",\"detail\":\"ad_82 in Chicago: 20 fulfilled_eligible_first_grocery_order (reported 2026-06-30).\"},{\"source_id\":\"secondary-report_346\",\"detail\":\"ad_82 in Chicago: substitution_rate 1 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_624\",\"detail\":\"ad_83 in Chicago: 14 fulfilled_eligible_first_grocery_order (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_349\",\"detail\":\"ad_83 in Chicago: substitution_rate 1 of 15 over 3 days.\"},{\"source_id\":\"outcome-report_622\",\"detail\":\"ad_84 in Chicago: 16 fulfilled_eligible_first_grocery_order (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_347\",\"detail\":\"ad_84 in Chicago: substitution_rate pending; settles 2026-07-08.\"},{\"source_id\":\"outcome-report_602\",\"detail\":\"ad_81 in Atlanta: 22 fulfilled_eligible_first_grocery_order (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_336\",\"detail\":\"ad_81 in Atlanta: substitution_rate 5 of 27 over 3 days.\"},{\"source_id\":\"outcome-report_604\",\"detail\":\"ad_82 in Atlanta: 20 fulfilled_eligible_first_grocery_order (reported 2026-06-29).\"},{\"source_id\":\"secondary-report_337\",\"detail\":\"ad_82 in Atlanta: substitution_rate 1 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_608\",\"detail\":\"ad_83 in Atlanta: 15 fulfilled_eligible_first_grocery_order (reported 2026-06-28).\"},{\"source_id\":\"secondary-report_340\",\"detail\":\"ad_83 in Atlanta: substitution_rate 1 of 16 over 3 days.\"},{\"source_id\":\"outcome-report_606\",\"detail\":\"ad_84 in Atlanta: 17 fulfilled_eligible_first_grocery_order (reported 2026-06-30).\"},{\"source_id\":\"secondary-report_338\",\"detail\":\"ad_84 in Atlanta: substitution_rate pending; settles 2026-07-08.\"},{\"source_id\":\"delivery_302\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-25: $69 spent, 3,188 impressions, 84 clicks.\"}]",
+  "rationale": "Funded ad_82 at scope_74 with 81 USD (reaching the scope cap) because it has the lowest cost per outcome among eligible fundable options. ad_83 was not funded due to the scope cap. ad_84 was not funded because its substitution rate is pending. If ad_84 clears its substitution rate <= 7%, it would be worth revisiting because its cost per outcome of 3.18 USD is cheaper than ad_82 (3.45 USD)."
+ }
+}

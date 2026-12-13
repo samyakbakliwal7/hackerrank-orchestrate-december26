@@ -1,0 +1,482 @@
+{
+ "case_id": "case_83",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: creative_recommendation, test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 39242,
+   "cached_input": 12005,
+   "output": 1035,
+   "thinking": 5117
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 6,
+ "tool_calls": 9,
+ "gate_attempts": 2,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 39242,
+  "cached_input": 12005,
+  "output": 1035,
+  "thinking": 5117,
+  "calls": 1,
+  "cache_hits": 5
+ },
+ "cost_usd": 0.02715,
+ "seconds": 5.1,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal",
+   "creative_recommendation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3224,
+    "output": 45,
+    "thinking": 246,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope_id\": \"scope_356\", \"allocation_usd\": 77, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 78, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_75\", \"scope_id\": \"scope_356\", \"blockers\": [\"primary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_356\"}, \"spend_usd\": 643.86, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 15.57, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 19, \"denominator\": 122}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\"], \"delivery_ids\": [\"delivery_855\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1724\"], \"secondary\": [\"secondary-report_924\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_356\"}, \"spend_usd\": 764.64, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 11.59, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"unit\": \"percent\", \"value\": 15.93, \"status\": \"confirmed\", \"limit\": 18.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 72, \"denominator\": 452}, \"eligible_scope\": true, \"fundable\": true, \"blocker"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_83\", \"campaign_id\": \"campaign_17\", \"question\": \"The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.\", \"as_of\": \"2026-04-22\", \"decision_deadline\": \"2026-04-26\", \"budget_usd\": 155, \"objective\": \"cost_per_outcome\", \"success_event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"dealer_no_show_rate\", \"operator\": \"<=\", \"limit_pct\": 18.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\", \"creative_recommendation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/renault.md\", \"text\": \"# Renault · Get s"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4828,
+    "output": 64,
+    "thinking": 201,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_855"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_75"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_76"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_855"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_855\", \"ad_id\": \"ad_75\", \"scope_id\": \"scope_356\", \"delivery_date\": \"2026-04-09\", \"impressions\": 42176, \"clicks\": 816, \"interactions\": 994, \"video_starts\": null, \"spend_usd\": 643.86}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1721\", \"event\": \"test_drive_booked\", \"stage\": \"funnel\", \"count\": 122, \"reported_on\": \"2026-04-12\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1724\", \"event\": \"attended_eligible_kangoo_e_tech_test_drive\", \"stage\": \"outcome\", \"count\": null, \"reported_on\": \"2026-04-19\", \"settles_on\": \"2026-04-27\", \"measurement_definition\": \"Qualification review still open for this cohort.\", \"trust_label\": \"official\", \"used_for_primary\": true}, {\"report_id\": \"outcome-report_1728\", \"event\": \"dashboard_display_count\", \"stage\": \"funnel\", \"count\": 0, \"reported_on\": \"2026-04-22\", \"settles_on\": null, \"measurement_definition\": \"Dashboard placeholder. The signed qualifying outcome report controls the decision.\", \"trust_label\": \"placeholder\", \"used_for_primary\": false}], \"secondary_reports\": [{\"report_id\": \"secondary-report_924\", \"metric\": \"dealer_no_sh"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_75"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_75\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\", \"cta\": \"Learn More\", \"media_paths\": [\"media/renault/discover-kangoo-28046608111677272.jpg\"], \"media\": [{\"media_path\": \"media/renault/discover-kangoo-28046608111677272.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo Van is presented against a gradient grey studio background, angled slightly toward the viewer.\", \"on_screen_text\": [\"RENAULT\", \"KANGOO VAN\", \"KANGOO VAN\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo Van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault diamond logo on the front grille\", \"Renault outline logo in the lower right corner\", \"Studio lighting setting\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_76"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_76\", \"brand\": \"Renault\", \"ad_source\": \"campaign\", \"ad_copy\": \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\", \"cta\": \"Book Now\", \"media_paths\": [\"media/renault/kangoo-electric-test-drive-958576530566999.jpg\"], \"media\": [{\"media_path\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\", \"media_type\": \"image\", \"scene\": \"A white Renault Kangoo E-Tech Electric van parked on a paved street next to a blue brick building and a green wall under a clear blue sky.\", \"on_screen_text\": [\"RENAULT KANGOO\", \"E-TECH ELECTRIC\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Renault Kangoo E-Tech Electric van\", \"call_to_action_shown\": null, \"notable_details\": [\"Renault logo displayed in white at the bottom right\", \"White van model Kangoo E-Tech Electric\", \"Outdoor daytime setting with architectural elements\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 6077,
+    "output": 10,
+    "thinking": 877,
+    "cached_input": 3996
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_356\", \"eligible\": true, \"max_spend_usd\": 155.0, \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Local tradespeople browsing electric vans for their next lease\", \"platform\": \"Instagram\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_75\", \"ad_76\"]}, {\"scope_id\": \"scope_357\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"Local tradespeople browsing electric vans for their next lease\", \"platform\": \"Instagram\", \"channel\": \"instagram_stories\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"45-54\", \"ads_delivered\": [\"ad_75\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7197,
+    "output": 24,
+    "thinking": 142,
+    "cached_input": 4005
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_356"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_356"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": [{\"limit_id\": \"ad-limit_76\", \"ad_id\": \"ad_76\", \"scope_id\": \"scope_356\", \"max_spend_usd\": 77.0, \"remaining_capacity\": null, \"effective_on\": \"2026-04-21\", \"reported_on\": \"2026-04-21\", \"in_force\": true, \"reason\": \"Current approved ceiling for this delivery line.\", \"note_facts\": {\"contribution_per_outcome_usd\": null, \"contribution_before_incentive\": null, \"indivisible_booking\": false, \"approved_for_current_booking\": true, \"supporting_quote\": null}}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7501,
+    "output": 432,
+    "thinking": 2399,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_356",
+        "allocation_usd": 77,
+        "ad_variant_id": "ad_76"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "ad_variant_id": "ad_75",
+        "reason": "ad_75 launch is pending review and cannot be tested yet.",
+        "proposed_change": "Update CTA to Book Now and align copy with ad_76 after the cohort settles.",
+        "reference": "Learn More",
+        "source_id": "outcome-report_1724",
+        "element": "CTA and Copy"
+       }
+      ],
+      "rationale": "We commit USD 77 to ad_76 on scope_356 under ad-limit_76, leaving USD 78 unallocated from the USD 155 budget. We do not recommend a follow-up creative test for ad_75 now because its current cohort has a pending qualification review settling on 2026-04-27, not a settled count of zero by the decision deadline. ad_75 remains blocked due to primary_pending.",
+      "evidence_refs": [
+       {
+        "detail": "Funded ad_76 on scope_356 with spend $764.64 and 66 qualifying outcomes.",
+        "source_id": "delivery_856"
+       },
+       {
+        "source_id": "delivery_855",
+        "detail": "ad_75 on scope_356 has primary outcome report pending, settling on 2026-04-27."
+       },
+       {
+        "detail": "Ad limit max spend USD 77 for ad_76.",
+        "source_id": "ad-limit_76"
+       },
+       {
+        "detail": "Qualification review still open for ad_75 cohort, settling on 2026-04-27.",
+        "source_id": "outcome-report_1724"
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_76); you targeted ad_75",
+    "the question asks for a test: add a proposed comparison"
+   ],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_356",
+      "allocation_usd": 77,
+      "ad_variant_id": "ad_76"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "ad_variant_id": "ad_75",
+      "reason": "ad_75 launch is pending review and cannot be tested yet.",
+      "proposed_change": "Update CTA to Book Now and align copy with ad_76 after the cohort settles.",
+      "reference": "Learn More",
+      "source_id": "outcome-report_1724",
+      "element": "CTA and Copy"
+     }
+    ],
+    "rationale": "We commit USD 77 to ad_76 on scope_356 under ad-limit_76, leaving USD 78 unallocated from the USD 155 budget. We do not recommend a follow-up creative test for ad_75 now because its current cohort has a pending qualification review settling on 2026-04-27, not a settled count of zero by the decision deadline. ad_75 remains blocked due to primary_pending.",
+    "evidence_refs": [
+     {
+      "detail": "Funded ad_76 on scope_356 with spend $764.64 and 66 qualifying outcomes.",
+      "source_id": "delivery_856"
+     },
+     {
+      "source_id": "delivery_855",
+      "detail": "ad_75 on scope_356 has primary outcome report pending, settling on 2026-04-27."
+     },
+     {
+      "detail": "Ad limit max spend USD 77 for ad_76.",
+      "source_id": "ad-limit_76"
+     },
+     {
+      "detail": "Qualification review still open for ad_75 cohort, settling on 2026-04-27.",
+      "source_id": "outcome-report_1724"
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": []
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10415,
+    "output": 460,
+    "thinking": 1252,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "source_id": "delivery_856",
+        "detail": "Funded ad_76 on scope_356 with spend $764.64 and 66 qualifying outcomes."
+       },
+       {
+        "detail": "ad_75 on scope_356 has primary outcome report pending, settling on 2026-04-27.",
+        "source_id": "delivery_855"
+       },
+       {
+        "source_id": "ad-limit_76",
+        "detail": "Ad limit max spend USD 77 for ad_76."
+       },
+       {
+        "source_id": "outcome-report_1724",
+        "detail": "Qualification review still open for ad_75 cohort, settling on 2026-04-27."
+       }
+      ],
+      "comparisons": [
+       {
+        "varied": [
+         "CTA"
+        ],
+        "decision_rule": "Switch if <primary metric improves> and <secondary metric stays within its limit> after both arms settle.",
+        "arms": [
+         "ad_76",
+         "ad_76_variant"
+        ],
+        "status": "proposed",
+        "held_fixed": [
+         "Targeting and Audience"
+        ],
+        "comparison_id": null
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_76",
+        "allocation_usd": 77,
+        "scope_id": "scope_356"
+       }
+      ],
+      "rationale": "We commit USD 77 to ad_76 on scope_356 under ad-limit_76, leaving USD 78 unallocated from the USD 155 budget. We propose a creative test for ad_76 while holding targeting and audience fixed. ad_75 is not tested yet because its cohort is pending.",
+      "creative_recommendations": [
+       {
+        "reference": "Book Now",
+        "source_id": "delivery_856",
+        "proposed_change": "Test updating CTA to explore alternative copy variations.",
+        "element": "CTA",
+        "reason": "Evaluate creative performance on funded ad_76.",
+        "ad_variant_id": "ad_76"
+       }
+      ],
+      "peer_comparability": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "source_id": "delivery_856",
+      "detail": "Funded ad_76 on scope_356 with spend $764.64 and 66 qualifying outcomes."
+     },
+     {
+      "detail": "ad_75 on scope_356 has primary outcome report pending, settling on 2026-04-27.",
+      "source_id": "delivery_855"
+     },
+     {
+      "source_id": "ad-limit_76",
+      "detail": "Ad limit max spend USD 77 for ad_76."
+     },
+     {
+      "source_id": "outcome-report_1724",
+      "detail": "Qualification review still open for ad_75 cohort, settling on 2026-04-27."
+     }
+    ],
+    "comparisons": [
+     {
+      "varied": [
+       "CTA"
+      ],
+      "decision_rule": "Switch if <primary metric improves> and <secondary metric stays within its limit> after both arms settle.",
+      "arms": [
+       "ad_76",
+       "ad_76_variant"
+      ],
+      "status": "proposed",
+      "held_fixed": [
+       "Targeting and Audience"
+      ],
+      "comparison_id": null
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_76",
+      "allocation_usd": 77,
+      "scope_id": "scope_356"
+     }
+    ],
+    "rationale": "We commit USD 77 to ad_76 on scope_356 under ad-limit_76, leaving USD 78 unallocated from the USD 155 budget. We propose a creative test for ad_76 while holding targeting and audience fixed. ad_75 is not tested yet because its cohort is pending.",
+    "creative_recommendations": [
+     {
+      "reference": "Book Now",
+      "source_id": "delivery_856",
+      "proposed_change": "Test updating CTA to explore alternative copy variations.",
+      "element": "CTA",
+      "reason": "Evaluate creative performance on funded ad_76.",
+      "ad_variant_id": "ad_76"
+     }
+    ],
+    "peer_comparability": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_83",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": "78",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":643.86,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.57,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":19,\"denominator\":122}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":764.64,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":11.59,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"unit\":\"percent\",\"value\":15.93,\"status\":\"confirmed\",\"limit\":18.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":72,\"denominator\":452}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_76\",\"element\":\"CTA\",\"proposed_change\":\"Test updating CTA to explore alternative copy variations.\",\"reference\":\"Book Now\",\"reason\":\"Evaluate creative performance on funded ad_76.\",\"source_id\":\"delivery_856\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_76\",\"ad_76_variant\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Targeting and Audience\"],\"decision_rule\":\"Switch if <primary metric improves> and <secondary metric stays within its limit> after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_83\",\"detail\":\"Budget $155; objective cost_per_outcome; dealer_no_show_rate <= 18%; evidence cutoff 2026-04-22.\"},{\"source_id\":\"scope_356\",\"detail\":\"Eligible scope in Greater London (Local tradespeople browsing electric vans for their next lease); spend cap $155.\"},{\"source_id\":\"outcome-report_1724\",\"detail\":\"ad_75 in Greater London: attended_eligible_kangoo_e_tech_test_drive pending; settles 2026-04-27.\"},{\"source_id\":\"secondary-report_924\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 19 of 122 over 3 days.\"},{\"source_id\":\"outcome-report_1723\",\"detail\":\"ad_76 in Greater London: 66 attended_eligible_kangoo_e_tech_test_drive (reported 2026-04-17).\"},{\"source_id\":\"secondary-report_925\",\"detail\":\"ad_76 in Greater London: dealer_no_show_rate 72 of 452 over 3 days.\"},{\"source_id\":\"ad-limit_76\",\"detail\":\"ad_76 in Greater London limited to $77 from 2026-04-21: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_856\",\"detail\":\"ad_76 ran in Greater London on 2026-04-09: $764.64 spent, 55,160 impressions, 1,860 clicks.\"},{\"source_id\":\"delivery_855\",\"detail\":\"ad_75 on scope_356 has primary outcome report pending, settling on 2026-04-27.\"},{\"source_id\":\"ad_76\",\"detail\":\"Creative reference: Book Now\"}]",
+  "rationale": "We commit USD 77 to ad_76 on scope_356 under ad-limit_76, leaving USD 78 unallocated from the USD 155 budget. We propose a creative test for ad_76 while holding targeting and audience fixed. ad_75 is not tested yet because its cohort is pending."
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "case_id": "case_227",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 11288,
+   "cached_input": 0,
+   "output": 303,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 11288,
+  "cached_input": 0,
+  "output": 303,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00414,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": 10,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Require at least 10 confirmed outcomes before funding an unproven option."
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3197,
+    "output": 23,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope_id\": \"scope_435\", \"allocation_usd\": 77, \"rank\": 1, \"binding_limit\": \"ad_limit\"}], \"unallocated_budget_usd\": 78, \"skipped_fundable\": [], \"blocked\": [{\"ad_variant_id\": \"ad_123\", \"scope_id\": \"scope_435\", \"blockers\": [\"primary_pending\", \"below_min_outcomes\"]}], \"rules_applied\": {\"min_outcomes\": \"10\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_435\"}, \"spend_usd\": 94.21, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": null, \"status\": \"pending\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 5.56, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 6, \"denominator\": 108}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"primary_pending\", \"below_min_outcomes\"], \"delivery_ids\": [\"delivery_975\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_2000\"], \"secondary\": [\"secondary-report_1044\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_435\"}, \"spend_usd\": 94.21, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 409.79, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"value\": 5.83, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 6, \"denominator\": 103}, \"eligible_scope\": true, "
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3865,
+    "output": 22,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_976"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_976"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_976\", \"ad_id\": \"ad_124\", \"scope_id\": \"scope_435\", \"delivery_date\": \"2026-06-06\", \"impressions\": 7759, \"clicks\": 234, \"interactions\": 334, \"video_starts\": 1914, \"spend_usd\": 94.21}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1998\", \"event\": \"coastal_order_placed\", \"stage\": \"funnel\", \"count\": 103, \"reported_on\": \"2026-06-08\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1999\", \"event\": \"retained_eligible_coastal_collection_order\", \"stage\": \"outcome\", \"count\": 12, \"reported_on\": \"2026-06-14\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_1045\", \"metric\": \"coastal_collection_return_rate\", \"numerator\": 6, \"denominator\": 103, \"window_days\": 7, \"reported_on\": \"2026-06-17\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4226,
+    "output": 258,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "We fund ad_124 with $77 (the maximum allowed by ad-limit_92) in scope_435, which achieved 12 confirmed outcomes (exceeding the 10-outcome minimum) and $409.79 net value while keeping the return rate at 5.83% (within the 8% limit). Ad_123 is blocked because its primary is pending and below the minimum outcomes. The remaining $78 cannot be allocated due to spending caps.",
+      "comparisons": [],
+      "creative_recommendations": [],
+      "allocations": [
+       {
+        "scope_id": "scope_435",
+        "allocation_usd": 77,
+        "ad_variant_id": "ad_124"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1999",
+        "detail": "ad_124 has 12 qualifying outcomes and $409.79 net value under limit $77 max spend"
+       },
+       {
+        "detail": "ad_123 is blocked due to primary pending and below min outcomes",
+        "source_id": "delivery_975"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "We fund ad_124 with $77 (the maximum allowed by ad-limit_92) in scope_435, which achieved 12 confirmed outcomes (exceeding the 10-outcome minimum) and $409.79 net value while keeping the return rate at 5.83% (within the 8% limit). Ad_123 is blocked because its primary is pending and below the minimum outcomes. The remaining $78 cannot be allocated due to spending caps.",
+    "comparisons": [],
+    "creative_recommendations": [],
+    "allocations": [
+     {
+      "scope_id": "scope_435",
+      "allocation_usd": 77,
+      "ad_variant_id": "ad_124"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1999",
+      "detail": "ad_124 has 12 qualifying outcomes and $409.79 net value under limit $77 max spend"
+     },
+     {
+      "detail": "ad_123 is blocked due to primary pending and below min outcomes",
+      "source_id": "delivery_975"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_227",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": "78",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":null,\"status\":\"pending\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":6,\"denominator\":108}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":409.79,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"value\":5.83,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":6,\"denominator\":103}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_227\",\"detail\":\"Budget $155; objective net_value; coastal_collection_return_rate <= 8%; evidence cutoff 2026-06-17.\"},{\"source_id\":\"scope_435\",\"detail\":\"Eligible scope in New York (Bose shoppers who saved a Coastal Collection color); spend cap $155.\"},{\"source_id\":\"outcome-report_2000\",\"detail\":\"ad_123 in New York: retained_eligible_coastal_collection_order pending; settles 2026-06-21.\"},{\"source_id\":\"secondary-report_1044\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 6 of 108 over 7 days.\"},{\"source_id\":\"outcome-report_1999\",\"detail\":\"ad_124 in New York: 12 retained_eligible_coastal_collection_order (reported 2026-06-14).\"},{\"source_id\":\"secondary-report_1045\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 6 of 103 over 7 days.\"},{\"source_id\":\"ad-limit_92\",\"detail\":\"ad_124 in New York limited to $77 from 2026-06-16: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_976\",\"detail\":\"ad_124 ran in New York on 2026-06-06: $94.21 spent, 7,759 impressions, 234 clicks.\"},{\"source_id\":\"delivery_975\",\"detail\":\"ad_123 is blocked due to primary pending and below min outcomes\"}]",
+  "rationale": "We fund ad_124 with $77 (the maximum allowed by ad-limit_92) in scope_435, which achieved 12 confirmed outcomes (exceeding the 10-outcome minimum) and $409.79 net value while keeping the return rate at 5.83% (within the 8% limit). Ad_123 is blocked because its primary is pending and below the minimum outcomes. The remaining $78 cannot be allocated due to spending caps."
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "case_id": "case_343",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "LOW",
+ "route": "easy",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 13756,
+   "cached_input": 0,
+   "output": 284,
+   "thinking": 0
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 13756,
+  "cached_input": 0,
+  "output": 284,
+  "thinking": 0,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.00484,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": 1,
+  "whole_blocks_only": false,
+  "projection_rounding": "down",
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": [
+   "Use at most one",
+   "rounding down"
+  ]
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3270,
+    "output": 43,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "propose_allocation",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_343\", \"campaign_id\": \"campaign_18\", \"question\": \"Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.\", \"as_of\": \"2026-07-03\", \"decision_deadline\": \"2026-07-07\", \"budget_usd\": 160, \"objective\": \"net_value\", \"success_event\": \"fulfilled_eligible_first_grocery_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": 0.8, \"secondary\": {\"metric\": \"substitution_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": ["
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_500\", \"eligible\": true, \"max_spend_usd\": 160.0, \"country\": \"US\", \"region\": \"Atlanta\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"55+\", \"ads_delivered\": [\"ad_81\", \"ad_82\"]}, {\"scope_id\": \"scope_501\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"MX\", \"region\": \"Monterrey\", \"audience\": \"First-time shoppers pricing their weekly grocery basket\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"tablet\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"55+\", \"ads_delivered\": [\"ad_81\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_500\"}, \"spend_usd\": 683.04, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"value\": 249.76, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"unit\": \"percent\", \"value\": 8.0, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 52, \"denominator\": 650}, \"projection\": {\"block_usd\": 160, \"projected_outcomes\": 41, \"status\": \"projected\", \"rounding\": \"down\", \"formula\": \"160 / 683.04 x 176 = 41.227, rounded down to 41\", \"projected_net_value_usd\": 57.3}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_1075\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_755\", \"max_spend_usd\": 160.0, \"effective_on\": \"2026-07-02\", \"reason\": \"Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"}, \"indivisible_booking\": true, \"source_ids\": {\"outcome\": [\"outcome-report_2230\"], \"secondary\": [\"secondary-report_1144\"], \"secondary_pending_passed_"
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_82\", \"scope_id\": \"scope_500\", \"allocation_usd\": 160, \"rank\": 1, \"binding_limit\": \"block_quote\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_81\", \"scope_id\": \"scope_500\", \"reason\": \"max_bookings_1_reached\"}], \"blocked\": [], \"rules_applied\": {\"max_allocations\": \"1\", \"projection_rounding\": \"down\"}, \"booking_menu\": null}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5212,
+    "output": 30,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "op": "rate_change",
+      "b": 57.3,
+      "a": 89.4
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "op": "rate_change",
+    "b": 57.3,
+    "a": 89.4
+   },
+   "ok": false,
+   "result_preview": "{\"error\": \"TypeError: unsupported operand type(s) for +: 'Fraction' and 'NoneType'\"}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5274,
+    "output": 211,
+    "thinking": 0,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_82 for scope_500 at $160.00 because it yields a higher projected net value of $89.40 compared to ad_81's $57.30, while both meet the substitution rate limit <= 10%. ad_81 was skipped due to the max bookings limit of 1.",
+      "comparisons": [],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_82",
+        "scope_id": "scope_500",
+        "allocation_usd": 160
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "ad-limit_757",
+        "detail": "ad_82 provides projected net value of $89.40 (higher than ad_81 at $57.30), meeting the substitution rate limit at 7.23% <= 10% under scope_500"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_82 for scope_500 at $160.00 because it yields a higher projected net value of $89.40 compared to ad_81's $57.30, while both meet the substitution rate limit <= 10%. ad_81 was skipped due to the max bookings limit of 1.",
+    "comparisons": [],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_500",
+      "allocation_usd": 160
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "ad-limit_757",
+      "detail": "ad_82 provides projected net value of $89.40 (higher than ad_81 at $57.30), meeting the substitution rate limit at 7.23% <= 10% under scope_500"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_343",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":249.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":8.0,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":52,\"denominator\":650},\"projection\":{\"block_usd\":160,\"projected_outcomes\":41,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"160 / 683.04 x 176 = 41.227, rounded down to 41\",\"projected_net_value_usd\":57.3}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"value\":417.76,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"unit\":\"percent\",\"value\":7.23,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":48,\"denominator\":664},\"projection\":{\"block_usd\":160,\"projected_outcomes\":29,\"status\":\"projected\",\"rounding\":\"down\",\"formula\":\"160 / 683.04 x 128 = 29.984, rounded down to 29\",\"projected_net_value_usd\":89.4}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_343\",\"detail\":\"Budget $160; objective net_value; substitution_rate <= 10%; evidence cutoff 2026-07-03.\"},{\"source_id\":\"scope_500\",\"detail\":\"Eligible scope in Atlanta (First-time shoppers pricing their weekly grocery basket); spend cap $160.\"},{\"source_id\":\"outcome-report_2230\",\"detail\":\"ad_81 in Atlanta: 176 fulfilled_eligible_first_grocery_order (reported 2026-06-26).\"},{\"source_id\":\"secondary-report_1144\",\"detail\":\"ad_81 in Atlanta: substitution_rate 52 of 650 over 3 days.\"},{\"source_id\":\"ad-limit_755\",\"detail\":\"ad_81 in Atlanta limited to $160 from 2026-07-02: Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_2232\",\"detail\":\"ad_82 in Atlanta: 128 fulfilled_eligible_first_grocery_order (reported 2026-06-26).\"},{\"source_id\":\"secondary-report_1145\",\"detail\":\"ad_82 in Atlanta: substitution_rate 48 of 664 over 3 days.\"},{\"source_id\":\"ad-limit_757\",\"detail\":\"ad_82 in Atlanta limited to $160 from 2026-07-02: Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_1076\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-20: $683.04 spent, 41,741 impressions, 1,628 clicks.\"}]",
+  "rationale": "Fund ad_82 for scope_500 at $160.00 because it yields a higher projected net value of $89.40 compared to ad_81's $57.30, while both meet the substitution rate limit <= 10%. ad_81 was skipped due to the max bookings limit of 1."
+ }
+}

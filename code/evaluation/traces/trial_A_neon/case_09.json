@@ -1,0 +1,249 @@
+{
+ "case_id": "case_09",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "default",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 5,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 18479,
+  "cached_input": 8060,
+  "output": 627,
+  "thinking": 777,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.02676,
+ "seconds": 0.1,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 3131,
+    "output": 28,
+    "thinking": 36,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_38\", \"scope_id\": \"scope_118\", \"allocation_usd\": 98, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_40\", \"scope_id\": \"scope_90\", \"allocation_usd\": 66, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 36, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_40\", \"scope_id\": \"scope_118\", \"reason\": \"no_room_scope_cap\"}, {\"ad_variant_id\": \"ad_38\", \"scope_id\": \"scope_90\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [{\"ad_variant_id\": \"ad_37\", \"scope_id\": \"scope_90\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_39\", \"scope_id\": \"scope_90\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_37\", \"scope_id\": \"scope_118\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_39\", \"scope_id\": \"scope_118\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_11\"}, \"spend_usd\": 58, \"qualifying_outcomes\": 32, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 1.81, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"trade_in_estimate_disqualification_rate\", \"unit\": \"percent\", \"value\": 20.0, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 8, \"denominator\": 40}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_141\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_282\"], \"secondary\": [\"secondary-report_157\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_11\"}, \"spend_usd\": 52, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.26, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"trade_in_estimate_disqualification_rate\", \"unit\": \"percent\", \"value\": 4.17, \"status\": \"confirmed\", \"limit\": 12.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 24}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 6977,
+    "output": 59,
+    "thinking": 229,
+    "cached_input": 3132
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_38"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_40"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_11\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"California\", \"audience\": \"shoppers who already completed a trade-in estimate\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_37\", \"ad_38\", \"ad_39\", \"ad_40\"]}, {\"scope_id\": \"scope_65\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"New York\", \"audience\": \"returning shoppers comparing prices for unsupported devices\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_37\", \"ad_38\", \"ad_39\", \"ad_40\"]}, {\"scope_id\": \"scope_90\", \"eligible\": true, \"max_spend_usd\": 66.0, \"country\": \"US\", \"region\": \"New York\", \"audience\": \"eligible trade-in device owners\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_37\", \"ad_38\", \"ad_39\", \"ad_40\"]}, {\"scope_id\": \"scope_118\", \"eligible\": true, \"max_spend_usd\": 98.0, \"country\": \"US\", \"region\": \"California\", \"audience\": \"eligible "
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_38"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_38\", \"brand\": \"Apple\", \"ad_source\": \"campaign\", \"ad_copy\": \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/apple/iphone-trade-in-1446205074020714.jpg\"], \"media\": [{\"media_path\": \"media/apple/iphone-trade-in-1446205074020714.jpg\", \"media_type\": \"image\", \"scene\": \"A studio product shot on a plain white background showing the back and front of a silver-white smartphone. The back view on the left displays a triple-lens camera module and an Apple logo, while the front view partially behind it on the right shows a full-screen display with a pill-shaped top cutout and a white-and-grey abstract wallpaper.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Silver-white Apple iPhone\", \"call_to_action_shown\": null, \"notable_details\": [\"Apple logo visible on the back of the device\", \"Triple-lens rear camera system\", \"Plain white studio background\", \"No text, pricing, or call to action present\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_40"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_40\", \"brand\": \"Apple\", \"ad_source\": \"campaign\", \"ad_copy\": \"Save on a new iPhone 18 Pro by trading in your current iPhone.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/apple/iphone-trade-in-1446205074020714.jpg\"], \"media\": [{\"media_path\": \"media/apple/iphone-trade-in-1446205074020714.jpg\", \"media_type\": \"image\", \"scene\": \"A studio product shot on a plain white background showing the back and front of a silver-white smartphone. The back view on the left displays a triple-lens camera module and an Apple logo, while the front view partially behind it on the right shows a full-screen display with a pill-shaped top cutout and a white-and-grey abstract wallpaper.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Silver-white Apple iPhone\", \"call_to_action_shown\": null, \"notable_details\": [\"Apple logo visible on the back of the device\", \"Triple-lens rear camera system\", \"Plain white studio background\", \"No text, pricing, or call to action present\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": true,
+   "usage": {
+    "input": 8371,
+    "output": 540,
+    "thinking": 512,
+    "cached_input": 4928
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_38 in California (scope_118) at its $98 cap ($3.28 CPO, 5.26% disqualification rate) and ad_40 in New York (scope_90) at its $66 cap ($4.29 CPO, 5.56% disqualification rate). ad_38 emphasizes checking an estimate by model and condition, while ad_40 emphasizes saving on a new iPhone 18 Pro. ad_37 failed the 12% disqualification limit (20% in both scopes) and ad_39 is pending, leaving $36 unallocated due to scope caps.",
+      "allocations": [
+       {
+        "allocation_usd": 98,
+        "ad_variant_id": "ad_38",
+        "scope_id": "scope_118"
+       },
+       {
+        "allocation_usd": 66,
+        "scope_id": "scope_90",
+        "ad_variant_id": "ad_40"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "ad_38 in scope_118 (California): CPO $3.28 ($59 spend, 18 outcomes); copy emphasizes checking trade-in estimate based on model and condition.",
+        "source_id": "outcome-report_276"
+       },
+       {
+        "detail": "ad_38 in scope_118: disqualification rate 5.26% (1/19 <= 12% limit).",
+        "source_id": "secondary-report_153"
+       },
+       {
+        "detail": "ad_40 in scope_90 (New York): CPO $4.29 ($73 spend, 17 outcomes); copy emphasizes saving on a new iPhone 18 Pro by trading in.",
+        "source_id": "outcome-report_292"
+       },
+       {
+        "detail": "ad_40 in scope_90: disqualification rate 5.56% (1/18 <= 12% limit).",
+        "source_id": "secondary-report_162"
+       },
+       {
+        "source_id": "secondary-report_152",
+        "detail": "ad_37 blocked in scope_118: disqualification rate 20% (5/25 > 12% limit)."
+       },
+       {
+        "source_id": "secondary-report_163",
+        "detail": "ad_39 blocked in scope_90: secondary disqualification report pending."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_38 in California (scope_118) at its $98 cap ($3.28 CPO, 5.26% disqualification rate) and ad_40 in New York (scope_90) at its $66 cap ($4.29 CPO, 5.56% disqualification rate). ad_38 emphasizes checking an estimate by model and condition, while ad_40 emphasizes saving on a new iPhone 18 Pro. ad_37 failed the 12% disqualification limit (20% in both scopes) and ad_39 is pending, leaving $36 unallocated due to scope caps.",
+    "allocations": [
+     {
+      "allocation_usd": 98,
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_118"
+     },
+     {
+      "allocation_usd": 66,
+      "scope_id": "scope_90",
+      "ad_variant_id": "ad_40"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "ad_38 in scope_118 (California): CPO $3.28 ($59 spend, 18 outcomes); copy emphasizes checking trade-in estimate based on model and condition.",
+      "source_id": "outcome-report_276"
+     },
+     {
+      "detail": "ad_38 in scope_118: disqualification rate 5.26% (1/19 <= 12% limit).",
+      "source_id": "secondary-report_153"
+     },
+     {
+      "detail": "ad_40 in scope_90 (New York): CPO $4.29 ($73 spend, 17 outcomes); copy emphasizes saving on a new iPhone 18 Pro by trading in.",
+      "source_id": "outcome-report_292"
+     },
+     {
+      "detail": "ad_40 in scope_90: disqualification rate 5.56% (1/18 <= 12% limit).",
+      "source_id": "secondary-report_162"
+     },
+     {
+      "source_id": "secondary-report_152",
+      "detail": "ad_37 blocked in scope_118: disqualification rate 20% (5/25 > 12% limit)."
+     },
+     {
+      "source_id": "secondary-report_163",
+      "detail": "ad_39 blocked in scope_90: secondary disqualification report pending."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_09",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_118\"},\"allocation_usd\":98},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_90\"},\"allocation_usd\":66}]",
+  "unallocated_budget_usd": "36",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":56,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.8,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":25}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":58,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":14}},{\"ad_variant_id\":\"ad_39\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":64,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.27,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":16}},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":73,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.29,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"percent\",\"value\":5.56,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":18}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":52,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.6,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"percent\",\"value\":20.0,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":25}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":59,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.28,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"percent\",\"value\":5.26,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":19}},{\"ad_variant_id\":\"ad_39\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":59,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.93,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":16}},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":50,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.85,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":12.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":14}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_09\",\"detail\":\"Budget $200; objective cost_per_outcome; trade_in_estimate_disqualification_rate <= 12%; evidence cutoff 2026-11-07.\"},{\"source_id\":\"scope_90\",\"detail\":\"Eligible scope in New York (eligible trade-in device owners); spend cap $66.\"},{\"source_id\":\"scope_118\",\"detail\":\"Eligible scope in California (eligible trade-in device owners); spend cap $98.\"},{\"source_id\":\"outcome-report_290\",\"detail\":\"ad_37 in New York: 20 first_completed_eligible_trade_in_estimate (reported 2026-10-28).\"},{\"source_id\":\"secondary-report_161\",\"detail\":\"ad_37 in New York: trade_in_estimate_disqualification_rate 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_296\",\"detail\":\"ad_38 in New York: 13 first_completed_eligible_trade_in_estimate (reported 2026-10-28).\"},{\"source_id\":\"secondary-report_165\",\"detail\":\"ad_38 in New York: trade_in_estimate_disqualification_rate 1 of 14 over 3 days.\"},{\"source_id\":\"outcome-report_294\",\"detail\":\"ad_39 in New York: 15 first_completed_eligible_trade_in_estimate (reported 2026-10-30).\"},{\"source_id\":\"secondary-report_163\",\"detail\":\"ad_39 in New York: trade_in_estimate_disqualification_rate pending; settles 2026-11-08.\"},{\"source_id\":\"outcome-report_292\",\"detail\":\"ad_40 in New York: 17 first_completed_eligible_trade_in_estimate (reported 2026-10-30).\"},{\"source_id\":\"secondary-report_162\",\"detail\":\"ad_40 in New York: trade_in_estimate_disqualification_rate 1 of 18 over 3 days.\"},{\"source_id\":\"outcome-report_274\",\"detail\":\"ad_37 in California: 20 first_completed_eligible_trade_in_estimate (reported 2026-10-29).\"},{\"source_id\":\"secondary-report_152\",\"detail\":\"ad_37 in California: trade_in_estimate_disqualification_rate 5 of 25 over 3 days.\"},{\"source_id\":\"outcome-report_276\",\"detail\":\"ad_38 in California: 18 first_completed_eligible_trade_in_estimate (reported 2026-10-28).\"},{\"source_id\":\"secondary-report_153\",\"detail\":\"ad_38 in California: trade_in_estimate_disqualification_rate 1 of 19 over 3 days.\"},{\"source_id\":\"outcome-report_278\",\"detail\":\"ad_39 in California: 15 first_completed_eligible_trade_in_estimate (reported 2026-10-30).\"},{\"source_id\":\"secondary-report_154\",\"detail\":\"ad_39 in California: trade_in_estimate_disqualification_rate pending; settles 2026-11-08.\"},{\"source_id\":\"outcome-report_280\",\"detail\":\"ad_40 in California: 13 first_completed_eligible_trade_in_estimate (reported 2026-10-28).\"},{\"source_id\":\"secondary-report_156\",\"detail\":\"ad_40 in California: trade_in_estimate_disqualification_rate 1 of 14 over 3 days.\"},{\"source_id\":\"delivery_138\",\"detail\":\"ad_38 ran in California on 2026-10-25: $59 spent, 7,376 impressions, 93 clicks.\"},{\"source_id\":\"delivery_146\",\"detail\":\"ad_40 ran in New York on 2026-10-27: $73 spent, 9,268 impressions, 58 clicks.\"}]",
+  "rationale": "Fund ad_38 in California (scope_118) at its $98 cap ($3.28 CPO, 5.26% disqualification rate) and ad_40 in New York (scope_90) at its $66 cap ($4.29 CPO, 5.56% disqualification rate). ad_38 emphasizes checking an estimate by model and condition, while ad_40 emphasizes saving on a new iPhone 18 Pro. ad_37 failed the 12% disqualification limit (20% in both scopes) and ad_39 is pending, leaving $36 unallocated due to scope caps."
+ }
+}

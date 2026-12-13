@@ -1,0 +1,201 @@
+{
+ "case_id": "case_28",
+ "setup": "B",
+ "model": "gemini-4-hydrogen",
+ "effort": "LOW",
+ "route": "easy",
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 3,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 17318,
+  "cached_input": 8063,
+  "output": 507,
+  "thinking": 319,
+  "calls": 3,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.02068,
+ "seconds": 9.2,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "what_if_calculation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3137,
+    "output": 27,
+    "thinking": 80,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_81\", \"allocation_usd\": 76, \"rank\": 1, \"binding_limit\": \"scope_cap\"}, {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_22\", \"allocation_usd\": 78, \"rank\": 2, \"binding_limit\": \"scope_cap\"}], \"unallocated_budget_usd\": 23, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_129\", \"scope_id\": \"scope_22\", \"reason\": \"no_room_scope_cap\"}, {\"ad_variant_id\": \"ad_129\", \"scope_id\": \"scope_81\", \"reason\": \"no_room_scope_cap\"}], \"blocked\": [{\"ad_variant_id\": \"ad_127\", \"scope_id\": \"scope_22\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_130\", \"scope_id\": \"scope_22\", \"blockers\": [\"secondary_pending\"]}, {\"ad_variant_id\": \"ad_128\", \"scope_id\": \"scope_81\", \"blockers\": [\"secondary_fails_limit\"]}, {\"ad_variant_id\": \"ad_130\", \"scope_id\": \"scope_81\", \"blockers\": [\"secondary_pending\"]}], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_22\"}, \"spend_usd\": 64, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.78, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 17.86, \"status\": \"confirmed\", \"limit\": 9.0, \"operator\": \"<=\", \"meets_limit\": false, \"numerator\": 5, \"denominator\": 28}, \"eligible_scope\": true, \"fundable\": false, \"blockers\": [\"secondary_fails_limit\"], \"delivery_ids\": [\"delivery_461\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_922\"], \"secondary\": [\"secondary-report_515\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_22\"}, \"spend_usd\": 82, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.1, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"unit\": \"percent\", \"value\": 4.76, \"status\": \"confirmed\", \"limit\": 9.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 1, \"denominator\": 21}, \"eligible_scope\": true, \"fundable\": tru"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 6974,
+    "output": 36,
+    "thinking": 148,
+    "cached_input": 3138
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "calc",
+     "args": {
+      "b": 21,
+      "c": 1,
+      "a": 1,
+      "op": "rate_change",
+      "d": 0
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "calc",
+   "args": {
+    "b": 21,
+    "c": 1,
+    "a": 1,
+    "op": "rate_change",
+    "d": 0
+   },
+   "ok": true,
+   "result_preview": "{\"op\": \"rate_change\", \"value\": 9.52, \"exact\": \"200/21\", \"meets_request_limit\": false}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7207,
+    "output": 444,
+    "thinking": 91,
+    "cached_input": 4925
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Fund ad_127 in scope_81 ($76, CPO $2.70, 4.76% substitution rate) and ad_128 in scope_22 ($78, CPO $4.10, 4.76% substitution rate), leaving $23 unallocated due to scope caps. Both booked cohorts have 1/21 substitutions; a second substitution in the same sample raises the rate to 9.52% (2/21), failing the 9% limit. Alternatives were blocked by >9% substitution rates (ad_128 in scope_81 at 18.52%, ad_127 in scope_22 at 17.86%), pending secondary reports (ad_130), or scope caps (ad_129).",
+      "evidence_refs": [
+       {
+        "detail": "ad_127 in scope_81: CPO $2.70 ($54 / 20), substitution rate 4.76% (1/21 <= 9%); a 2nd substitution yields 9.52% (2/21), failing the 9% limit.",
+        "source_id": "secondary-report_507"
+       },
+       {
+        "detail": "ad_128 in scope_22: CPO $4.10 ($82 / 20), substitution rate 4.76% (1/21 <= 9%); a 2nd substitution yields 9.52% (2/21), failing the 9% limit.",
+        "source_id": "secondary-report_516"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_127",
+        "scope_id": "scope_81",
+        "allocation_usd": 76
+       },
+       {
+        "scope_id": "scope_22",
+        "allocation_usd": 78,
+        "ad_variant_id": "ad_128"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Fund ad_127 in scope_81 ($76, CPO $2.70, 4.76% substitution rate) and ad_128 in scope_22 ($78, CPO $4.10, 4.76% substitution rate), leaving $23 unallocated due to scope caps. Both booked cohorts have 1/21 substitutions; a second substitution in the same sample raises the rate to 9.52% (2/21), failing the 9% limit. Alternatives were blocked by >9% substitution rates (ad_128 in scope_81 at 18.52%, ad_127 in scope_22 at 17.86%), pending secondary reports (ad_130), or scope caps (ad_129).",
+    "evidence_refs": [
+     {
+      "detail": "ad_127 in scope_81: CPO $2.70 ($54 / 20), substitution rate 4.76% (1/21 <= 9%); a 2nd substitution yields 9.52% (2/21), failing the 9% limit.",
+      "source_id": "secondary-report_507"
+     },
+     {
+      "detail": "ad_128 in scope_22: CPO $4.10 ($82 / 20), substitution rate 4.76% (1/21 <= 9%); a 2nd substitution yields 9.52% (2/21), failing the 9% limit.",
+      "source_id": "secondary-report_516"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_81",
+      "allocation_usd": 76
+     },
+     {
+      "scope_id": "scope_22",
+      "allocation_usd": 78,
+      "ad_variant_id": "ad_128"
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_28",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_81\"},\"allocation_usd\":76},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_22\"},\"allocation_usd\":78}]",
+  "unallocated_budget_usd": "23",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_22\"},\"spend_usd\":64,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.78,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":17.86,\"status\":\"confirmed\",\"limit\":9.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":28}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_22\"},\"spend_usd\":82,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.1,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":9.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":21}},{\"ad_variant_id\":\"ad_129\",\"scope\":{\"scope_id\":\"scope_22\"},\"spend_usd\":62,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.77,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":7.14,\"status\":\"confirmed\",\"limit\":9.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":14}},{\"ad_variant_id\":\"ad_130\",\"scope\":{\"scope_id\":\"scope_22\"},\"spend_usd\":67,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.47,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":9.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":16}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_81\"},\"spend_usd\":54,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.7,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":4.76,\"status\":\"confirmed\",\"limit\":9.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":21}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_81\"},\"spend_usd\":82,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.73,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":18.52,\"status\":\"confirmed\",\"limit\":9.0,\"operator\":\"<=\",\"meets_limit\":false,\"numerator\":5,\"denominator\":27}},{\"ad_variant_id\":\"ad_129\",\"scope\":{\"scope_id\":\"scope_81\"},\"spend_usd\":69,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.93,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":6.67,\"status\":\"confirmed\",\"limit\":9.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":1,\"denominator\":15}},{\"ad_variant_id\":\"ad_130\",\"scope\":{\"scope_id\":\"scope_81\"},\"spend_usd\":51,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.0,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":9.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":18}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_28\",\"detail\":\"Budget $177; objective cost_per_outcome; featured_bar_substitution_rate <= 9%; evidence cutoff 2026-05-18.\"},{\"source_id\":\"scope_22\",\"detail\":\"Eligible scope in Midwest (eligible Creme Bar shoppers); spend cap $78.\"},{\"source_id\":\"scope_81\",\"detail\":\"Eligible scope in Northeast (eligible Creme Bar shoppers); spend cap $76.\"},{\"source_id\":\"outcome-report_922\",\"detail\":\"ad_127 in Midwest: 23 retained_order_with_featured_creme_bar (reported 2026-05-11).\"},{\"source_id\":\"secondary-report_515\",\"detail\":\"ad_127 in Midwest: featured_bar_substitution_rate 5 of 28 over 3 days.\"},{\"source_id\":\"outcome-report_924\",\"detail\":\"ad_128 in Midwest: 20 retained_order_with_featured_creme_bar (reported 2026-05-11).\"},{\"source_id\":\"secondary-report_516\",\"detail\":\"ad_128 in Midwest: featured_bar_substitution_rate 1 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_928\",\"detail\":\"ad_129 in Midwest: 13 retained_order_with_featured_creme_bar (reported 2026-05-10).\"},{\"source_id\":\"secondary-report_519\",\"detail\":\"ad_129 in Midwest: featured_bar_substitution_rate 1 of 14 over 3 days.\"},{\"source_id\":\"outcome-report_926\",\"detail\":\"ad_130 in Midwest: 15 retained_order_with_featured_creme_bar (reported 2026-05-12).\"},{\"source_id\":\"secondary-report_517\",\"detail\":\"ad_130 in Midwest: featured_bar_substitution_rate pending; settles 2026-05-19.\"},{\"source_id\":\"outcome-report_908\",\"detail\":\"ad_127 in Northeast: 20 retained_order_with_featured_creme_bar (reported 2026-05-10).\"},{\"source_id\":\"secondary-report_507\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 1 of 21 over 3 days.\"},{\"source_id\":\"outcome-report_906\",\"detail\":\"ad_128 in Northeast: 22 retained_order_with_featured_creme_bar (reported 2026-05-12).\"},{\"source_id\":\"secondary-report_506\",\"detail\":\"ad_128 in Northeast: featured_bar_substitution_rate 5 of 27 over 3 days.\"},{\"source_id\":\"outcome-report_912\",\"detail\":\"ad_129 in Northeast: 14 retained_order_with_featured_creme_bar (reported 2026-05-12).\"},{\"source_id\":\"secondary-report_510\",\"detail\":\"ad_129 in Northeast: featured_bar_substitution_rate 1 of 15 over 3 days.\"},{\"source_id\":\"outcome-report_910\",\"detail\":\"ad_130 in Northeast: 17 retained_order_with_featured_creme_bar (reported 2026-05-12).\"},{\"source_id\":\"secondary-report_508\",\"detail\":\"ad_130 in Northeast: featured_bar_substitution_rate pending; settles 2026-05-19.\"},{\"source_id\":\"delivery_454\",\"detail\":\"ad_127 ran in Northeast on 2026-05-05: $54 spent, 7,743 impressions, 126 clicks.\"},{\"source_id\":\"delivery_462\",\"detail\":\"ad_128 ran in Midwest on 2026-05-06: $82 spent, 7,499 impressions, 126 clicks.\"}]",
+  "rationale": "Fund ad_127 in scope_81 ($76, CPO $2.70, 4.76% substitution rate) and ad_128 in scope_22 ($78, CPO $4.10, 4.76% substitution rate), leaving $23 unallocated due to scope caps. Both booked cohorts have 1/21 substitutions; a second substitution in the same sample raises the rate to 9.52% (2/21), failing the 9% limit. Alternatives were blocked by >9% substitution rates (ad_128 in scope_81 at 18.52%, ad_127 in scope_22 at 17.86%), pending secondary reports (ad_130), or scope caps (ad_129)."
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "case_id": "case_325",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: peer_benchmark",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 14207,
+   "cached_input": 5986,
+   "output": 471,
+   "thinking": 2155
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 14207,
+  "cached_input": 5986,
+  "output": 471,
+  "thinking": 2155,
+  "calls": 0,
+  "cache_hits": 3
+ },
+ "cost_usd": 0.01083,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "peer_benchmark",
+   "allocation"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3195,
+    "output": 56,
+    "thinking": 93,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_peer_benchmarks",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_46\", \"scope_id\": \"scope_1238\", \"allocation_usd\": 120, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_47\", \"scope_id\": \"scope_1238\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1237\"}, \"spend_usd\": 275.16, \"qualifying_outcomes\": null, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": null, \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"unavailable\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": null}, \"eligible_scope\": false, \"fundable\": false, \"blockers\": [\"scope_not_eligible\", \"primary_unavailable\", \"secondary_unavailable\"], \"delivery_ids\": [\"delivery_2180\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [], \"secondary\": [], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1238\"}, \"spend_usd\": 291.36, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.86, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"value\": 4.08, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 4, \"denominator\": 98}, \"eligible_scope\": true"
+  },
+  {
+   "type": "tool",
+   "name": "get_peer_benchmarks",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"client_goal\": {\"success_event\": \"unique_confirmed_ai_factory_guide_download\", \"secondary_metric\": \"failed_guide_delivery_rate\"}, \"peers\": [], \"rule\": \"Peer ads are benchmarks only and are never funded. Use a peer result as a benchmark only if goal, audience and measurement window are all comparable (report this in peer_comparability when you submit).\"}"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_325\", \"campaign_id\": \"campaign_10\", \"question\": \"A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2180 as the reference extract for this review. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\", \"as_of\": \"2026-08-23\", \"decision_deadline\": \"2026-08-26\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"unique_confirmed_ai_factory_guide_download\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"failed_guide_delivery_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"peer_benchmark\", \"allocation\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/nvidia.md\", \"text\": \"# NVIDIA · Get infrastructure teams to download the AI factory guide\\n\\n- **Campaign ID** `campaign_10`\\n\\n#"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_1237\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Data center architects sizing DGX capacity\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_46\"]}, {\"scope_id\": \"scope_1238\", \"eligible\": true, \"max_spend_usd\": 120.0, \"country\": \"US\", \"region\": \"Northeast\", \"audience\": \"Data center architects sizing DGX capacity\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_46\", \"ad_47\"]}, {\"scope_id\": \"scope_1239\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"US\", \"region\": \"West Coast\", \"audience\": \"Data center architects sizing DGX capacity\", \"platform\": \"Facebook\", \"channel\": \"facebook_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-US\", \"age_band\": \"18+\", \"ads_delivered\": [\"ad_47\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5153,
+    "output": 44,
+    "thinking": 79,
+    "cached_input": 2993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2180"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_46"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2180"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2180\", \"ad_id\": \"ad_46\", \"scope_id\": \"scope_1237\", \"delivery_date\": \"2026-07-22\", \"impressions\": 20625, \"clicks\": 474, \"interactions\": 954, \"video_starts\": null, \"spend_usd\": 275.16}, \"outcome_reports\": [{\"report_id\": \"outcome-report_4579\", \"event\": \"landing_engaged_session\", \"stage\": \"funnel\", \"count\": 84, \"reported_on\": \"2026-07-23\", \"settles_on\": null, \"measurement_definition\": \"Engaged sessions. The final day is a partial export. Reporting window 2026-07-16 through 2026-07-22.\", \"trust_label\": \"dashboard\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_4580\", \"event\": \"landing_page_session\", \"stage\": \"funnel\", \"count\": 2193, \"reported_on\": \"2026-07-23\", \"settles_on\": null, \"measurement_definition\": \"Session denominator for this dashboard. The final day is incomplete.\", \"trust_label\": \"funnel\", \"used_for_primary\": false}], \"secondary_reports\": []}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_46"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_46\", \"brand\": \"NVIDIA\", \"ad_source\": \"campaign\", \"ad_copy\": \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/nvidia/ai-factory-build-1713723466935127.jpg\"], \"media\": [{\"media_path\": \"media/nvidia/ai-factory-build-1713723466935127.jpg\", \"media_type\": \"image\", \"scene\": \"A woman with long braided red hair and a black top is standing in a server room, opening or adjusting a large server rack unit with textured, beige-colored panels.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Server rack unit featuring the NVIDIA logo\", \"call_to_action_shown\": null, \"notable_details\": [\"NVIDIA logo visible on the vertical edge of the server rack units\", \"Textured beige panels on the server units\", \"Woman wearing a black long-sleeved shirt and earrings\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5859,
+    "output": 371,
+    "thinking": 1983,
+    "cached_input": 2993
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "comparisons": [],
+      "peer_comparability": [],
+      "evidence_refs": [
+       {
+        "source_id": "delivery_2180",
+        "detail": "Delivery 2180 for ad_46 on scope_1237 shows spend of USD 275.16 and 474 clicks, but lacks primary and secondary outcome metrics for unique confirmed AI factory guide downloads."
+       },
+       {
+        "detail": "Delivery 2177 for ad_46 on eligible scope_1238 achieved a confirmed cost per outcome of USD 4.86 across 60 qualifying outcomes with a 4.08% failed guide delivery rate.",
+        "source_id": "delivery_2177"
+       },
+       {
+        "source_id": "scope_1237",
+        "detail": "Scope 1237 is not ineligible for delivery, rendering delivery_2180 and its metrics unusable as a benchmark."
+       }
+      ],
+      "rationale": "We allocate the full USD 120 budget to ad_46 on eligible scope_1238 based on engine ranking and confirmed performance (delivery_2177 cost per outcome USD 4.86, 4.08% failed guide delivery rate). Delivery 2180 on scope_1237 does not provide a usable benchmark because scope_1237 is ineligible and lacks primary unique confirmed download outcome reports. Ad 47 on scope_1238 was skipped due to budget constraints.",
+      "allocations": [
+       {
+        "scope_id": "scope_1238",
+        "ad_variant_id": "ad_46",
+        "allocation_usd": 120
+       }
+      ],
+      "creative_recommendations": []
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "comparisons": [],
+    "peer_comparability": [],
+    "evidence_refs": [
+     {
+      "source_id": "delivery_2180",
+      "detail": "Delivery 2180 for ad_46 on scope_1237 shows spend of USD 275.16 and 474 clicks, but lacks primary and secondary outcome metrics for unique confirmed AI factory guide downloads."
+     },
+     {
+      "detail": "Delivery 2177 for ad_46 on eligible scope_1238 achieved a confirmed cost per outcome of USD 4.86 across 60 qualifying outcomes with a 4.08% failed guide delivery rate.",
+      "source_id": "delivery_2177"
+     },
+     {
+      "source_id": "scope_1237",
+      "detail": "Scope 1237 is not ineligible for delivery, rendering delivery_2180 and its metrics unusable as a benchmark."
+     }
+    ],
+    "rationale": "We allocate the full USD 120 budget to ad_46 on eligible scope_1238 based on engine ranking and confirmed performance (delivery_2177 cost per outcome USD 4.86, 4.08% failed guide delivery rate). Delivery 2180 on scope_1237 does not provide a usable benchmark because scope_1237 is ineligible and lacks primary unique confirmed download outcome reports. Ad 47 on scope_1238 was skipped due to budget constraints.",
+    "allocations": [
+     {
+      "scope_id": "scope_1238",
+      "ad_variant_id": "ad_46",
+      "allocation_usd": 120
+     }
+    ],
+    "creative_recommendations": []
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_325",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1238\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1238\"},\"spend_usd\":291.36,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.86,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":4.08,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":4,\"denominator\":98}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1238\"},\"spend_usd\":291.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.07,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"unit\":\"percent\",\"value\":6.12,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":9,\"denominator\":147}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_325\",\"detail\":\"Budget $120; objective cost_per_outcome; failed_guide_delivery_rate <= 8%; evidence cutoff 2026-08-23.\"},{\"source_id\":\"scope_1238\",\"detail\":\"Eligible scope in Northeast (Data center architects sizing DGX capacity); spend cap $120.\"},{\"source_id\":\"outcome-report_4573\",\"detail\":\"ad_46 in Northeast: 60 unique_confirmed_ai_factory_guide_download (reported 2026-08-15).\"},{\"source_id\":\"secondary-report_2215\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 4 of 98 over 3 days.\"},{\"source_id\":\"outcome-report_4575\",\"detail\":\"ad_47 in Northeast: 48 unique_confirmed_ai_factory_guide_download (reported 2026-08-15).\"},{\"source_id\":\"secondary-report_2216\",\"detail\":\"ad_47 in Northeast: failed_guide_delivery_rate 9 of 147 over 3 days.\"},{\"source_id\":\"delivery_2177\",\"detail\":\"ad_46 ran in Northeast on 2026-08-12: $291.36 spent, 19,458 impressions, 333 clicks.\"},{\"source_id\":\"delivery_2180\",\"detail\":\"Delivery 2180 for ad_46 on scope_1237 shows spend of USD 275.16 and 474 clicks, but lacks primary and secondary outcome metrics for unique confirmed AI factory guide downloads.\"},{\"source_id\":\"scope_1237\",\"detail\":\"Scope 1237 is not ineligible for delivery, rendering delivery_2180 and its metrics unusable as a benchmark.\"}]",
+  "rationale": "We allocate the full USD 120 budget to ad_46 on eligible scope_1238 based on engine ranking and confirmed performance (delivery_2177 cost per outcome USD 4.86, 4.08% failed guide delivery rate). Delivery 2180 on scope_1237 does not provide a usable benchmark because scope_1237 is ineligible and lacks primary unique confirmed download outcome reports. Ad 47 on scope_1238 was skipped due to budget constraints."
+ }
+}

@@ -1,0 +1,839 @@
+{
+ "case_id": "case_412",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, test_proposal",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 7,
+   "tool_calls": 8,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "schema: ('comparisons', 0, 'held_fixed'): Input should be a valid list"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "the question asks for a test: add a proposed comparison"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 40212,
+   "cached_input": 20009,
+   "output": 1544,
+   "thinking": 1591
+  },
+  "gemini-4-hydrogen": {
+   "input": 20920,
+   "cached_input": 9854,
+   "output": 1127,
+   "thinking": 1349
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 61132,
+  "cached_input": 29863,
+  "output": 2671,
+  "thinking": 2940,
+  "calls": 11,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.05581,
+ "seconds": 35.1,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "ab_review",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3181,
+    "output": 35,
+    "thinking": 124,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_146\", \"scope_id\": \"scope_135\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_135\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.73, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 88, \"denominator\": 1008}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_535\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1126\"], \"secondary\": [\"secondary-report_625\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.89, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 64, \"denominator\": 720}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [],"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_412\", \"arms\": {\"arm_01\": [\"delivery_535\"], \"arm_02\": [\"delivery_536\", \"delivery_537\"]}, \"reported_on\": \"2026-06-05\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 4271,
+    "output": 26,
+    "thinking": 43,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_412"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_412"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_412\", \"reported_on\": \"2026-06-05\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_535\"], \"pooled\": false, \"ad_id\": \"ad_13\", \"scope_ids\": [\"scope_135\"], \"assignment_method\": \"Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.73, \"status\": \"confirmed\", \"numerator\": 88, \"denominator\": 1008, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1126\"], \"secondary\": [\"secondary-report_625\"]}, \"ad\": {\"a"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5210,
+    "output": 43,
+    "thinking": 137,
+    "cached_input": 1998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_146"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_146\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"Choose a pickup time in the Starbucks app before you leave.\\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A short video advertisement featuring a woman smiling while holding a Starbucks iced green drink, a person using a smartphone to order, and a close-up of coffee being poured.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks Rewards app ordering and iced green drink\", \"call_to_action_shown\": \"Order ahead in the app / Download the app and join\", \"notable_details\": [\"Sta"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A short video advertisement featuring a woman smiling while holding a Starbucks iced green drink, a person using a smartphone to order, and a close-up of coffee being poured.\", \"on_screen_text\": [\"STARBUCKS REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3-6 mins or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.\", \"Download the app and join\"], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Starbucks Rewards app ordering and iced green drink\", \"call_to_action_shown\": \"Order ahead in the app / Download the app and join\", \"notable_details\": [\"Starbucks Rewards logo\", \"App UI showing pickup time options\", \"G"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6218,
+    "output": 24,
+    "thinking": 87,
+    "cached_input": 4002
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_536"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_536"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_536\", \"ad_id\": \"ad_146\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6404,
+    "output": 24,
+    "thinking": 27,
+    "cached_input": 3998
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_535"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_535"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_535\", \"ad_id\": \"ad_13\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6529,
+    "output": 699,
+    "thinking": 1115,
+    "cached_input": 3994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_135",
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_146"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1126",
+        "detail": "Arm 1 spend $880.16, 104 outcomes, cost per outcome $8.46, uninstall rate 8.73% (88/1008)"
+       },
+       {
+        "detail": "Arm 2 spend $880.16, 192 outcomes, cost per outcome $4.58, uninstall rate 8.89% (64/720)",
+        "source_id": "outcome-report_1128"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "element": "caption opening",
+        "reference": "Choose a pickup time in the Starbucks app before you leave.",
+        "ad_variant_id": "ad_146",
+        "reason": "Arm 2 with this caption opening achieved a superior cost per outcome of $4.58 compared to $8.46 for Arm 1, while keeping uninstall rate at 8.89% (meeting the <=10% limit).",
+        "proposed_change": "Retain the new opening sentence added to the caption.",
+        "source_id": "outcome-report_1128"
+       }
+      ],
+      "rationale": "Allocate the full $130.00 budget to ad_146 in scope_135 because it achieved a superior cost per outcome of $4.58 versus $8.46 for ad_13 while keeping the 7-day uninstall rate at 8.89% (meeting the <=10% limit). Ad_12 was skipped due to scope ineligibility, and ad_13 lacked budget room.",
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+        "comparison_id": "ab-test_412",
+        "decision_rule": null,
+        "finding": "Arm 1 (ad_13, delivery_535) spent $880.16 with 104 qualifying outcomes, achieving a cost per outcome of $8.46 and a 7-day uninstall rate of 8.73% (88/1008), meeting the <=10% limit. Arm 2 (ad_146, deliveries 536 and 537) spent $880.16 with 192 qualifying outcomes, achieving a cost per outcome of $4.58 and a 7-day uninstall rate of 8.89% (64/720), meeting the <=10% limit. The new opening can be credited and promoted as Arm 2 improved cost per outcome while keeping the uninstall rate within limits.",
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "caption opening"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "schema: ('comparisons', 0, 'held_fixed'): Input should be a valid list"
+   ],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_135",
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_146"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1126",
+      "detail": "Arm 1 spend $880.16, 104 outcomes, cost per outcome $8.46, uninstall rate 8.73% (88/1008)"
+     },
+     {
+      "detail": "Arm 2 spend $880.16, 192 outcomes, cost per outcome $4.58, uninstall rate 8.89% (64/720)",
+      "source_id": "outcome-report_1128"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "element": "caption opening",
+      "reference": "Choose a pickup time in the Starbucks app before you leave.",
+      "ad_variant_id": "ad_146",
+      "reason": "Arm 2 with this caption opening achieved a superior cost per outcome of $4.58 compared to $8.46 for Arm 1, while keeping uninstall rate at 8.89% (meeting the <=10% limit).",
+      "proposed_change": "Retain the new opening sentence added to the caption.",
+      "source_id": "outcome-report_1128"
+     }
+    ],
+    "rationale": "Allocate the full $130.00 budget to ad_146 in scope_135 because it achieved a superior cost per outcome of $4.58 versus $8.46 for ad_13 while keeping the 7-day uninstall rate at 8.89% (meeting the <=10% limit). Ad_12 was skipped due to scope ineligibility, and ad_13 lacked budget room.",
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "held_fixed": "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.",
+      "comparison_id": "ab-test_412",
+      "decision_rule": null,
+      "finding": "Arm 1 (ad_13, delivery_535) spent $880.16 with 104 qualifying outcomes, achieving a cost per outcome of $8.46 and a 7-day uninstall rate of 8.73% (88/1008), meeting the <=10% limit. Arm 2 (ad_146, deliveries 536 and 537) spent $880.16 with 192 qualifying outcomes, achieving a cost per outcome of $4.58 and a 7-day uninstall rate of 8.89% (64/720), meeting the <=10% limit. The new opening can be credited and promoted as Arm 2 improved cost per outcome while keeping the uninstall rate within limits.",
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption opening"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 7,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8399,
+    "output": 693,
+    "thinking": 58,
+    "cached_input": 6017
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "allocations": [
+       {
+        "scope_id": "scope_135",
+        "ad_variant_id": "ad_146",
+        "allocation_usd": 130
+       }
+      ],
+      "evidence_refs": [
+       {
+        "source_id": "outcome-report_1126",
+        "detail": "Arm 1 spend $880.16, 104 outcomes, cost per outcome $8.46, uninstall rate 8.73% (88/1008)"
+       },
+       {
+        "detail": "Arm 2 spend $880.16, 192 outcomes, cost per outcome $4.58, uninstall rate 8.89% (64/720)",
+        "source_id": "outcome-report_1128"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "varied": [
+         "caption opening"
+        ],
+        "finding": "Arm 1 (ad_13, delivery_535) spent $880.16 with 104 qualifying outcomes, achieving a cost per outcome of $8.46 and a 7-day uninstall rate of 8.73% (88/1008), meeting the <=10% limit. Arm 2 (ad_146, deliveries 536 and 537) spent $880.16 with 192 qualifying outcomes, achieving a cost per outcome of $4.58 and a 7-day uninstall rate of 8.89% (64/720), meeting the <=10% limit. The new opening can be credited and promoted as Arm 2 improved cost per outcome while keeping the uninstall rate within limits.",
+        "comparison_id": "ab-test_412",
+        "status": "analyzed",
+        "held_fixed": [
+         "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ]
+       }
+      ],
+      "peer_comparability": [],
+      "creative_recommendations": [
+       {
+        "reference": "Choose a pickup time in the Starbucks app before you leave.",
+        "proposed_change": "Retain the new opening sentence added to the caption.",
+        "source_id": "outcome-report_1128",
+        "reason": "Arm 2 with this caption opening achieved a superior cost per outcome of $4.58 compared to $8.46 for Arm 1, while keeping uninstall rate at 8.89% (meeting the <=10% limit).",
+        "element": "caption opening",
+        "ad_variant_id": "ad_146"
+       }
+      ],
+      "rationale": "Allocate the full $130.00 budget to ad_146 in scope_135 because it achieved a superior cost per outcome of $4.58 versus $8.46 for ad_13 while keeping the 7-day uninstall rate at 8.89% (meeting the <=10% limit). Ad_12 was skipped due to scope ineligibility, and ad_13 lacked budget room."
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "the question asks for a test: add a proposed comparison"
+   ],
+   "submission": {
+    "allocations": [
+     {
+      "scope_id": "scope_135",
+      "ad_variant_id": "ad_146",
+      "allocation_usd": 130
+     }
+    ],
+    "evidence_refs": [
+     {
+      "source_id": "outcome-report_1126",
+      "detail": "Arm 1 spend $880.16, 104 outcomes, cost per outcome $8.46, uninstall rate 8.73% (88/1008)"
+     },
+     {
+      "detail": "Arm 2 spend $880.16, 192 outcomes, cost per outcome $4.58, uninstall rate 8.89% (64/720)",
+      "source_id": "outcome-report_1128"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "caption opening"
+      ],
+      "finding": "Arm 1 (ad_13, delivery_535) spent $880.16 with 104 qualifying outcomes, achieving a cost per outcome of $8.46 and a 7-day uninstall rate of 8.73% (88/1008), meeting the <=10% limit. Arm 2 (ad_146, deliveries 536 and 537) spent $880.16 with 192 qualifying outcomes, achieving a cost per outcome of $4.58 and a 7-day uninstall rate of 8.89% (64/720), meeting the <=10% limit. The new opening can be credited and promoted as Arm 2 improved cost per outcome while keeping the uninstall rate within limits.",
+      "comparison_id": "ab-test_412",
+      "status": "analyzed",
+      "held_fixed": [
+       "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+      ]
+     }
+    ],
+    "peer_comparability": [],
+    "creative_recommendations": [
+     {
+      "reference": "Choose a pickup time in the Starbucks app before you leave.",
+      "proposed_change": "Retain the new opening sentence added to the caption.",
+      "source_id": "outcome-report_1128",
+      "reason": "Arm 2 with this caption opening achieved a superior cost per outcome of $4.58 compared to $8.46 for Arm 1, while keeping uninstall rate at 8.89% (meeting the <=10% limit).",
+      "element": "caption opening",
+      "ad_variant_id": "ad_146"
+     }
+    ],
+    "rationale": "Allocate the full $130.00 budget to ad_146 in scope_135 because it achieved a superior cost per outcome of $4.58 versus $8.46 for ad_13 while keeping the 7-day uninstall rate at 8.89% (meeting the <=10% limit). Ad_12 was skipped due to scope ineligibility, and ad_13 lacked budget room."
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3264,
+    "output": 42,
+    "thinking": 60,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_146\", \"scope_id\": \"scope_135\", \"allocation_usd\": 130, \"rank\": 1, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [{\"ad_variant_id\": \"ad_13\", \"scope_id\": \"scope_135\", \"reason\": \"no_room_budget\"}], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 8.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.73, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 88, \"denominator\": 1008}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_535\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1126\"], \"secondary\": [\"secondary-report_625\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 4.58, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"unit\": \"percent\", \"value\": 8.89, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 64, \"denominator\": 720}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [],"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_412\", \"arms\": {\"arm_01\": [\"delivery_535\"], \"arm_02\": [\"delivery_536\", \"delivery_537\"]}, \"reported_on\": \"2026-06-05\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 4303,
+    "output": 76,
+    "thinking": 135,
+    "cached_input": 1215
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_412"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_146"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_412"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_412\", \"reported_on\": \"2026-06-05\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_535\"], \"pooled\": false, \"ad_id\": \"ad_13\", \"scope_ids\": [\"scope_135\"], \"assignment_method\": \"Main control delivery. The independent post-flight roster reconciliation found one eligible assignment per subject across both arms. The second treatment batch was preassigned on the same roster, with disjoint subjects. The event export used distinct eligible keys across the entire experiment.\", \"changed_element\": \"The incumbent retains the original first sentence.\", \"held_fixed\": \"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\", \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.46, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstall_rate\", \"value\": 8.73, \"status\": \"confirmed\", \"numerator\": 88, \"denominator\": 1008, \"operator\": \"<=\", \"limit\": 10.0, \"meets_limit\": true}, \"source_ids\": {\"outcome\": [\"outcome-report_1126\"], \"secondary\": [\"secondary-report_625\"]}, \"ad\": {\"a"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_146"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_146\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"Choose a pickup time in the Starbucks app before you leave.\\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A smiling woman in a green sweater holds an iced green Starbucks beverage, followed by a close-up of a person in a denim jacket holding a smartphone and car keys outdoors, and finally a close-up of coffee crema with an app pickup-time selection interface overlay.\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3–6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"Download the app and join\", \"At participating stores. Restrictions apply. See starbucks.com/rewards/terms for details.\"], \"spoken_or_audio\": \"Funky music\", \"product_or_offer_shown\": \"Starbucks Rewards and mobile app order-ahead feature\","
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_13\", \"brand\": \"Starbucks\", \"ad_source\": \"campaign\", \"ad_copy\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\", \"cta\": \"Install Now\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"media\": [{\"media_path\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\", \"media_type\": \"video\", \"scene\": \"A smiling woman in a green sweater holds an iced green Starbucks beverage, followed by a close-up of a person in a denim jacket holding a smartphone and car keys outdoors, and finally a close-up of coffee crema with an app pickup-time selection interface overlay.\", \"on_screen_text\": [\"STARBUCKS® REWARDS\", \"[FUNKY MUSIC]\", \"Coffee break?\", \"We've got you.\", \"Order ahead in the app\", \"Pick the time that works for you\", \"Pickup time\", \"3–6 mins\", \"or schedule\", \"ASAP in 3-6 mins\", \"11:10-11:15\", \"11:15-11:20\", \"Download the app and join\", \"At participating stores. Restrictions apply. See starbucks.com/rewards/terms for details.\"], \"spoken_or_audio\": \"Funky music\", \"product_or_offer_shown\": \"Starbucks Rewards and mobile app order-ahead feature\", \"call_to_action_shown\": \"Download the app and join\", \"notable"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 6387,
+    "output": 27,
+    "thinking": 470,
+    "cached_input": 4301
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_video_segments",
+     "args": {
+      "delivery_id": "delivery_536"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_536"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery_id\": \"delivery_536\", \"ad_id\": \"ad_146\", \"media_paths\": [\"media/starbucks/scheduled-pickup-1094349916323568.mp4\"], \"segments\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 6966,
+    "output": 982,
+    "thinking": 684,
+    "cached_input": 4338
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "rationale": "Allocate the full $130.00 budget to ad_146 in scope_135. In ab-test_412, ad_146 achieved $4.58 cost_per_outcome (192 outcomes on $880.16 spend) and 8.89% seven_day_uninstall_rate (64/720 <= 10%), outperforming ad_13 ($8.46 cost_per_outcome, 8.73% uninstall rate) with clean mutually exclusive assignment and identical media, CTA, and scope. ad_13 was skipped due to no remaining budget, and ad_12 is ineligible in scope_136.",
+      "comparisons": [
+       {
+        "varied": [
+         "Opening sentence of ad_copy"
+        ],
+        "decision_rule": null,
+        "status": "analyzed",
+        "finding": "In ab-test_412, arm_02 (ad_146, pooled delivery_536 and delivery_537) achieved $4.58 cost_per_outcome ($880.16 spend, 192 outcomes) and 8.89% seven_day_uninstall_rate (64/720 <= 10%), beating arm_01 (ad_13, delivery_535) at $8.46 cost_per_outcome ($880.16 spend, 104 outcomes) and 8.73% seven_day_uninstall_rate (88/1008 <= 10%). Both arms met the 10% limit with all reports confirmed. Because assignment was mutually exclusive with disjoint subjects and CTA, media, and scope were held fixed, we can credit the new opening sentence and promote ad_146.",
+        "comparison_id": "ab-test_412",
+        "held_fixed": [
+         "CTA (Install Now)",
+         "Video media",
+         "Original body copy",
+         "Scope (scope_135)"
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ]
+       },
+       {
+        "held_fixed": [
+         "ad_copy",
+         "Video media",
+         "Scope (scope_135)"
+        ],
+        "finding": null,
+        "arms": [
+         "ad_146 (control)",
+         "ad_146 + updated CTA"
+        ],
+        "status": "proposed",
+        "decision_rule": "Switch if cost_per_outcome improves and seven_day_uninstall_rate stays <= 10% after both arms settle.",
+        "varied": [
+         "CTA button text"
+        ],
+        "comparison_id": null
+       }
+      ],
+      "allocations": [
+       {
+        "allocation_usd": 130,
+        "ad_variant_id": "ad_146",
+        "scope_id": "scope_135"
+       }
+      ],
+      "evidence_refs": [
+       {
+        "detail": "Completed A/B test comparing arm_01 (ad_13) vs arm_02 (ad_146) with mutually exclusive assignment and identical CTA, media, and scope.",
+        "source_id": "ab-test_412"
+       },
+       {
+        "source_id": "outcome-report_1128",
+        "detail": "ad_146 pooled results: $880.16 spend, 192 outcomes ($4.58 cost_per_outcome), 64/720 (8.89%) seven_day_uninstall_rate."
+       },
+       {
+        "source_id": "outcome-report_1126",
+        "detail": "ad_13 results: $880.16 spend, 104 outcomes ($8.46 cost_per_outcome), 88/1008 (8.73%) seven_day_uninstall_rate."
+       },
+       {
+        "source_id": "ad_146",
+        "detail": "ad_146 creative uses CTA 'Install Now' with the winning opening copy."
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reference": "Install Now",
+        "ad_variant_id": "ad_146",
+        "element": "CTA",
+        "source_id": "ad_146",
+        "proposed_change": "Test changing the CTA from 'Install Now' to 'Download & Order' to align with the pickup-time value proposition.",
+        "reason": "Testing a more action-oriented CTA while holding the winning opening copy and video fixed can determine if pickup-specific wording further lowers cost_per_outcome."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "rationale": "Allocate the full $130.00 budget to ad_146 in scope_135. In ab-test_412, ad_146 achieved $4.58 cost_per_outcome (192 outcomes on $880.16 spend) and 8.89% seven_day_uninstall_rate (64/720 <= 10%), outperforming ad_13 ($8.46 cost_per_outcome, 8.73% uninstall rate) with clean mutually exclusive assignment and identical media, CTA, and scope. ad_13 was skipped due to no remaining budget, and ad_12 is ineligible in scope_136.",
+    "comparisons": [
+     {
+      "varied": [
+       "Opening sentence of ad_copy"
+      ],
+      "decision_rule": null,
+      "status": "analyzed",
+      "finding": "In ab-test_412, arm_02 (ad_146, pooled delivery_536 and delivery_537) achieved $4.58 cost_per_outcome ($880.16 spend, 192 outcomes) and 8.89% seven_day_uninstall_rate (64/720 <= 10%), beating arm_01 (ad_13, delivery_535) at $8.46 cost_per_outcome ($880.16 spend, 104 outcomes) and 8.73% seven_day_uninstall_rate (88/1008 <= 10%). Both arms met the 10% limit with all reports confirmed. Because assignment was mutually exclusive with disjoint subjects and CTA, media, and scope were held fixed, we can credit the new opening sentence and promote ad_146.",
+      "comparison_id": "ab-test_412",
+      "held_fixed": [
+       "CTA (Install Now)",
+       "Video media",
+       "Original body copy",
+       "Scope (scope_135)"
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ]
+     },
+     {
+      "held_fixed": [
+       "ad_copy",
+       "Video media",
+       "Scope (scope_135)"
+      ],
+      "finding": null,
+      "arms": [
+       "ad_146 (control)",
+       "ad_146 + updated CTA"
+      ],
+      "status": "proposed",
+      "decision_rule": "Switch if cost_per_outcome improves and seven_day_uninstall_rate stays <= 10% after both arms settle.",
+      "varied": [
+       "CTA button text"
+      ],
+      "comparison_id": null
+     }
+    ],
+    "allocations": [
+     {
+      "allocation_usd": 130,
+      "ad_variant_id": "ad_146",
+      "scope_id": "scope_135"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "detail": "Completed A/B test comparing arm_01 (ad_13) vs arm_02 (ad_146) with mutually exclusive assignment and identical CTA, media, and scope.",
+      "source_id": "ab-test_412"
+     },
+     {
+      "source_id": "outcome-report_1128",
+      "detail": "ad_146 pooled results: $880.16 spend, 192 outcomes ($4.58 cost_per_outcome), 64/720 (8.89%) seven_day_uninstall_rate."
+     },
+     {
+      "source_id": "outcome-report_1126",
+      "detail": "ad_13 results: $880.16 spend, 104 outcomes ($8.46 cost_per_outcome), 88/1008 (8.73%) seven_day_uninstall_rate."
+     },
+     {
+      "source_id": "ad_146",
+      "detail": "ad_146 creative uses CTA 'Install Now' with the winning opening copy."
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reference": "Install Now",
+      "ad_variant_id": "ad_146",
+      "element": "CTA",
+      "source_id": "ad_146",
+      "proposed_change": "Test changing the CTA from 'Install Now' to 'Download & Order' to align with the pickup-time value proposition.",
+      "reason": "Testing a more action-oriented CTA while holding the winning opening copy and video fixed can determine if pickup-specific wording further lowers cost_per_outcome."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_412",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":8.46,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.73,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":88,\"denominator\":1008}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":4.58,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"percent\",\"value\":8.89,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":64,\"denominator\":720}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_146\",\"element\":\"CTA\",\"proposed_change\":\"Test changing the CTA from 'Install Now' to 'Download & Order' to align with the pickup-time value proposition.\",\"reference\":\"Install Now\",\"reason\":\"Testing a more action-oriented CTA while holding the winning opening copy and video fixed can determine if pickup-specific wording further lowers cost_per_outcome.\",\"source_id\":\"ad_146\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_412\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening sentence of ad_copy\"],\"held_fixed\":[\"CTA (Install Now)\",\"Video media\",\"Original body copy\",\"Scope (scope_135)\"],\"finding\":\"In ab-test_412, arm_02 (ad_146, pooled delivery_536 and delivery_537) achieved $4.58 cost_per_outcome ($880.16 spend, 192 outcomes) and 8.89% seven_day_uninstall_rate (64/720 <= 10%), beating arm_01 (ad_13, delivery_535) at $8.46 cost_per_outcome ($880.16 spend, 104 outcomes) and 8.73% seven_day_uninstall_rate (88/1008 <= 10%). Both arms met the 10% limit with all reports confirmed. Because assignment was mutually exclusive with disjoint subjects and CTA, media, and scope were held fixed, we can credit the new opening sentence and promote ad_146.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_146 (control)\",\"ad_146 + updated CTA\"],\"varied\":[\"CTA button text\"],\"held_fixed\":[\"ad_copy\",\"Video media\",\"Scope (scope_135)\"],\"decision_rule\":\"Switch if cost_per_outcome improves and seven_day_uninstall_rate stays <= 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_412\",\"detail\":\"Budget $130; objective cost_per_outcome; seven_day_uninstall_rate <= 10%; evidence cutoff 2026-06-05.\"},{\"source_id\":\"scope_135\",\"detail\":\"Eligible scope in Seattle (iPhone users browsing pickup at nearby Starbucks stores); spend cap $130.\"},{\"source_id\":\"outcome-report_1126\",\"detail\":\"ad_13 in Seattle: 104 first_fulfilled_attributed_app_order (reported 2025-11-28).\"},{\"source_id\":\"secondary-report_625\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 88 of 1008 over 7 days.\"},{\"source_id\":\"outcome-report_1128\",\"detail\":\"ad_146 in Seattle: 48 first_fulfilled_attributed_app_order (reported 2025-11-28).\"},{\"source_id\":\"outcome-report_1130\",\"detail\":\"ad_146 in Seattle: 144 first_fulfilled_attributed_app_order (reported 2025-11-28).\"},{\"source_id\":\"secondary-report_626\",\"detail\":\"ad_146 in Seattle: seven_day_uninstall_rate 32 of 400 over 7 days.\"},{\"source_id\":\"secondary-report_627\",\"detail\":\"ad_146 in Seattle: seven_day_uninstall_rate 32 of 320 over 7 days.\"},{\"source_id\":\"delivery_536\",\"detail\":\"ad_146 ran in Seattle on 2025-11-24: $528.08 spent, 39,023 impressions, 2,222 clicks.\"},{\"source_id\":\"delivery_537\",\"detail\":\"ad_146 ran in Seattle on 2025-11-24: $352.08 spent, 26,018 impressions, 1,935 clicks.\"},{\"source_id\":\"ab-test_412\",\"detail\":\"Completed A/B test comparing arm_01 (ad_13) vs arm_02 (ad_146) with mutually exclusive assignment and identical CTA, media, and scope.\"},{\"source_id\":\"ad_146\",\"detail\":\"ad_146 creative uses CTA 'Install Now' with the winning opening copy.\"}]",
+  "rationale": "Allocate the full $130.00 budget to ad_146 in scope_135. In ab-test_412, ad_146 achieved $4.58 cost_per_outcome (192 outcomes on $880.16 spend) and 8.89% seven_day_uninstall_rate (64/720 <= 10%), outperforming ad_13 ($8.46 cost_per_outcome, 8.73% uninstall rate) with clean mutually exclusive assignment and identical media, CTA, and scope. ad_13 was skipped due to no remaining budget, and ad_12 is ineligible in scope_136."
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "case_id": "case_383",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: test_proposal",
+ "escalated": false,
+ "final_model": "gemini-3.5-flash-lite",
+ "attempts": [],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 19902,
+   "cached_input": 7989,
+   "output": 727,
+   "thinking": 2263
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 4,
+ "tool_calls": 8,
+ "gate_attempts": 1,
+ "first_try_accepted": true,
+ "usage": {
+  "input": 19902,
+  "cached_input": 7989,
+  "output": 727,
+  "thinking": 2263,
+  "calls": 0,
+  "cache_hits": 4
+ },
+ "cost_usd": 0.01345,
+ "seconds": 0.0,
+ "hidden_rules": {
+  "asks_for": [
+   "allocation",
+   "test_proposal"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 3295,
+    "output": 35,
+    "thinking": 90,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "propose_allocation",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "propose_allocation",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope_id\": \"scope_1417\", \"allocation_usd\": 70, \"rank\": 1, \"binding_limit\": \"ad_limit\"}, {\"ad_variant_id\": \"ad_86\", \"scope_id\": \"scope_1418\", \"allocation_usd\": 50, \"rank\": 2, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0, \"skipped_fundable\": [], \"blocked\": [], \"rules_applied\": {}, \"booking_menu\": null}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1417\"}, \"spend_usd\": 456.88, \"qualifying_outcomes\": 216, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.12, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 7.97, \"status\": \"confirmed\", \"limit\": 10.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 80, \"denominator\": 1004}, \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_2422\"], \"pooled_arm\": null, \"ad_limit_in_force\": {\"limit_id\": \"ad-limit_558\", \"max_spend_usd\": 70.0, \"effective_on\": \"2026-11-16\", \"reason\": \"Current signed spend clearance for this placement.\"}, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_5080\"], \"secondary\": [\"secondary-report_2433\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1418\"}, \"spend_usd\": 456.88, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 2.72, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"unit\": \"percent\", \"value\": 7.79, \"status\": "
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": []}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 4150,
+    "output": 52,
+    "thinking": 184,
+    "cached_input": 1991
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_85"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_86"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_383\", \"campaign_id\": \"campaign_19\", \"question\": \"The client has $120 left. How many dollars can go into next week’s budget to support first paid delivered eligible app orders, and how would you test the second variant later? The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-10 was $128. The shared cap published and effective on 2026-11-16 is $120. The draft creative question is ‘would stating PIN-code eligibility reduce mismatched clicks?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.\", \"as_of\": \"2026-11-17\", \"decision_deadline\": \"2026-11-20\", \"budget_usd\": 120, \"objective\": \"cost_per_outcome\", \"success_event\": \"first_paid_delivered_eligible_app_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"first_order_delivery_failure_rate\", \"operator\": \"<=\", \"limit_pct\": 10.0}, \"hidden_rules\": {\"asks_for\": [\"allocation\", \"test_proposal\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"who"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_85"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_85\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/apparel-first-order-2747340085716616.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/apparel-first-order-2747340085716616.jpg\", \"media_type\": \"image\", \"scene\": \"A man is modeling a black Nike polo shirt against a plain, light grey background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Black Nike polo shirt\", \"call_to_action_shown\": null, \"notable_details\": [\"White Nike swoosh logo and wordmark on the left chest of the polo\", \"Plain light background studio shot\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_86"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_86\", \"brand\": \"Flipkart\", \"ad_source\": \"campaign\", \"ad_copy\": \"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\", \"cta\": \"Shop Now\", \"media_paths\": [\"media/flipkart/pet-accessory-first-order-4829636330599991.jpg\"], \"media\": [{\"media_path\": \"media/flipkart/pet-accessory-first-order-4829636330599991.jpg\", \"media_type\": \"image\", \"scene\": \"A red fitness waist twisting disc is shown isolated against a white background.\", \"on_screen_text\": [], \"spoken_or_audio\": null, \"product_or_offer_shown\": \"Red fitness waist twisting disc\", \"call_to_action_shown\": null, \"notable_details\": [\"Red plastic disc with textured foot outlines\", \"Magnetic nodes embedded in the foot areas\", \"Circular textured bumps for massage effect\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 5381,
+    "output": 46,
+    "thinking": 970,
+    "cached_input": 1994
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2422"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_2423"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2422"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2422\", \"ad_id\": \"ad_85\", \"scope_id\": \"scope_1417\", \"delivery_date\": \"2026-03-20\", \"impressions\": 104363, \"clicks\": 3839, \"interactions\": 5074, \"video_starts\": null, \"spend_usd\": 456.88}, \"outcome_reports\": [{\"report_id\": \"outcome-report_5079\", \"event\": \"first_app_order_started\", \"stage\": \"funnel\", \"count\": 1004, \"reported_on\": \"2026-03-23\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_5080\", \"event\": \"first_paid_delivered_eligible_app_order\", \"stage\": \"outcome\", \"count\": 216, \"reported_on\": \"2026-03-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2433\", \"metric\": \"first_order_delivery_failure_rate\", \"numerator\": 80, \"denominator\": 1004, \"window_days\": 3, \"reported_on\": \"2026-03-23\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_2423"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_2423\", \"ad_id\": \"ad_86\", \"scope_id\": \"scope_1418\", \"delivery_date\": \"2026-03-20\", \"impressions\": 96525, \"clicks\": 3679, \"interactions\": 4929, \"video_starts\": null, \"spend_usd\": 456.88}, \"outcome_reports\": [{\"report_id\": \"outcome-report_5081\", \"event\": \"first_app_order_started\", \"stage\": \"funnel\", \"count\": 616, \"reported_on\": \"2026-03-21\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_5082\", \"event\": \"first_paid_delivered_eligible_app_order\", \"stage\": \"outcome\", \"count\": 168, \"reported_on\": \"2026-03-25\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_2434\", \"metric\": \"first_order_delivery_failure_rate\", \"numerator\": 48, \"denominator\": 616, \"window_days\": 3, \"reported_on\": \"2026-03-23\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": true,
+   "usage": {
+    "input": 7076,
+    "output": 594,
+    "thinking": 1019,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "source_id": "ad_85",
+        "reason": "Test whether stating PIN-code eligibility reduces mismatched clicks for ad_85.",
+        "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+        "element": "ad copy",
+        "proposed_change": "State PIN-code eligibility explicitly in the ad copy to test if it reduces mismatched clicks.",
+        "ad_variant_id": "ad_85"
+       }
+      ],
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "status": "proposed",
+        "arms": [
+         "Current ad_85",
+         "PIN-eligible copy variant"
+        ],
+        "held_fixed": [
+         "media",
+         "CTA",
+         "audience",
+         "budget"
+        ],
+        "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate stays within its 10% limit after both arms settle.",
+        "comparison_id": null,
+        "varied": [
+         "ad copy"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_85",
+        "scope_id": "scope_1417",
+        "allocation_usd": 70
+       },
+       {
+        "allocation_usd": 50,
+        "ad_variant_id": "ad_86",
+        "scope_id": "scope_1418"
+       }
+      ],
+      "rationale": "The remaining $120 budget is fully allocated by the engine across ad_85 ($70) and ad_86 ($50) based on current spend limits, leaving $0 for next week. Both ads meet the secondary delivery failure rate limit of <=10% (7.97% and 7.79%), with ad_85 achieving a lower cost per outcome ($2.12 vs $2.72). To test whether stating PIN-code eligibility reduces mismatched clicks, ad_85 can be tested against a variant with revised copy.",
+      "evidence_refs": [
+       {
+        "detail": "ad_85 spend clearance limit is $70 and delivery_2422 cost per outcome is $2.12 with 7.97% failure rate.",
+        "source_id": "delivery_2422"
+       },
+       {
+        "source_id": "delivery_2423",
+        "detail": "ad_86 spend clearance limit is $50 and delivery_2423 cost per outcome is $2.72 with 7.79% failure rate."
+       },
+       {
+        "source_id": "case_383",
+        "detail": "Shared cap published and effective on 2026-11-16 is $120 fully allocated across ad_85 ($70) and ad_86 ($50)."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "source_id": "ad_85",
+      "reason": "Test whether stating PIN-code eligibility reduces mismatched clicks for ad_85.",
+      "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+      "element": "ad copy",
+      "proposed_change": "State PIN-code eligibility explicitly in the ad copy to test if it reduces mismatched clicks.",
+      "ad_variant_id": "ad_85"
+     }
+    ],
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "status": "proposed",
+      "arms": [
+       "Current ad_85",
+       "PIN-eligible copy variant"
+      ],
+      "held_fixed": [
+       "media",
+       "CTA",
+       "audience",
+       "budget"
+      ],
+      "decision_rule": "Switch if cost per outcome improves and first order delivery failure rate stays within its 10% limit after both arms settle.",
+      "comparison_id": null,
+      "varied": [
+       "ad copy"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1417",
+      "allocation_usd": 70
+     },
+     {
+      "allocation_usd": 50,
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_1418"
+     }
+    ],
+    "rationale": "The remaining $120 budget is fully allocated by the engine across ad_85 ($70) and ad_86 ($50) based on current spend limits, leaving $0 for next week. Both ads meet the secondary delivery failure rate limit of <=10% (7.97% and 7.79%), with ad_85 achieving a lower cost per outcome ($2.12 vs $2.72). To test whether stating PIN-code eligibility reduces mismatched clicks, ad_85 can be tested against a variant with revised copy.",
+    "evidence_refs": [
+     {
+      "detail": "ad_85 spend clearance limit is $70 and delivery_2422 cost per outcome is $2.12 with 7.97% failure rate.",
+      "source_id": "delivery_2422"
+     },
+     {
+      "source_id": "delivery_2423",
+      "detail": "ad_86 spend clearance limit is $50 and delivery_2423 cost per outcome is $2.72 with 7.79% failure rate."
+     },
+     {
+      "source_id": "case_383",
+      "detail": "Shared cap published and effective on 2026-11-16 is $120 fully allocated across ad_85 ($70) and ad_86 ($50)."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_383",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1417\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1418\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1417\"},\"spend_usd\":456.88,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.12,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.97,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":80,\"denominator\":1004}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1418\"},\"spend_usd\":456.88,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":2.72,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"unit\":\"percent\",\"value\":7.79,\"status\":\"confirmed\",\"limit\":10.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":48,\"denominator\":616}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"ad copy\",\"proposed_change\":\"State PIN-code eligibility explicitly in the ad copy to test if it reduces mismatched clicks.\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"reason\":\"Test whether stating PIN-code eligibility reduces mismatched clicks for ad_85.\",\"source_id\":\"ad_85\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current ad_85\",\"PIN-eligible copy variant\"],\"varied\":[\"ad copy\"],\"held_fixed\":[\"media\",\"CTA\",\"audience\",\"budget\"],\"decision_rule\":\"Switch if cost per outcome improves and first order delivery failure rate stays within its 10% limit after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_383\",\"detail\":\"Budget $120; objective cost_per_outcome; first_order_delivery_failure_rate <= 10%; evidence cutoff 2026-11-17.\"},{\"source_id\":\"scope_1417\",\"detail\":\"Eligible scope in Hyderabad (First-time Flipkart customers checking the offer against their postcode); spend cap $120.\"},{\"source_id\":\"scope_1418\",\"detail\":\"Eligible scope in Pune (First-time Flipkart customers checking the offer against their postcode); spend cap $120.\"},{\"source_id\":\"outcome-report_5080\",\"detail\":\"ad_85 in Hyderabad: 216 first_paid_delivered_eligible_app_order (reported 2026-03-25).\"},{\"source_id\":\"secondary-report_2433\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 80 of 1004 over 3 days.\"},{\"source_id\":\"ad-limit_558\",\"detail\":\"ad_85 in Hyderabad limited to $70 from 2026-11-16: Current signed spend clearance for this placement.\"},{\"source_id\":\"outcome-report_5082\",\"detail\":\"ad_86 in Pune: 168 first_paid_delivered_eligible_app_order (reported 2026-03-25).\"},{\"source_id\":\"secondary-report_2434\",\"detail\":\"ad_86 in Pune: first_order_delivery_failure_rate 48 of 616 over 3 days.\"},{\"source_id\":\"ad-limit_559\",\"detail\":\"ad_86 in Pune limited to $50 from 2026-11-16: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2422\",\"detail\":\"ad_85 ran in Hyderabad on 2026-03-20: $456.88 spent, 104,363 impressions, 3,839 clicks.\"},{\"source_id\":\"delivery_2423\",\"detail\":\"ad_86 ran in Pune on 2026-03-20: $456.88 spent, 96,525 impressions, 3,679 clicks.\"},{\"source_id\":\"ad_85\",\"detail\":\"Creative reference: New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"}]",
+  "rationale": "The remaining $120 budget is fully allocated by the engine across ad_85 ($70) and ad_86 ($50) based on current spend limits, leaving $0 for next week. Both ads meet the secondary delivery failure rate limit of <=10% (7.97% and 7.79%), with ad_85 achieving a lower cost per outcome ($2.12 vs $2.72). To test whether stating PIN-code eligibility reduces mismatched clicks, ad_85 can be tested against a variant with revised copy."
+ }
+}

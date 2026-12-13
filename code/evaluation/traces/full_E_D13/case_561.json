@@ -1,0 +1,878 @@
+{
+ "case_id": "case_561",
+ "setup": "E",
+ "model": "gemini-3.5-flash-lite",
+ "effort": "MEDIUM",
+ "route": "hard: ab_review, creative_recommendation, placement_fit",
+ "escalated": true,
+ "final_model": "gemini-4-hydrogen",
+ "attempts": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "effort": "MEDIUM",
+   "steps": 6,
+   "tool_calls": 11,
+   "gate": [
+    {
+     "accepted": false,
+     "problems": [
+      "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+     ]
+    },
+    {
+     "accepted": false,
+     "problems": [
+      "the creative recommendation must target a funded ad or the ad in your proposed test (ad_67); you targeted ad_166"
+     ]
+    }
+   ]
+  }
+ ],
+ "usage_by_model": {
+  "gemini-3.5-flash-lite": {
+   "input": 42093,
+   "cached_input": 22063,
+   "output": 1766,
+   "thinking": 2142
+  },
+  "gemini-4-hydrogen": {
+   "input": 15850,
+   "cached_input": 5265,
+   "output": 1053,
+   "thinking": 668
+  }
+ },
+ "outcome": "accepted",
+ "stop_reason": "gate",
+ "error": null,
+ "steps": 3,
+ "tool_calls": 7,
+ "gate_attempts": 1,
+ "first_try_accepted": false,
+ "usage": {
+  "input": 57943,
+  "cached_input": 27328,
+  "output": 2819,
+  "thinking": 2810,
+  "calls": 9,
+  "cache_hits": 0
+ },
+ "cost_usd": 0.05158,
+ "seconds": 29.0,
+ "hidden_rules": {
+  "asks_for": [
+   "ab_review",
+   "creative_recommendation",
+   "placement_fit"
+  ],
+  "unit_values": [],
+  "min_confirmed_outcomes": null,
+  "max_bookings": null,
+  "whole_blocks_only": false,
+  "projection_rounding": null,
+  "secondary_report_rule": "latest",
+  "extra_metric_checks": [],
+  "test_terms": null,
+  "booking_menu": null,
+  "supporting_quotes": []
+ },
+ "events": [
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 3678,
+    "output": 44,
+    "thinking": 223,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_scopes",
+     "args": {}
+    },
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_561\", \"campaign_id\": \"campaign_15\", \"question\": \"Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.\", \"as_of\": \"2026-12-19\", \"decision_deadline\": \"2026-12-22\", \"budget_usd\": 145, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_featured_multipack_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"stock_related_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/red-bull.md\", \"text\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festiv"
+  },
+  {
+   "type": "tool",
+   "name": "list_scopes",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"scopes\": [{\"scope_id\": \"scope_187\", \"eligible\": true, \"max_spend_usd\": 145.0, \"country\": \"GB\", \"region\": \"Greater London\", \"audience\": \"Shoppers adding drinks to a festive grocery order\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"iOS\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"ads_delivered\": [\"ad_67\", \"ad_166\"]}, {\"scope_id\": \"scope_188\", \"eligible\": false, \"max_spend_usd\": null, \"country\": \"GB\", \"region\": \"West Midlands\", \"audience\": \"Shoppers adding drinks to a festive grocery order\", \"platform\": \"Instagram\", \"channel\": \"instagram_feed\", \"device\": \"mobile\", \"os\": \"Android\", \"language\": \"en-GB\", \"age_band\": \"18-24\", \"ads_delivered\": [\"ad_68\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"unit\": \"percent\", \"value\": 7.29, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 49, \"denominator\": 672}, \"option_id\": \"ad_67@scope_187\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_614\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1284\"], \"secondary\": [\"secondary-report_706\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_166\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.98, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 636}, \"option_id\": \"a"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_561\", \"arms\": {\"arm_01\": [\"delivery_614\"], \"arm_02\": [\"delivery_615\"]}, \"reported_on\": \"2026-12-17\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 5372,
+    "output": 51,
+    "thinking": 151,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_67@scope_187"
+      ]
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_561"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_67@scope_187"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_67@scope_187\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_187\", \"allocation_usd\": 145, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_561"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_561\", \"reported_on\": \"2026-12-17\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_614\"], \"pooled\": false, \"ad_id\": \"ad_67\", \"scope_ids\": [\"scope_187\"], \"assignment_method\": \"Arm A drew its control group at random from “Shoppers adding drinks to a festive grocery order”. Red Bull ran this ad in Greater London on 2026-12-05.\", \"changed_element\": \"This is the Red Bull control in Greater London. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-12-05.\", \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 7.29, \"status\": \"confirmed\", \"numerator\": 49, \"denominator\": 672, \"operator\": \"<=\", \"limit\": "
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 6576,
+    "output": 80,
+    "thinking": 73,
+    "cached_input": 4008
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_615"
+     }
+    },
+    {
+     "name": "get_reports",
+     "args": {
+      "delivery_id": "delivery_614"
+     }
+    },
+    {
+     "name": "get_ad_limits",
+     "args": {
+      "scope_id": "scope_187",
+      "ad_id": "ad_166"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_615"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_615\", \"ad_id\": \"ad_166\", \"scope_id\": \"scope_187\", \"delivery_date\": \"2026-12-05\", \"impressions\": 53365, \"clicks\": 2525, \"interactions\": 3111, \"video_starts\": 4641, \"spend_usd\": 641.41}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1285\", \"event\": \"retailer_order_started\", \"stage\": \"funnel\", \"count\": 723, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1286\", \"event\": \"fulfilled_featured_multipack_order\", \"stage\": \"outcome\", \"count\": 161, \"reported_on\": \"2026-12-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_707\", \"metric\": \"stock_related_cancellation_rate\", \"numerator\": null, \"denominator\": 636, \"window_days\": 3, \"reported_on\": \"2026-12-18\", \"settles_on\": \"2026-12-23\", \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_reports",
+   "args": {
+    "delivery_id": "delivery_614"
+   },
+   "ok": true,
+   "result_preview": "{\"delivery\": {\"delivery_id\": \"delivery_614\", \"ad_id\": \"ad_67\", \"scope_id\": \"scope_187\", \"delivery_date\": \"2026-12-05\", \"impressions\": 53365, \"clicks\": 2048, \"interactions\": 2698, \"video_starts\": 5537, \"spend_usd\": 641.41}, \"outcome_reports\": [{\"report_id\": \"outcome-report_1283\", \"event\": \"retailer_order_started\", \"stage\": \"funnel\", \"count\": 906, \"reported_on\": \"2026-12-09\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": false}, {\"report_id\": \"outcome-report_1284\", \"event\": \"fulfilled_featured_multipack_order\", \"stage\": \"outcome\", \"count\": 98, \"reported_on\": \"2026-12-13\", \"settles_on\": null, \"measurement_definition\": null, \"trust_label\": \"official\", \"used_for_primary\": true}], \"secondary_reports\": [{\"report_id\": \"secondary-report_706\", \"metric\": \"stock_related_cancellation_rate\", \"numerator\": 49, \"denominator\": 672, \"window_days\": 3, \"reported_on\": \"2026-12-18\", \"settles_on\": null, \"used_for_secondary\": true, \"pending_passed_over\": false}]}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ad_limits",
+   "args": {
+    "scope_id": "scope_187",
+    "ad_id": "ad_166"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_limits\": []}"
+  },
+  {
+   "type": "model",
+   "step": 4,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 7436,
+    "output": 43,
+    "thinking": 324,
+    "cached_input": 4004
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_67"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_166"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_67\", \"brand\": \"Red Bull\", \"ad_source\": \"campaign\", \"ad_copy\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/red-bull/festive-plans-1-1141689365129194.mp4\"], \"media\": [{\"media_path\": \"media/red-bull/festive-plans-1-1141689365129194.mp4\", \"media_type\": \"video\", \"scene\": \"Animated cartoon characters and reindeers dancing happily in a festive setting with fairy lights, and later a sleigh carrying Red Bull cans.\", \"on_screen_text\": [\"Red Bull\", \"ZERO\", \"CALORIES\", \"THE PINK EDITION SUGARFREE\", \"forest fruits\", \"ENERGY DRINK\", \"Red Bull gives you wiiings.\"], \"spoken_or_audio\": \"Upbeat holiday-themed song with singing about Christmas time.\", \"product_or_offer_shown\": \"Red Bull Zero and The Pink Edition Sugarfree Forest Fruits energy drink cans\", \"call_to_action_shown\": null, \"notable_details\": [\"Animated illustration style\", \"Christmas and holiday theme with reindeer and festive lights\", \"Red Bull logo prominently displayed on cans\", \"Slogan: Red Bull gives you wiiings.\"]}]}"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_166\", \"brand\": \"Red Bull\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check participating retailers for the featured multipack before the holidays.\\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/red-bull/festive-plans-1-1141689365129194.mp4\"], \"media\": [{\"media_path\": \"media/red-bull/festive-plans-1-1141689365129194.mp4\", \"media_type\": \"video\", \"scene\": \"Animated cartoon characters and reindeers dancing happily in a festive setting with fairy lights, and later a sleigh carrying Red Bull cans.\", \"on_screen_text\": [\"Red Bull\", \"ZERO\", \"CALORIES\", \"THE PINK EDITION SUGARFREE\", \"forest fruits\", \"ENERGY DRINK\", \"Red Bull gives you wiiings.\"], \"spoken_or_audio\": \"Upbeat holiday-themed song with singing about Christmas time.\", \"product_or_offer_shown\": \"Red Bull Zero and The Pink Edition Sugarfree Forest Fruits energy drink cans\", \"call_to_action_shown\": null, \"notable_details\": [\"Animated illustration style\", \"Christmas and holiday theme with reindeer and festive lights\", \"Red Bull logo prominently displayed on cans\", \"Slogan: Red Bull gives you wiiings.\"]}]}"
+  },
+  {
+   "type": "model",
+   "step": 5,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 8483,
+    "output": 767,
+    "thinking": 1226,
+    "cached_input": 6010
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "creative_recommendations": [
+       {
+        "reference": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+        "reason": "Arm B achieved a lower cost per outcome ($3.98 vs $6.54) and more fulfilled orders (161 vs 98), but cannot be applied because its secondary cancellation rate report is pending until 2026-12-23, past the decision deadline.",
+        "source_id": "delivery_615",
+        "element": "Ad copy",
+        "proposed_change": "Add opening line 'Check participating retailers for the featured multipack before the holidays.'"
+       }
+      ],
+      "peer_comparability": [],
+      "allocations": [
+       {
+        "scope_id": "scope_187",
+        "allocation_usd": 145,
+        "ad_variant_id": "ad_67"
+       }
+      ],
+      "rationale": "Funded control ad_67 in Greater London (scope_187) with $145.00 budget, achieving 98 fulfilled featured multipack orders at $6.54 cost per outcome with a confirmed stock cancellation rate of 7.29%. The proposed creative edit (Arm B / ad_166) cannot be applied before the decision deadline of 2026-12-22 because its secondary cancellation rate report is pending until 2026-12-23. No unallocated budget remains.",
+      "evidence_refs": [
+       {
+        "detail": "Arm A achieved 98 fulfilled featured multipack orders on $641.41 spend at $6.54 cost per outcome",
+        "source_id": "outcome-report_1284"
+       },
+       {
+        "detail": "Arm B achieved 161 fulfilled featured multipack orders on $641.41 spend at $3.98 cost per outcome",
+        "source_id": "outcome-report_1286"
+       },
+       {
+        "detail": "Arm A stock-related cancellation rate is 7.29% (49/672), confirmed and meeting the <=8% limit",
+        "source_id": "secondary-report_706"
+       },
+       {
+        "source_id": "secondary-report_707",
+        "detail": "Arm B stock-related cancellation rate report is pending and settles on 2026-12-23, after the decision deadline"
+       }
+      ],
+      "comparisons": [
+       {
+        "finding": "Arm A (delivery_614) achieved 98 fulfilled featured multipack orders at $6.54 cost per outcome with a confirmed stock-related cancellation rate of 7.29% (49/672, meeting the <=8% limit). Arm B (delivery_615) achieved 161 fulfilled featured multipack orders at $3.98 cost per outcome, but its stock-related cancellation rate secondary report is pending and settles on 2026-12-23, which is after the 2026-12-22 decision deadline. Therefore, the team cannot apply the proposed creative edit before the deadline.",
+        "varied": [
+         "Ad copy opening line"
+        ],
+        "held_fixed": [
+         "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "comparison_id": "ab-test_561",
+        "status": "analyzed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": false,
+   "problems": [
+    "a creative recommendation with a reference needs its source: set source_id to the video segment or ad you quoted, or cite it in evidence_refs"
+   ],
+   "submission": {
+    "creative_recommendations": [
+     {
+      "reference": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+      "reason": "Arm B achieved a lower cost per outcome ($3.98 vs $6.54) and more fulfilled orders (161 vs 98), but cannot be applied because its secondary cancellation rate report is pending until 2026-12-23, past the decision deadline.",
+      "source_id": "delivery_615",
+      "element": "Ad copy",
+      "proposed_change": "Add opening line 'Check participating retailers for the featured multipack before the holidays.'"
+     }
+    ],
+    "peer_comparability": [],
+    "allocations": [
+     {
+      "scope_id": "scope_187",
+      "allocation_usd": 145,
+      "ad_variant_id": "ad_67"
+     }
+    ],
+    "rationale": "Funded control ad_67 in Greater London (scope_187) with $145.00 budget, achieving 98 fulfilled featured multipack orders at $6.54 cost per outcome with a confirmed stock cancellation rate of 7.29%. The proposed creative edit (Arm B / ad_166) cannot be applied before the decision deadline of 2026-12-22 because its secondary cancellation rate report is pending until 2026-12-23. No unallocated budget remains.",
+    "evidence_refs": [
+     {
+      "detail": "Arm A achieved 98 fulfilled featured multipack orders on $641.41 spend at $6.54 cost per outcome",
+      "source_id": "outcome-report_1284"
+     },
+     {
+      "detail": "Arm B achieved 161 fulfilled featured multipack orders on $641.41 spend at $3.98 cost per outcome",
+      "source_id": "outcome-report_1286"
+     },
+     {
+      "detail": "Arm A stock-related cancellation rate is 7.29% (49/672), confirmed and meeting the <=8% limit",
+      "source_id": "secondary-report_706"
+     },
+     {
+      "source_id": "secondary-report_707",
+      "detail": "Arm B stock-related cancellation rate report is pending and settles on 2026-12-23, after the decision deadline"
+     }
+    ],
+    "comparisons": [
+     {
+      "finding": "Arm A (delivery_614) achieved 98 fulfilled featured multipack orders at $6.54 cost per outcome with a confirmed stock-related cancellation rate of 7.29% (49/672, meeting the <=8% limit). Arm B (delivery_615) achieved 161 fulfilled featured multipack orders at $3.98 cost per outcome, but its stock-related cancellation rate secondary report is pending and settles on 2026-12-23, which is after the 2026-12-22 decision deadline. Therefore, the team cannot apply the proposed creative edit before the deadline.",
+      "varied": [
+       "Ad copy opening line"
+      ],
+      "held_fixed": [
+       "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+      ],
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "comparison_id": "ab-test_561",
+      "status": "analyzed"
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "step": 6,
+   "model": "gemini-3.5-flash-lite",
+   "cache_hit": false,
+   "usage": {
+    "input": 10548,
+    "output": 781,
+    "thinking": 145,
+    "cached_input": 8041
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "peer_comparability": [],
+      "comparisons": [
+       {
+        "finding": "Arm A (delivery_614) achieved 98 fulfilled featured multipack orders at $6.54 cost per outcome with a confirmed stock-related cancellation rate of 7.29% (49/672, meeting the <=8% limit). Arm B (delivery_615) achieved 161 fulfilled featured multipack orders at $3.98 cost per outcome, but its stock-related cancellation rate secondary report is pending and settles on 2026-12-23, which is after the 2026-12-22 decision deadline. Therefore, the team cannot apply the proposed creative edit before the deadline.",
+        "held_fixed": [
+         "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+        ],
+        "varied": [
+         "Ad copy opening line"
+        ],
+        "comparison_id": "ab-test_561",
+        "status": "analyzed",
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ]
+       }
+      ],
+      "allocations": [
+       {
+        "scope_id": "scope_187",
+        "allocation_usd": 145,
+        "ad_variant_id": "ad_67"
+       }
+      ],
+      "rationale": "Funded control ad_67 in Greater London (scope_187) with $145.00 budget, achieving 98 fulfilled featured multipack orders at $6.54 cost per outcome with a confirmed stock cancellation rate of 7.29%. The proposed creative edit (Arm B / ad_166) cannot be applied before the decision deadline of 2026-12-22 because its secondary cancellation rate report is pending until 2026-12-23. No unallocated budget remains.",
+      "evidence_refs": [
+       {
+        "detail": "Arm A achieved 98 fulfilled featured multipack orders on $641.41 spend at $6.54 cost per outcome",
+        "source_id": "outcome-report_1284"
+       },
+       {
+        "detail": "Arm B achieved 161 fulfilled featured multipack orders on $641.41 spend at $3.98 cost per outcome",
+        "source_id": "outcome-report_1286"
+       },
+       {
+        "source_id": "secondary-report_706",
+        "detail": "Arm A stock-related cancellation rate is 7.29% (49/672), confirmed and meeting the <=8% limit"
+       },
+       {
+        "detail": "Arm B stock-related cancellation rate report is pending and settles on 2026-12-23, after the decision deadline",
+        "source_id": "secondary-report_707"
+       }
+      ],
+      "creative_recommendations": [
+       {
+        "reason": "Arm B achieved a lower cost per outcome ($3.98 vs $6.54) and more fulfilled orders (161 vs 98), but cannot be applied because its secondary cancellation rate report is pending until 2026-12-23, past the decision deadline.",
+        "element": "Ad copy",
+        "ad_variant_id": "ad_166",
+        "proposed_change": "Add opening line 'Check participating retailers for the featured multipack before the holidays.'",
+        "source_id": "ad_166",
+        "reference": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 2,
+   "accepted": false,
+   "problems": [
+    "the creative recommendation must target a funded ad or the ad in your proposed test (ad_67); you targeted ad_166"
+   ],
+   "submission": {
+    "peer_comparability": [],
+    "comparisons": [
+     {
+      "finding": "Arm A (delivery_614) achieved 98 fulfilled featured multipack orders at $6.54 cost per outcome with a confirmed stock-related cancellation rate of 7.29% (49/672, meeting the <=8% limit). Arm B (delivery_615) achieved 161 fulfilled featured multipack orders at $3.98 cost per outcome, but its stock-related cancellation rate secondary report is pending and settles on 2026-12-23, which is after the 2026-12-22 decision deadline. Therefore, the team cannot apply the proposed creative edit before the deadline.",
+      "held_fixed": [
+       "Audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend."
+      ],
+      "varied": [
+       "Ad copy opening line"
+      ],
+      "comparison_id": "ab-test_561",
+      "status": "analyzed",
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ]
+     }
+    ],
+    "allocations": [
+     {
+      "scope_id": "scope_187",
+      "allocation_usd": 145,
+      "ad_variant_id": "ad_67"
+     }
+    ],
+    "rationale": "Funded control ad_67 in Greater London (scope_187) with $145.00 budget, achieving 98 fulfilled featured multipack orders at $6.54 cost per outcome with a confirmed stock cancellation rate of 7.29%. The proposed creative edit (Arm B / ad_166) cannot be applied before the decision deadline of 2026-12-22 because its secondary cancellation rate report is pending until 2026-12-23. No unallocated budget remains.",
+    "evidence_refs": [
+     {
+      "detail": "Arm A achieved 98 fulfilled featured multipack orders on $641.41 spend at $6.54 cost per outcome",
+      "source_id": "outcome-report_1284"
+     },
+     {
+      "detail": "Arm B achieved 161 fulfilled featured multipack orders on $641.41 spend at $3.98 cost per outcome",
+      "source_id": "outcome-report_1286"
+     },
+     {
+      "source_id": "secondary-report_706",
+      "detail": "Arm A stock-related cancellation rate is 7.29% (49/672), confirmed and meeting the <=8% limit"
+     },
+     {
+      "detail": "Arm B stock-related cancellation rate report is pending and settles on 2026-12-23, after the decision deadline",
+      "source_id": "secondary-report_707"
+     }
+    ],
+    "creative_recommendations": [
+     {
+      "reason": "Arm B achieved a lower cost per outcome ($3.98 vs $6.54) and more fulfilled orders (161 vs 98), but cannot be applied because its secondary cancellation rate report is pending until 2026-12-23, past the decision deadline.",
+      "element": "Ad copy",
+      "ad_variant_id": "ad_166",
+      "proposed_change": "Add opening line 'Check participating retailers for the featured multipack before the holidays.'",
+      "source_id": "ad_166",
+      "reference": "Check participating retailers for the featured multipack before the holidays.\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer."
+     }
+    ]
+   }
+  },
+  {
+   "type": "escalate",
+   "from": "gemini-3.5-flash-lite",
+   "to": "gemini-4-hydrogen",
+   "effort": "LOW",
+   "reason": "rejected 2 times by the gate on gemini-3.5-flash-lite"
+  },
+  {
+   "type": "model",
+   "step": 1,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 3757,
+    "output": 41,
+    "thinking": 29,
+    "cached_input": 0
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "get_option_metrics",
+     "args": {}
+    },
+    {
+     "name": "get_case",
+     "args": {}
+    },
+    {
+     "name": "list_ab_tests",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "get_option_metrics",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"options\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 6.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"unit\": \"percent\", \"value\": 7.29, \"status\": \"confirmed\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": true, \"numerator\": 49, \"denominator\": 672}, \"option_id\": \"ad_67@scope_187\", \"eligible_scope\": true, \"fundable\": true, \"blockers\": [], \"delivery_ids\": [\"delivery_614\"], \"pooled_arm\": null, \"ad_limit_in_force\": null, \"indivisible_booking\": false, \"source_ids\": {\"outcome\": [\"outcome-report_1284\"], \"secondary\": [\"secondary-report_706\"], \"secondary_pending_passed_over\": [], \"extra_checks\": []}}, {\"ad_variant_id\": \"ad_166\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 161, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"value\": 3.98, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"unit\": \"percent\", \"value\": null, \"status\": \"pending\", \"limit\": 8.0, \"operator\": \"<=\", \"meets_limit\": null, \"numerator\": null, \"denominator\": 636}, \"option_id\": \"a"
+  },
+  {
+   "type": "tool",
+   "name": "get_case",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"case_id\": \"case_561\", \"campaign_id\": \"campaign_15\", \"question\": \"Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.\", \"as_of\": \"2026-12-19\", \"decision_deadline\": \"2026-12-22\", \"budget_usd\": 145, \"objective\": \"cost_per_outcome\", \"success_event\": \"fulfilled_featured_multipack_order\", \"outcome_value_usd\": null, \"incentive_cost_usd\": null, \"secondary\": {\"metric\": \"stock_related_cancellation_rate\", \"operator\": \"<=\", \"limit_pct\": 8.0}, \"hidden_rules\": {\"asks_for\": [\"ab_review\", \"creative_recommendation\", \"placement_fit\"], \"unit_values\": [], \"min_confirmed_outcomes\": null, \"max_bookings\": null, \"whole_blocks_only\": false, \"projection_rounding\": null, \"secondary_report_rule\": \"latest\", \"extra_metric_checks\": [], \"test_terms\": null, \"booking_menu\": null, \"supporting_quotes\": []}, \"brief\": {\"source\": \"campaign_briefs/red-bull.md\", \"text\": \"# Red Bull · Get Red Bull into the festive shop\\n\\n- **Campaign ID** `campaign_15`\\n\\n## What the campaign is about\\n\\nSell the featured Red Bull multipack to adults shopping for festiv"
+  },
+  {
+   "type": "tool",
+   "name": "list_ab_tests",
+   "args": {},
+   "ok": true,
+   "result_preview": "{\"comparisons\": [{\"comparison_id\": \"ab-test_561\", \"arms\": {\"arm_01\": [\"delivery_614\"], \"arm_02\": [\"delivery_615\"]}, \"reported_on\": \"2026-12-17\"}]}"
+  },
+  {
+   "type": "model",
+   "step": 2,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 5024,
+    "output": 103,
+    "thinking": 100,
+    "cached_input": 1708
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "fill_budget",
+     "args": {
+      "order": [
+       "ad_67@scope_187"
+      ]
+     }
+    },
+    {
+     "name": "get_ab_test",
+     "args": {
+      "comparison_id": "ab-test_561"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_67"
+     }
+    },
+    {
+     "name": "inspect_creative",
+     "args": {
+      "ad_id": "ad_166"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "name": "fill_budget",
+   "args": {
+    "order": [
+     "ad_67@scope_187"
+    ]
+   },
+   "ok": true,
+   "result_preview": "{\"order\": [\"ad_67@scope_187\"], \"not_funded\": [], \"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope_id\": \"scope_187\", \"allocation_usd\": 145, \"binding_limit\": \"budget\"}], \"unallocated_budget_usd\": 0}"
+  },
+  {
+   "type": "tool",
+   "name": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_561"
+   },
+   "ok": true,
+   "result_preview": "{\"comparison_id\": \"ab-test_561\", \"reported_on\": \"2026-12-17\", \"arms\": [{\"arm_id\": \"arm_01\", \"delivery_ids\": [\"delivery_614\"], \"pooled\": false, \"ad_id\": \"ad_67\", \"scope_ids\": [\"scope_187\"], \"assignment_method\": \"Arm A drew its control group at random from “Shoppers adding drinks to a festive grocery order”. Red Bull ran this ad in Greater London on 2026-12-05.\", \"changed_element\": \"This is the Red Bull control in Greater London. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”.\", \"held_fixed\": \"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-12-05.\", \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 7.29, \"status\": \"confirmed\", \"numerator\": 49, \"denominator\": 672, \"operator\": \"<=\", \"limit\": "
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_67"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_67\", \"brand\": \"Red Bull\", \"ad_source\": \"campaign\", \"ad_copy\": \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/red-bull/festive-plans-1-1141689365129194.mp4\"], \"media\": [{\"media_path\": \"media/red-bull/festive-plans-1-1141689365129194.mp4\", \"media_type\": \"video\", \"scene\": \"An animated, hand-drawn illustration featuring a woman with reindeer antlers and wings and a man with wings dancing with two reindeer under string lights and floating musical notes while holding Red Bull cans. A winged reindeer in a striped scarf walks past holding a Red Bull Zero can, followed by a final shot of a Red Bull Zero can and a Red Bull The Pink Edition Sugarfree can sitting in a pink sleigh.\", \"on_screen_text\": [\"ZERO CALORIES\", \"Red Bull\", \"ZERO\", \"THE PINK EDITION\", \"SUGARFREE\", \"Forest Fruits\", \"ENERGY DRINK\", \"Red Bull gives you wiiings.\"], \"spoken_or_audio\": \"Upbeat holiday music with a male vocalist singing.\", \"product_or_offer_shown\": \"Red Bull Zero and Red Bull The Pink Edition Sugarfree Forest Fruits\", \"call_to_action_shown\": null, \"notable_details\": [\"Animated hand-drawn carto"
+  },
+  {
+   "type": "tool",
+   "name": "inspect_creative",
+   "args": {
+    "ad_id": "ad_166"
+   },
+   "ok": true,
+   "result_preview": "{\"ad_id\": \"ad_166\", \"brand\": \"Red Bull\", \"ad_source\": \"campaign\", \"ad_copy\": \"Check participating retailers for the featured multipack before the holidays.\\nGetting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\", \"cta\": \"Learn more\", \"media_paths\": [\"media/red-bull/festive-plans-1-1141689365129194.mp4\"], \"media\": [{\"media_path\": \"media/red-bull/festive-plans-1-1141689365129194.mp4\", \"media_type\": \"video\", \"scene\": \"An animated, hand-drawn illustration featuring a woman with reindeer antlers and wings and a man with wings dancing with two reindeer under string lights and floating musical notes while holding Red Bull cans. A winged reindeer in a striped scarf walks past holding a Red Bull Zero can, followed by a final shot of a Red Bull Zero can and a Red Bull The Pink Edition Sugarfree can sitting in a pink sleigh.\", \"on_screen_text\": [\"ZERO CALORIES\", \"Red Bull\", \"ZERO\", \"THE PINK EDITION\", \"SUGARFREE\", \"Forest Fruits\", \"ENERGY DRINK\", \"Red Bull gives you wiiings.\"], \"spoken_or_audio\": \"Upbeat holiday music with a male vocalist singing.\", \"product_or_offer_shown\": \"Red Bull Zero and Red Bull The Pink Edition Sugarfree Forest Fruit"
+  },
+  {
+   "type": "model",
+   "step": 3,
+   "model": "gemini-4-hydrogen",
+   "cache_hit": false,
+   "usage": {
+    "input": 7069,
+    "output": 909,
+    "thinking": 539,
+    "cached_input": 3557
+   },
+   "text": "",
+   "function_calls": [
+    {
+     "name": "submit_plan",
+     "args": {
+      "evidence_refs": [
+       {
+        "detail": "ab-test_561 compared ad_67 (arm_01) vs ad_166 (arm_02) in Greater London with only the opening copy line varied",
+        "source_id": "ab-test_561"
+       },
+       {
+        "detail": "ad_67 had $6.54 cost per outcome ($641.41 spend, 98 outcomes)",
+        "source_id": "outcome-report_1284"
+       },
+       {
+        "detail": "ad_67 had 7.29% stock-related cancellation rate (49/672), meeting the <= 8% limit",
+        "source_id": "secondary-report_706"
+       },
+       {
+        "detail": "ad_166 had $3.98 cost per outcome ($641.41 spend, 161 outcomes)",
+        "source_id": "outcome-report_1286"
+       },
+       {
+        "source_id": "secondary-report_707",
+        "detail": "ad_166 stock-related cancellation rate is pending (denominator 636)"
+       },
+       {
+        "detail": "ad_68 in scope_188 had $2.78 cost per outcome ($545.16 spend, 196 outcomes) but is in an ineligible scope",
+        "source_id": "outcome-report_1288"
+       }
+      ],
+      "allocations": [
+       {
+        "ad_variant_id": "ad_67",
+        "allocation_usd": 145,
+        "scope_id": "scope_187"
+       }
+      ],
+      "comparisons": [
+       {
+        "arms": [
+         "arm_01",
+         "arm_02"
+        ],
+        "decision_rule": null,
+        "held_fixed": [
+         "Audience eligibility",
+         "Instagram feed placement in Greater London",
+         "Delivery dates",
+         "Media asset",
+         "Original body copy",
+         "CTA label",
+         "Total arm spend"
+        ],
+        "comparison_id": "ab-test_561",
+        "finding": "In ab-test_561 (randomized, identical except for the opening copy line), arm_01 (ad_67) had $6.54 cost per outcome ($641.41 spend, 98 outcomes) and 7.29% stock-related cancellation rate (49/672), meeting the <= 8% limit. arm_02 (ad_166) had $3.98 cost per outcome ($641.41 spend, 161 outcomes), but its secondary report (secondary-report_707, 636 denominator) is still pending. Do not switch to ad_166 until its secondary metric confirms <= 8%.",
+        "status": "analyzed",
+        "varied": [
+         "Opening line of ad copy"
+        ]
+       }
+      ],
+      "rationale": "Fund ad_67 in scope_187 with the full $145 budget. It is the only fundable option, with a confirmed $6.54 cost per outcome (98 outcomes on $641.41 spend) and a 7.29% stock-related cancellation rate (49/672), within the 8% limit. Although ad_166 achieved $3.98 cost per outcome in ab-test_561, its secondary report is still pending, so the team should not apply the creative edit in Greater London yet. ad_68 is in an ineligible scope.",
+      "creative_recommendations": [
+       {
+        "reason": "ad_166 lowered cost per outcome from $6.54 to $3.98, but its stock-related cancellation rate is still pending.",
+        "ad_variant_id": "ad_67",
+        "source_id": "ad_67",
+        "element": "ad_copy",
+        "proposed_change": "Hold the current opening copy on ad_67 for Greater London until ad_166's pending stock-related cancellation rate report settles <= 8%, then adopt the urgency opening line.",
+        "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "gate",
+   "attempt": 1,
+   "accepted": true,
+   "problems": [],
+   "submission": {
+    "evidence_refs": [
+     {
+      "detail": "ab-test_561 compared ad_67 (arm_01) vs ad_166 (arm_02) in Greater London with only the opening copy line varied",
+      "source_id": "ab-test_561"
+     },
+     {
+      "detail": "ad_67 had $6.54 cost per outcome ($641.41 spend, 98 outcomes)",
+      "source_id": "outcome-report_1284"
+     },
+     {
+      "detail": "ad_67 had 7.29% stock-related cancellation rate (49/672), meeting the <= 8% limit",
+      "source_id": "secondary-report_706"
+     },
+     {
+      "detail": "ad_166 had $3.98 cost per outcome ($641.41 spend, 161 outcomes)",
+      "source_id": "outcome-report_1286"
+     },
+     {
+      "source_id": "secondary-report_707",
+      "detail": "ad_166 stock-related cancellation rate is pending (denominator 636)"
+     },
+     {
+      "detail": "ad_68 in scope_188 had $2.78 cost per outcome ($545.16 spend, 196 outcomes) but is in an ineligible scope",
+      "source_id": "outcome-report_1288"
+     }
+    ],
+    "allocations": [
+     {
+      "ad_variant_id": "ad_67",
+      "allocation_usd": 145,
+      "scope_id": "scope_187"
+     }
+    ],
+    "comparisons": [
+     {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "decision_rule": null,
+      "held_fixed": [
+       "Audience eligibility",
+       "Instagram feed placement in Greater London",
+       "Delivery dates",
+       "Media asset",
+       "Original body copy",
+       "CTA label",
+       "Total arm spend"
+      ],
+      "comparison_id": "ab-test_561",
+      "finding": "In ab-test_561 (randomized, identical except for the opening copy line), arm_01 (ad_67) had $6.54 cost per outcome ($641.41 spend, 98 outcomes) and 7.29% stock-related cancellation rate (49/672), meeting the <= 8% limit. arm_02 (ad_166) had $3.98 cost per outcome ($641.41 spend, 161 outcomes), but its secondary report (secondary-report_707, 636 denominator) is still pending. Do not switch to ad_166 until its secondary metric confirms <= 8%.",
+      "status": "analyzed",
+      "varied": [
+       "Opening line of ad copy"
+      ]
+     }
+    ],
+    "rationale": "Fund ad_67 in scope_187 with the full $145 budget. It is the only fundable option, with a confirmed $6.54 cost per outcome (98 outcomes on $641.41 spend) and a 7.29% stock-related cancellation rate (49/672), within the 8% limit. Although ad_166 achieved $3.98 cost per outcome in ab-test_561, its secondary report is still pending, so the team should not apply the creative edit in Greater London yet. ad_68 is in an ineligible scope.",
+    "creative_recommendations": [
+     {
+      "reason": "ad_166 lowered cost per outcome from $6.54 to $3.98, but its stock-related cancellation rate is still pending.",
+      "ad_variant_id": "ad_67",
+      "source_id": "ad_67",
+      "element": "ad_copy",
+      "proposed_change": "Hold the current opening copy on ad_67 for Greater London until ad_166's pending stock-related cancellation rate report settles <= 8%, then adopt the urgency opening line.",
+      "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer."
+     }
+    ]
+   }
+  }
+ ],
+ "row": {
+  "case_id": "case_561",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": "0",
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":6.54,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":7.29,\"status\":\"confirmed\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":true,\"numerator\":49,\"denominator\":672}},{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"value\":3.98,\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"unit\":\"percent\",\"value\":null,\"status\":\"pending\",\"limit\":8.0,\"operator\":\"<=\",\"meets_limit\":null,\"numerator\":null,\"denominator\":636}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_67\",\"element\":\"ad_copy\",\"proposed_change\":\"Hold the current opening copy on ad_67 for Greater London until ad_166's pending stock-related cancellation rate report settles <= 8%, then adopt the urgency opening line.\",\"reference\":\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\"reason\":\"ad_166 lowered cost per outcome from $6.54 to $3.98, but its stock-related cancellation rate is still pending.\",\"source_id\":\"ad_67\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_561\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line of ad copy\"],\"held_fixed\":[\"Audience eligibility\",\"Instagram feed placement in Greater London\",\"Delivery dates\",\"Media asset\",\"Original body copy\",\"CTA label\",\"Total arm spend\"],\"finding\":\"In ab-test_561 (randomized, identical except for the opening copy line), arm_01 (ad_67) had $6.54 cost per outcome ($641.41 spend, 98 outcomes) and 7.29% stock-related cancellation rate (49/672), meeting the <= 8% limit. arm_02 (ad_166) had $3.98 cost per outcome ($641.41 spend, 161 outcomes), but its secondary report (secondary-report_707, 636 denominator) is still pending. Do not switch to ad_166 until its secondary metric confirms <= 8%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_561\",\"detail\":\"Budget $145; objective cost_per_outcome; stock_related_cancellation_rate <= 8%; evidence cutoff 2026-12-19.\"},{\"source_id\":\"scope_187\",\"detail\":\"Eligible scope in Greater London (Shoppers adding drinks to a festive grocery order); spend cap $145.\"},{\"source_id\":\"outcome-report_1284\",\"detail\":\"ad_67 in Greater London: 98 fulfilled_featured_multipack_order (reported 2026-12-13).\"},{\"source_id\":\"secondary-report_706\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 49 of 672 over 3 days.\"},{\"source_id\":\"outcome-report_1286\",\"detail\":\"ad_166 in Greater London: 161 fulfilled_featured_multipack_order (reported 2026-12-13).\"},{\"source_id\":\"secondary-report_707\",\"detail\":\"ad_166 in Greater London: stock_related_cancellation_rate pending; settles 2026-12-23.\"},{\"source_id\":\"delivery_614\",\"detail\":\"ad_67 ran in Greater London on 2026-12-05: $641.41 spent, 53,365 impressions, 2,048 clicks.\"},{\"source_id\":\"ab-test_561\",\"detail\":\"ab-test_561 compared ad_67 (arm_01) vs ad_166 (arm_02) in Greater London with only the opening copy line varied\"},{\"source_id\":\"outcome-report_1288\",\"detail\":\"ad_68 in scope_188 had $2.78 cost per outcome ($545.16 spend, 196 outcomes) but is in an ineligible scope\"},{\"source_id\":\"ad_67\",\"detail\":\"Creative reference: Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\"}]",
+  "rationale": "Fund ad_67 in scope_187 with the full $145 budget. It is the only fundable option, with a confirmed $6.54 cost per outcome (98 outcomes on $641.41 spend) and a 7.29% stock-related cancellation rate (49/672), within the 8% limit. Although ad_166 achieved $3.98 cost per outcome in ab-test_561, its secondary report is still pending, so the team should not apply the creative edit in Greater London yet. ad_68 is in an ineligible scope."
+ }
+}
